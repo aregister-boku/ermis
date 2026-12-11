@@ -11,3 +11,6 @@ ERM-016/044/046 remain open; ERM-004 backup restoration requires live acceptance
 
 
 UAT revision: remove accent advice for a wrong grammatical form, remove redundant heading and alternate full phrase, use a concise article/noun diagnosis, omit duplicate article construction step when diagnosis is present. Accent guidance remains when the intended form is correct but diacritics are wrong. All four extracted-function suites rerun successfully. Earlier Chromium evidence applies to the prior commit; revised UI requires retest.
+
+
+UAT enhancement: read-only Previous answer navigation within the active practice session. Browse earlier recorded answers, return to the unchanged current question/draft, pause answering timer while reviewing, and retain complete explanatory feedback. No grade edits or additional answer events. Checkpoints conceal all previous answers until completion. Five extracted-function suites passed. Actual browser/dialog, keyboard, mobile, draft preservation and checkpoint interaction tests pending; not deployed.
