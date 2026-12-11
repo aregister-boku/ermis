@@ -1,0 +1,22 @@
+# Ermis v1.11.5 — P0 gate hardening (candidate)
+
+Base: deployed v1.11.3. Separate from competing grammar-feedback drafts #5/#6. This branch does not ship P1 pronunciation or 30-day interview/assessment features.
+
+## ERM-004
+- Read-before-write conflict check and storage-event warning; stale tabs retain in-memory work and can export it instead of knowingly overwriting newer data. LocalStorage is not transactional across tabs; simultaneous writes remain a risk.
+- Validate duplicate record IDs; reject malformed backups before changing state; merge exposure/recent sets and keep an eligible unfinished session, with explicit warning when two different unfinished drafts conflict.
+- Snapshot active draft on export. Preserve the existing storage key and curriculum; no reset or history rewrite.
+
+## ERM-016
+- Block hint/reveal and active-attempt overrides during checkpoints; preserve delayed feedback on exception path; label incomplete assessments and suppress detailed correction tables until a full checkpoint finishes.
+- Guard against advancing an ungraded question; record target and completion status without changing prior records; current event version updated.
+
+## ERM-040
+- Share mode eligibility between independent practice and reinforcement. Reinforcement only when a distinct fresh eligible item shares a defensible concept key (verb lemma, alphabet letter/combination, article, noun-ending pattern or explicit concept tag). Skip instead of falsely claiming transfer for untagged skills. Record bonus exposure in recent sets.
+- Retain six-set rotation, prompt deduplication, scoped small-pool fallback and explicit due/mistake practice.
+
+## Evidence
+- JavaScript syntax compilation, exact comparison of all 853 original question records, and extracted-function smoke checks: PASS: 853 item IDs; every accepted answer; grading sample; 44 rotation sets; concept/scoping; backup merge and deduplication.
+- Tests execute application functions in a simulated document, not an actual browser. No live same-origin upgrade, actual tab race, physical device, teacher review or full submission/restore UI suite verified. Gate acceptance remains open. No changes deployed.
+
+Run: node tests/gates-smoke.cjs. Complete hosted Chrome/Safari/mobile, persistence/isolation/upgrade, checkpoint and feedback, scope/rotation and qualified Greek review before release. Grammar drafts and v1.10 PRD/backlog must be reconciled separately.
