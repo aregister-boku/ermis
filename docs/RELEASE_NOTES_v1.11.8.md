@@ -1,0 +1,10 @@
+# Ermis v1.11.8 — Noun ending reference tables
+
+User feedback: possessive feedback for η πόρτα failed to recognize the plural πόρτες and did not show textbook-style ending changes. Extend the same standard to plurals.
+
+- 26 direct genitive and 36 direct plural exercises: gender-specific reference tables after incorrect, partial or revealed responses, with the applicable ending row highlighted and actual accepted answer. Correct responses retain construction guidance without adding a full table. Checkpoint tables only appear after completion.
+- Diagnose article, accent and alternate grammatical forms when supported by the existing question bank. Do not claim a known plural has no reliable meaning. Remove generic genitive reminder; retain existing plural explanations and examples.
+- Match the actual stem transformation, not only the suffix, to distinguish competing patterns. Patterns are from the classroom-derived question bank, not an exhaustive textbook transcription. Original textbook pages were not independently available; qualified linguistic and live browser/mobile review remain pending. No question bank, scoring, or storage schema changes.
+- Regression: PASS: 853 item IDs; every accepted answer; grading sample; 44 rotation sets; concept/scoping; backup merge and deduplication. PASS: four resume scenarios, two real-conflict guards; history and draft preserved in simulation. PASS: explicit backup/current choice, idempotent same-session merge, older/newer snapshots, ended-session safeguard and inconsistent snapshot preflight. PASS: 62 noun exercises; correct pattern, highlighted reference, article, accent and cross-form diagnosis; no reference on correct responses.
+
+ERM-016/044/046 remain open; ERM-004 backup restoration requires live acceptance.
