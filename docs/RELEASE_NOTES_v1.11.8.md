@@ -14,3 +14,6 @@ UAT revision: remove accent advice for a wrong grammatical form, remove redundan
 
 
 UAT enhancement: read-only Previous answer navigation within the active practice session. Browse earlier recorded answers, return to the unchanged current question/draft, pause answering timer while reviewing, and retain complete explanatory feedback. No grade edits or additional answer events. Checkpoints conceal all previous answers until completion. Five extracted-function suites passed. Actual browser/dialog, keyboard, mobile, draft preservation and checkpoint interaction tests pending; not deployed.
+
+
+UAT visual correction: the previous-answer dialog was outside the Practice CSS scope and inherited legacy blue surfaces. Scope the existing practice feedback, success state, answer comparison, typography and review-action rules to both Practice and the dialog; remove redundant dialog-specific feedback layout overrides. Existing design tokens and application logic unchanged. Browser visual parity retest required. Not deployed.
