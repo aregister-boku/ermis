@@ -8,3 +8,6 @@ User feedback: possessive feedback for η πόρτα failed to recognize the plu
 - Regression: PASS: 853 item IDs; every accepted answer; grading sample; 44 rotation sets; concept/scoping; backup merge and deduplication. PASS: four resume scenarios, two real-conflict guards; history and draft preserved in simulation. PASS: explicit backup/current choice, idempotent same-session merge, older/newer snapshots, ended-session safeguard and inconsistent snapshot preflight. PASS: 62 noun exercises; correct pattern, highlighted reference, article, accent and cross-form diagnosis; no reference on correct responses.
 
 ERM-016/044/046 remain open; ERM-004 backup restoration requires live acceptance.
+
+
+UAT revision: remove accent advice for a wrong grammatical form, remove redundant heading and alternate full phrase, use a concise article/noun diagnosis, omit duplicate article construction step when diagnosis is present. Accent guidance remains when the intended form is correct but diacritics are wrong. All four extracted-function suites rerun successfully. Earlier Chromium evidence applies to the prior commit; revised UI requires retest.
