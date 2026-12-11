@@ -20,3 +20,13 @@ Base: deployed v1.11.3. Separate from competing grammar-feedback drafts #5/#6. T
 - Tests execute application functions in a simulated document, not an actual browser. No live same-origin upgrade, actual tab race, physical device, teacher review or full submission/restore UI suite verified. Gate acceptance remains open. No changes deployed.
 
 Run: node tests/gates-smoke.cjs. Complete hosted Chrome/Safari/mobile, persistence/isolation/upgrade, checkpoint and feedback, scope/rotation and qualified Greek review before release. Grammar drafts and v1.10 PRD/backlog must be reconciled separately.
+
+
+## Documentation reconciliation (PRD/backlog v1.11)
+
+The versioned Word PRD and Excel backlog now incorporate P0 implementation evidence and pending acceptance for PR #8. They consolidate the earlier v1.8–v1.10 planned requirements (typed pronunciation, initial/day-30 interviews, classroom clarification and retention measures, and paired diagnostic assessments). 50 requirements and 128 acceptance tests remain; no new full acceptance passes. All three P0 gates remain open.
+
+- `docs/Ermis_PRD_v1.11.docx`
+- `docs/Ermis_Product_Backlog_v1.11.xlsx`
+
+Historical documents remain unchanged. Grammar drafts #5/#6 require reconciliation. Deployed baseline remains v1.11.3.
