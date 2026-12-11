@@ -17,3 +17,6 @@ UAT enhancement: read-only Previous answer navigation within the active practice
 
 
 UAT visual correction: the previous-answer dialog was outside the Practice CSS scope and inherited legacy blue surfaces. Scope the existing practice feedback, success state, answer comparison, typography and review-action rules to both Practice and the dialog; remove redundant dialog-specific feedback layout overrides. Existing design tokens and application logic unchanged. Browser visual parity retest required. Not deployed.
+
+
+UAT typography correction: explicitly use the same answer typography token, family, weight, line-height, style and letter spacing for submitted and correct answers, including translation-decorated words. Preserve original capitalization and accents (uppercase Greek glyphs can naturally look different from lowercase); no change to grading or learner input. CSS only; five existing regression suites passed. Visual retest on learner's Mac is still required.
