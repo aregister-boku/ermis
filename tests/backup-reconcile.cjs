@@ -1,0 +1,20 @@
+// Backup reconciliation regression (issue #11). Runs actual selection/preflight helpers.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const s=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8').split('<script>')[1].split('</script>')[0];
+const ln=p=>s.split('\n').find(x=>x.trimStart().startsWith(p));
+const pre=s.slice(0,s.indexOf(' let S,storageOK'));
+const helpers=s.slice(s.indexOf(' function safeRecordId'),s.indexOf(' try{const raw=localStorage.getItem(KEY)'));
+const build=new Function(pre+'\n'+helpers+ln('function canonicalStorage(')+'\n'+ln('function validLesson(')+'\nconst lessonFields=[];return {seed,mergedBackup,activeSnapshotStatus}');
+const {seed,mergedBackup}=build();
+const base={version:1,bank:[],events:[],sessions:[],lessons:[]};
+const mk=(id,n,draft='')=>({schema:1,session:{id,n,max:5,target:5,reinforcements:0,queue:seed.slice(n+1,5).map(q=>({item:q.id,phase:'independent'})),events:Array.from({length:n},(_,i)=>id+'-e'+i),start:1,mode:'adaptive'},current:{item:seed[n].id,phase:'independent'},checked:false,help:'',draft});
+const events=(id,n)=>Array.from({length:n},(_,i)=>({id:id+'-e'+i,session:id,item:seed[i].id,date:'2026-12-11',time:'2026-12-11T00:00:0'+i+'Z',grade:'correct'}));
+const empty={...base,activePractice:mk('new',0)},old={...base,events:events('prior',4),activePractice:mk('prior',4,'Greek draft')};
+let r=mergedBackup(empty,old);assert(r.different);assert.equal(r.localStatus,'ready');assert.equal(r.incomingStatus,'ready');assert.equal(r.result.events.length,4);
+r=mergedBackup(empty,old,'incoming');assert.equal(r.result.activePractice.session.n,4);assert.equal(r.result.activePractice.draft,'Greek draft');assert.equal(r.result.events.length,4);
+r=mergedBackup(old,old);assert(!r.different);assert.equal(r.result.events.length,4);assert.equal(r.result.activePractice.draft,'Greek draft');
+const earlier={...base,events:events('prior',2),activePractice:mk('prior',2,'older')};r=mergedBackup(old,earlier);assert.equal(r.selected,'local');assert.equal(r.incomingStatus,'inconsistent');assert.equal(r.result.activePractice.session.n,4);
+r=mergedBackup(earlier,old);assert.equal(r.selected,'incoming');assert.equal(r.localStatus,'inconsistent');assert.equal(r.result.activePractice.session.n,4);
+const ended={...base,events:events('prior',4),sessions:[{id:'prior',date:'2026-12-11',minutes:1}]};r=mergedBackup(ended,old);assert.equal(r.incomingStatus,'ended');assert.equal(r.selected,null);assert.equal(r.result.events.length,4);
+const bad={...base,activePractice:{...mk('prior',4),draft:'bad'}};r=mergedBackup(base,bad);assert.equal(r.incomingStatus,'inconsistent');assert.equal(r.selected,null);
+console.log('PASS: explicit backup/current choice, idempotent same-session merge, older/newer snapshots, ended-session safeguard and inconsistent snapshot preflight.');
