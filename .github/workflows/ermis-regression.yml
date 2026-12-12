@@ -42,3 +42,36 @@ jobs:
         env:
           ERMIS_BROWSER: ${{ matrix.browser }}
           ERMIS_MOBILE: ${{ matrix.mobile }}
+
+  accessibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            mobile: '0'
+          - browser: webkit
+            mobile: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-save --ignore-scripts --package-lock=false axe-core@4.10.2
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/accessibility_audit.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
+          ERMIS_MOBILE: ${{ matrix.mobile }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-${{ matrix.browser }}
+          path: accessibility-report.json
+          if-no-files-found: warn
