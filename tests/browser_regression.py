@@ -526,5 +526,105 @@ class Regression(unittest.TestCase):
 
 
 
+    def test_016_bank_feedback_rendering_matrix(self):
+        # Exercise every built-in question with actual feedback rendering, without
+        # adding fictitious attempts to the application's history.
+        self.start()
+        before=self.state()["events"]
+        result=self.page.evaluate("""() => {
+            const node=document.createElement('div');node.id='qa-feedback';document.body.append(node);
+            const baseline=JSON.stringify(seed);const issues=[],counts={correct:0,partial:0,incorrect:0,reveal:0};
+            let structured=0,verbs=0,nouns=0,meaning=0;
+            const fail=(q,path,reason)=>issues.push({id:q.id,path,reason});
+            try{
+              for(const q of seed){
+                if(teachingExplanations[q.id])structured++;
+                if(isConjugation(q))verbs++;
+                if(nounEndingPattern(q))nouns++;
+                if(answerTranslations[q.id])meaning++;
+                const options=[['correct',q.answers[0],''],['incorrect','SYNTHETIC_WRONG',''],['reveal','(not recalled)','reveal']];
+                const partial=q.answers.map(a=>unaccent(a)).find(a=>classify(q,a)[0]==='partial');
+                if(partial)options.push(['partial',partial,'']);
+                for(const [path,answer,help] of options){
+                  counts[path]++;
+                  const [grade,error]=help==='reveal'?['incorrect',q.error]:classify(q,answer);
+                  const e={id:'qa-render',item:q.id,answer,grade,help,error};
+                  try{
+                    feedback(e,q,false,node.id,true);
+                    if(!node.querySelector('.answer-comparison'))fail(q,path,'missing comparison');
+                    if(!node.querySelector('h4')||!teachingFeedback(q,e).trim())fail(q,path,'missing explanation');
+                    const expected=path==='correct'?'Correct':path==='partial'?'Almost correct':path==='reveal'?'Not recalled':'Incorrect';
+                    if(node.querySelector('h3')?.textContent.trim()!==expected)fail(q,path,'wrong heading');
+                    if(path!=='correct'&&!node.querySelector('.answer-comparison')?.textContent.includes(q.answers[0]))fail(q,path,'accepted answer not displayed');
+                    if(answerTranslations[q.id]&&!node.querySelector('.english-feedback'))fail(q,path,'missing mapped meaning');
+                    if(isConjugation(q)&&path!=='correct'){
+                      const rows=[...node.querySelectorAll('.verb-full-reference tbody tr')];
+                      if(rows.length!==6||rows.filter(r=>r.classList.contains('required-person')).length!==1)fail(q,path,'incomplete six-person reference');
+                      else for(let i=0;i<6;i++){
+                        const form=seed.find(x=>isConjugation(x)&&x.lemma===q.lemma&&x.person===i);
+                        if(!form||!rows[i].textContent.includes(form.answers[0]))fail(q,path,'reference differs from accepted form');
+                      }
+                    }
+                    if(nounEndingPattern(q)&&path!=='correct'){
+                      const required=node.querySelectorAll('.noun-pattern-reference tr.required-person');
+                      if(required.length!==1||!required[0].textContent.includes(q.answers[0]))fail(q,path,'missing or incorrect highlighted noun pattern');
+                    }
+                    const steps=[...node.querySelectorAll('.teaching-steps li')].map(x=>x.textContent.trim());
+                    if(new Set(steps).size!==steps.length)fail(q,path,'duplicate teaching steps');
+                  }catch(e){fail(q,path,String(e))}
+                }
+              }
+            }finally{node.remove()}
+            return {items:seed.length,counts,structured,verbs,nouns,meaning,issues,unchanged:baseline===JSON.stringify(seed)};
+        }""")
+        print("FEEDBACK MATRIX "+json.dumps({k:v for k,v in result.items() if k!="issues"}),flush=True)
+        print("FEEDBACK FINDINGS "+json.dumps(result["issues"][:40],ensure_ascii=False),flush=True)
+        self.assertEqual(result["items"],853)
+        self.assertTrue(result["unchanged"])
+        self.assertEqual(self.state()["events"],before)
+        self.assertEqual(result["issues"],[])
+
+    def test_016_checkpoint_constructive_feedback(self):
+        # Select deterministic examples from the existing bank. No answers or rules are altered.
+        self.start("checkpoint",5)
+        selected=self.page.evaluate("""() => {
+          const questions=[
+            seed.find(q=>q.id==='n01'),
+            seed.find(q=>!q.preview&&q.skill==='Feminine genitive'&&nounEndingPattern(q)),
+            seed.find(q=>!q.preview&&isConjugation(q)),
+            seed.find(q=>!q.preview&&q.skill==='Articles & gender'&&teachingExplanations[q.id]),
+            seed.find(q=>!q.preview&&q.skill==='Adjective forms'&&teachingExplanations[q.id])||
+              seed.find(q=>!q.preview&&/adjective/i.test(q.skill)&&teachingExplanations[q.id])
+          ];
+          if(questions.some(q=>!q))throw Error('Missing representative grammar fixture');
+          current={q:questions[0],phase:'checkpoint'};
+          session.queue=questions.slice(1).map(q=>({q,phase:'checkpoint'}));
+          renderQuestion();persistPractice();
+          return questions.map(q=>({id:q.id,skill:q.skill,answer:q.answers[0]}));
+        }""")
+        for i,q in enumerate(selected):
+            answer=q["answer"] if i==3 else ("βιβλία" if i==0 else "SYNTHETIC_WRONG")
+            self.grade(answer)
+            expect(self.page.locator("#feedback")).to_contain_text("Feedback after assessment")
+            expect(self.page.locator("#feedback .english-feedback, #feedback .teaching-steps, #feedback .verb-full-reference")).to_have_count(0)
+            self.advance()
+        expect(self.page.locator("#completionTitle")).to_contain_text("Assessment complete")
+        expect(self.page.locator("#quiz .verb-full-reference:not(.noun-pattern-reference) tbody tr")).to_have_count(6)
+        self.assertGreaterEqual(self.page.locator("#quiz .noun-pattern-reference").count(),2)
+        self.assertEqual(len(self.ids()),5)
+        # The acceptance criterion also requires a constructive explanation at completion.
+        # Report missing structured teaching steps independently of the reference tables.
+        findings=self.page.evaluate("""() => S.events.filter(e=>e.grade!=='correct').map(e=>{
+          const q=seed.find(q=>q.id===e.item),d=teachingExplanations[q.id];
+          if(!d)return null;
+          const steps=d.steps.map(([label,body])=>body).filter(Boolean);
+          const text=document.getElementById('quiz').textContent;
+          return {id:q.id,skill:q.skill,available:steps.length,shown:steps.filter(x=>text.includes(x)).length};
+        }).filter(Boolean)""")
+        print("CHECKPOINT EXPLANATION COVERAGE "+json.dumps(findings,ensure_ascii=False),flush=True)
+        self.assertTrue(all(x["shown"]>0 for x in findings),"Missing constructive teaching steps in checkpoint completion: "+json.dumps(findings,ensure_ascii=False))
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
