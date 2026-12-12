@@ -413,5 +413,116 @@ class Regression(unittest.TestCase):
         self.assertEqual(self.state()["events"][-1]["phase"],"reinforcement")
 
 
+    def test_004_actual_v172_same_origin_upgrade(self):
+        # The original application is retrieved verbatim from immutable Git history.
+        import subprocess
+        legacy = subprocess.check_output(["git", "show",
+            "6029332e453296bd4be46a89960cdf170f40dee4:index.html"], cwd=ROOT)
+        self.assertIn(b"v1.7.2", legacy)
+        with self.browser.new_context(accept_downloads=True) as profile:
+            page=profile.new_page()
+            page.on("dialog", lambda d: d.accept())
+            page.route(self.url, lambda route: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=legacy))
+            page.goto(self.url)
+            page.locator("#tab-practice").click()
+            page.locator("#mode").select_option("adaptive")
+            page.locator("#limit").select_option("5")
+            page.locator("#sessionStart").click()
+            for _ in range(5):
+                page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
+                page.locator("#submitAnswer").click()
+                page.wait_for_function("checked")
+                page.locator("#feedback button").last.click()
+            expect(page.locator("#quiz")).to_contain_text("Session completed")
+            page.evaluate("""() => {
+                S.lessons.push({id:'legacy-note',date:'2026-12-01',title:'Synthetic legacy class',
+                    topics:'Synthetic notes',changes:'',review:'',privateNote:'LEGACY_PRIVATE_TEST',skills:['Vocabulary']});
+                setCycleStart('2026-12-01');
+            }""")
+            old=page.evaluate("JSON.parse(localStorage.getItem(KEY))")
+            self.assertEqual(len(old["events"]),5)
+            self.assertEqual(len(old["sessions"]),1)
+            self.assertEqual(old["cycleStart"],"2026-12-01")
+            page.unroute(self.url)
+            page.reload()
+            expect(page.locator("#storageState")).to_contain_text("5 answers")
+            new=page.evaluate("JSON.parse(localStorage.getItem(KEY))")
+            for field in ("events","sessions","lessons","cycleStart"):
+                self.assertEqual(new[field],old[field],f"Migration changed {field}")
+            self.assertTrue(page.evaluate("S.events.every(e=>S.bank.some(q=>q.id===e.item))"))
+            page.locator("#tab-practice").click()
+            page.locator("#mode").select_option("adaptive")
+            page.locator("#limit").select_option("5")
+            page.locator("#sessionStart").click()
+            page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
+            page.locator("#submitAnswer").click()
+            page.wait_for_function("checked")
+            after=page.evaluate("JSON.parse(localStorage.getItem(KEY))")
+            self.assertEqual(after["events"][:-1],old["events"])
+            self.assertEqual(len(after["events"]),6)
+
+    def test_004_concurrent_tab_conflict_and_recovery(self):
+        self.start()
+        self.grade()
+        other=self.context.new_page()
+        other.goto(self.url)
+        other.locator("#tab-practice").click()
+        expect(other.locator("#storageState")).to_contain_text("1 answer")
+        self.advance()
+        self.grade()
+        original=self.state()
+        expect(other.locator("#storageNotice")).to_contain_text("another tab")
+        self.assertFalse(other.evaluate("save()"))
+        self.assertEqual(self.state(),original)
+        other.reload()
+        expect(other.locator("#storageState")).to_contain_text("2 answers")
+        self.assertEqual(other.evaluate("JSON.parse(localStorage.getItem(KEY)).events"),original["events"])
+        other.close()
+
+    def test_040_seeded_full_rotation_matrix_and_scoped_reinforcement(self):
+        self.start(length=5)
+        for _ in range(5):
+            self.grade()
+            self.advance()
+        prior=self.state()["events"]
+        for mode,length,count in (("adaptive",20,12),("textbook7",20,8),("adaptive",5,12),("adaptive",10,12)):
+            for i in range(count):
+                if i in (0,6):self.page.reload()
+                expected=self.page.evaluate("""([mode,length])=>{
+                    const avoid=new Set([...previousQuestionSet,...(recentSets().at(-1)?.ids||[]),
+                      ...(session?[current,...session.queue].filter(Boolean).map(x=>x.q.id):[])]);
+                    const {tier}=rotationContext(avoid);
+                    const pool=S.bank.filter(q=>eligibleForMode(q,mode));
+                    return {fresh:Math.min(length,new Set(pool.filter(q=>tier(q)===0).map(promptKey)).size),
+                        freshIds:pool.filter(q=>tier(q)===0).map(q=>q.id)}
+                }""",[mode,length])
+                self.start(mode,length)
+                items=self.page.evaluate("[current,...session.queue].map(x=>[x.q.id,promptKey(x.q),eligibleForMode(x.q,session.mode)])")
+                self.assertEqual(len(items),length)
+                self.assertEqual(len({x[1] for x in items}),length)
+                self.assertTrue(all(x[2] for x in items))
+                fresh=set(expected["freshIds"])
+                self.assertEqual(sum(x[0] in fresh for x in items),expected["fresh"])
+                self.assertEqual(self.state()["events"],prior)
+        self.start("textbook7",5)
+        self.page.evaluate("""() => {
+            S.recentQuestionSets=[];S.questionExposure={};previousQuestionSet=new Set();
+            const pool=S.bank.filter(q=>textbookMatch(q,'textbook7'));
+            const q=pool.find(a=>conceptKey(a)&&pool.some(b=>b.id!==a.id&&conceptKey(b)===conceptKey(a)&&promptKey(b)!==promptKey(a)));
+            if(!q)throw Error('No scoped reinforcement fixture');
+            current={q,phase:'independent'};
+            session.queue=pool.filter(b=>b.id!==q.id&&conceptKey(b)!==conceptKey(q)).slice(0,4).map(q=>({q,phase:'independent'}));
+            renderQuestion();persistPractice();
+        }""")
+        self.grade("synthetic wrong answer")
+        self.assertTrue(self.page.evaluate("session.queue[0].phase==='reinforcement'&&textbookMatch(session.queue[0].q,session.mode)&&conceptKey(session.queue[0].q)===conceptKey(current.q)&&session.queue[0].q.id!==current.q.id"))
+        self.reload_practice()
+        self.advance()
+        self.assertEqual(self.page.evaluate("current.phase"),"reinforcement")
+        self.grade()
+        self.assertEqual(self.state()["events"][:len(prior)],prior)
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
