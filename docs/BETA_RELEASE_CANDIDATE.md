@@ -1,0 +1,3 @@
+# Controlled classroom beta release candidate
+
+Owner approved retaining all 853 questions, textbook and assigned homework plus derived exercises, with linguistic uncertainty deferred to feedback. Owner reported staging tests passed December 12, 2026. Staging blob: f540f9f49b5b7aa4ea2bf3da4f47b85756e05ab4. Candidate production blob: 5564ee509eccc827e0112c5aa054a86492845b0b. Only title, staging notice and storage key changed for production. Production key remains athena-class-v1. Staging retains separate key. Full technical regression required before merging. Hosted recovery targets staging exact blob; local browser, accessibility and logic suites target production-equivalent candidate. Linguistic certification remains open.
