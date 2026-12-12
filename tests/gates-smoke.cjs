@@ -16,6 +16,28 @@ return {seed,S,validState,mergeRecords,mergedBackup,mergeExposure,mergeRecentSet
 let limit=20;const h=run({getElementById:id=>({value:String(limit)})});
 const {seed,S}=h;assert.equal(seed.length,853);assert.equal(new Set(seed.map(x=>x.id)).size,853);
 for(const q of seed)for(const a of q.answers)assert.equal(h.classify(q,a)[0],'correct',q.id+' '+a);
+// Textbook p.45: explicitly guard required translations, not just whatever is in the bank.
+for(const [id,required,variants] of [
+  ['p45-51-vocab-3-en','mom',['mum','mother','the mother','the mom','the mum']],
+  ['p45-51-vocab-4-en','and',['also','too']],
+  ['p45-51-vocab-5-en','then',['at that time']]
+]){
+  const q=seed.find(x=>x.id===id);
+  assert(q,id);
+  assert.equal(q.answers[0],required,id+' textbook primary answer');
+  for(const a of [required,...variants])assert.equal(h.classify(q,a)[0],'correct',id+' '+a);
+}
+console.log('PASS: all three required p.45 textbook translations and eight retained variants.');
+// Source-fidelity exceptions: preserve IDs and accept gender/departure variants.
+for(const [id,expected] of [
+  ['hw-v-25-gr',['άλλος','άλλη','άλλο']],
+  ['r05',['αντίο','γεια σου','γειά σου','γεια σας','γειά σας','χαίρετε','στο καλό']]
+]){
+  const q=seed.find(x=>x.id===id);
+  assert(q,id);
+  for(const a of expected)assert.equal(h.classify(q,a)[0],'correct',id+' '+a);
+}
+console.log('PASS: all three genders of other and textbook farewell alternatives.');
 assert.equal(h.classify(seed.find(q=>q.id==='n01'),'τα βιβλια')[0],'partial');
 assert.equal(h.classify(seed.find(q=>q.id==='n01'),'βιβλία')[0],'partial');
 assert.equal(h.classify(seed.find(q=>q.id==='n01'),'wrong')[0],'incorrect');
