@@ -31,6 +31,7 @@ def audit(page,state,report):
         print(f"  {v['impact']} {v['id']}: {len(v['nodes'])} nodes; {v['nodes'][0]['target']}",flush=True)
     for item in result["incomplete"]:
         print("MANUAL REVIEW "+json.dumps({"state":state,**item},ensure_ascii=False),flush=True)
+    recheck_contrast(page,state,result,report)
     if state in ("home","active-question","previous-answer-dialog","answer-history-and-backup","checkpoint-completion"):
         inspect_layout(page,state,report)
     return result
@@ -60,6 +61,45 @@ def inspect_layout(page,state,report):
         report.setdefault("layout",[]).append({"state":state,"width":width,**result})
         print("REFLOW "+json.dumps({"state":state,"width":width,**result}),flush=True)
         page.set_viewport_size(original)
+
+
+
+def recheck_contrast(page,state,result,report):
+    # Axe can mark offscreen/partially clipped text incomplete. Re-evaluate
+    # each flagged element after bringing it into view, without modifying CSS.
+    checks=[]
+    for rule in result["incomplete"]:
+        if rule["id"]!="color-contrast":continue
+        for n in rule["nodes"]:
+            if len(n["target"])!=1:
+                checks.append({"target":n["target"],"outcome":"manual","reason":"complex selector"})
+                continue
+            selector=n["target"][0]
+            finding=page.evaluate("""async selector=>{
+                const el=document.querySelector(selector);
+                if(!el)return {outcome:'manual',reason:'node unavailable'};
+                if(el.closest('[aria-hidden="true"]')&&!el.closest('button[aria-hidden="true"]')){
+                    return {outcome:'decorative-review',reason:'aria-hidden element; verify no meaning depends on it'};
+                }
+                const scrollers=[];for(let p=el.parentElement;p;p=p.parentElement)scrollers.push([p,p.scrollLeft,p.scrollTop]);
+                const win=[scrollX,scrollY];
+                try{
+                    el.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+                    const r=await axe.run(el,{runOnly:{type:'rule',values:['color-contrast']}});
+                    const contains=items=>items.some(rule=>rule.nodes.some(n=>n.target.some(t=>typeof t==='string'&&(t===selector||document.querySelector(t)===el))));
+                    if(contains(r.violations))return {outcome:'violation'};
+                    if(contains(r.passes))return {outcome:'pass'};
+                    return {outcome:'manual',reason:'axe did not conclusively classify the target'};
+                }catch(e){return {outcome:'manual',reason:String(e)}}
+                finally{
+                    for(const [p,x,y] of scrollers){p.scrollLeft=x;p.scrollTop=y}
+                    window.scrollTo(...win)
+                }
+            }""",selector)
+            checks.append({"target":n["target"],**finding})
+    if checks:
+        report.setdefault("contrastRechecks",[]).append({"state":state,"checks":checks})
+        print("CONTRAST RECHECK "+json.dumps({"state":state,"checks":checks},ensure_ascii=False),flush=True)
 
 
 def main():
@@ -135,7 +175,10 @@ def main():
     print(f"AUDIT SUMMARY: {len(report['states'])} states; {violations} rule-state violations; {keyboard_failures} keyboard failures; {len(report['errors'])} page errors",flush=True)
     layout_failures=[x for x in report.get("layout",[]) if not x["pageFits"] or not x["dialogFits"] or any((t.get("scrollable") and not t.get("rightEdgeReachable")) or (not t.get("scrollable") and not t.get("fits")) for t in x["tables"])]
     print("REFLOW SUMMARY "+json.dumps({"checks":len(report.get("layout",[])),"failures":layout_failures}),flush=True)
-    if violations or keyboard_failures or report["errors"] or layout_failures:raise SystemExit(1)
+    contrast=[x for group in report.get("contrastRechecks",[]) for x in group["checks"]]
+    contrast_counts={k:sum(x["outcome"]==k for x in contrast) for k in ("pass","violation","manual","decorative-review")}
+    print("CONTRAST RECHECK SUMMARY "+json.dumps(contrast_counts),flush=True)
+    if violations or keyboard_failures or report["errors"] or layout_failures or contrast_counts["violation"]:raise SystemExit(1)
 
 if __name__=="__main__":
     main()
