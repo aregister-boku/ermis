@@ -28,6 +28,16 @@ for(const [id,required,variants] of [
   for(const a of [required,...variants])assert.equal(h.classify(q,a)[0],'correct',id+' '+a);
 }
 console.log('PASS: all three required p.45 textbook translations and eight retained variants.');
+// Source-fidelity exceptions: preserve IDs and accept gender/departure variants.
+for(const [id,expected] of [
+  ['hw-v-25-gr',['άλλος','άλλη','άλλο']],
+  ['r05',['αντίο','γεια σου','γειά σου','γεια σας','γειά σας','χαίρετε','στο καλό']]
+]){
+  const q=seed.find(x=>x.id===id);
+  assert(q,id);
+  for(const a of expected)assert.equal(h.classify(q,a)[0],'correct',id+' '+a);
+}
+console.log('PASS: all three genders of other and textbook farewell alternatives.');
 assert.equal(h.classify(seed.find(q=>q.id==='n01'),'τα βιβλια')[0],'partial');
 assert.equal(h.classify(seed.find(q=>q.id==='n01'),'βιβλία')[0],'partial');
 assert.equal(h.classify(seed.find(q=>q.id==='n01'),'wrong')[0],'incorrect');
