@@ -623,6 +623,26 @@ class Regression(unittest.TestCase):
         }).filter(Boolean)""")
         print("CHECKPOINT EXPLANATION COVERAGE "+json.dumps(findings,ensure_ascii=False),flush=True)
         self.assertTrue(all(x["shown"]>0 for x in findings),"Missing constructive teaching steps in checkpoint completion: "+json.dumps(findings,ensure_ascii=False))
+        explanations=self.page.locator("#quiz .checkpoint-explanation")
+        expect(explanations).to_have_count(5)
+        for i,q in enumerate(selected):
+            card=explanations.nth(i)
+            expect(card).to_have_attribute("data-question-id",q["id"])
+            self.assertEqual(card.evaluate("(el)=>el.open"),i!=3)
+            if i!=3:
+                expect(card.locator(".teaching-steps")).to_be_visible()
+        explanations.nth(3).locator("summary").click()
+        expect(explanations.nth(3).locator(".teaching-steps")).to_be_visible()
+        self.assertEqual(len(self.ids()),5)
+
+    def test_016_incomplete_checkpoint_hides_explanations(self):
+        self.start("checkpoint",5)
+        self.grade("synthetic wrong answer")
+        self.page.evaluate("finish()")
+        expect(self.page.locator("#completionTitle")).to_contain_text("Assessment incomplete")
+        expect(self.page.locator("#quiz .checkpoint-explanation, #quiz .teaching-steps, #quiz .verb-full-reference, #quiz .noun-pattern-reference")).to_have_count(0)
+        self.assertEqual(len(self.ids()),1)
+
 
 
 
