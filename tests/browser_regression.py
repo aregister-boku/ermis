@@ -224,5 +224,194 @@ class Regression(unittest.TestCase):
             self.assertLessEqual(len(self.state()["recentQuestionSets"]), 6)
 
 
+    def test_004_notes_cycle_and_fresh_profile_restore(self):
+        self.start()
+        for _ in range(5):
+            self.grade()
+            self.advance()
+        self.page.evaluate("""() => {
+            S.lessons.push({id:'synthetic-lesson',date:'2026-12-01',title:'Synthetic class',
+                topics:'Synthetic topics',changes:'',review:'',privateNote:'PRIVATE_TEST_SENTINEL',
+                skills:['Vocabulary']});
+            setCycleStart('2026-12-01');
+        }""")
+        original = self.state()
+        self.assertEqual(original["cycleStart"], "2026-12-01")
+        self.assertEqual(len(original["sessions"]), 1)
+        self.assertEqual(self.page.evaluate("publicLesson(S.lessons[0]).privateNote === undefined"), True)
+        self.assertNotIn("PRIVATE_TEST_SENTINEL", self.page.evaluate("lessonCard(S.lessons[0],null,true)"))
+        self.page.evaluate("show('log')")
+        with self.page.expect_download() as d:
+            self.page.get_by_role("button", name="Download backup").click()
+        backup = Path(d.value.path()).read_bytes()
+        self.page.close()
+        self.page = self.context.new_page()
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(self.url)
+        for field in ("events","sessions","lessons","cycleStart"):
+            self.assertEqual(self.state()[field], original[field])
+        with self.browser.new_context(accept_downloads=True) as profile:
+            other = profile.new_page()
+            other.on("dialog", lambda dialog: dialog.accept())
+            other.goto(self.url)
+            other.evaluate("show('log')")
+            other.locator("#restore").set_input_files({"name":"synthetic.json","mimeType":"application/json","buffer":backup})
+            expect(other.locator("#backupStatus")).to_contain_text("successfully")
+            other.reload()
+            restored = other.evaluate("JSON.parse(localStorage.getItem(KEY))")
+            for field in ("events","sessions","lessons","cycleStart"):
+                self.assertEqual(restored[field], original[field])
+
+    def test_004_corrupt_storage_and_export_after_failed_write(self):
+        self.start()
+        self.grade()
+        original = self.state()
+        self.context.add_init_script("""
+            const write = Storage.prototype.setItem;
+            Storage.prototype.setItem = function(key,value) {
+                if(key === 'athena-class-v1') throw new DOMException('test quota','QuotaExceededError');
+                return write.call(this,key,value);
+            };
+        """)
+        self.reload_practice()
+        self.advance()
+        self.page.locator("#answer").fill(self.page.evaluate("current.q.answers[0]"))
+        self.page.locator("#submitAnswer").click()
+        expect(self.page.locator("#storageState")).to_contain_text("Not saved")
+        self.assertEqual(self.state(), original)
+        self.page.evaluate("show('log')")
+        with self.page.expect_download() as d:
+            self.page.get_by_role("button", name="Download backup").click()
+        recovered = json.loads(Path(d.value.path()).read_bytes())
+        self.assertEqual(len(recovered["events"]), len(original["events"])+1)
+        self.assertEqual(recovered["events"][:-1], original["events"])
+        with self.browser.new_context() as bad:
+            p = bad.new_page()
+            p.add_init_script("""if(!localStorage.getItem('athena-class-v1'))localStorage.setItem('athena-class-v1','{invalid');""")
+            p.goto(self.url)
+            expect(p.locator("#storageState")).to_contain_text("Not saved")
+            self.assertEqual(p.evaluate("localStorage.getItem(KEY)"), "{invalid")
+
+    def test_004_mixed_scope_saved_session_recovery(self):
+        self.start("textbook7", 5)
+        self.grade()
+        self.advance()
+        self.page.locator("#answer").fill("synthetic unsaved answer")
+        original = self.ids()
+        self.page.evaluate("""() => {
+            const a=JSON.parse(localStorage.getItem(KEY));
+            a.activePractice.current.item=S.bank.find(q=>!q.preview&&!textbookMatch(q,'textbook7')).id;
+            localStorage.setItem(KEY,JSON.stringify(a));
+        }""")
+        self.page.reload()
+        expect(self.page.locator("#homeResumeNotice")).to_contain_text("Recorded answers are kept")
+        expect(self.page.locator("#homeResumeNotice")).to_contain_text("unsubmitted answer")
+        self.assertEqual(self.ids(), original)
+        self.start("textbook7", 5)
+        self.assertTrue(self.page.evaluate("[current,...session.queue].every(x=>textbookMatch(x.q,'textbook7'))"))
+
+    def test_016_override_audit_and_checkpoint_guard(self):
+        self.start("checkpoint",5)
+        self.grade("synthetic wrong answer")
+        eid=self.ids()[-1]
+        self.page.evaluate("""eid=>{
+            const previous=window.prompt;
+            try {window.prompt=()=>{throw Error('Checkpoint override requested a prompt')};override(eid)}
+            finally {window.prompt=previous}
+        }""",eid)
+        self.assertEqual(self.state()["events"][-1]["grade"],"incorrect")
+        self.advance()
+        for _ in range(4):
+            self.grade("synthetic wrong answer")
+            self.advance()
+        expect(self.page.locator("#completionTitle")).to_contain_text("Assessment complete")
+        expect(self.page.locator("#quiz table").first).to_contain_text(self.state()["events"][0]["expected"])
+        self.page.evaluate("""eid=>{
+            let inputs=['correct','']; const previous=window.prompt;
+            try {window.prompt=()=>inputs.shift();override(eid)}finally{window.prompt=previous}
+        }""",eid)
+        self.assertEqual(self.state()["events"][0]["grade"],"incorrect")
+        self.page.evaluate("""eid=>{
+            let inputs=['correct','Synthetic grading audit'];const previous=window.prompt;
+            try{window.prompt=()=>inputs.shift();override(eid)}finally{window.prompt=previous}
+        }""",eid)
+        event=self.state()["events"][0]
+        self.assertEqual(event["grade"],"correct")
+        self.assertEqual(event["originalGrade"],"incorrect")
+        self.assertEqual(event["overrideReason"],"Synthetic grading audit")
+        self.assertTrue(event["overridden"])
+        self.page.reload()
+        self.assertEqual(self.state()["events"][0],event)
+
+    def test_016_duplicate_submission_and_navigation_guard(self):
+        self.start()
+        self.page.evaluate("""() => {
+            const b=document.createElement('button');b.dataset.practiceAction='next';
+            document.getElementById('quiz').append(b);b.click();b.remove()
+        }""")
+        expect(self.page.locator("#answerStatus")).to_contain_text("Check your answer")
+        self.grade()
+        ids=self.ids()
+        self.page.evaluate("submitCurrentAnswer();submitCurrentAnswer();grade()")
+        self.assertEqual(self.ids(),ids)
+        self.advance()
+        self.page.locator("#answer").fill("draft during review")
+        self.page.locator("#answerForm [data-practice-action=previous]").click()
+        expect(self.page.locator("#previousAnswerDialog")).to_be_visible()
+        self.reload_practice()
+        expect(self.page.locator("#answer")).to_have_value("draft during review")
+        self.assertEqual(self.ids(),ids)
+
+    def test_040_completed_sessions_due_review_and_small_pool(self):
+        skills=set()
+        for i in range(8):
+            self.start(length=5)
+            for _ in range(5):
+                skills.add(self.page.evaluate("current.q.skill"))
+                self.grade()
+                self.advance()
+            if i==3:self.page.reload()
+        self.assertGreaterEqual(len(skills),3)
+        self.assertEqual(len(self.ids()),40)
+        self.assertEqual(len(self.state()["sessions"]),8)
+        self.page.evaluate("""() => {
+            const e=S.events[0];e.due='2000-01-01';e.grade='incorrect';
+            for(const x of S.events.slice(1))x.due='2099-01-01';
+            save()
+        }""")
+        before=self.state()["events"]
+        self.start("review",5)
+        self.assertTrue(self.page.evaluate("[current,...session.queue].every(x=>eligibleForMode(x.q,'review'))"))
+        self.assertEqual(self.page.evaluate("session.target"),1)
+        self.grade()
+        self.advance()
+        self.assertEqual(self.state()["events"][:-1],before)
+        self.page.evaluate("S.events[0].grade='incorrect';S.events[1].grade='incorrect';save()")
+        before=self.state()["events"]
+        self.start("mistakes",5)
+        self.assertTrue(self.page.evaluate("[current,...session.queue].every(x=>eligibleForMode(x.q,'mistakes'))"))
+        self.assertEqual(self.state()["events"],before)
+
+    def test_040_same_concept_reinforcement_end_to_end(self):
+        self.start(length=5)
+        self.page.evaluate("""() => {
+            const q=S.bank.find(q=>q.id==='n01');
+            S.recentQuestionSets=[];S.questionExposure={};previousQuestionSet=new Set([q.id]);
+            current={q,phase:'independent'};
+            session.queue=S.bank.filter(x=>!x.preview&&x.skill!==q.skill).slice(0,4).map(q=>({q,phase:'independent'}));
+            renderQuestion();persistPractice();
+        }""")
+        self.grade("synthetic wrong answer")
+        self.assertEqual(self.page.evaluate("session.queue[0].phase"),"reinforcement")
+        self.assertTrue(self.page.evaluate("session.queue[0].q.id!==current.q.id&&conceptKey(session.queue[0].q)===conceptKey(current.q)"))
+        prior=self.state()["events"]
+        self.reload_practice()
+        self.advance()
+        self.assertEqual(self.page.evaluate("current.phase"),"reinforcement")
+        self.grade()
+        self.assertEqual(self.state()["events"][:-1],prior)
+        self.assertEqual(self.state()["events"][-1]["phase"],"reinforcement")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
