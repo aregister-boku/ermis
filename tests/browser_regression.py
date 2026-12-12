@@ -428,6 +428,7 @@ class Regression(unittest.TestCase):
             page.locator("#mode").select_option("adaptive")
             page.locator("#limit").select_option("5")
             page.locator("#sessionStart").click()
+            page.wait_for_function("!startingPractice && !!session && !!current")
             for _ in range(5):
                 page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
                 page.locator("#submitAnswer").click()
@@ -454,6 +455,7 @@ class Regression(unittest.TestCase):
             page.locator("#mode").select_option("adaptive")
             page.locator("#limit").select_option("5")
             page.locator("#sessionStart").click()
+            page.wait_for_function("!startingPractice && !!session && !!current")
             page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
             page.locator("#submitAnswer").click()
             page.wait_for_function("checked")
