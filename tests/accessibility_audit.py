@@ -29,7 +29,38 @@ def audit(page,state,report):
     print(f"AXE {state}: {len(result['passes'])} rules passed, {len(result['violations'])} violations, {len(result['incomplete'])} manual-review rules",flush=True)
     for v in result["violations"]:
         print(f"  {v['impact']} {v['id']}: {len(v['nodes'])} nodes; {v['nodes'][0]['target']}",flush=True)
+    for item in result["incomplete"]:
+        print("MANUAL REVIEW "+json.dumps({"state":state,**item},ensure_ascii=False),flush=True)
+    if state in ("home","active-question","previous-answer-dialog","answer-history-and-backup","checkpoint-completion"):
+        inspect_layout(page,state,report)
     return result
+
+
+def inspect_layout(page,state,report):
+    original=page.viewport_size
+    for width in (320,390):
+        page.set_viewport_size({"width":width,"height":844})
+        result=page.evaluate("""() => {
+            const visible=e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+            const root=document.documentElement;
+            const tables=[...document.querySelectorAll('table')].filter(visible).map(t=>{
+                const ancestors=[];for(let p=t.parentElement;p;p=p.parentElement)ancestors.push(p);
+                const scroll=ancestors.find(e=>['auto','scroll'].includes(getComputedStyle(e).overflowX)&&e.scrollWidth>e.clientWidth+1);
+                if(!scroll)return {width:Math.round(t.getBoundingClientRect().width),fits:t.getBoundingClientRect().width<=innerWidth+1,scrollable:false};
+                const before=scroll.scrollLeft;scroll.scrollLeft=scroll.scrollWidth;const right=scroll.scrollLeft;
+                const accessible=t.getBoundingClientRect().right<=scroll.getBoundingClientRect().right+2;
+                scroll.scrollLeft=before;
+                return {width:Math.round(t.getBoundingClientRect().width),scrollable:true,rightEdgeReachable:accessible,maxScroll:right};
+            });
+            const d=document.getElementById('previousAnswerDialog');
+            const box=d?.open?d.getBoundingClientRect():null;
+            return {pageWidth:root.scrollWidth,viewport:innerWidth,pageFits:root.scrollWidth<=innerWidth+1,
+                dialogFits:!box||(box.left>=-1&&box.right<=innerWidth+1),tables};
+        }""")
+        report.setdefault("layout",[]).append({"state":state,"width":width,**result})
+        print("REFLOW "+json.dumps({"state":state,"width":width,**result}),flush=True)
+        page.set_viewport_size(original)
+
 
 def main():
     engine=os.environ.get("ERMIS_BROWSER","chromium")
@@ -102,7 +133,9 @@ def main():
     violations=sum(len(s["violations"]) for s in report["states"])
     keyboard_failures=sum(not k["pass"] for k in report["keyboard"])
     print(f"AUDIT SUMMARY: {len(report['states'])} states; {violations} rule-state violations; {keyboard_failures} keyboard failures; {len(report['errors'])} page errors",flush=True)
-    if violations or keyboard_failures or report["errors"]:raise SystemExit(1)
+    layout_failures=[x for x in report.get("layout",[]) if not x["pageFits"] or not x["dialogFits"] or any((t.get("scrollable") and not t.get("rightEdgeReachable")) or (not t.get("scrollable") and not t.get("fits")) for t in x["tables"])]
+    print("REFLOW SUMMARY "+json.dumps({"checks":len(report.get("layout",[])),"failures":layout_failures}),flush=True)
+    if violations or keyboard_failures or report["errors"] or layout_failures:raise SystemExit(1)
 
 if __name__=="__main__":
     main()
