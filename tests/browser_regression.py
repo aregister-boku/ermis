@@ -181,6 +181,59 @@ class Regression(unittest.TestCase):
             self.start(mode, 5)
             self.assertTrue(self.page.evaluate("[current,...session.queue].every(x=>/(?:^|;\\s*)Lesson 7\\b/u.test(x.q.source)&&!x.q.preview&&textbookMatch(x.q,session.mode))"))
 
+    def test_analytics_staging_lifecycle_and_question_limits(self):
+        # Local staging app only. Intercept every analytics request; never send synthetic learner events.
+        captured=[]
+        attempts=[]
+        cors={"access-control-allow-origin":"*","access-control-allow-headers":"content-type","access-control-allow-methods":"POST, OPTIONS"}
+        def ingest(route):
+            if route.request.method=="OPTIONS":
+                route.fulfill(status=204,headers=cors)
+                return
+            body=route.request.post_data_json
+            attempts.append(body)
+            if len(attempts)==1:
+                route.fulfill(status=503,headers=cors,body="retry")
+            else:
+                captured.append(body)
+                route.fulfill(status=200,headers=cors,content_type="application/json",body='{"status":1}')
+        self.context.route("https://us.i.posthog.com/**",ingest)
+        self.page.goto(self.url+"staging/")
+        self.state=lambda: self.page.evaluate("JSON.parse(localStorage.getItem('ermis-staging-class-v1'))")
+        self.page.wait_for_function("typeof ermisAnalytics !== 'undefined'")
+        self.assertEqual(len(attempts),0)
+        self.page.locator("#ermisAnalyticsNotice [data-ermis-analytics-choice=yes]").click()
+        self.page.wait_for_function("ermisAnalytics.pendingCount()===0")
+        self.assertGreaterEqual(len(attempts),2)
+        self.assertEqual(attempts[0]["uuid"],attempts[1]["uuid"])
+        self.assertEqual(attempts[0]["timestamp"],attempts[1]["timestamp"])
+        for length in (5,10,20):
+            self.start(length=length)
+            before=len(self.ids())
+            for i in range(length):
+                if i==0:
+                    self.page.locator("#answerHint").click()
+                    self.grade()
+                elif i==1:
+                    self.grade("synthetic incorrect answer")
+                else:
+                    self.grade()
+                self.assertEqual(self.page.evaluate("session.max"),length)
+                self.advance()
+            expect(self.page.locator("#completionTitle")).to_contain_text("Review complete")
+            self.assertEqual(len(self.ids())-before,length)
+            self.page.wait_for_function("ermisAnalytics.pendingCount()===0")
+        complete=[x for x in captured if x["event"]=="practice_completed"]
+        self.assertEqual([x["properties"]["answered"] for x in complete],[5,10,20])
+        self.assertFalse(any("synthetic incorrect answer" in json.dumps(x) for x in captured))
+        self.start(length=5)
+        self.grade()
+        self.page.evaluate("finish()")
+        self.page.wait_for_function("ermisAnalytics.pendingCount()===0")
+        self.assertEqual(captured[-1]["event"],"practice_ended_early")
+        self.page.evaluate("ermisAnalytics.choose(false)")
+        self.assertEqual(self.page.evaluate("ermisAnalytics.pendingCount()"),0)
+
     def test_016_checkpoint_privacy(self):
         self.start("checkpoint", 5)
         expect(self.page.locator("#answerHint")).to_have_count(0)

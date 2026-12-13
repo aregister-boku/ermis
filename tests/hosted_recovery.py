@@ -2,15 +2,17 @@
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright,expect
 
 URL="https://aregister-boku.github.io/ermis/staging/"
-EXPECTED="f540f9f49b5b7aa4ea2bf3da4f47b85756e05ab4"
 KEY="ermis-staging-class-v1"
 ROOT=Path(__file__).resolve().parents[1]
+SOURCE=(ROOT/"staging/index.html").read_bytes()
+EXPECTED=hashlib.sha1(b"blob "+str(len(SOURCE)).encode()+b"\0"+SOURCE).hexdigest()
 DRAFT="SYNTHETIC_QA_DRAFT"
 NOTE="SYNTHETIC_QA_PRIVATE_NOTE"
 
@@ -57,10 +59,14 @@ def main():
             p=ctx.pages[0] if ctx.pages else ctx.new_page()
             p.on("pageerror",lambda e:errors.append(str(e)))
             p.on("dialog",lambda d:d.accept())
-            res=p.goto(URL)
-            body=res.body()
-            sha=hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
-            assert sha==EXPECTED,f"Hosted source mismatch {sha}"
+            # Pages deploys independently of the regression workflow. Wait for this exact checkout.
+            for attempt in range(25):
+                res=p.goto(URL+"?qa_release="+EXPECTED+"&attempt="+str(attempt))
+                body=res.body()
+                sha=hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
+                if sha==EXPECTED:break
+                if attempt<24:time.sleep(5)
+            assert sha==EXPECTED,f"Hosted source mismatch {sha}; expected checked-out staging {EXPECTED}"
             p.wait_for_function("typeof S!=='undefined' && typeof current!=='undefined'")
             return ctx,p
         profile=Path(tmp)/"one"
