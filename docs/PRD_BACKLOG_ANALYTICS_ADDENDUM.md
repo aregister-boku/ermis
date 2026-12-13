@@ -1,0 +1,11 @@
+# Ermis analytics — staging requirements / backlog addendum
+Status: implementation candidate; production gate open. Base release v1.11.8 QA8.
+Priority P0: instrument opt-in usage before pilot recruitment. No account creation.
+- Default: no analytics network requests or browser analytics ID until affirmative consent. Equal decline button. Persistent choice; withdrawal in Help removes ID and stops future sends. No retroactive deletion implied.
+- Direct PostHog US event API, no SDK, autocapture, recordings or person profiles. Disable GeoIP enrichment; ordinary network connection metadata may still reach provider. No names, written answers, prompts, notes, backup contents, URLs, or arbitrary strings.
+- Staging events use environment=staging and separate browser storage keys. Production must use environment=production, distinct keys, and a dashboard filter; preferably separate project. Never count staging in pilot metrics.
+- App opened: unique opted-in browsers per day. Practice started / completed / ended early: explicit lifecycle actions. Question answered: mode, phase, independent unassisted correctness indicator, assistance, seconds, delayed-recall eligibility (gap >=1 day and not reinforcement). Grading overridden: count only. Feature viewed: allowlisted page.
+- Metrics: unique browsers, weekly practice participants, completion, repeat practice, unassisted accuracy, delayed recall; exclude staging. Browser IDs are not people; ad blockers, opt-outs, device changes and delivery failures affect counts. No events before consent or historical backfill.
+- Acceptance gates: mock-network tests for consent, withdrawal, allowlist, failure isolation, environment; full existing regression; staging browser smoke including opt-in, opt-out, page reload and real event receipt; privacy notice review; user approval before production promotion. Verify retention/deletion settings and provider policy before recruiting learners.
+- Backlog: P0 staging analytics + privacy controls (candidate); P0 live event validation (open); P0 production promotion and dashboard (open); P1 pilot measurement and retention analysis (open).
+This addendum does not replace the existing binary PRD/backlog; reconcile them before closing the requirement.

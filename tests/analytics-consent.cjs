@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('staging/index.html','utf8');
+const code=html.slice(html.indexOf('const ermisAnalytics='),html.indexOf('\nconst KEY='));
+const store=new Map(),sent=[];
+const ctx={localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},crypto:{randomUUID:()=> '12345678-1234-1234-1234-123456789abc'},fetch:(url,opts)=>{sent.push({url,opts,body:JSON.parse(opts.body)});return Promise.resolve({ok:true})},document:{getElementById:()=>null,addEventListener:()=>{}},window:{addEventListener:()=>{}}};
+vm.createContext(ctx);vm.runInContext(code+'\nthis.a=ermisAnalytics;',ctx);
+const a=ctx.a;
+a.capture('app_opened');assert.equal(sent.length,0);
+a.choose(false);a.capture('practice_started',{mode:'adaptive',target:20});assert.equal(sent.length,0);
+a.choose(true);assert.equal(sent.length,1);assert.equal(sent[0].body.event,'app_opened');
+a.capture('question_answered',{mode:'private text',phase:'checkpoint',correct:true,assisted:false,seconds:10,delayed_recall:true,answer:'PRIVATE',note:'PRIVATE',prompt:'PRIVATE'});
+assert.equal(sent.length,2);assert.equal(sent[1].body.properties.mode,'other');assert.equal(sent[1].body.properties.correct,true);assert.ok(!JSON.stringify(sent[1].body).includes('PRIVATE'));
+assert.equal(sent[1].body.properties.$geoip_disable,true);assert.equal(sent[1].body.properties.$process_person_profile,false);assert.equal(sent[1].body.properties.environment,'staging');
+assert.equal(sent[1].opts.credentials,'omit');assert.equal(sent[1].opts.referrerPolicy,'no-referrer');
+a.capture('unknown',{answer:'PRIVATE'});a.capture('feature_viewed',{page:'PRIVATE'});assert.equal(sent.length,2);
+a.choose(false);a.capture('app_opened');assert.equal(sent.length,2);assert.ok(![...store.keys()].some(k=>k.includes('-id-')));
+ctx.fetch=()=>{throw Error('blocked')};a.choose(true);assert.doesNotThrow(()=>a.capture('app_opened'));
+console.log('Analytics consent, allowlist, network failure isolation, environment and withdrawal checks passed');
