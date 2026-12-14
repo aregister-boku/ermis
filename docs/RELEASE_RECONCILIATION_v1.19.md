@@ -6,7 +6,7 @@ December 14, 2026. Release commit 6dafc9e4c8415ec8e53a05bfa6e1d7744514348d, PR #
 - PR #13: superseded by current application noun-pattern tables, previous-answer navigation and feedback; current browser regression includes 853-item feedback matrix. Preserve historical release notes and standalone test scripts in archive/pr-13 (not active CI; not rerun).
 - PR #15: superseded by current regression workflow and checkpoint constructive feedback tests. Preserve historical review worksheets in archive/pr-15; their pending statuses are historical and not fresh sign-offs.
 - Issues #9 and #11: ERM-004 owner acceptance recorded December 12 in PR #15, after hosted recovery and privacy review. Current code includes canonical storage comparison, conflict safeguards, backup preflight, explicit selection of divergent resumable sessions and preservation of history. Pre-merge desktop and mobile browser regression passed, including recovery, concurrent edits, and backup tests. Close historical defects; reopen on recurrence. Exact original user backup not available; no claim it was independently replayed. Fresh production acceptance remains open.
-- Issue #7: P1 written pronunciation recall, deferred until pilot evidence and qualified linguistic review; retain open.
+- Issue #7: closed as not planned by product owner. Written pronunciation guidance remains in scope and is implemented in v1.11.9 (answer feedback, supported complete-expression cues, stress notation and reference guide). Separate typed phonetic recall, grading and competency metrics are explicitly out of scope; original recall acceptance criteria are not claimed as completed.
 
 ## Release gates
 | Requirement | Disposition |
