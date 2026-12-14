@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
       - run: node tests/gates-smoke.cjs
       - run: node tests/analytics-consent.cjs
+      - run: node tests/analytics-consent.cjs --production
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
