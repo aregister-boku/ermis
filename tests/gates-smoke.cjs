@@ -13,7 +13,7 @@ let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();
 const lessonFields=['id','date','title','topics','changes','review','privateNote'];
 return {seed,S,validState,mergeRecords,mergedBackup,mergeExposure,mergeRecentSets,balancedItems,recentSets,rememberSet,conceptKey,eligibleForMode,classify,promptKey,rotationContext,variedReinforcement,setSession:s=>session=s,setPrevious:s=>previousQuestionSet=new Set(s)};
 `);
-let limit=20;const h=run({getElementById:id=>({value:String(limit)})});
+let limit=20;const h=run({getElementById:id=>({value:String(limit)}),addEventListener:()=>{}});
 const {seed,S}=h;assert.equal(seed.length,853);assert.equal(new Set(seed.map(x=>x.id)).size,853);
 for(const q of seed)for(const a of q.answers)assert.equal(h.classify(q,a)[0],'correct',q.id+' '+a);
 // Textbook p.45: explicitly guard required translations, not just whatever is in the bank.
