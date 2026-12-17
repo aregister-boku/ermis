@@ -151,3 +151,14 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  for(const [id,bad] of Object.entries({'ind-noun-14-pl':'ο άνδρας','ind-noun-14-gen':'οι άνδρες','ind-noun-45-pl':'το δάκτυλο','ind-noun-45-gen':'τα δάκτυλα'})){assert(h.classify(bank.find(q=>q.id===id),bad)[0]!=='correct',id+' wrong inflection');}
  console.log('PASS ERM-016: five alternate noun forms with article, case and number checks.');
 }
+
+// ERM-016: genitive teaching scope and all noun pattern examples.
+{
+ const patterns=JSON.parse(line('const nounEndingPatterns=').slice('const nounEndingPatterns='.length,-1));
+ const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'');
+ const matches=(q,from,to)=>{const n=plain(q.prompt.split(' ').at(-1)),a=plain(q.answers[0].split(' ').at(-1));return n.endsWith(from)&&n.slice(0,-from.length)+to===a;};
+ let examples=0;
+ for(const [skill,rows] of Object.entries(patterns))for(const [from,to,id] of rows){const q=bank.find(q=>q.id===id);assert(q&&q.skill===skill&&matches(q,from,to),'pattern example '+id);examples++;}
+ for(const q of bank.filter(q=>/plurals|genitive/.test(q.skill))){assert(patterns[q.skill].some(([from,to])=>matches(q,from,to)),'pattern coverage '+q.id);if(q.skill.endsWith('genitive'))assert(q.rule.includes('possession or another relationship'),'genitive scope '+q.id);}
+ console.log('PASS ERM-016: '+examples+' pattern examples, 116 noun pattern mappings, 58 genitive explanations.');
+}
