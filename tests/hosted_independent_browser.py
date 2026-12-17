@@ -106,7 +106,20 @@ try:
                     feedback({id:'qa-render',item:q.id,answer,grade,help,error},q,false,node.id,true);
                     if(!node.querySelector('.answer-comparison')||!node.querySelector('h4')||!teachingFeedback(q,{answer,grade,help,error}).trim())throw Error('missing comparison/explanation');
                     if(node.querySelector('h3')?.textContent.trim()!==({correct:'Correct',incorrect:'Incorrect',reveal:'Not recalled',partial:'Almost correct'}[path]))throw Error('heading');
-                    if(answerTranslations[q.id]&&!node.querySelector('.english-feedback')?.textContent.includes(answerTranslations[q.id].english))throw Error('meaning');
+                    // Explicit approved display values are independent of the canonical inflection glossary.
+                    const approvedGlosses={
+                      'ind-noun-10-en':'friend (masculine)',
+                      'ind-noun-11-en':'friend (feminine)',
+                      'ind-noun-19-en':'glass (for drinking)',
+                      'ind-noun-28-en':'road or street',
+                      'ind-noun-42-en':'tongue or language',
+                      'ind-noun-45-en':'finger or toe',
+                      'ind-noun-48-en':'neck or throat',
+                      'ind-noun-55-en':'lesson or class',
+                      'ind-noun-57-en':'pupil or student (masculine)'
+                    };
+                    const expectedMeaning=approvedGlosses[q.id]??answerTranslations[q.id]?.english;
+                    if(expectedMeaning!==undefined&&node.querySelector('.english-feedback p')?.textContent.trim()!==expectedMeaning)throw Error('meaning: expected '+expectedMeaning+'; rendered '+(node.querySelector('.english-feedback p')?.textContent.trim()??'(missing)'));
                     if(path!=='correct'&&!node.querySelector('.answer-comparison')?.textContent.includes(q.answers[0]))throw Error('expected answer');
                     if(path!=='correct'&&isConjugation(q)&&(node.querySelectorAll('.verb-full-reference tbody tr').length!==6||node.querySelectorAll('.verb-full-reference tr.required-person').length!==1))throw Error('verb reference');
                     if(path!=='correct'&&directNounPattern(q)&&(!nounEndingPattern(q)||!node.querySelector('.noun-pattern-reference tr.required-person')?.textContent.includes(q.answers[0])))throw Error('noun reference');
