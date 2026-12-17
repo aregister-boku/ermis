@@ -461,6 +461,12 @@ function balancedItems(items,mode,avoid=new Set()){
   // Reserve roughly one slot in four for older due material when it is available without breaking freshness.
   const dueSlot=mode==='adaptive'&&selected.length%4===3&&pool.some(q=>scores.get(q.id).due);
   if(dueSlot)pool=pool.filter(q=>scores.get(q.id).due);
+  // Outside targeted review and reserved due slots, favor never-presented material
+  // within the freshest available tier. Keep competency balancing within that pool.
+  if(!targeted&&!dueSlot&&mode!=='checkpoint'){
+   const unseen=pool.filter(q=>count(q)===0&&scores.get(q.id).n===0);
+   if(unseen.length)pool=unseen;
+  }
   pool.sort((a,b)=>{const x=scores.get(a.id),y=scores.get(b.id),ak=a.skill+'|'+sub(a),bk=b.skill+'|'+sub(b);
    return (usedSkill.get(a.skill)||0)-(usedSkill.get(b.skill)||0)||(servedSkill.get(a.skill)??-1)-(servedSkill.get(b.skill)??-1)||(lastSkill.get(a.skill)??-1)-(lastSkill.get(b.skill)??-1)||(skillCounts.get(a.skill)||0)-(skillCounts.get(b.skill)||0)||(usedSub.get(ak)||0)-(usedSub.get(bk)||0)||(targeted||dueSlot?y.score-x.score:0)||(mode==='checkpoint'?x.n-y.n:0)||count(a)-count(b)||x.n-y.n||(recentSub.get(ak)??-1)-(recentSub.get(bk)??-1)||(mode==='checkpoint'?0:y.score-x.score)||x.last.localeCompare(y.last)||randomRank.get(a.id)-randomRank.get(b.id);});
   const q=pool[0];selected.push(q);remaining.splice(remaining.indexOf(q),1);usedPrompt.add(promptKey(q));usedSkill.set(q.skill,(usedSkill.get(q.skill)||0)+1);const k=q.skill+'|'+sub(q);usedSub.set(k,(usedSub.get(k)||0)+1);
