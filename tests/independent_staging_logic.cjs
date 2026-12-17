@@ -162,3 +162,18 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  for(const q of bank.filter(q=>/plurals|genitive/.test(q.skill))){assert(patterns[q.skill].some(([from,to])=>matches(q,from,to)),'pattern coverage '+q.id);if(q.skill.endsWith('genitive'))assert(q.rule.includes('possession or another relationship'),'genitive scope '+q.id);}
  console.log('PASS ERM-016: '+examples+' pattern examples, 116 noun pattern mappings, 58 genitive explanations.');
 }
+
+// Owner review P0: exact letter case, sigma, grammatical variants, canonical orthography.
+{
+ const letters=bank.filter(q=>/^letter-\d+-(upper|lower)$/.test(q.id));assert(letters.length===48,'48 letter cases');
+ for(const q of letters){const a=q.answers[0],opposite=a===a.toUpperCase()?a.toLowerCase():a.toUpperCase();assert(h.classify(q,a)[0]==='correct'&&h.classify(q,opposite)[0]==='incorrect','letter case '+q.id);}
+ const sigma=bank.find(q=>q.id==='a01');assert(h.classify(sigma,'ς')[0]==='correct'&&h.classify(sigma,'σ')[0]==='incorrect'&&h.classify(sigma,'Σ')[0]==='incorrect','final sigma');
+ const extra={'ind-noun-38-gr':['το αφτί'],'ind-noun-38-pl':['τα αφτιά'],'ind-noun-38-gen':['του αφτιού'],'ind-noun-46-gen':['του γονάτου','του γόνατου']};
+ for(const [id,forms] of Object.entries(extra)){const q=bank.find(q=>q.id===id);for(const a of forms){assert(h.classify(q,a)[0]==='correct','alternate '+id);assert(h.classify(q,a.split(' ').slice(1).join(' '))[0]!=='correct','article '+id);}}
+ for(const [id,word] of [['r02','σου'],['ind-social-hello-polite','σας']]){const q=bank.find(q=>q.id===id);assert(q.answers.length===1&&q.answers[0]==='Γεια '+word,'canonical greeting');assert(h.classify(q,'γειά '+word)[0]==='partial','accent feedback');assert(h.classify(q,'γεια '+word)[0]==='correct','unaccented greeting');}
+ const ath=bank.find(q=>q.id==='ind-phrase-11');assert(ath.answers.every(a=>a.includes('Αθήνα'))&&h.classify(ath,'μένω στην αθήνα')[0]==='correct','Athens proper noun, case-insensitive grading');
+ assert(bank.filter(q=>q.skill.endsWith('genitive')&&q.prompt.startsWith('Give the singular genitive form (with article):')).length===58,'genitive prompt count');
+ const patternLine=line('function directNounPattern(q)');const patterns=JSON.parse(line('const nounEndingPatterns=').slice('const nounEndingPatterns='.length,-1));const direct=new Function('nounEndingPatterns',patternLine+';return directNounPattern;')(patterns);assert(bank.filter(direct).length===116,'updated feedback recognition');
+ const oldDraft=h.preparedImport(state(snapshot('ind-noun-38-gen','adaptive')));assert(oldDraft.activePractice&&h.activeSnapshotStatus(oldDraft.activePractice,oldDraft)==='ready','existing genitive draft');
+ console.log('PASS owner review: 48 letter cases, final sigma, five added forms, canonical greetings/Athens, 58 genitive prompts, 116 feedback patterns, compatible draft.');
+}
