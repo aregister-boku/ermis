@@ -5,7 +5,7 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);
 const assert=(x,m)=>assertNode.ok(x,m);
 const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),block=(from,to)=>script.slice(script.indexOf(from),script.indexOf(to,script.indexOf(from)));
 const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+line('function normalize(s)')+'\n'+line('function classify(q,a)')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
-const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,canonicalStorage,topicMode,topicMatch};")({getElementById:()=>({value:'20'}),addEventListener:()=>{}});
+const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,canonicalStorage,topicMode,topicMatch,conceptKey,variedReinforcement,rememberReinforcement,recentSets,mergeRecentSets,mergeExposure,defaultState,today,addDays,setSession:(x)=>{session=x},setPrevious:(x)=>{previousQuestionSet=new Set(x)}};")({getElementById:()=>({value:'20'}),addEventListener:()=>{}});
 const bank=h.seed;let answers=0;for(const q of bank)for(const a of q.answers){assert(h.classify(q,a)[0]==='correct',q.id+' '+a);answers++}
 assert(bank.length===517&&new Set(bank.map(q=>q.id)).size===517,'bank');assert(h.classify(bank.find(q=>q.id==='letter-18-lower'),'ς')[0]==='incorrect','sigma distinction');
 const g=bank.find(q=>q.skill==='Neuter genitive');assert(h.classify(g,g.answers[0].split(' ').slice(1).join(' '))[0]==='partial','neuter article');
@@ -70,3 +70,58 @@ assert(displayGlosses['ind-noun-45-en']==='finger or toe','toe meaning');
 assert(displayGlosses['ind-noun-42-en']==='tongue or language','language meaning');
 assert(meanings['ind-noun-45-en'].english==='finger','canonical inflection gloss retained');
 console.log('PASS: expanded meaning display and canonical gloss consistency');
+
+// ERM-040: deterministic synthetic fixtures; do not change application behavior.
+{
+  const initial=structuredClone(h.S),rng=Math.random;
+  const reset=()=>{for(const k of Object.keys(h.S))delete h.S[k];Object.assign(h.S,h.defaultState());h.setSession(null);h.setPrevious([]);};
+  const event=(q,i,grade='correct',due=h.today(),session='qa-old')=>({id:'qa-rotation-'+i,item:q.id,skill:q.skill,prompt:q.prompt,date:h.today(),time:h.today()+'T00:00:00Z',due,grade,originalGrade:grade,help:'',phase:'independent',session});
+  let checks=0;
+  function check(v,msg){assert(v,'ERM-040 '+msg);checks++;}
+  try{
+    for(const randomSeed of [1,17,104729]){
+      let n=randomSeed;Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
+      reset();
+      const seen=new Set(),mode='adaptive',pool=bank.filter(q=>h.eligibleForMode(q,mode));
+      for(let run=0;run<8;run++){
+        const picks=h.balancedItems(pool,mode,new Set(h.recentSets().at(-1)?.ids||[]));
+        check(picks.length===20,'adaptive length');
+        check(new Set(picks.map(h.promptKey)).size===20,'unique normalized prompts');
+        check(picks.every(q=>!seen.has(h.promptKey(q))),'fresh prompt across 8 synthetic completed sets');
+        check(new Set(picks.map(q=>q.skill)).size>=3,'competency breadth');
+        h.rememberSet(picks,mode);
+        picks.forEach((q,i)=>{seen.add(h.promptKey(q));h.S.events.push(event(q,run*20+i,'correct',h.addDays(h.today(),1),'qa-session-'+run));});
+        h.S.sessions.push({id:'qa-session-'+run,date:h.today(),minutes:1,mode,n:20,target:20,completed:true});
+        check(h.recentSets().length===Math.min(run+1,6),'six-set retention');
+      }
+      const backup=JSON.parse(JSON.stringify(h.S)),restored=h.mergedBackup(h.defaultState(),backup).result;
+      check(h.canonicalStorage(restored.recentQuestionSets)===h.canonicalStorage(backup.recentQuestionSets),'backup rotation retention');
+      check(h.canonicalStorage(restored.questionExposure)===h.canonicalStorage(backup.questionExposure),'backup exposure retention');
+      const repeat=h.mergedBackup(restored,backup).result;
+      check(h.canonicalStorage(repeat.recentQuestionSets)===h.canonicalStorage(restored.recentQuestionSets),'repeat import rotation idempotent');
+      check(h.canonicalStorage(repeat.questionExposure)===h.canonicalStorage(restored.questionExposure),'repeat import exposure idempotent');
+    }
+    reset();
+    const [a,b,c,d]=bank.filter(q=>!q.preview).slice(0,4);
+    h.S.events.push(event(a,0,'incorrect'),event(b,1,'correct'),event(c,2,'correct',h.addDays(h.today(),2)),event(d,3,'incorrect',h.addDays(h.today(),2)));
+    check(bank.filter(q=>h.eligibleForMode(q,'review')).map(q=>q.id).sort().join()=== [a.id,b.id].sort().join(),'due-only review eligibility');
+    check(bank.filter(q=>h.eligibleForMode(q,'mistakes')).map(q=>q.id).sort().join()=== [a.id,d.id].sort().join(),'mistake-only eligibility');
+    check(h.balancedItems(bank.filter(q=>h.eligibleForMode(q,'review')),'review').length===2,'due small pool');
+    check(h.balancedItems(bank.filter(q=>h.eligibleForMode(q,'mistakes')),'mistakes').length===2,'mistake small pool');
+    reset();
+    const tiny=[a,b,{...a,id:'qa-duplicate-prompt'}];
+    let first=h.balancedItems(tiny,'adaptive');check(first.length===2,'duplicate prompt reduces tiny set');h.rememberSet(first,'adaptive');
+    let second=h.balancedItems(tiny,'adaptive',new Set(first.map(q=>q.id)));check(second.length===2&&new Set(second.map(h.promptKey)).size===2,'tiny pool reuse without duplicate prompt');
+    check(h.balancedItems([],'review').length===0,'empty pool');
+    reset();
+    const groups=new Map();for(const q of bank){const k=h.conceptKey(q);if(k&&!q.preview){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(q);}}
+    const pair=[...groups.values()].find(g=>g.length>=2&&g.some(x=>h.promptKey(x)!==h.promptKey(g[0])));
+    check(!!pair,'reinforcement fixture available');const q=pair[0];
+    h.setSession({id:'qa-reinforce',mode:'adaptive',queue:[],reinforcements:0});
+    const other=h.variedReinforcement(q);
+    check(!!other&&other.id!==q.id&&h.promptKey(other)!==h.promptKey(q)&&h.conceptKey(other)===h.conceptKey(q),'same concept distinct fresh reinforcement');
+    h.S.recentQuestionSets=[{mode:'adaptive',ids:pair.map(x=>x.id)}];
+    check(!h.variedReinforcement(q),'skip exhausted/recent reinforcement');
+    console.log('PASS ERM-040 extended logic: '+checks+' assertions across three seeded runs, review, mistakes, tiny pools, backup and reinforcement.');
+  }finally{Math.random=rng;for(const k of Object.keys(h.S))delete h.S[k];Object.assign(h.S,initial);h.setSession(null);h.setPrevious([]);}
+}
