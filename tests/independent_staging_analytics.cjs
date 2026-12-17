@@ -53,7 +53,7 @@ console.log('PASS consent, fixed event UUID and timestamp across retries/reload,
  d.choose(false);assert.equal(d.read(),false);assert.equal(d.report('navigation_failed'),false);
  assert.ok(!store.has('ermis-diagnostics-independent-staging-id-v1'));
  d.choose(true);assert.equal(d.report('navigation_failed'),false,'reenabling cannot reset daily budget');
- store.removeItem('ermis-diagnostics-independent-staging-budget-v1');offline=true;
+ store.delete('ermis-diagnostics-independent-staging-budget-v1');offline=true;
  assert.equal(d.report('storage_read_failed'),true);await settle();offline=false;await settle();
  assert.equal(d.report('storage_read_failed'),false,'no retry loop after network failure');
  d.choose(false);
