@@ -29,6 +29,8 @@ try:
         # Topic actions should follow content rather than float at the bottom of an empty card.
         page.evaluate("show('home')")
         expect(page.locator("#home .independent-topic")).to_be_visible()
+        expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("The body")
+        expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("Το σώμα")
         layout=page.evaluate("""() => {
             const card=document.querySelector('#home .independent-topic');
             const list=card.querySelector('.topic-overview').getBoundingClientRect();
