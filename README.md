@@ -87,3 +87,6 @@ Replace `index.html` in the same repository and keep the published origin stable
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
 Feedback on incorrect answers, missing curriculum topics or usability issues is welcome. Please include the question, expected answer, observed behavior and application version, without sharing private learning records publicly.
+
+## License and content provenance
+Ermis is proprietary software, available free for personal noncommercial educational use during the pilot. See [LICENSE](LICENSE), [Content and licensing](CONTENT_LICENSE.md), [Third-party notices](THIRD_PARTY_NOTICES.md), [Privacy](PRIVACY.md), and [Pilot terms](TERMS_OF_USE.md). Rights and provenance review remains open; legacy material and public repository history have not been cleared. The independent curriculum preview is not an authenticated or final release.

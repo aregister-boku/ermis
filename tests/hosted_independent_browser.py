@@ -31,6 +31,12 @@ try:
         page.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
         assert page.evaluate("KEY")==KEY
         assert page.evaluate("seed.length")==499
+        page.get_by_role("button",name="Content & licensing",exact=True).click()
+        expect(page.locator("#contentLicensingTitle")).to_be_visible()
+        expect(page.locator("#contentLicensing")).to_contain_text("personal, noncommercial educational use")
+        expect(page.locator("#contentLicensing .legal-links a")).to_have_count(5)
+        expect(page.locator("#contentLicensing")).to_contain_text("subject to provenance and rights review")
+        page.evaluate("show('home')")
 
         # Topic actions should follow content rather than float at the bottom of an empty card.
         page.evaluate("show('home')")

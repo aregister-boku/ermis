@@ -47,3 +47,6 @@ References: [release reconciliation](RELEASE_RECONCILIATION_v1.19.md), [strategi
 
 ## P0 workstream update
 See [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) for the candidate migration fixes, grading/rotation checks, isolated analytics, content inventory and pilot acceptance criteria. All eight independent-release P0 gates remain open pending their applicable acceptance evidence.
+
+## Licensing — owner decision, December 16, 2026
+Ermis adopts a proprietary, limited free personal educational use license for rights owned by Andrea Register. [Software license](../LICENSE), [content policy](../CONTENT_LICENSE.md), [third-party notices](../THIRD_PARTY_NOTICES.md), [pilot privacy](../PRIVACY.md) and [terms](../TERMS_OF_USE.md) are published. Independent staging exposes these under Content & licensing; code, question IDs, data keys and consent logic unchanged. ERM-055 remains open for item/asset provenance, legal review and legacy public exposure remediation. No broader distribution or production promotion is authorized. This custom pilot license is not an OSI open-source license or an assertion of rights over general facts, third-party material or noncopyrightable AI output. GitHub public view/fork rights remain.
