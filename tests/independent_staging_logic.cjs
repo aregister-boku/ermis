@@ -62,3 +62,11 @@ const reverseNumbers=bank.filter(q=>/^What number is /.test(q.prompt));
 assert(reverseNumbers.length===21,'reverse number count');
 for(const q of reverseNumbers){assert(q.sourceGreek===q.prompt.match(/^What number is (.+?)\\? /)[1],'source expression '+q.id);assert(q.sourceGreek.normalize('NFC').toLowerCase().split(/\\s+/).every(w=>Object.hasOwn(cueMap,w)),'source cue '+q.id);}
 console.log('PASS: 21 reverse number source pronunciation checks.');
+
+// Display glosses must describe the newly accepted meanings while canonical inflection glosses stay stable.
+const displayGlosses=JSON.parse(script.match(/const englishMeaningAlternatives=(\{[^\n]+\});/)[1]);
+for(const [id,meaning] of Object.entries(displayGlosses)){assert(bank.some(q=>q.id===id),'display gloss item '+id);assert(meaning.length>0,'display gloss '+id);}
+assert(displayGlosses['ind-noun-45-en']==='finger or toe','toe meaning');
+assert(displayGlosses['ind-noun-42-en']==='tongue or language','language meaning');
+assert(meanings['ind-noun-45-en'].english==='finger','canonical inflection gloss retained');
+console.log('PASS: expanded meaning display and canonical gloss consistency');
