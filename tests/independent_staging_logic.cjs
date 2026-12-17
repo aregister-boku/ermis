@@ -56,3 +56,9 @@ for(const [id,variants] of Object.entries(variantCases)){const q=bank.find(q=>q.
 assert(h.classify(bank.find(q=>q.id==='ind-adj-new-0'),'νέο')[0]==='incorrect','adjective gender distinction');
 assert(h.classify(bank.find(q=>q.id==='ind-noun-45-gr'),'δάκτυλο')[0]!=='correct','required article on variant');
 console.log('PASS: targeted variant regression for '+Object.keys(variantCases).length+' items.');
+
+// Reverse number recognition must provide the source expression for pronunciation feedback.
+const reverseNumbers=bank.filter(q=>/^What number is /.test(q.prompt));
+assert(reverseNumbers.length===21,'reverse number count');
+for(const q of reverseNumbers){assert(q.sourceGreek===q.prompt.match(/^What number is (.+?)\\? /)[1],'source expression '+q.id);assert(q.sourceGreek.normalize('NFC').toLowerCase().split(/\\s+/).every(w=>Object.hasOwn(cueMap,w)),'source cue '+q.id);}
+console.log('PASS: 21 reverse number source pronunciation checks.');
