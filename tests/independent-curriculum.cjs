@@ -1,0 +1,19 @@
+// Candidate-only checks. No network or learner data. Run: node tests/independent-curriculum.cjs
+const fs=require('node:fs');const assertNode=require('node:assert/strict');
+const html=fs.readFileSync(require('node:path').join(__dirname,'../staging/index.html'),'utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);
+const assert=(x,m)=>assertNode.ok(x,m);
+const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),block=(from,to)=>script.slice(script.indexOf(from),script.indexOf(to,script.indexOf(from)));
+const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+line('function normalize(s)')+'\n'+line('function classify(q,a)')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
+const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,canonicalStorage,topicMode,topicMatch};")({getElementById:()=>({value:'20'}),addEventListener:()=>{}});
+const bank=h.seed;let answers=0;for(const q of bank)for(const a of q.answers){assert(h.classify(q,a)[0]==='correct',q.id+' '+a);answers++}
+assert(bank.length===499&&new Set(bank.map(q=>q.id)).size===499,'bank');assert(h.classify(bank.find(q=>q.id==='letter-18-lower'),'ς')[0]==='incorrect','sigma distinction');
+const g=bank.find(q=>q.skill==='Neuter genitive');assert(h.classify(g,g.answers[0].split(' ').slice(1).join(' '))[0]==='partial','neuter article');
+const modes=[...new Set(bank.map(q=>'topic-'+q.topic))];let sets=0;for(const mode of modes){h.S.recentQuestionSets=[];for(let i=0;i<4;i++){const pool=bank.filter(q=>h.eligibleForMode(q,mode)),tier=h.rotationContext().tier,picked=h.balancedItems(pool,mode);assert(picked.length===Math.min(pool.length,20),'set size');assert(picked.every(q=>h.topicMatch(q,mode)),'scope');assert(new Set(picked.map(h.promptKey)).size===picked.length,'duplicate');assert(picked.filter(q=>tier(q)===0).length===Math.min(pool.filter(q=>tier(q)===0).length,picked.length),'rotation');h.rememberSet(picked,mode);sets++}}
+const snapshot=(item,mode,id='migration-session')=>({schema:1,session:{id,mode,queue:[],events:[],n:0,max:1,target:1,reinforcements:0,start:1},current:{item,phase:'independent'},checked:false,help:'',draft:'synthetic draft',questionSeconds:4});
+const state=(a)=>({version:1,bank:[],events:[],sessions:[],lessons:[],activePractice:a});
+let old=state(snapshot('retired-item','adaptive'));let migrated=h.preparedImport(old);assert(!migrated.activePractice&&migrated.archivedPractice[0].snapshot.draft==='synthetic draft'&&old.activePractice,'retired draft');
+let legacy=h.preparedImport(state(snapshot(bank[0].id,'textbook7')));assert(!legacy.activePractice&&legacy.archivedPractice.length===1,'retired mode');
+let compatible=h.preparedImport(state(snapshot(bank[0].id,'adaptive')));assert(compatible.activePractice&&h.activeSnapshotStatus(compatible.activePractice,compatible)==='ready','compatible');
+let merged=h.mergedBackup(compatible,old);assert(merged.selected==='local'&&merged.result.archivedPractice.length===1,'merge archive');let repeat=h.mergedBackup(merged.result,old);assert(repeat.result.archivedPractice.length===1,'idempotent archive');assert(repeat.result.activePractice.draft==='synthetic draft','draft retained');
+console.log({questions:bank.length,acceptedAnswersChecked:answers,rotationSets:sets,migrationChecks:6});
