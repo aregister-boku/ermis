@@ -26,7 +26,7 @@ For the best experience, enable the standard Modern Greek keyboard on your devic
 | --- | --- |
 | Adaptive practice | Rotates through core competencies, prioritizes learning gaps and provides targeted reinforcement. |
 | Curriculum-aligned question bank | Original exercises covering vocabulary, the alphabet, spelling, verb conjugation, articles, noun plurals, possessives, adjectives, numbers, greetings and sentence construction. |
-| Guided conversation | Structured Greek prompts and responses using predefined accepted answers. |
+| Structured dialogue exercises | Predefined Greek prompts and accepted answers; interactive branching companions (ERM-054) are planned, not released. |
 | Contextual feedback | Corrections, grammar explanations and English translations where applicable. |
 | Individual learning dashboard | Independent accuracy, competency coverage, mastery evidence, verb proficiency and alphabet progress. |
 | Spaced repetition | Rule-based review scheduling informed by previous answers. |
@@ -82,11 +82,17 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Current application: v1.7.2 — Class Edition.**
+**Production: v1.11.9. Independent curriculum staging: v1.11.10.**
+
+The independent preview remains separate from production; P0 rights, linguistic review, restricted pilot and final release gates remain open. ERM-054 Interactive Conversation Companions is in design, not a released feature.
 
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
 Feedback on incorrect answers, missing curriculum topics or usability issues is welcome. Please include the question, expected answer, observed behavior and application version, without sharing private learning records publicly.
+
+## Product documentation
+
+See the [documentation index](docs/README.md) for the current PRD, backlog, acceptance decisions, feature specifications, design references and release history. Superseded masters are archived rather than maintained as parallel sources of truth.
 
 ## License and content provenance
 Ermis is proprietary software, available free for personal noncommercial educational use during the pilot. See [LICENSE](LICENSE), [Content and licensing](CONTENT_LICENSE.md), [Third-party notices](THIRD_PARTY_NOTICES.md), [Privacy](PRIVACY.md), and [Pilot terms](TERMS_OF_USE.md). Rights and provenance review remains open; legacy material and public repository history have not been cleared. The independent curriculum preview is not an authenticated or final release.
