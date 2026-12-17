@@ -7,7 +7,7 @@ const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),bl
 const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+line('function normalize(s)')+'\n'+line('function classify(q,a)')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
 const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,canonicalStorage,topicMode,topicMatch};")({getElementById:()=>({value:'20'}),addEventListener:()=>{}});
 const bank=h.seed;let answers=0;for(const q of bank)for(const a of q.answers){assert(h.classify(q,a)[0]==='correct',q.id+' '+a);answers++}
-assert(bank.length===507&&new Set(bank.map(q=>q.id)).size===507,'bank');assert(h.classify(bank.find(q=>q.id==='letter-18-lower'),'ς')[0]==='incorrect','sigma distinction');
+assert(bank.length===517&&new Set(bank.map(q=>q.id)).size===517,'bank');assert(h.classify(bank.find(q=>q.id==='letter-18-lower'),'ς')[0]==='incorrect','sigma distinction');
 const g=bank.find(q=>q.skill==='Neuter genitive');assert(h.classify(g,g.answers[0].split(' ').slice(1).join(' '))[0]==='partial','neuter article');
 const modes=[...new Set(bank.map(q=>'topic-'+q.topic))];let sets=0;for(const mode of modes){h.S.recentQuestionSets=[];for(let i=0;i<4;i++){const pool=bank.filter(q=>h.eligibleForMode(q,mode)),tier=h.rotationContext().tier,picked=h.balancedItems(pool,mode);assert(picked.length===Math.min(pool.length,20),'set size');assert(picked.every(q=>h.topicMatch(q,mode)),'scope');assert(new Set(picked.map(h.promptKey)).size===picked.length,'duplicate');assert(picked.filter(q=>tier(q)===0).length===Math.min(pool.filter(q=>tier(q)===0).length,picked.length),'rotation');h.rememberSet(picked,mode);sets++}}
 const snapshot=(item,mode,id='migration-session')=>({schema:1,session:{id,mode,queue:[],events:[],n:0,max:1,target:1,reinforcements:0,start:1},current:{item,phase:'independent'},checked:false,help:'',draft:'synthetic draft',questionSeconds:4});
@@ -25,8 +25,11 @@ for(const q of bank.filter(q=>q.skill.endsWith('plurals')||q.skill.endsWith('gen
 assert(meanings['ind-noun-37-pl'].english==='the eyes','plural of eye');
 console.log('PASS: 58 plural and 58 genitive meanings match requested forms.');
 
-assert(bank.filter(q=>q.topic==='daily').length===82,'daily topic count');
+assert(bank.filter(q=>q.topic==='daily').length===92,'daily topic count');
 assert(bank.filter(q=>q.id.startsWith('ind-social-')).length===8,'new greeting items');
 for(const q of bank.filter(q=>q.id.startsWith('ind-social-')))for(const a of q.answers)assert(h.classify(q,a)[0]==='correct','social expression '+q.id);
 assert(h.classify(bank.find(q=>q.id==='ind-social-ask-informal'),'τι κάνετε')[0]!=='correct','register distinction');
 console.log('PASS social greetings and register');
+
+assert(bank.filter(q=>q.id.startsWith('ind-everyday-')).length===10,'everyday expressions');
+for(const q of bank.filter(q=>q.id.startsWith('ind-everyday-')))for(const a of q.answers)assert(h.classify(q,a)[0]==='correct','everyday expression '+q.id);
