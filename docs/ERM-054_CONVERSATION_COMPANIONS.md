@@ -1,0 +1,470 @@
+# Ermis — Interactive Conversation Companions
+
+## 1. Feature overview
+
+| Attribute | Definition |
+|---|---|
+| Feature name | Interactive Conversation Companions |
+| Greek name | Μίλα με τον Ερμή |
+| Proposed priority | P1 |
+| Status | Proposed |
+| Target audience | Adult Greek language learners |
+| Primary character | Hermes (Ερμής) |
+| Platform | Existing Ermis web application |
+| Runtime AI dependency | None |
+| Backend dependency | None |
+
+## 2. Problem statement
+
+Learners may successfully recognize vocabulary, conjugate verbs and complete individual grammar exercises without being able to apply that knowledge in a natural conversation.
+
+Weekly classroom instruction provides limited opportunities for conversational practice, particularly between lessons. Learners may also lack the confidence or vocabulary necessary to initiate conversations independently.
+
+Ermis currently reinforces individual language competencies. This feature extends the learning experience by helping learners combine those competencies within realistic conversational contexts.
+
+## 3. Product objective
+
+Enable learners to develop written conversational proficiency, confidence and independent language recall through structured, adaptive interactions with Greek mythology-inspired characters.
+
+The experience should simulate natural conversation while maintaining educational accuracy, curriculum alignment and predictable application behavior.
+
+## 4. Character identity and design
+
+### Primary character: Hermes — Ερμής
+
+Hermes serves as the learner's primary conversation companion and recurring guide throughout Ermis.
+
+**Visual identity**
+
+- Minimalist cartoon interpretation of Hermes.
+- Recognizable winged hat or other subtle mythological references.
+- Consistent character proportions and visual identity.
+- Existing olive, sage and cream color palette.
+- Suitable for adult learners rather than a predominantly children's audience.
+- Original artwork with documented usage rights.
+
+**Personality**
+
+- Intelligent, approachable and patient.
+- Encouraging without excessive praise.
+- Culturally grounded.
+- Occasionally humorous.
+- Increasingly communicates in Greek as the learner progresses.
+- Never shames learners for mistakes, inactivity or missed practice.
+
+### Future character expansion
+
+| Character | Proposed specialization |
+|---|---|
+| Hermes — Ερμής | Everyday conversation and general communication |
+| Athena — Αθηνά | Grammar, reasoning and structured conversation |
+| Apollo — Απόλλων | Music, pronunciation, arts and culture |
+| Demeter — Δήμητρα | Food, shopping, cooking and household vocabulary |
+
+The initial release will include Hermes only. Additional characters will use the same underlying conversation framework.
+
+## 5. User stories
+
+- As a beginner, I want to practice simple conversations so that I can communicate using the Greek I have already learned.
+- As a learner, I want to type my own responses rather than select predefined answers so that I can develop independent recall.
+- As a learner, I want conversations to reflect my current proficiency so that I am challenged without becoming overwhelmed.
+- As a learner, I want contextual hints, translations and pronunciation guidance when I need assistance.
+- As a learner, I want to understand why my response is incorrect and how to improve it.
+- As a learner, I want to review my conversation so that I can identify areas requiring further practice.
+- As a learner, I want to practice familiar scenarios with different wording so that I do not simply memorize a dialogue.
+- As a product owner, I want to measure conversation engagement, learning outcomes and user satisfaction.
+
+## 6. Functional requirements
+
+### FR-C01 — Conversation discovery
+
+Provide a dedicated conversation section accessible from the Ermis home screen.
+
+Learners can select:
+
+- Conversation companion.
+- Conversation scenario.
+- Available proficiency level.
+- Guided or independent practice mode.
+
+Unavailable scenarios must be clearly identified. The application must not silently expand the selected curriculum scope.
+
+### FR-C02 — Written conversational interaction
+
+Present conversations in a chat-style interface.
+
+The learner must be able to:
+
+- Read messages from Hermes.
+- Enter free-text responses in Greek.
+- Submit responses.
+- Review previous messages.
+- Access contextual assistance.
+- Exit or resume an unfinished conversation.
+
+Conversation responses must be evaluated using predefined language rules, accepted variants and scenario-specific response criteria.
+
+The learner must not be restricted to one exact scripted response when other supported responses are grammatically and contextually valid.
+
+### FR-C03 — Branching conversation engine
+
+Implement a deterministic conversation engine supporting:
+
+- Multiple accepted responses.
+- Alternative conversation paths.
+- Context-dependent follow-up questions.
+- Variable substitution, including names and familiar vocabulary.
+- Targeted remediation.
+- Recovery from unsupported responses.
+- Multiple valid conversation endings.
+
+Conversation branches must remain coherent with previously submitted responses.
+
+The engine must not generate unrestricted responses or imply that Hermes possesses live AI capabilities.
+
+### FR-C04 — Curriculum alignment
+
+Each conversation scenario must be mapped to:
+
+- Proficiency level.
+- Vocabulary requirements.
+- Grammar competencies.
+- Learning objectives.
+- Prerequisite knowledge.
+- Source references and content licensing.
+- Applicable lesson or topic, where relevant.
+
+Conversation content must be original or derived from appropriately licensed educational material.
+
+### FR-C05 — Adaptive conversation selection
+
+Use existing learner performance data to select appropriate conversations and response variations.
+
+Selection should consider:
+
+- Mastered vocabulary.
+- Recently introduced vocabulary.
+- Previously missed words.
+- Grammar competencies.
+- Review requirements.
+- Recent conversation history.
+
+Avoid excessive repetition while intentionally reinforcing material requiring additional practice.
+
+### FR-C06 — Guided conversation mode
+
+Provide optional educational assistance during the conversation:
+
+- Contextual English translations.
+- Pronunciation guidance for complete Greek expressions.
+- Vocabulary hints.
+- Grammar reminders.
+- Progressive assistance following unsuccessful attempts.
+
+Assistance must be recorded separately from independent responses.
+
+### FR-C07 — Independent conversation mode
+
+Allow learners to complete conversations without instructional assistance.
+
+- Do not display hints or translations before responses are submitted.
+- Defer detailed corrections until the conversation ends.
+- Use predefined recovery paths when a response cannot be interpreted.
+- Record independent performance separately from guided practice.
+
+### FR-C08 — Response evaluation
+
+Distinguish between:
+
+- Correct and contextually appropriate responses.
+- Correct alternative expressions.
+- Minor spelling or accent errors.
+- Grammatical errors.
+- Incorrect vocabulary.
+- Contextually inappropriate responses.
+- Responses the engine cannot reliably evaluate.
+
+Unsupported responses must not automatically be classified as incorrect.
+
+Where the engine cannot evaluate a response reliably, it should acknowledge the limitation and offer a supported alternative or an opportunity to report the response for review.
+
+### FR-C09 — Conversation feedback and review
+
+At the end of each conversation, provide:
+
+- Conversation transcript.
+- Independent response accuracy.
+- Assisted response count.
+- Vocabulary practiced.
+- Grammar competencies practiced.
+- Corrections and explanations.
+- Pronunciation guidance.
+- Recommended reinforcement activities.
+
+Avoid duplicative feedback and unnecessary instructional text.
+
+### FR-C10 — Character integration
+
+Introduce Hermes into selected areas of the existing Ermis experience:
+
+- Welcome screen.
+- Conversation selection.
+- Conversation interface.
+- Session completion.
+- Optional feedback prompts.
+
+The character must not obscure learning content or introduce unnecessary animations, interruptions or navigation steps.
+
+### FR-C11 — Persistence and recovery
+
+Preserve conversation progress locally using the existing Ermis persistence architecture.
+
+Saved state must include:
+
+- Conversation and scenario identifiers.
+- Conversation content version.
+- Current conversation node.
+- Submitted responses.
+- Assistance usage.
+- Current unsubmitted draft.
+- Completion status.
+
+Refreshing or closing the application must not result in unexpected progress loss.
+
+Conversation progress must be included in applicable backup and restore functionality.
+
+### FR-C12 — User feedback
+
+Provide a mechanism for learners to:
+
+- Report incorrect or unnatural Greek.
+- Flag valid responses that were not accepted.
+- Report confusing conversation transitions.
+- Suggest additional scenarios.
+- Rate conversation usefulness.
+
+Where appropriate, associate feedback with the scenario ID, conversation node and application version.
+
+### FR-C13 — Product analytics
+
+Integrate conversation analytics with the existing PostHog implementation.
+
+Proposed events:
+
+| Event | Purpose |
+|---|---|
+| conversation_started | Measure feature adoption |
+| conversation_response_submitted | Measure participation |
+| conversation_hint_used | Measure assistance dependency |
+| conversation_response_evaluated | Measure response outcomes |
+| conversation_response_unsupported | Identify evaluation coverage gaps |
+| conversation_completed | Measure completion |
+| conversation_exited | Identify abandonment |
+| conversation_resumed | Measure recovery |
+| conversation_review_completed | Measure feedback engagement |
+| conversation_feedback_submitted | Measure qualitative feedback participation |
+
+Analytics must not transmit raw conversation responses, personal names or other potentially identifying free-text information by default.
+
+## 7. Initial conversation scenarios
+
+| Scenario | Learning objectives |
+|---|---|
+| Meeting Hermes | Greetings, introductions and names |
+| How are you? | Greetings, feelings and simple questions |
+| Getting to know each other | Personal introductions and basic descriptions |
+| My family | Family vocabulary and possessives |
+| In the classroom | Classroom vocabulary and questions |
+| At a café | Food, drinks and simple requests |
+| My daily routine | Present-tense verbs and everyday activities |
+| Describing objects | Colors, nouns and adjective agreement |
+
+Scenario availability must depend on the learner's applicable curriculum and proficiency.
+
+## 8. Technical architecture
+
+The feature will operate within the existing Ermis client-side architecture.
+
+### Conversation content structure
+
+Each conversation scenario should contain:
+
+- Stable scenario identifier.
+- Content version.
+- Character identifier.
+- Learning objectives and prerequisites.
+- Starting conversation node.
+- Conversation nodes and transitions.
+- Accepted response variants.
+- Response evaluation rules.
+- Contextual hints and explanations.
+- Pronunciation and translation references.
+- Recovery paths.
+- Completion conditions.
+- Content source and review metadata.
+
+### Technical constraints
+
+- No live AI backend.
+- No runtime LLM calls.
+- No API credentials embedded in the application.
+- No additional server infrastructure required.
+- No mandatory user accounts.
+- Conversation logic and content must be independently testable.
+- Existing learner progress must remain compatible with application upgrades.
+- Staging and production must remain isolated.
+
+AI-assisted content development is permitted, subject to educational review and release validation.
+
+## 9. Non-functional requirements
+
+**Accessibility**
+
+- Full keyboard navigation.
+- Visible keyboard focus.
+- Screen-reader-compatible conversation messages.
+- Accessible announcements of new messages and feedback.
+- Support for text enlargement and mobile layouts.
+- No reliance on color or character expressions alone to communicate correctness.
+
+**Performance**
+
+- Responsive message submission and evaluation.
+- No artificial typing delays that unnecessarily interrupt learning.
+- Efficient conversation content loading.
+
+**Privacy**
+
+- Conversation transcripts stored locally by default.
+- Clear disclosure of analytics and optional feedback collection.
+- No transmission of raw learner responses through routine analytics.
+- No collection of unnecessary personal information.
+
+**Maintainability**
+
+- Conversation content separated logically from interface and evaluation logic.
+- Reusable character and scenario configuration.
+- Stable identifiers and version-controlled content.
+- Automated validation of conversation paths and response rules.
+
+## 10. Success metrics
+
+| Metric | Measurement objective |
+|---|---|
+| Conversation adoption | Percentage of active learners initiating conversations |
+| Completion rate | Percentage of started conversations completed |
+| Independent accuracy | Correct responses without assistance |
+| Assistance dependency | Percentage of responses requiring hints |
+| Unsupported response rate | Percentage of responses the engine cannot evaluate |
+| Conversation satisfaction | Learner-reported usefulness |
+| Knowledge transfer | Performance on unfamiliar scenario variations |
+| Error recurrence | Repetition of previously corrected mistakes |
+| Retention | Independent performance on previously practiced competencies after seven or more days |
+
+Establish baseline results during the initial pilot before setting formal performance targets.
+
+Conversation completion and engagement must not be treated as substitutes for demonstrated learning effectiveness.
+
+## 11. Acceptance criteria
+
+The initial release must demonstrate that:
+
+- Hermes is visually consistent with the approved Ermis design.
+- Learners can initiate, complete, exit and resume conversations.
+- Multiple supported valid responses are accepted.
+- Conversation branches remain contextually coherent.
+- Unsupported responses are handled without misleading grading.
+- Guided and independent responses are distinguished.
+- Hints do not compromise independent assessment.
+- Conversation review accurately reflects learner performance.
+- Progress survives refresh, restart and applicable backup restoration.
+- Scenario content is educationally accurate and appropriately licensed.
+- Analytics events are correctly recorded without transmitting raw conversation responses.
+- Keyboard, screen reader and mobile accessibility checks pass.
+- Automated conversation path and regression tests pass.
+- Existing Ermis learning functionality remains unaffected.
+- No runtime AI service or backend is required.
+
+## 12. Implementation phases
+
+### Phase 1 — Character and conversation foundation
+
+- Approve original Hermes character design.
+- Establish reusable character configuration.
+- Develop conversation content schema.
+- Implement deterministic conversation engine.
+- Implement chat interface.
+- Build initial greeting and introduction scenarios.
+
+### Phase 2 — Educational functionality
+
+- Implement response evaluation and accepted variants.
+- Add contextual hints, translations and pronunciation.
+- Implement guided and independent modes.
+- Add conversation review and remediation.
+- Integrate persistence and recovery.
+
+### Phase 3 — Validation and measurement
+
+- Implement PostHog conversation events.
+- Add user feedback mechanisms.
+- Conduct educational content review.
+- Execute automated and manual acceptance testing.
+- Conduct learner usability testing.
+- Release through staging and production gates.
+
+### Phase 4 — Expansion
+
+- Introduce additional conversation scenarios.
+- Expand adaptive selection and knowledge-transfer assessments.
+- Introduce additional mythology-inspired characters.
+- Refine conversation content based on learner feedback and observed performance.
+
+## 13. Out of scope
+
+- Live AI-generated conversations.
+- Runtime large language model integration.
+- Voice recognition or microphone-based assessment.
+- Unrestricted chatbot functionality.
+- Server-side conversation storage.
+- Multi-user live chat.
+- Mandatory account creation.
+- Automated claims of spoken-language proficiency.
+
+---
+
+## 14. Implementation baseline and decision log — 2026-12-17
+
+Owner authorized proceeding with the supplied specification and Hermes design direction. Original requirements above are preserved verbatim as supplied, including the original proposed status. Current delivery status: P1, design in progress; no application implementation or release acceptance yet. This document supersedes the preliminary ERM-054 discovery scope; do not allocate a duplicate parent ID. Initial phase implements greetings and introductions; all eight scenarios remain the planned catalog, gated by curriculum and proficiency. No formal outcome targets before pilot baselines.
+
+### Visual direction and assets
+Reference: owner-provided Ermis Character Design Sheet.webp and AI-assisted Hermes concept sheet produced in the design conversation on December 17, 2026. Classical editorial illustration, winged hat, dark hair, olive cloak, warm cream and muted gold, subtle texture; preserve existing Ermis typography and navigation. Proposed assets: hero portrait, small circular neutral avatar, encouraging, attentive and explaining variants. Use minimal placements; no unnecessary animation or color/expression-only grading. Other companions remain future work. Artwork files are not yet committed; source/rights records, individual exports, accessibility and owner approval are required before use. Concept screen scenarios do not supersede section 7.
+
+### Integration boundaries
+- Existing P0 release gates remain independent; implement in independent staging, not legacy staging or production.
+- ERM-065 feature flags may control discovery, default off when configuration unavailable; conversation execution remains local and does not require a remote service. Disabling discovery must preserve drafts and allow a safe exit/export.
+- ERM-063 surveys may collect optional structured feedback; explicit review and consent for any separately submitted text. No raw responses, names or transcripts in analytics.
+- ERM-064 replay remains separately consented and must block the entire conversation transcript, drafts, review and report UI. No replay enablement before stored-redaction validation.
+- ERM-066 technical diagnostics use only fixed categories; no raw errors or conversation text. ERM-067 governs environment, synthetic QA, retention and costs.
+- No audio or voice assessment in this release. Written pronunciation only. Public PostHog project ingestion identifiers are distinct from secret credentials; no new secret or runtime AI dependency.
+
+### Work packages and acceptance traceability
+All statuses below are planned/design, not test results.
+
+| Work package | Requirement | Required evidence |
+|---|---|---|
+| C-W01 Discovery | FR-C01 | All available levels/scenarios/modes selectable, unavailable scenarios identified, prerequisite filtering tested |
+| C-W02 Chat UX | FR-C02 | Typed Greek, submission, accessible transcript, assistance, exit/resume tested |
+| C-W03 Engine | FR-C03 | Versioned graph validator checks reachability, valid edges, termination/recovery, coherent context and multiple endings; every reachable branch exercised |
+| C-W04 Curriculum | FR-C04 | Each scenario mapped to competencies, prerequisites, topic, original/authorized content and qualified review |
+| C-W05 Adaptation | FR-C05 | Fixtures for mastery, missed words, recent history, rotation and deterministic selection |
+| C-W06 Guided | FR-C06 | Complete-expression cues, translations, progressive hints and assistance recording |
+| C-W07 Independent | FR-C07 | No premature hints/translations or detailed corrections; neutral recovery and separate independent scoring |
+| C-W08 Evaluation | FR-C08 | Accepted alternatives, accent/spelling, grammar, vocabulary, context and unsupported cases tested; unsupported never automatically wrong |
+| C-W09 Review | FR-C09 | Accurate local transcript, counts, corrections, cues and reinforcement; first attempts retained; coverage shown separately |
+| C-W10 Character | FR-C10 | Owner-approved assets, provenance, accessibility, existing layout preserved |
+| C-W11 Persistence | FR-C11 | Refresh, close/reopen, draft, repeated backup restore, migration and version mismatch without silent data loss |
+| C-W12 Feedback | FR-C12 | Local issue report with scenario/node/version; optional survey, consent and private-text protection |
+| C-W13 Measurement | FR-C13 | Ten proposed events reviewed for allowlisted schema, consent, QA/environment isolation, receipt, no raw text; pilot baselines before formal targets |
+
+Release requires content review, privacy, accessibility (keyboard, screen reader, mobile), full regression and owner staging acceptance. No new application deployment authorized by this documentation change.
