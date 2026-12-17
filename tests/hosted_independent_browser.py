@@ -30,7 +30,7 @@ try:
         assert response.body()==expected,"Candidate bytes mismatch"
         page.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
         assert page.evaluate("KEY")==KEY
-        assert page.evaluate("seed.length")==507
+        assert page.evaluate("seed.length")==517
         page.evaluate("show('home')")
         expect(page.locator(".home-greeting")).to_contain_text("Γεια σου! Τι κάνεις;")
         expect(page.locator(".home-greeting-meaning")).to_have_text("Hello! How are you?")
@@ -66,6 +66,7 @@ try:
         page.evaluate("show('lessons')")
         expect(page.locator("#learningTopics")).to_be_visible()
         assert page.locator("#learningTopics article").count()==8
+        expect(page.get_by_text("Everyday requests and reactions",exact=True)).to_be_visible()
         page.evaluate("show('practice')")
         page.locator("#mode").select_option("topic-body")
         page.locator("#limit").select_option("5")

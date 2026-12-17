@@ -9,3 +9,7 @@ Version v1.11.10. Exact candidate HTML blob 372d12e35ad478771c2dc23c807a47969949
 
 ## Staging 7 — greeting translation and social expressions
 Home now shows Γεια σου! Τι κάνεις; with full English translation Hello! How are you? Added eight independently authored daily communication items (informal and polite questions, comprehension, response and greeting variants), a study reference table and pronunciation/glossary entries. Total bank 507, daily topic 82; previous 499 prompts and accepted answers unchanged. Updated count and social-register regression checks; hosted verification pending. ERM-057/062 partial progress; not A1 acceptance or rights clearance.
+
+
+## Staging 8 — everyday requests and reactions
+Owner supplied a Greek Talk Club social-media example as a needs-discovery reference, not as a licensed content source. Independently authored ten contextual prompts, accepted responses, explanations and a practical expression study table; selected conventional Greek expressions plus additional common alternatives. No post image, captions, full selection/order, or branding incorporated. Reference only; reuse license unverified. 517 total items, 92 everyday communication; original 507 items unchanged. Improved full-phrase pronunciation for contextual comprehension. Updated tests; live verification pending. ERM-057/062 partial progress.
