@@ -102,6 +102,16 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
       check(h.canonicalStorage(repeat.questionExposure)===h.canonicalStorage(restored.questionExposure),'repeat import exposure idempotent');
     }
     reset();
+    // Older due material may be chosen in the fourth slot even while unseen material exists.
+    const dueItem=bank.find(q=>!q.preview), duePool=bank.filter(q=>!q.preview);
+    h.S.events.push(event(dueItem,9000,'correct',h.today()));
+    h.S.questionExposure={[dueItem.id]:1};
+    // Make the due item older than the recent-event rotation window.
+    for(let i=0;i<40;i++)h.S.events.push({...event(dueItem,9100+i,'correct',h.addDays(h.today(),1)),item:'qa-retired-'+i,prompt:'QA retired '+i});
+    const duePicks=h.balancedItems(duePool,'adaptive');
+    check(duePicks[3]?.id===dueItem.id,'older due item receives reserved fourth slot');
+    check(duePicks.slice(0,3).every(q=>q.id!==dueItem.id),'unseen items precede due reservation');
+    reset();
     const [a,b,c,d]=bank.filter(q=>!q.preview).slice(0,4);
     h.S.events.push(event(a,0,'incorrect'),event(b,1,'correct'),event(c,2,'correct',h.addDays(h.today(),2)),event(d,3,'incorrect',h.addDays(h.today(),2)));
     check(bank.filter(q=>h.eligibleForMode(q,'review')).map(q=>q.id).sort().join()=== [a.id,b.id].sort().join(),'due-only review eligibility');
