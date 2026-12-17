@@ -31,6 +31,19 @@ try:
         page.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
         assert page.evaluate("KEY")==KEY
         assert page.evaluate("seed.length")==499
+
+        # Topic actions should follow content rather than float at the bottom of an empty card.
+        page.evaluate("show('home')")
+        expect(page.locator("#home .independent-topic")).to_be_visible()
+        layout=page.evaluate("""() => {
+            const card=document.querySelector('#home .independent-topic');
+            const list=card.querySelector('.topic-overview').getBoundingClientRect();
+            const action=card.querySelector('.chapter-primary').getBoundingClientRect();
+            return {gap:action.top-list.bottom,width:document.documentElement.scrollWidth,viewport:innerWidth};
+        }""")
+        assert 0<=layout["gap"]<=32,layout
+        assert layout["width"]<=layout["viewport"]+1,layout
+
         page.evaluate("show('lessons')")
         expect(page.locator("#learningTopics")).to_be_visible()
         assert page.locator("#learningTopics article").count()==8
@@ -41,9 +54,21 @@ try:
         page.wait_for_function("!startingPractice && !!session && !!current")
         assert page.evaluate("[current,...session.queue].every(x=>topicMatch(x.q,'topic-body'))")
         assert page.evaluate("session.max")==5
-        page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
+        # Force the reported item in this disposable session to verify visible feedback.
+        page.evaluate("""() => {
+            const q=seed.find(q=>q.id==='ind-noun-37-pl');
+            const i=session.queue.findIndex(x=>x.q.id===q.id);
+            if(current.q.id!==q.id){
+                if(i>=0){const original=current;current=session.queue[i];session.queue[i]=original;}
+                else current={...current,q};
+            }
+            renderQuestion(false);
+        }""")
+        page.locator("#answer").fill("τα μάτια")
         page.locator("#submitAnswer").click()
         page.wait_for_function("checked")
+        expect(page.locator("#feedback .english-feedback")).to_contain_text("the eyes")
+        expect(page.locator("#feedback .pronunciation-cue").first).to_contain_text("MAH-tyah")
         assert page.evaluate("S.events.length")==1
         page.locator("#feedback [data-practice-action=next]").click()
         page.locator("#answer").fill("synthetic draft")
