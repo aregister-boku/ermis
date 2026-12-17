@@ -116,7 +116,10 @@ try:
                       'ind-noun-45-en':'finger or toe',
                       'ind-noun-48-en':'neck or throat',
                       'ind-noun-55-en':'lesson or class',
-                      'ind-noun-57-en':'pupil or student (masculine)'
+                      'ind-noun-57-en':'pupil or student (masculine)',
+                      'ind-noun-9-en':'house or home',
+                      'ind-noun-20-en':'plate or dish',
+                      'ind-noun-32-en':'city or town'
                     };
                     const expectedMeaning=approvedGlosses[q.id]??answerTranslations[q.id]?.english;
                     if(expectedMeaning!==undefined&&node.querySelector('.english-feedback p')?.textContent.trim()!==expectedMeaning)throw Error('meaning: expected '+expectedMeaning+'; rendered '+(node.querySelector('.english-feedback p')?.textContent.trim()??'(missing)'));
