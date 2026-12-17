@@ -74,7 +74,8 @@ def main():
             expect(p.locator("#backupStatus")).to_contain_text("successfully")
         migrated=state(p,NEW_KEY)
         compare(old,migrated)
-        assert len(migrated["bank"])==517
+        assert p.evaluate("S.bank.length===517 && S.bank.every(q=>seedIDs.has(q.id))")
+        assert migrated["bank"]==[], "Built-in bank must be regenerated, not duplicated in local storage"
         assert not migrated.get("activePractice")
         assert len(migrated["archivedPractice"])==1
         assert migrated["archivedPractice"][0]["snapshot"]["draft"]==DRAFT
