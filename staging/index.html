@@ -159,7 +159,7 @@ nav button{font-size:var(--type-body)}
 // ERM-analytics: explicit consent and strict event payload, no third-party SDK.
 const ermisAnalytics=(()=>{
  const env='staging', version='1.11.10';
- const consentKey='ermis-analytics-'+env+'-consent-v1', idKey='ermis-analytics-'+env+'-id-v1';
+ const consentKey='ermis-analytics-independent-staging-consent-v1', idKey='ermis-analytics-independent-staging-id-v1';
  const endpoint='https://us.i.posthog.com/i/v0/e/';
  const token='phc_vWPFhborvrhD5MuscpyijUUGRg5cYq5uLQ9LdFJ9p58Z';
  const modes=["adaptive","lesson","topic-daily","topic-home","topic-people","topic-food","topic-travel","topic-body","topic-study","topic-foundations","review","checkpoint","vocab","grammar","verbs","alphabet","sentences","conversation","mistakes","preview"];
@@ -177,7 +177,7 @@ const ermisAnalytics=(()=>{
    default: return null;
   }
  };
- const queueKey='ermis-analytics-'+env+'-queue-v1', maxPending=200, maxAge=7*86400000;
+ const queueKey='ermis-analytics-independent-staging-queue-v1', maxPending=200, maxAge=7*86400000;
  const validUUID=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
  let opened=false, sending=false, timer=null, failures=0;
  const read=()=>{try{return localStorage.getItem(consentKey)}catch(_){return null}};
