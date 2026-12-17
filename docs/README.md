@@ -79,3 +79,6 @@ The following historical files were relocated with their original Git blob conte
 | `docs/RELEASE_NOTES_v1.11.6.md` | [releases/RELEASE_NOTES_v1.11.6.md](releases/RELEASE_NOTES_v1.11.6.md) |
 | `docs/RELEASE_NOTES_v1.11.7.md` | [releases/RELEASE_NOTES_v1.11.7.md](releases/RELEASE_NOTES_v1.11.7.md) |
 | `docs/UX_CHANGELOG_v1.11.0.md` | [releases/UX_CHANGELOG_v1.11.0.md](releases/UX_CHANGELOG_v1.11.0.md) |
+
+## December 17 — documentation reconciliation
+PR #22 was merged; the Word/Excel masters still require reconciliation to the latest dated scope and acceptance decisions. The current Markdown scope and gate records control the owner decision to defer email sign-in, post-Christmas teacher demonstration, and PR33–35 reference changes. Binary master revision and verification remain outstanding. See [current scope](PRD_BACKLOG_v1.20_SCOPE.md), [acceptance evidence](P0_ACCEPTANCE_v1.20.md), and [teacher validation decision](review/ERM-016_OWNER_DECISION_AND_TEACHER_PILOT.md).
