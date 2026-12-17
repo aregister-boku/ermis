@@ -44,3 +44,6 @@ An independent adaptive Modern Greek learning product, supporting classroom rein
 No application deployment or new GitHub issue authorized by this documentation commit.
 
 References: [release reconciliation](RELEASE_RECONCILIATION_v1.19.md), [strategic discovery](PRD_BACKLOG_STRATEGIC_ENHANCEMENTS.md), [Apple review](https://developer.apple.com/app-store/review/guidelines/), [US Copyright Office fair use](https://www.copyright.gov/fair-use/). Full v1.20 Word/Excel revisions are separate local artifacts; binary upload to GitHub remains pending.
+
+## P0 workstream update
+See [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) for the candidate migration fixes, grading/rotation checks, isolated analytics, content inventory and pilot acceptance criteria. All eight independent-release P0 gates remain open pending their applicable acceptance evidence.
