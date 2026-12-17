@@ -177,3 +177,13 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  const oldDraft=h.preparedImport(state(snapshot('ind-noun-38-gen','adaptive')));assert(oldDraft.activePractice&&h.activeSnapshotStatus(oldDraft.activePractice,oldDraft)==='ready','existing genitive draft');
  console.log('PASS owner review: 48 letter cases, final sigma, five added forms, canonical greetings/Athens, 58 genitive prompts, 116 feedback patterns, compatible draft.');
 }
+
+// ERM-016: concept-specific recall hints without Greek answers.
+{
+ const target=bank.filter(q=>/plurals|genitive|Present tense/.test(q.skill));
+ assert(target.length===224,'target hint scope');
+ for(const q of target){assert(q.hint!=='Consider the requested grammatical form.'&&q.hint.length>40,'specific hint '+q.id);assert(!/[\p{Script=Greek}]/u.test(q.hint),'no Greek answer disclosed '+q.id);}
+ assert(bank.filter(q=>q.hint==='Consider the requested grammatical form.').length===159,'remaining generic hints');
+ assert(new Set(target.map(q=>q.hint)).size>=24,'hint diversity');
+ console.log('PASS ERM-016: 224 targeted hints, 159 remaining generic hints; no Greek answer strings disclosed.');
+}
