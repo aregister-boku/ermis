@@ -31,16 +31,23 @@ try:
         expect(page.locator("#home .independent-topic")).to_be_visible()
         expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("The body")
         expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("Το σώμα")
-        layout=page.evaluate("""() => {
-            const card=document.querySelector('#home .independent-topic');
-            const list=card.querySelector('.topic-overview').getBoundingClientRect();
-            const action=card.querySelector('.chapter-primary').getBoundingClientRect();
-            return {gap:action.top-list.bottom,width:document.documentElement.scrollWidth,viewport:innerWidth};
-        }""")
-        assert 0<=layout["gap"]<=32,layout
-        assert layout["width"]<=layout["viewport"]+1,layout
-
-
+        def check_home_alignment():
+            page.evaluate("show('home')")
+            layout=page.evaluate("""() => {
+                const rect=s=>document.querySelector(s).getBoundingClientRect();
+                const a=rect('#dashboardStart'),b=rect('#home .independent-topic .chapter-primary');
+                const h=rect('#homePracticeTitle'),k=rect('#home .independent-topic h3');
+                const l=rect('#home .review-links'),m=rect('#home .independent-topic>.text-action');
+                const list=rect('#home .topic-overview');
+                return {buttonDelta:Math.abs(a.top-b.top),heightDelta:Math.abs(a.height-b.height),headingDelta:Math.abs(h.top-k.top),linkDelta:Math.abs(l.top-m.top),gap:b.top-list.bottom,width:document.documentElement.scrollWidth,viewport:innerWidth};
+            }""")
+            assert layout["width"]<=layout["viewport"]+1,layout
+            assert layout["gap"]>=0,layout
+            if layout["viewport"]>700:
+                assert max(layout["buttonDelta"],layout["heightDelta"],layout["headingDelta"],layout["linkDelta"])<=2,layout
+            else:
+                assert layout["gap"]<=32,layout
+        check_home_alignment()
         page.evaluate("show('lessons')")
         expect(page.locator("#learningTopics")).to_be_visible()
         assert page.locator("#learningTopics article").count()==8
@@ -70,6 +77,9 @@ try:
         page.locator("#feedback [data-practice-action=next]").click()
         page.locator("#answer").fill("synthetic draft")
         page.reload()
+        page.evaluate("show('practice')")
+        expect(page.locator("#answer")).to_have_value("synthetic draft")
+        check_home_alignment()
         page.evaluate("show('practice')")
         expect(page.locator("#answer")).to_have_value("synthetic draft")
         assert page.evaluate("S.events.length")==1
