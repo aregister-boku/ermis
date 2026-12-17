@@ -62,8 +62,12 @@ def main():
         start(p,"textbook7")
         grade(p)
         p.locator("#answer").fill(DRAFT)
-        old=state(p,OLD_KEY)
         backup=export(p)
+        # Export navigates away from practice and persists the paused clock.
+        # Capture the baseline after that legitimate legacy-side write.
+        old=state(p,OLD_KEY)
+        compare(old,json.loads(backup))
+        assert json.loads(backup)["activePractice"]["draft"]==DRAFT
         assert len(old["events"])==6 and old["activePractice"]["draft"]==DRAFT
         load(p,"/new")
         assert p.evaluate("KEY")==NEW_KEY and p.evaluate("seed.length")==517

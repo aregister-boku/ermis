@@ -3,6 +3,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'staging/independent/**'
+      - 'tests/independent_migration.py'
+      - '.github/workflows/independent-migration.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
       - 'staging/independent/**'
       - 'tests/independent_migration.py'
       - '.github/workflows/independent-migration.yml'
