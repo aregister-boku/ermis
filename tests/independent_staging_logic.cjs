@@ -60,7 +60,7 @@ console.log('PASS: targeted variant regression for '+Object.keys(variantCases).l
 // Reverse number recognition must provide the source expression for pronunciation feedback.
 const reverseNumbers=bank.filter(q=>/^What number is /.test(q.prompt));
 assert(reverseNumbers.length===21,'reverse number count');
-for(const q of reverseNumbers){assert(q.sourceGreek===q.prompt.match(/^What number is (.+?)\\? /)[1],'source expression '+q.id);assert(q.sourceGreek.normalize('NFC').toLowerCase().split(/\\s+/).every(w=>Object.hasOwn(cueMap,w)),'source cue '+q.id);}
+for(const q of reverseNumbers){assert(q.sourceGreek===q.prompt.match(/^What number is (.+?)\? /)[1],'source expression '+q.id);assert(q.sourceGreek.normalize('NFC').toLowerCase().split(/\s+/).every(w=>Object.hasOwn(cueMap,w)),'source cue '+q.id);}
 console.log('PASS: 21 reverse number source pronunciation checks.');
 
 // Display glosses must describe the newly accepted meanings while canonical inflection glosses stay stable.
