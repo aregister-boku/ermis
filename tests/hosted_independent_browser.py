@@ -161,6 +161,72 @@ try:
         result=page.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(x=>x.id)}}")
         print("Topics accessibility:",json.dumps(result))
         assert not result["violations"],result
+        # ERM-040: use a fresh, isolated synthetic profile and complete actual sessions.
+        rotation=context.browser.new_context(viewport={"width":390,"height":844} if os.environ.get("ERMIS_MOBILE")=="1" else {"width":1440,"height":900},accept_downloads=True)
+        rotation.route("**/*",route)
+        rp=rotation.new_page()
+        rp.on("pageerror",lambda e:errors.append(str(e)))
+        rp.on("dialog",lambda d:d.accept())
+        rr=rp.goto(origin+"/ermis/staging/independent/?rotation=1")
+        assert rr.body()==expected,"Rotation candidate bytes mismatch"
+        rp.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
+        seen=set()
+        def launch(mode,limit):
+            rp.evaluate("show('practice')")
+            if rp.locator("#changeSetup").is_visible():rp.locator("#changeSetup").click()
+            rp.locator("#mode").select_option(mode)
+            rp.locator("#limit").select_option(str(limit))
+            rp.locator("#sessionStart").click()
+            rp.wait_for_function("!startingPractice && !!session && !!current")
+        def complete(limit,miss_first=False):
+            for i in range(limit):
+                rp.locator("#answer").fill("SYNTHETIC_WRONG" if miss_first and i==0 else rp.evaluate("current.q.answers[0]"))
+                rp.locator("#submitAnswer").click()
+                rp.wait_for_function("checked")
+                rp.locator("#feedback [data-practice-action=next]").click()
+            expect(rp.locator("#completionTitle")).to_be_visible()
+        for i in range(4):
+            launch("adaptive",10)
+            planned=rp.evaluate("[current,...session.queue].map(x=>promptKey(x.q))")
+            assert len(planned)==10 and len(set(planned))==10 and not seen.intersection(planned)
+            seen.update(planned)
+            complete(10)
+            if i==1:rp.reload()
+        rot_before=rp.evaluate("JSON.parse(JSON.stringify({recent:S.recentQuestionSets,exposure:S.questionExposure,events:S.events,sessions:S.sessions}))")
+        assert len(rot_before["events"])==40 and len(rot_before["sessions"])==4
+        assert all(x["completed"] and x["n"]==10 for x in rot_before["sessions"])
+        rp.reload()
+        assert rp.evaluate("JSON.parse(JSON.stringify({recent:S.recentQuestionSets,exposure:S.questionExposure,events:S.events,sessions:S.sessions}))")==rot_before
+        rp.evaluate("show('log')")
+        with rp.expect_download() as download:rp.get_by_role("button",name="Download backup").click()
+        rotation_backup=Path(download.value.path()).read_bytes()
+        rotation.close()
+        restored=context.browser.new_context(viewport={"width":390,"height":844} if os.environ.get("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
+        restored.route("**/*",route)
+        rp=restored.new_page()
+        rp.on("pageerror",lambda e:errors.append(str(e)))
+        rp.on("dialog",lambda d:d.accept())
+        rr=rp.goto(origin+"/ermis/staging/independent/?rotation=restore")
+        assert rr.body()==expected
+        rp.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
+        rp.evaluate("show('log')")
+        for _ in range(2):
+            rp.locator("#restore").set_input_files({"name":"rotation.json","mimeType":"application/json","buffer":rotation_backup})
+            expect(rp.locator("#backupStatus")).to_contain_text("successfully")
+            assert rp.evaluate("JSON.parse(JSON.stringify({recent:S.recentQuestionSets,exposure:S.questionExposure,events:S.events,sessions:S.sessions}))")==rot_before
+        rp.reload()
+        launch("adaptive",10)
+        fresh=rp.evaluate("[current,...session.queue].map(x=>promptKey(x.q))")
+        assert len(fresh)==10 and len(set(fresh))==10 and not seen.intersection(fresh)
+        complete(10,miss_first=True)
+        assert rp.evaluate("S.sessions.at(-1).n===10 && S.sessions.at(-1).target===10 && S.sessions.at(-1).completed")
+        launch("mistakes",5)
+        assert rp.evaluate("session.max===1 && [current,...session.queue].every(x=>eligibleForMode(x.q,'mistakes'))")
+        complete(1)
+        assert rp.evaluate("S.events.length===51 && S.sessions.length===6")
+        restored.close()
+        print("PASS ERM-040 hosted: five completed adaptive sets, refresh, isolated backup restore twice, fresh set, fixed length after miss and one-item mistake review",flush=True)
+        assert not any("posthog.com" in u for u in requests),"unexpected analytics before consent"
         assert not errors,errors
         context.close()
         browser.close()
