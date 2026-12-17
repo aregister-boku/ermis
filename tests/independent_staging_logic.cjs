@@ -40,3 +40,33 @@ assert(meanings['verb-eimai-2'].english==='he / she / it is','third person meani
 const cueMap=JSON.parse(script.match(/const pronunciationCues=Object\.freeze\((\{[^\n]+\})\);/)[1]);
 let cueAnswers=0;for(const q of bank)for(const a of q.answers){if(q.caseSensitive||!/\p{Script=Greek}/u.test(a))continue;cueAnswers++;assert((a.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}]+/gu)||[]).every(w=>Object.hasOwn(cueMap,w)),'cue '+q.id+' '+a);}
 console.log('Complete written cue token coverage: '+cueAnswers);
+
+// Targeted independently authored variant regression: do not relax register or inflection.
+const variantCases={
+ 'ind-noun-10-en':['friend','the friend'], 'ind-noun-11-en':['friend'],
+ 'ind-noun-19-en':['glass'], 'ind-noun-45-en':['toe'], 'ind-noun-45-gr':['το δάκτυλο'],
+ 'ind-noun-28-en':['street'], 'ind-noun-42-en':['language'], 'ind-noun-48-en':['throat'],
+ 'ind-noun-57-en':['student','pupil'], 'ind-noun-55-en':['class'],
+ 'ind-adj-new-0':['νέος','καινούργιος'], 'ind-adj-new-1':['νέα','καινούργια'],
+ 'ind-adj-new-2':['νέο','καινούργιο'], 'ind-adj-new-3':['νέοι','καινούργιοι'],
+ 'ind-adj-new-4':['νέες','καινούργιες'], 'ind-adj-new-5':['νέα','καινούργια'],
+ 'ind-phrase-8':['διαβάζω ένα νέο βιβλίο','εγώ διαβάζω ένα καινούργιο βιβλίο']
+};
+for(const [id,variants] of Object.entries(variantCases)){const q=bank.find(q=>q.id===id);for(const v of variants)assert(h.classify(q,v)[0]==='correct',id+' '+v);}
+assert(h.classify(bank.find(q=>q.id==='ind-adj-new-0'),'νέο')[0]==='incorrect','adjective gender distinction');
+assert(h.classify(bank.find(q=>q.id==='ind-noun-45-gr'),'δάκτυλο')[0]!=='correct','required article on variant');
+console.log('PASS: targeted variant regression for '+Object.keys(variantCases).length+' items.');
+
+// Reverse number recognition must provide the source expression for pronunciation feedback.
+const reverseNumbers=bank.filter(q=>/^What number is /.test(q.prompt));
+assert(reverseNumbers.length===21,'reverse number count');
+for(const q of reverseNumbers){assert(q.sourceGreek===q.prompt.match(/^What number is (.+?)\\? /)[1],'source expression '+q.id);assert(q.sourceGreek.normalize('NFC').toLowerCase().split(/\\s+/).every(w=>Object.hasOwn(cueMap,w)),'source cue '+q.id);}
+console.log('PASS: 21 reverse number source pronunciation checks.');
+
+// Display glosses must describe the newly accepted meanings while canonical inflection glosses stay stable.
+const displayGlosses=JSON.parse(script.match(/const englishMeaningAlternatives=(\{[^\n]+\});/)[1]);
+for(const [id,meaning] of Object.entries(displayGlosses)){assert(bank.some(q=>q.id===id),'display gloss item '+id);assert(meaning.length>0,'display gloss '+id);}
+assert(displayGlosses['ind-noun-45-en']==='finger or toe','toe meaning');
+assert(displayGlosses['ind-noun-42-en']==='tongue or language','language meaning');
+assert(meanings['ind-noun-45-en'].english==='finger','canonical inflection gloss retained');
+console.log('PASS: expanded meaning display and canonical gloss consistency');
