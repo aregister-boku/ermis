@@ -33,3 +33,10 @@ console.log('PASS social greetings and register');
 
 assert(bank.filter(q=>q.id.startsWith('ind-everyday-')).length===10,'everyday expressions');
 for(const q of bank.filter(q=>q.id.startsWith('ind-everyday-')))for(const a of q.answers)assert(h.classify(q,a)[0]==='correct','everyday expression '+q.id);
+
+// Person-specific translation and complete written cues for applicable Greek answers.
+assert(meanings['verb-eimai-0'].english==='I am','conjugated meaning');
+assert(meanings['verb-eimai-2'].english==='he / she / it is','third person meaning');
+const cueMap=JSON.parse(script.match(/const pronunciationCues=Object\\.freeze\\((\\{[^\\n]+\\})\\);/)[1]);
+let cueAnswers=0;for(const q of bank)for(const a of q.answers){if(q.caseSensitive||!/\\p{Script=Greek}/u.test(a))continue;cueAnswers++;assert((a.normalize('NFC').toLowerCase().match(/[\\p{L}\\p{M}]+/gu)||[]).every(w=>Object.hasOwn(cueMap,w)),'cue '+q.id+' '+a);}
+console.log('Complete written cue token coverage: '+cueAnswers);

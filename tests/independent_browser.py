@@ -84,6 +84,36 @@ try:
         expect(page.locator("#feedback .english-feedback")).to_contain_text("the eyes")
         expect(page.locator("#feedback .pronunciation-cue").first).to_contain_text("MAH-tyah")
         assert page.evaluate("S.events.length")==1
+        # Render each question and all relevant feedback paths using synthetic events only.
+        matrix=page.evaluate("""() => {
+            const node=document.createElement('div');node.id='qa-feedback';document.body.append(node);
+            const before=JSON.stringify(S.events),issues=[],counts={correct:0,incorrect:0,reveal:0,partial:0};
+            try{
+              for(const q of seed){
+                const options=[['correct',q.answers[0],''],['incorrect','SYNTHETIC_WRONG',''],['reveal','(not recalled)','reveal']];
+                const partial=q.answers.map(a=>unaccent(a)).find(a=>classify(q,a)[0]==='partial');
+                if(partial)options.push(['partial',partial,'']);
+                for(const [path,answer,help] of options){
+                  counts[path]++;
+                  const [grade,error]=help==='reveal'?['incorrect',q.error]:classify(q,answer);
+                  try{
+                    feedback({id:'qa-render',item:q.id,answer,grade,help,error},q,false,node.id,true);
+                    if(!node.querySelector('.answer-comparison')||!node.querySelector('h4')||!teachingFeedback(q,{answer,grade,help,error}).trim())throw Error('missing comparison/explanation');
+                    if(node.querySelector('h3')?.textContent.trim()!==({correct:'Correct',incorrect:'Incorrect',reveal:'Not recalled',partial:'Almost correct'}[path]))throw Error('heading');
+                    if(answerTranslations[q.id]&&!node.querySelector('.english-feedback')?.textContent.includes(answerTranslations[q.id].english))throw Error('meaning');
+                    if(path!=='correct'&&!node.querySelector('.answer-comparison')?.textContent.includes(q.answers[0]))throw Error('expected answer');
+                    if(path!=='correct'&&isConjugation(q)&&(node.querySelectorAll('.verb-full-reference tbody tr').length!==6||node.querySelectorAll('.verb-full-reference tr.required-person').length!==1))throw Error('verb reference');
+                    if(path!=='correct'&&directNounPattern(q)&&(!nounEndingPattern(q)||!node.querySelector('.noun-pattern-reference tr.required-person')?.textContent.includes(q.answers[0])))throw Error('noun reference');
+                    if(!q.caseSensitive&&q.answers.some(a=>/[\\p{Script=Greek}]/u.test(a))&&!node.querySelector('.pronunciation-cue'))throw Error('missing Greek pronunciation');
+                  }catch(e){issues.push({id:q.id,path,error:String(e)})}
+                }
+              }
+            }finally{node.remove()}
+            return {counts,issues,unchanged:before===JSON.stringify(S.events)};
+        }""")
+        print("FEEDBACK MATRIX",json.dumps(matrix,ensure_ascii=False),flush=True)
+        assert matrix["unchanged"] and not matrix["issues"],matrix
+
         page.locator("#feedback [data-practice-action=next]").click()
         page.locator("#answer").fill("synthetic draft")
         page.reload()
