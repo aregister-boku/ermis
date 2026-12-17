@@ -135,3 +135,11 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
     console.log('PASS ERM-040 extended logic: '+checks+' assertions across three seeded runs, review, mistakes, tiny pools, backup and reinforcement.');
   }finally{Math.random=rng;for(const k of Object.keys(h.S))delete h.S[k];Object.assign(h.S,initial);h.setSession(null);h.setPrevious([]);}
 }
+
+// ERM-016 lexical alternatives: preserve required grammatical forms and canonical glosses.
+{
+ const additions={"ind-noun-15-gr":["η αδερφή"],"ind-noun-15-pl":["οι αδερφές"],"ind-noun-15-gen":["της αδερφής"],"ind-noun-16-gr":["ο αδερφός"],"ind-noun-16-pl":["οι αδερφοί"],"ind-noun-16-gen":["του αδερφού"],"ind-noun-24-gr":["το αβγό"],"ind-noun-24-pl":["τα αβγά"],"ind-noun-24-gen":["του αβγού"],"ind-noun-9-en":["home","the home"],"ind-noun-20-en":["dish","the dish"],"ind-noun-32-en":["town","the town"]};
+ for(const [id,values] of Object.entries(additions)){const q=bank.find(q=>q.id===id);for(const v of values)assert(h.classify(q,v)[0]==='correct',id+' '+v);}
+ for(const [id,form] of Object.entries({"ind-noun-15-gr":"η αδερφή","ind-noun-15-pl":"οι αδερφές","ind-noun-15-gen":"της αδερφής","ind-noun-16-gr":"ο αδερφός","ind-noun-16-pl":"οι αδερφοί","ind-noun-16-gen":"του αδερφού","ind-noun-24-gr":"το αβγό","ind-noun-24-pl":"τα αβγά","ind-noun-24-gen":"του αβγού"})){const q=bank.find(q=>q.id===id);assert(h.classify(q,form.split(' ').slice(1).join(' '))[0]!=='correct','required article '+id);}
+ console.log('PASS ERM-016: 15 new answer variants on 12 existing IDs; required articles retained.');
+}
