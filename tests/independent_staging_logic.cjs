@@ -143,3 +143,11 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  for(const [id,form] of Object.entries({"ind-noun-15-gr":"η αδερφή","ind-noun-15-pl":"οι αδερφές","ind-noun-15-gen":"της αδερφής","ind-noun-16-gr":"ο αδερφός","ind-noun-16-pl":"οι αδερφοί","ind-noun-16-gen":"του αδερφού","ind-noun-24-gr":"το αβγό","ind-noun-24-pl":"τα αβγά","ind-noun-24-gen":"του αβγού"})){const q=bank.find(q=>q.id===id);assert(h.classify(q,form.split(' ').slice(1).join(' '))[0]!=='correct','required article '+id);}
  console.log('PASS ERM-016: 15 new answer variants on 12 existing IDs; required articles retained.');
 }
+
+// ERM-016: consistent alternate noun forms without relaxing case, number or article.
+{
+ const additions={"ind-noun-14-gr":"ο άνδρας","ind-noun-14-pl":"οι άνδρες","ind-noun-14-gen":"του άνδρα","ind-noun-45-pl":"τα δάκτυλα","ind-noun-45-gen":"του δακτύλου"};
+ for(const [id,v] of Object.entries(additions)){const q=bank.find(q=>q.id===id);assert(h.classify(q,v)[0]==='correct',id+' variant');assert(h.classify(q,v.split(' ').slice(1).join(' '))[0]!=='correct',id+' missing article');}
+ for(const [id,bad] of Object.entries({'ind-noun-14-pl':'ο άνδρας','ind-noun-14-gen':'οι άνδρες','ind-noun-45-pl':'το δάκτυλο','ind-noun-45-gen':'τα δάκτυλα'})){assert(h.classify(bank.find(q=>q.id===id),bad)[0]!=='correct',id+' wrong inflection');}
+ console.log('PASS ERM-016: five alternate noun forms with article, case and number checks.');
+}
