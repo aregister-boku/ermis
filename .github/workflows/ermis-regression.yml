@@ -20,6 +20,8 @@ jobs:
       - run: node tests/gates-smoke.cjs
       - run: node tests/analytics-consent.cjs
       - run: node tests/analytics-consent.cjs --production
+      - run: node tests/independent_staging_analytics.cjs
+      - run: node tests/independent_staging_logic.cjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
