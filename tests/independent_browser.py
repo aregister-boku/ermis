@@ -1,0 +1,74 @@
+"""Independent candidate browser tests; local synthetic data only."""
+import functools, http.server, json, os, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parents[1]
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+origin=f"http://127.0.0.1:{server.server_port}"
+KEY="ermis-independent-staging-v1"
+try:
+    with sync_playwright() as p:
+        browser=getattr(p,os.environ.get("ERMIS_BROWSER","chromium")).launch()
+        context=browser.new_context(viewport={"width":390,"height":844} if os.environ.get("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
+        requests=[]
+        def route(r):
+            if r.request.url.startswith(origin+"/"): r.continue_()
+            else:
+                requests.append(r.request.url)
+                r.abort()
+        context.route("**/*",route)
+        page=context.new_page()
+        errors=[]
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.on("dialog",lambda d:d.accept())
+        page.goto(origin+"/staging/")
+        page.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
+        assert page.evaluate("KEY")==KEY
+        assert page.evaluate("seed.length")==499
+        page.evaluate("show('lessons')")
+        expect(page.locator("#learningTopics")).to_be_visible()
+        assert page.locator("#learningTopics article").count()==8
+        page.evaluate("show('practice')")
+        page.locator("#mode").select_option("topic-body")
+        page.locator("#limit").select_option("5")
+        page.locator("#sessionStart").click()
+        page.wait_for_function("!startingPractice && !!session && !!current")
+        assert page.evaluate("[current,...session.queue].every(x=>topicMatch(x.q,'topic-body'))")
+        assert page.evaluate("session.max")==5
+        page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
+        page.locator("#submitAnswer").click()
+        page.wait_for_function("checked")
+        assert page.evaluate("S.events.length")==1
+        page.locator("#feedback [data-practice-action=next]").click()
+        page.locator("#answer").fill("synthetic draft")
+        page.reload()
+        page.evaluate("show('practice')")
+        expect(page.locator("#answer")).to_have_value("synthetic draft")
+        assert page.evaluate("S.events.length")==1
+        legacy=page.evaluate("JSON.parse(JSON.stringify(S))")
+        legacy["activePractice"]["session"]["mode"]="textbook7"
+        legacy["activePractice"]["current"]["item"]="retired-item"
+        legacy["activePractice"]["draft"]="retired synthetic draft"
+        page.evaluate("show('log')")
+        page.locator("#restore").set_input_files({"name":"legacy.json","mimeType":"application/json","buffer":json.dumps(legacy).encode()})
+        page.wait_for_function("document.getElementById('restore').value === ''")
+        expect(page.locator("#backupStatus")).to_contain_text("successfully")
+        assert page.evaluate("S.archivedPractice.some(x=>x.snapshot.draft==='retired synthetic draft')")
+        assert page.evaluate("S.events.length")==1
+        page.reload()
+        assert page.evaluate("S.archivedPractice.some(x=>x.snapshot.draft==='retired synthetic draft')")
+        assert page.evaluate("S.events.length")==1
+        assert not any("posthog.com" in u for u in requests),"unexpected analytics before consent"
+        page.evaluate("show('lessons')")
+        page.add_script_tag(path=str(ROOT/"node_modules"/"axe-core"/"axe.min.js"))
+        result=page.evaluate("async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(x=>x.id)}}")
+        print("Topics accessibility:",json.dumps(result))
+        assert not result["violations"],result
+        assert not errors,errors
+        context.close()
+        browser.close()
+finally:
+    server.shutdown()
+    server.server_close()
+print("PASS candidate browser: navigation, grading, draft reload, retired draft import, privacy and topic accessibility")
