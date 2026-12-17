@@ -30,7 +30,10 @@ try:
         assert response.body()==expected,"Candidate bytes mismatch"
         page.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
         assert page.evaluate("KEY")==KEY
-        assert page.evaluate("seed.length")==499
+        assert page.evaluate("seed.length")==507
+        page.evaluate("show('home')")
+        expect(page.locator(".home-greeting")).to_contain_text("Γεια σου! Τι κάνεις;")
+        expect(page.locator(".home-greeting-meaning")).to_have_text("Hello! How are you?")
         page.get_by_role("button",name="Content & licensing",exact=True).click()
         expect(page.locator("#contentLicensingTitle")).to_be_visible()
         expect(page.locator("#contentLicensing")).to_contain_text("personal, noncommercial educational use")

@@ -69,7 +69,7 @@ def main():
             assert sha==EXPECTED,f"Hosted source mismatch {sha}; expected checked-out staging {EXPECTED}"
             p.wait_for_function("typeof S!=='undefined' && typeof current!=='undefined'")
             assert p.evaluate("KEY") == KEY
-            assert p.evaluate("seed.length") == 499
+            assert p.evaluate("seed.length") == 507
             return ctx,p
         profile=Path(tmp)/"one"
         ctx,p=open_profile(profile)
