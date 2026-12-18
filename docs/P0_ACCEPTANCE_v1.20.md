@@ -96,8 +96,14 @@ This supersedes earlier pending-release counts, not historical evidence. See [re
 | ERM-056 | Independent curriculum deployed and scoped owner accepted | 517 IDs/739 listed answers retained; qualified Greek review and A1 coverage remain open. |
 | ERM-059 | Open / deferred classroom access | No independent invitations before actual access approach, consent, rights and owner go/no-go. |
 | ERM-061 | v1.12.0 cutover accepted; v1.13.0 CI and live feature smoke passed | Actual owner device historical progress and audio checks remain; keep original backup. |
-| ERM-068 | In progress: documentation reconciliation | Current Markdown and README aligned; Word/Excel v1.22 masters need verified sync and approval. |
-| ERM-069 | Staging candidate: weekly lesson first-use | Test no recap, explicit topic selection, session start, scope, draft resume, existing recap workflow, mobile/keyboard, and owner staging acceptance. |
-| ERM-070 | Open: learning/product measurement | Validate local metric definitions with synthetic fixtures; verify consented-browsers reporting and receipt/exclusion before pilot targets. |
+| ERM-068 | In progress: documentation reconciliation | v1.24 Word/Excel and controlling Markdown updated for staging 12; owner document review pending. |
+| ERM-069 | Accepted for staging (PR #51) | Owner accepted short-set behavior; hosted, regression and migration passed. Production authorization remains separate. |
+| ERM-070 | In progress: local measurement candidate accepted | Hosted and regression PASS; provider receipt and QA grouping verified. Pilot cohort/baseline unavailable; no efficacy or learner engagement claim. |
 
 Do not sum mixed scoped acceptances and deferred risks into a single misleading 'P0 complete' count. Classroom invitation and final pilot readiness remain separate from production preview deployment.
+
+## December 18 — staging 11/12 acceptance and provider receipt audit
+- ERM-069: PR #51 merged; hosted 50344187282, regression 50344199860 and migration 50344187198 passed. Owner said “ok, looks good” after short-set retest. Accepted for staged behavior, not a production cutover.
+- ERM-070: PR #52 merged at `5a06020511c7efdf6baf05d42bfe4125e266bef9`. Postmerge hosted [50347271908](https://github.com/aregister-boku/ermis/actions/runs/50347271908), regression [50347272001](https://github.com/aregister-boku/ermis/actions/runs/50347272001) and migration [50347271780](https://github.com/aregister-boku/ermis/actions/runs/50347271780) passed. Owner said “looks good” after requested staging review; scoped UX acceptance, not independently verified personal history or numeric outcome.
+- PostHog project 813211, December 1–18 (partial day): anonymous event receipt by environment and synthetic_qa. All observed practice event categories either explicitly synthetic or missing QA classification. Existing dashboard excludes marked QA, but missing labels are not evidence of authentic pilot participation. Strict eligible pilot cohort not established. See [metric validation](ERM-070_METRIC_VALIDATION.md). ERM-070 remains open for approved cohort/baseline; no data deleted, no analytics settings changed, no learner invitations.
+- Production root blob unchanged `d9c99f268334950377d8ac96159e9b70077de846`; staging blob `83c44032188d6e28cf4dcb4c3294d7bd1b2ef55d`. v1.24 master revisions proposed for owner review; ERM-068 remains open until review. No production release authorization.

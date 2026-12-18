@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.13.0, independent curriculum (517 question IDs, 739 listed answers); optional Hermes conversation preview. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | v1.11.10 independent curriculum staging 10 hosted; PR #49 merged and hosted topic selection, draft recovery and sample grading verified. Owner reported repeat after a wrong or assisted response; staging 11 short-set variety candidate pending hosted verification and owner retest. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 12 learning metrics candidate, PR #52 merged, hosted/regression/migration passed and owner UX accepted. Includes Staging 11 short-set variety (PR #51), owner accepted. Production remains unchanged. |
 
 ## Production acceptance evidence
 
@@ -20,7 +20,7 @@ Public Pages exposure is not authenticated access. Current production scope is o
 
 ## Rollback and next release
 
-If a production defect is discovered, revert the scoped release commit or restore the exact accepted prior production root blob `d1f1d85ec6a0b8131e8a941a7165abed5e2c60bc` (v1.12.0) via reviewed PR; preserve production and staging keys and original user backups. Re-run regression, migration/rollback, live smoke and record the actual deployed version. Next candidate: ERM-069 first-use weekly practice, staged only until owner acceptance and applicable gates. ERM-068 v1.23 Word/Excel revisions are included in PR #49; merged; owner review remains open; no new release authorization from documentation alone.
+If a production defect is discovered, revert the scoped release commit or restore the exact accepted prior production root blob `d1f1d85ec6a0b8131e8a941a7165abed5e2c60bc` (v1.12.0) via reviewed PR; preserve production and staging keys and original user backups. Re-run regression, migration/rollback, live smoke and record the actual deployed version. Next candidate: staged ERM-069/070 changes, subject to explicit owner production authorization and applicable gates. ERM-068 v1.24 master reconciliation pending owner review; no new release authorization from documentation alone.
 
 ## ERM-069 / ERM-070 follow-up — 2026-12-18
-Owner accepted staging 11 short-set behavior (PR #51); production root remains v1.13.0. Staging 12 learning metrics candidate is proposed, not yet accepted. See [ERM-070 validation](ERM-070_METRIC_VALIDATION.md). No production deployment authorized.
+Owner accepted staging 11 short-set behavior (PR #51); production root remains v1.13.0. Staging 12 learning metrics candidate merged and hosted acceptance, regression and migration passed; owner UX accepted. Pilot baseline and provider cohort validation remain open. See [ERM-070 validation](ERM-070_METRIC_VALIDATION.md). No production deployment authorized.
