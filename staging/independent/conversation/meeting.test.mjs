@@ -97,4 +97,13 @@ test("food and drink responses, accent feedback and targeted person corrections"
   s=submit(s,"Διαβάζω");assert.equal(s.attempts.at(-1).result,"unsupported");assert.equal(s.attempts.at(-1).correction,null);
  }
 });
+test("every guided alternative has an English translation and pronunciation",()=>{
+ for(const s of [scenario,extended,body])for(const [id,n] of Object.entries(s.nodes)){
+  assert(n.exampleTranslation?.trim(),id);assert(cues[n.example],id);assert.notEqual(evaluate(id,n.example,s.id),"unsupported");
+ }
+});
+test("automatically offered example marks a retry as assisted but does not grade independent mode",()=>{
+ let s=submit(createSession(),"μήλο");s=revealHelp(s);s=advance(submit(s,"Γεια σου!"));assert.equal(summary(s).assisted,1);assert.equal(summary(s).acceptedIndependent,0);
+ s=submit(createSession("independent"),"μήλο");assert.equal(revealHelp(s),s);s=advance(s);assert.equal(summary(s).assisted,0);
+});
 console.log(count+" tests passed");
