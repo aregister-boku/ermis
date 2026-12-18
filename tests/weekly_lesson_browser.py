@@ -133,6 +133,7 @@ try:
                     assert bounds["x"]>=0 and bounds["x"]+bounds["width"]<=page.evaluate("innerWidth"), bounds
                     assert bounds["height"]<135, bounds
                     page.keyboard.press("Escape")
+                    expect(pop).to_be_hidden()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 print("PASS fourth-panel short-word pronunciation tips fit viewport")
             page.locator("#storyNext").click()
