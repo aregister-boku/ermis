@@ -64,22 +64,37 @@ test("extended scenario responds to reciprocal questions in both modes",()=>{
  assert.equal(evaluate("origin","Ειμαι απο την Αμερικη. Εσυ;",extended.id),"accent");
  assert.throws(()=>createSession("guided","missing"));
 });
-test("body scenario exercises five curriculum verbs, accents, plurals and reciprocal questions",()=>{
- let node=body.start;const seen=new Set();while(node){assert(!seen.has(node));seen.add(node);const n=body.nodes[node];assert(cues[n.prompt]);assert(cues[n.example]);if(n.reciprocal)assert(cues[n.reciprocal.reply]);node=n.next;}assert.equal(seen.size,10);
+test("body scenario exercises seven curriculum verbs, accents, plurals and reciprocal questions",()=>{
+ let node=body.start;const seen=new Set();while(node){assert(!seen.has(node));seen.add(node);const n=body.nodes[node];assert(cues[n.prompt]);assert(cues[n.example]);if(n.reciprocal)assert(cues[n.reciprocal.reply]);node=n.next;}assert.equal(seen.size,12);
  for(const mode of ["guided","independent"]){
- let s=createSession(mode,body.id);assert.equal(totalTurns(s),10);
- for(const answer of ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Πέντε δάκτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]){
- s=submit(s,answer);assert.equal(s.attempts.at(-1).result,"accepted");if(s.node==="sight")assert.equal(s.attempts.at(-1).reply,"Βλέπω με τα μάτια μου.");s=advance(s);}
- assert(s.finished);assert.equal(summary(s).completed,10);assert.equal(totalTurns(s),10);}
+ let s=createSession(mode,body.id);assert.equal(totalTurns(s),12);
+ for(const answer of ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Τρώω ψωμί. Εσύ;","Πίνω νερό. Τι πίνεις;","Πέντε δάκτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]){
+ s=submit(s,answer);assert.equal(s.attempts.at(-1).result,"accepted");if(s.node==="sight")assert.equal(s.attempts.at(-1).reply,"Βλέπω με τα μάτια μου.");if(s.node==="eating")assert.equal(s.attempts.at(-1).reply,"Τρώω ψωμί.");if(s.node==="drinking")assert.equal(s.attempts.at(-1).reply,"Πίνω καφέ.");s=advance(s);}
+ assert(s.finished);assert.equal(summary(s).completed,12);assert.equal(totalTurns(s),12);}
  assert.equal(evaluate("hearing","Ακουω με τα αυτια μου",body.id),"accent");
  assert.equal(evaluate("sight","Ακούω με τα αυτιά μου",body.id),"unsupported");
  assert.equal(evaluate("third","Ο Ερμής τρέχω",body.id),"unsupported");
  assert.equal(evaluate("plural","Ακούω μουσική",body.id),"unsupported");
 });
 test("body scenario gives limited explicit conjugation corrections",()=>{
- let s=createSession("guided",body.id);for(let i=0;i<7;i++)s=advance(s,{skip:true});assert.equal(s.node,"third");
+ let s=createSession("guided",body.id);for(let i=0;i<9;i++)s=advance(s,{skip:true});assert.equal(s.node,"third");
  s=submit(s,"Ο Ερμής τρέχω");assert.match(s.attempts.at(-1).correction,/Use τρέχει/);assert.equal(advance(s),s);
  s=advance(submit(s,"Ο Ερμής τρέχει"));assert.equal(s.node,"plural");s=submit(s,"Ακούω μουσική");assert.match(s.attempts.at(-1).correction,/Use ακούμε/);
  s=submit(s,"μήλο");assert.equal(s.attempts.at(-1).correction,null);
+});
+test("food and drink responses, accent feedback and targeted person corrections",()=>{
+ for(const a of ["Τρώω μήλα","Εγώ τρώω ένα μήλο","Αυγά","Τρώω ψωμί και αυγά","Δεν τρώω κρέας"])assert.equal(evaluate("eating",a,body.id),"accepted");
+ for(const a of ["Πίνω καφέ","Εγώ πίνω νερό","Τσάι"])assert.equal(evaluate("drinking",a,body.id),"accepted");
+ assert.equal(evaluate("eating","Τρωω ψωμι",body.id),"accent");
+ assert.equal(evaluate("drinking","Πινω νερο",body.id),"accent");
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode,body.id);for(let i=0;i<4;i++)s=advance(s,{skip:true});assert.equal(s.node,"eating");
+  s=submit(s,"Τρως ψωμί");assert.match(s.attempts.at(-1).correction,/Use τρώω/);
+  if(mode==="guided")assert.equal(advance(s),s);
+  s=submit(s,"Τρώω ψωμί");s=advance(s);assert.equal(s.node,"drinking");
+  s=submit(s,"Πίνεις νερό");assert.match(s.attempts.at(-1).correction,/Use πίνω/);
+  if(mode==="guided")assert.equal(advance(s),s);
+  s=submit(s,"Διαβάζω");assert.equal(s.attempts.at(-1).result,"unsupported");assert.equal(s.attempts.at(-1).correction,null);
+ }
 });
 console.log(count+" tests passed");
