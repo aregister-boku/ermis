@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
+import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
+let count=0;
+function test(label,fn){fn();count++;console.log("PASS",label);}
+test("graph references and finite path",()=>{let node=scenario.start;const seen=new Set();while(node){assert(scenario.nodes[node]);assert(!seen.has(node));seen.add(node);node=scenario.nodes[node].next;}assert.equal(seen.size,4);});
+test("greeting alternatives, casing and punctuation",()=>{for(const a of ["Γεια σου!","ΓΕΙΑ ΣΟΥ","Χαίρετε","Καλημέρα"])assert.equal(evaluate("greeting",a),"accepted");});
+test("accent-only distinction",()=>{assert.equal(evaluate("greeting","Καλημερα"),"accent");assert.equal(evaluate("feeling","Καλα, ευχαριστω"),"accent");});
+test("proper introduction pattern is not graded as name",()=>{for(const a of ["Με λένε Άννα","Με λένε Andrea","Το όνομά μου είναι Νίκος"])assert.equal(evaluate("name",a),"pattern");assert.equal(evaluate("name","Με λενε Αννα"),"pattern-accent");assert.equal(evaluate("name","Άννα"),"unsupported");});
+test("unexpected alternatives stay unsupported",()=>{assert.equal(evaluate("feeling","Είμαι κουρασμένη"),"unsupported");assert.equal(evaluate("farewell","<script>"),"unsupported");assert.equal(evaluate("greeting",""),"empty");assert.equal(evaluate("greeting","α".repeat(161)),"empty");});
+test("guided path, assistance and completion",()=>{let s=createSession();s=advance(submit(s,"Γεια σου"));s=advance(submit(s,"Με λένε Άννα"));s=revealHelp(s);s=advance(submit(s,"Καλά"));s=advance(submit(s,"Αντίο"));assert(s.finished);assert.deepEqual(summary(s),{completed:4,acceptedIndependent:2,pattern:1,assisted:1,unsupported:0,skipped:0});});
+test("unsupported guided retry remains same node",()=>{let s=submit(createSession(),"μήλο");assert.equal(advance(s),s);s=revealHelp(s);s=advance(submit(s,"Γεια σου"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
+test("independent mode does not reveal hints and advances unsupported",()=>{let s=createSession("independent");assert.equal(revealHelp(s),s);s=advance(submit(s,"μήλο"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
+test("skip can recover all turns",()=>{let s=createSession();for(let i=0;i<4;i++)s=advance(s,{skip:true});assert(s.finished);assert.equal(summary(s).skipped,4);});
+test("completed sessions are idempotent",()=>{let s=createSession();for(let i=0;i<4;i++)s=advance(s,{skip:true});assert.equal(submit(s,"Γεια"),s);assert.equal(advance(s),s);assert.equal(revealHelp(s),s);});
+test("reject invalid modes",()=>assert.throws(()=>createSession("bad")));
+test("greeting combined with natural introduction",()=>{
+ for(const a of ["Γεια σου! Είμαι η Μαρια","Γεια σου! Με λένε Μαρία","Χαίρετε! Το όνομά μου είναι Μαρία","Είμαι ο Νίκος","Ονομάζομαι Μαρία"])assert.equal(evaluate("greeting",a),"pattern");
+ assert.equal(evaluate("greeting","Γεια σου! Ειμαι η Μαρια"),"pattern-accent");
+ assert.equal(evaluate("name","Είμαι η Μαρία"),"pattern");
+ for(const a of ["Γεια σου! Είμαι καλά","Γεια σου! Είμαι η","Γεια σου! Είμαι η 123"])assert.equal(evaluate("greeting",a),"unsupported");
+});
+test("early introduction avoids repeating the name question in both modes",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode);assert.equal(totalTurns(s),4);
+  s=advance(submit(s,"Γεια σου! Είμαι η Μαρια"));
+  assert.equal(s.node,"feeling");assert.equal(totalTurns(s),3);assert.equal(s.nameProvided,true);
+  s=advance(submit(s,"Καλά, ευχαριστώ"));s=advance(submit(s,"Αντίο"));
+  assert(s.finished);assert.deepEqual(summary(s),{completed:3,acceptedIndependent:2,pattern:1,assisted:0,unsupported:0,skipped:0});
+ }
+});
+test("unsupported retry and skip preserve appropriate path",()=>{
+ let s=submit(createSession(),"μήλο");s=advance(submit(s,"Γεια σου! Είμαι η Μαρια"));assert.equal(s.node,"feeling");assert.equal(summary(s).pattern,1);assert.equal(summary(s).unsupported,1);
+ s=advance(submit(createSession(),"Γεια σου! Είμαι η Μαρια"),{skip:true});assert.equal(s.node,"name");assert.equal(totalTurns(s),4);
+});
+test("pronunciation covers authored prompts, examples and replies",()=>{
+ for(const n of Object.values(scenario.nodes)){assert(cues[n.prompt]);assert(cues[n.example]);}
+ for(const p of ["Ωραία!","Πολύ καλά!","Μπορείς να το πεις αλλιώς;"])assert(cues[p]);
+});
+test("Greek speech prefers local Greek voice and excludes learner text",()=>{
+ const v={lang:"el-GR",localService:true};const voices=[{lang:"en-US",localService:true},{lang:"el",localService:false},v];
+ assert.equal(voiceFor(voices),v);assert.equal(voiceFor([{lang:"en-US"}]),undefined);
+ let played=[];let status=[];class U{constructor(text){this.text=text;}}
+ const speech={getVoices:()=>voices,cancel(){},speak(u){played.push(u);u.onstart();u.onend();}};
+ const opts={speech,Utterance:U,onStatus:s=>status.push(s)};
+ assert(speakGreek("Γεια σου!",opts));assert.equal(played[0].text,"Γεια σου!");assert.equal(played[0].lang,"el-GR");assert.equal(played[0].voice,v);assert.equal(played[0].rate,0.85);
+ assert(!speakGreek("private learner text",opts));assert.equal(played.length,1);
+ assert(!speakGreek("Γεια σου!",{...opts,speech:{getVoices:()=>[]}}));assert.match(status.at(-1),/No Greek voice/);
+ assert(!speakGreek("Γεια σου!",{...opts,speech:null}));assert.match(status.at(-1),/unavailable/);
+});
+test("extended scenario has nine nodes and complete pronunciation",()=>{
+ let node=extended.start;const seen=new Set();while(node){assert(!seen.has(node));seen.add(node);const n=extended.nodes[node];assert(cues[n.prompt]);assert(cues[n.example]);if(n.reciprocal)assert(cues[n.reciprocal.reply]);node=n.next;}assert.equal(seen.size,9);
+});
+test("extended scenario responds to reciprocal questions in both modes",()=>{
+ for(const mode of ["guided","independent"]){
+ let s=createSession(mode,extended.id);assert.equal(totalTurns(s),9);
+ s=advance(submit(s,"Γεια σου! Είμαι η Μαρία"));assert.equal(totalTurns(s),8);
+ s=submit(s,"Καλά, ευχαριστώ. Εσύ;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");s=advance(s);
+ assert.equal(s.node,"origin");s=submit(s,"Είμαι από την Αμερική. Από πού είσαι;");assert.equal(s.attempts.at(-1).reply,"Είμαι από την Ελλάδα!");s=advance(s);
+ for(const [answer,reply] of [["Μένω στην Αθήνα. Εσύ;","Μένω στην Αθήνα."],["Μιλάω λίγο ελληνικά.",null],["Μου αρέσει να διαβάζω. Εσύ;","Μου αρέσει να ταξιδεύω."],["Πίνω νερό. Εσύ;","Πίνω καφέ."],["Αντίο",null]]){s=submit(s,answer);assert.notEqual(s.attempts.at(-1).result,"unsupported");assert.equal(s.attempts.at(-1).reply,reply);s=advance(s);}
+ assert(s.finished);assert.equal(summary(s).completed,8);
+ }
+ assert.equal(evaluate("origin","μήλο. Εσύ;",extended.id),"unsupported");
+ assert.equal(evaluate("origin","Ειμαι απο την Αμερικη. Εσυ;",extended.id),"accent");
+ assert.throws(()=>createSession("guided","missing"));
+});
+test("body scenario exercises seven curriculum verbs, accents, plurals and reciprocal questions",()=>{
+ let node=body.start;const seen=new Set();while(node){assert(!seen.has(node));seen.add(node);const n=body.nodes[node];assert(cues[n.prompt]);assert(cues[n.example]);if(n.reciprocal)assert(cues[n.reciprocal.reply]);node=n.next;}assert.equal(seen.size,12);
+ for(const mode of ["guided","independent"]){
+ let s=createSession(mode,body.id);assert.equal(totalTurns(s),12);
+ for(const answer of ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Τρώω ψωμί. Εσύ;","Πίνω νερό. Τι πίνεις;","Πέντε δάκτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]){
+ s=submit(s,answer);assert.equal(s.attempts.at(-1).result,"accepted");if(s.node==="sight")assert.equal(s.attempts.at(-1).reply,"Βλέπω με τα μάτια μου.");if(s.node==="eating")assert.equal(s.attempts.at(-1).reply,"Τρώω ψωμί.");if(s.node==="drinking")assert.equal(s.attempts.at(-1).reply,"Πίνω καφέ.");s=advance(s);}
+ assert(s.finished);assert.equal(summary(s).completed,12);assert.equal(totalTurns(s),12);}
+ assert.equal(evaluate("hearing","Ακουω με τα αυτια μου",body.id),"accent");
+ assert.equal(evaluate("sight","Ακούω με τα αυτιά μου",body.id),"unsupported");
+ assert.equal(evaluate("third","Ο Ερμής τρέχω",body.id),"unsupported");
+ assert.equal(evaluate("plural","Ακούω μουσική",body.id),"unsupported");
+});
+test("body scenario gives limited explicit conjugation corrections",()=>{
+ let s=createSession("guided",body.id);for(let i=0;i<9;i++)s=advance(s,{skip:true});assert.equal(s.node,"third");
+ s=submit(s,"Ο Ερμής τρέχω");assert.match(s.attempts.at(-1).correction,/Use τρέχει/);assert.equal(advance(s),s);
+ s=advance(submit(s,"Ο Ερμής τρέχει"));assert.equal(s.node,"plural");s=submit(s,"Ακούω μουσική");assert.match(s.attempts.at(-1).correction,/Use ακούμε/);
+ s=submit(s,"μήλο");assert.equal(s.attempts.at(-1).correction,null);
+});
+test("food and drink responses, accent feedback and targeted person corrections",()=>{
+ for(const a of ["Τρώω μήλα","Εγώ τρώω ένα μήλο","Αυγά","Τρώω ψωμί και αυγά","Δεν τρώω κρέας"])assert.equal(evaluate("eating",a,body.id),"accepted");
+ for(const a of ["Πίνω καφέ","Εγώ πίνω νερό","Τσάι"])assert.equal(evaluate("drinking",a,body.id),"accepted");
+ assert.equal(evaluate("eating","Τρωω ψωμι",body.id),"accent");
+ assert.equal(evaluate("drinking","Πινω νερο",body.id),"accent");
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode,body.id);for(let i=0;i<4;i++)s=advance(s,{skip:true});assert.equal(s.node,"eating");
+  s=submit(s,"Τρως ψωμί");assert.match(s.attempts.at(-1).correction,/Use τρώω/);
+  if(mode==="guided")assert.equal(advance(s),s);
+  s=submit(s,"Τρώω ψωμί");s=advance(s);assert.equal(s.node,"drinking");
+  s=submit(s,"Πίνεις νερό");assert.match(s.attempts.at(-1).correction,/Use πίνω/);
+  if(mode==="guided")assert.equal(advance(s),s);
+  s=submit(s,"Διαβάζω");assert.equal(s.attempts.at(-1).result,"unsupported");assert.equal(s.attempts.at(-1).correction,null);
+ }
+});
+test("every guided alternative has an English translation and pronunciation",()=>{
+ for(const s of [scenario,extended,body])for(const [id,n] of Object.entries(s.nodes)){
+  assert(n.exampleTranslation?.trim(),id);assert(cues[n.example],id);assert.notEqual(evaluate(id,n.example,s.id),"unsupported");
+ }
+});
+test("automatically offered example marks a retry as assisted but does not grade independent mode",()=>{
+ let s=submit(createSession(),"μήλο");s=revealHelp(s);s=advance(submit(s,"Γεια σου!"));assert.equal(summary(s).assisted,1);assert.equal(summary(s).acceptedIndependent,0);
+ s=submit(createSession("independent"),"μήλο");assert.equal(revealHelp(s),s);s=advance(s);assert.equal(summary(s).assisted,0);
+});
+console.log(count+" tests passed");

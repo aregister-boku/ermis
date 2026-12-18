@@ -1,0 +1,122 @@
+export const scenario = Object.freeze({
+  id:"meeting-hermes", title:"Meeting Hermes", version:"1.1.0", companion:"hermes", level:"Beginner",
+  objectives:["Informal greetings","Introduce yourself","Respond to how-are-you questions","Say goodbye"],
+  curriculumTopics:["Greetings and introductions","Everyday expressions"],
+  start:"greeting",
+  nodes:{
+    greeting:{prompt:"Γεια σου! Είμαι ο Ερμής.",translation:"Hello! I’m Hermes.",hint:"Try Γεια σου or Χαίρετε. You can also introduce yourself now: Γεια σου! Είμαι η Άννα.",example:"Γεια σου!",exampleTranslation:"Hello!",accepted:["γεια σου","γεια","χαίρετε","γεια σας","καλημέρα","καλησπέρα"],next:"name",expression:"welcoming"},
+    name:{prompt:"Πώς σε λένε;",translation:"What is your name?",hint:"Use Με λένε, Είμαι ο/η or Το όνομά μου είναι followed by a name or nickname.",example:"Με λένε Άννα.",exampleTranslation:"My name is Anna.",accepted:[],next:"feeling",expression:"attentive",type:"name"},
+    feeling:{prompt:"Χάρηκα! Τι κάνεις;",translation:"Nice to meet you! How are you?",hint:"Try Καλά, ευχαριστώ or Πολύ καλά. You can also say Έτσι κι έτσι.",example:"Καλά, ευχαριστώ.",exampleTranslation:"Fine, thank you.",accepted:["καλά","καλά ευχαριστώ","πολύ καλά","πολύ καλά ευχαριστώ","μια χαρά","μια χαρά ευχαριστώ","είμαι καλά","είμαι πολύ καλά","καλά και εσύ","καλά κι εσύ","καλά ευχαριστώ και εσύ","καλά ευχαριστώ κι εσύ","έτσι κι έτσι","όχι πολύ καλά"],next:"farewell",expression:"attentive"},
+    farewell:{prompt:"Τα λέμε! Καλή συνέχεια!",translation:"See you! Have a good rest of your day!",hint:"Try Τα λέμε or Αντίο.",example:"Τα λέμε!",exampleTranslation:"See you!",accepted:["τα λέμε","αντίο","γεια σου","γεια","γεια σας","στο καλό","καλή συνέχεια","ευχαριστώ τα λέμε","τα λέμε καλή συνέχεια"],next:null,expression:"attentive"}
+  }
+});
+// Extended variant of the approved introduction scenario, using finite A1 response lists.
+export const extended=Object.freeze({
+ id:"getting-to-know-you",title:"Getting to know you",version:"1.0.0",companion:"hermes",level:"Beginner",
+ objectives:["Greetings","Origin and residence","Languages","Interests","Everyday drinks","Reciprocal questions"],
+ curriculumTopics:["Greetings and introductions","Everyday expressions","Present-tense verbs"],start:"greeting",
+ nodes:{
+ greeting:scenario.nodes.greeting,name:scenario.nodes.name,
+ feeling:{...scenario.nodes.feeling,next:"origin",reciprocal:{questions:["τι κάνεις","πώς είσαι"],reply:"Εγώ είμαι καλά, ευχαριστώ!"}},
+ origin:{prompt:"Από πού είσαι;",translation:"Where are you from?",hint:"Try Είμαι από την Αμερική. You can add Εσύ; to ask Hermes back.",example:"Είμαι από την Αμερική.",exampleTranslation:"I am from America.",accepted:["είμαι από την αμερική","από την αμερική","είμαι αμερικανίδα","είμαι αμερικανός","είμαι από τις ηνωμένες πολιτείες","από τις ηνωμένες πολιτείες","είμαι από την ελλάδα","από την ελλάδα","είμαι από τον καναδά","από τον καναδά","είμαι από την αγγλία","από την αγγλία","είμαι από την κύπρο","από την κύπρο","είμαι από την αυστραλία","από την αυστραλία","είμαι από τη γερμανία","από τη γερμανία","είμαι από τη γαλλία","από τη γαλλία","είμαι από την ιταλία","από την ιταλία","είμαι από το μεξικό","από το μεξικό"],next:"residence",expression:"attentive",reciprocal:{questions:["από πού είσαι"],reply:"Είμαι από την Ελλάδα!"}},
+ residence:{prompt:"Πού μένεις;",translation:"Where do you live?",hint:"Try Μένω στο Ντένβερ or Μένω στην Αθήνα. You can use an example place.",example:"Μένω στο Ντένβερ.",exampleTranslation:"I live in Denver.",accepted:["μένω στο ντένβερ","στο ντένβερ","μένω στο denver","στο denver","μένω στο κολοράντο","στο κολοράντο","μένω στην αμερική","στην αμερική","μένω στην ελλάδα","στην ελλάδα","μένω στην αθήνα","στην αθήνα","μένω στη θεσσαλονίκη","στη θεσσαλονίκη","μένω στη νέα υόρκη","στη νέα υόρκη","μένω στο λονδίνο","στο λονδίνο"],next:"language",expression:"attentive",reciprocal:{questions:["πού μένεις"],reply:"Μένω στην Αθήνα."}},
+ language:{prompt:"Μιλάς ελληνικά;",translation:"Do you speak Greek?",hint:"Try Μιλάω λίγο ελληνικά or Όχι πολύ καλά.",example:"Μιλάω λίγο ελληνικά.",exampleTranslation:"I speak a little Greek.",accepted:["ναι","όχι","λίγο","λίγα ελληνικά","ναι λίγο","ναι λίγα ελληνικά","μιλάω λίγο ελληνικά","μιλώ λίγο ελληνικά","μιλάω λίγα ελληνικά","μιλώ λίγα ελληνικά","μιλάω ελληνικά","μιλώ ελληνικά","ναι μιλάω ελληνικά","όχι πολύ καλά","δεν μιλάω καλά ελληνικά","δεν μιλάω ελληνικά","μαθαίνω ελληνικά"],next:"hobby",expression:"attentive",reciprocal:{questions:["μιλάς ελληνικά"],reply:"Ναι, μιλάω ελληνικά."}},
+ hobby:{prompt:"Τι σου αρέσει να κάνεις;",translation:"What do you like to do?",hint:"Try Μου αρέσει να διαβάζω, να τρέχω or να τραγουδάω.",example:"Μου αρέσει να διαβάζω.",exampleTranslation:"I like to read.",accepted:["μου αρέσει να διαβάζω","μου αρέσει να τρέχω","μου αρέσει να τρέχω και να τραγουδάω","μου αρέσει να τραγουδάω","μου αρέσει να τραγουδώ","μου αρέσει να μαγειρεύω","μου αρέσει να περπατάω","μου αρέσει να περπατώ","μου αρέσει να ακούω μουσική","μου αρέσει η μουσική","μου αρέσει το διάβασμα","μου αρέσει να ταξιδεύω","να διαβάζω","να τρέχω","να τραγουδάω","να μαγειρεύω"],next:"drink",expression:"attentive",reciprocal:{questions:["τι σου αρέσει να κάνεις"],reply:"Μου αρέσει να ταξιδεύω."}},
+ drink:{prompt:"Τι πίνεις συνήθως;",translation:"What do you usually drink?",hint:"Try Πίνω καφέ, Πίνω νερό or Πίνω τσάι.",example:"Πίνω καφέ.",exampleTranslation:"I drink coffee.",accepted:["πίνω καφέ","πίνω νερό","πίνω τσάι","πίνω γάλα","πίνω χυμό","καφέ","νερό","τσάι","γάλα","χυμό","συνήθως πίνω καφέ","συνήθως πίνω νερό","συνήθως πίνω τσάι","δεν πίνω καφέ"],next:"farewell",expression:"attentive",reciprocal:{questions:["τι πίνεις","τι πίνεις συνήθως"],reply:"Πίνω καφέ."}},
+ farewell:scenario.nodes.farewell
+ }
+});
+// Independently authored conversation practice mapped to existing body-topic competencies.
+export const body=Object.freeze({
+ id:"body-and-movement",title:"Body and movement",version:"1.1.0",companion:"hermes",level:"Beginner",
+ objectives:["Body vocabulary","Plural and possessive forms","Present tense: first, second, third person and first-person plural"],
+ curriculumTopics:["Body and movement","Food and drink"],start:"sight",
+ nodes:{
+ sight:{prompt:"Γεια σου! Με τι βλέπεις;",translation:"Hello! What do you see with?",hint:"Use βλέπω (I see) and τα μάτια μου (my eyes).",example:"Βλέπω με τα μάτια μου.",exampleTranslation:"I see with my eyes.",accepted:["βλέπω με τα μάτια μου","με τα μάτια μου","με τα μάτια","βλέπω με τα μάτια"],next:"hearing",expression:"welcoming",reciprocal:{questions:["με τι βλέπεις"],reply:"Βλέπω με τα μάτια μου."}},
+ hearing:{prompt:"Με τι ακούς;",translation:"What do you hear with?",hint:"Use ακούω (I hear) and τα αυτιά μου (my ears).",example:"Ακούω με τα αυτιά μου.",exampleTranslation:"I hear with my ears.",accepted:["ακούω με τα αυτιά μου","με τα αυτιά μου","με τα αυτιά","ακούω με τα αυτιά","ακούω με τα αφτιά μου","με τα αφτιά μου","με τα αφτιά","ακούω με τα αφτιά"],next:"breathing",expression:"attentive",reciprocal:{questions:["με τι ακούς"],reply:"Ακούω με τα αυτιά μου."}},
+ breathing:{prompt:"Αναπνέεις από τη μύτη ή από το στόμα;",translation:"Do you breathe through your nose or your mouth?",hint:"Use αναπνέω (I breathe), από τη μύτη (through the nose), or από το στόμα (through the mouth).",example:"Αναπνέω από τη μύτη.",exampleTranslation:"I breathe through my nose.",accepted:["αναπνέω από τη μύτη","αναπνέω από τη μύτη μου","από τη μύτη","από τη μύτη μου","αναπνέω από το στόμα","αναπνέω από το στόμα μου","από το στόμα","από το στόμα μου","αναπνέω από τη μύτη και το στόμα","από τη μύτη και το στόμα","και από τα δύο","από τα δύο"],next:"mouth",expression:"attentive",reciprocal:{questions:["αναπνέεις από τη μύτη ή από το στόμα"],reply:"Αναπνέω από τη μύτη."}},
+ mouth:{prompt:"Πού είναι τα δόντια και η γλώσσα;",translation:"Where are the teeth and tongue?",hint:"Use στο στόμα (in the mouth) or στο στόμα μου (in my mouth).",example:"Είναι στο στόμα.",exampleTranslation:"They are in the mouth.",accepted:["είναι στο στόμα","στο στόμα","είναι στο στόμα μου","στο στόμα μου"],next:"eating",expression:"attentive"},
+ eating:{prompt:"Τι τρως συνήθως;",translation:"What do you usually eat?",hint:"Use τρώω (I eat), with ψωμί (bread), μήλα (apples), or αυγά (eggs).",example:"Τρώω ψωμί.",exampleTranslation:"I eat bread.",accepted:["ψωμί","μήλο","ένα μήλο","μήλα","αυγό","ένα αυγό","αυγά","ντομάτα","ντομάτες","πατάτα","πατάτες","κρέας"].flatMap(food=>[food,"τρώω "+food,"εγώ τρώω "+food,"συνήθως τρώω "+food]).concat(["δεν τρώω κρέας","τρώω ψωμί και αυγά"]),knownErrors:{"τρως ψωμί":"Use τρώω for I eat; τρως is you eat.","τρώει ψωμί":"Use τρώω for I eat; τρώει is he/she eats.","εγώ τρως ψωμί":"Use τρώω with εγώ (I).","τρως μήλα":"Use τρώω for I eat; τρως is you eat."},next:"drinking",expression:"attentive",reciprocal:{questions:["τι τρως","τι τρως συνήθως"],reply:"Τρώω ψωμί."}},
+ drinking:{...extended.nodes.drink,hint:"Use πίνω (I drink), with νερό (water), καφέ (coffee), or τσάι (tea).",example:"Πίνω νερό.",exampleTranslation:"I drink water.",accepted:[...extended.nodes.drink.accepted,...["νερό","καφέ","τσάι","γάλα","χυμό"].map(drink=>"εγώ πίνω "+drink)],knownErrors:{"πίνεις νερό":"Use πίνω for I drink; πίνεις is you drink.","πίνει νερό":"Use πίνω for I drink; πίνει is he/she drinks.","εγώ πίνεις νερό":"Use πίνω with εγώ (I).","πίνεις καφέ":"Use πίνω for I drink; πίνεις is you drink."},next:"fingers"},
+ fingers:{prompt:"Συνήθως πόσα δάχτυλα έχει ένα χέρι;",translation:"How many fingers does a hand usually have?",hint:"Try πέντε δάχτυλα (five fingers).",example:"Ένα χέρι έχει πέντε δάχτυλα.",exampleTranslation:"A hand has five fingers.",accepted:["πέντε","5","πέντε δάχτυλα","πέντε δάκτυλα","5 δάχτυλα","5 δάκτυλα","ένα χέρι έχει πέντε δάχτυλα","το χέρι έχει πέντε δάχτυλα","έχει πέντε δάχτυλα","ένα χέρι έχει πέντε δάκτυλα","το χέρι έχει πέντε δάκτυλα","έχει πέντε δάκτυλα"],next:"walking",expression:"attentive"},
+ walking:{prompt:"Με τι περπατάς;",translation:"What do you walk with?",hint:"Use περπατάω or περπατώ (I walk) and τα πόδια μου (my feet/legs).",example:"Περπατάω με τα πόδια μου.",exampleTranslation:"I walk with my feet.",accepted:["περπατάω με τα πόδια μου","περπατώ με τα πόδια μου","περπατάω με τα πόδια","περπατώ με τα πόδια","με τα πόδια μου","με τα πόδια"],next:"running",expression:"attentive",reciprocal:{questions:["με τι περπατάς"],reply:"Περπατάω με τα πόδια μου."}},
+ running:{prompt:"Τρέχεις ή περπατάς συνήθως;",translation:"Do you usually run or walk?",hint:"Try Τρέχω, Περπατάω, or Τρέχω και περπατάω.",example:"Τρέχω και περπατάω.",exampleTranslation:"I run and walk.",accepted:["τρέχω","περπατάω","περπατώ","συνήθως τρέχω","συνήθως περπατάω","συνήθως περπατώ","τρέχω και περπατάω","τρέχω και περπατώ","περπατάω και τρέχω","περπατώ και τρέχω","δεν τρέχω","δεν περπατάω","δεν περπατώ","δεν τρέχω συνήθως","δεν τρέχω ούτε περπατάω"],next:"third",expression:"attentive",reciprocal:{questions:["τρέχεις ή περπατάς συνήθως","τι κάνεις συνήθως"],reply:"Συνήθως τρέχω."}},
+ third:{prompt:"Εγώ τρέχω. Τι κάνει ο Ερμής;",translation:"I am running. What is Hermes doing?",hint:"Change τρέχω (I run) to τρέχει (he runs).",example:"Ο Ερμής τρέχει.",exampleTranslation:"Hermes is running.",knownErrors:{"ο ερμής τρέχω":"Use τρέχει for he runs; τρέχω is I run.","ο ερμής τρέχεις":"Use τρέχει for he runs; τρέχεις is you run.","τρέχω":"Use τρέχει for he runs; τρέχω is I run."},accepted:["ο ερμής τρέχει","τρέχει ο ερμής","τρέχει","αυτός τρέχει"],next:"plural",expression:"attentive"},
+ plural:{prompt:"Εσύ ακούς μουσική κι εγώ ακούω μουσική. Τι κάνουμε μαζί;",translation:"You are listening to music and I am listening to music. What are we doing together?",hint:"Use ακούμε (we listen), optionally with εμείς (we).",example:"Ακούμε μουσική.",exampleTranslation:"We listen to music.",knownErrors:{"ακούω μουσική":"Use ακούμε for we listen; ακούω is I listen.","ακούς μουσική":"Use ακούμε for we listen; ακούς is you listen.","εμείς ακούω μουσική":"Use ακούμε with εμείς (we).","ακούει μουσική":"Use ακούμε for we listen; ακούει is he/she listens."},accepted:["ακούμε μουσική","εμείς ακούμε μουσική","ακούμε μουσική μαζί","ακούμε μαζί μουσική","ακούμε"],next:"farewell",expression:"attentive"},
+ farewell:scenario.nodes.farewell
+ }
+});
+export const scenarios=Object.freeze({[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
+export const scenarioFor=s=>scenarios[s.scenarioId]||scenario;
+const normalize = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[;;?!.,·:…]/gu," ").replace(/\s+/gu," ").trim();
+const unaccent = s => normalize(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/gu,"σ");
+const named = s => /^(?:με λένε|ονομάζομαι|το όνομά μου είναι|είμαι [οη]) [\p{L}][\p{L}\p{M}'’\-]*(?: [\p{L}][\p{L}\p{M}'’\-]*){0,2}$/u.test(s);
+const namedLoose = s => /^(?:με λενε|ονομαζομαι|το ονομα μου ειναι|ειμαι [οη]) [\p{L}][\p{L}\p{M}'’\-]*(?: [\p{L}][\p{L}\p{M}'’\-]*){0,2}$/u.test(s);
+// Recognize an introduction on either opening turn, optionally following a greeting.
+const introduction = (v, loose=false) => {
+ const matcher=loose?namedLoose:named;
+ const greeting=loose?unaccent:normalize;
+ return matcher(v)||scenario.nodes.greeting.accepted.some(a=>{
+  const g=greeting(a)+" ";
+  return v.startsWith(g)&&matcher(v.slice(g.length));
+ });
+};
+export function totalTurns(s){return Object.keys(scenarioFor(s).nodes).length-(s.nameProvided?1:0);}
+function matchReciprocal(n,v){
+ const suffixes=["και εσύ","κι εσύ","εσύ",...n.reciprocal.questions];
+ for(const [norm,kind] of [[normalize,"accepted"],[unaccent,"accent"]]){
+  const text=norm(v);for(const suf of suffixes){const ending=" "+norm(suf);
+   if(text.endsWith(ending)&&n.accepted.some(a=>norm(a)===text.slice(0,-ending.length)))return kind;
+  }
+ }
+ return null;
+}
+export function evaluate(nodeId,answer,scenarioId=scenario.id){
+ const n=scenarios[scenarioId]?.nodes[nodeId]; if(!n)throw Error("Unknown node");
+ if(typeof answer!=="string" || !answer.trim() || answer.length>160)return "empty";
+ const v=normalize(answer);
+ if(n.type==="name"||nodeId==="greeting"){
+  if(introduction(v))return "pattern";
+  if(introduction(unaccent(v),true))return "pattern-accent";
+  if(n.type==="name")return "unsupported";
+ }
+ if(n.reciprocal){const pair=matchReciprocal(n,v);if(pair)return pair;}
+ if(n.accepted.some(a=>normalize(a)===v))return "accepted";
+ if(n.accepted.some(a=>unaccent(a)===unaccent(v)))return "accent";
+ return "unsupported";
+}
+export function createSession(mode="guided",scenarioId=scenario.id){
+ if(!scenarios[scenarioId])throw Error("Unknown scenario");
+ if(!["guided","independent"].includes(mode))throw Error("Unknown mode");
+ return {mode,scenarioId,node:scenarios[scenarioId].start,turns:[],attempts:[],help:false,finished:false,nameProvided:false};
+}
+export function revealHelp(s){
+ if(s.finished||s.mode!=="guided")return s;
+ return {...s,help:true};
+}
+export function submit(s,answer){
+ if(s.finished)return s;
+ const result=evaluate(s.node,answer,s.scenarioId);
+ if(result==="empty")return s;
+ const n=scenarioFor(s).nodes[s.node];
+ const reply=n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null;
+ const correction=result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const attempt={answer,result,assisted:s.help,reply,correction};
+ return {...s,attempts:[...s.attempts,attempt]};
+}
+export function advance(s,{skip=false}={}){
+ if(s.finished)return s;
+ const latest=s.attempts.at(-1);
+ if(!skip&&(!latest||(latest.result==="unsupported"&&s.mode==="guided")))return s;
+ const node=scenarioFor(s).nodes[s.node];
+ const turn={node:s.node,attempts:s.attempts,skipped:skip,assisted:s.help};
+ const nameProvided=s.node==="greeting"&&!skip&&latest?.result.startsWith("pattern");
+ const next=nameProvided?"feeling":node.next;
+ return {...s,node:next,turns:[...s.turns,turn],attempts:[],help:false,finished:next===null,nameProvided:s.nameProvided||nameProvided};
+}
+export function summary(s){
+ const first=s.turns.map(t=>({turn:t,attempt:t.attempts[0]}));
+ return {completed:s.turns.length,acceptedIndependent:first.filter(({turn,attempt})=>!turn.skipped&&!turn.assisted&&attempt&&!attempt.assisted&&attempt.result==="accepted").length,
+  pattern:s.turns.filter(t=>!t.skipped&&t.attempts.some(a=>a.result.startsWith("pattern"))).length,
+  assisted:s.turns.filter(t=>t.assisted).length,unsupported:s.turns.filter(t=>t.attempts.some(a=>a.result==="unsupported")).length,skipped:s.turns.filter(t=>t.skipped).length};
+}
