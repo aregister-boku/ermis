@@ -120,6 +120,24 @@ try:
                     page.locator("#storyStepRead").click()
                     expect(page.locator("#storyCount")).to_have_text("2 of 4")
             expect(page.locator("#storyGreek")).to_contain_text("υγεία, χαρά και ευτυχία")
+            if not PRODUCTION:
+                recap=page.locator("#storyVocab")
+                if not recap.is_visible():
+                    page.get_by_text("Words to remember",exact=True).click()
+                for item in recap.locator("button").all():
+                    page.locator("#storyCount").hover()
+                    item.click()
+                    pop=page.locator("#"+item.get_attribute("aria-describedby"))
+                    expect(pop).to_be_visible()
+                    bounds=pop.bounding_box()
+                    assert bounds["width"]>=150, bounds
+                    assert bounds["x"]>=0 and bounds["x"]+bounds["width"]<=page.evaluate("innerWidth"), bounds
+                    assert bounds["height"]<135, bounds
+                    page.keyboard.press("Escape")
+                    page.locator("#storyCount").hover()
+                    expect(pop).to_be_hidden()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                print("PASS fourth-panel short-word pronunciation tips fit viewport")
             page.locator("#storyNext").click()
             expect(page.locator("#storyCount")).to_have_text("Question 1 of 10")
             expect(page.locator("#storyNext")).to_be_disabled()
