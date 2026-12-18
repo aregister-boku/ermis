@@ -26,13 +26,11 @@ header .brand-version{text-align:center;max-width:none;line-height:1.25;font-siz
 #home .independent-topic .chapter-primary{margin:0;min-height:44px}
 #home .independent-topic .text-action{margin-top:4px;min-height:44px}
 
-/* Staging 20: vocabulary popovers size to the text, not the short Greek trigger. */
+/* Staging 20: keep vocabulary popover geometry independent of short Greek triggers. */
 #storyVocab{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding-left:20px}
-#storyKeyWords .story-translation-tip,#storyVocab .story-translation-tip{position:static;display:none;transform:none;width:max-content;max-width:min(280px,calc(100vw - 96px));min-width:min(160px,calc(100vw - 96px));white-space:normal;overflow-wrap:break-word;text-align:left;margin:4px 0}
-:is(#storyKeyWords,#storyVocab) .story-translation:not(.dismissed).open .story-translation-tip,:is(#storyKeyWords,#storyVocab) .story-translation:not(.dismissed):has(.story-translation-trigger:focus-visible) .story-translation-tip{display:block}
-@media(hover:hover){:is(#storyKeyWords,#storyVocab) .story-translation:not(.dismissed):hover .story-translation-tip{display:block}}
-#storyKeyWords .story-translation{display:block;width:100%}#storyKeyWords .story-translation-tip{width:100%;max-width:280px;min-width:0;padding:8px 10px}
-
+#storyKeyWords .story-translation{display:block;width:100%}
+#storyKeyWords .story-translation-tip,#storyVocab .story-translation-tip{left:0;transform:none;width:max-content;max-width:min(280px,calc(100vw - 96px));min-width:min(160px,calc(100vw - 96px));white-space:normal;overflow-wrap:break-word;text-align:left;pointer-events:none}
+#storyKeyWords .story-translation-tip{max-width:min(280px,calc(100vw - 96px));padding:8px 10px}
 </style><style id="brand-wordmark-alignment">
 /* Align the Greek/Latin wordmark, tagline and subtitle on the viewport centerline.
    The wing is an accompanying mark to the left, not part of the text axis. */

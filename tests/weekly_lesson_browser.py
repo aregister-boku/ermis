@@ -125,6 +125,7 @@ try:
                 if not recap.is_visible():
                     page.get_by_text("Words to remember",exact=True).click()
                 for item in recap.locator("button").all():
+                    page.locator("#storyCount").hover()
                     item.click()
                     pop=page.locator("#"+item.get_attribute("aria-describedby"))
                     expect(pop).to_be_visible()
@@ -133,6 +134,7 @@ try:
                     assert bounds["x"]>=0 and bounds["x"]+bounds["width"]<=page.evaluate("innerWidth"), bounds
                     assert bounds["height"]<135, bounds
                     page.keyboard.press("Escape")
+                    page.locator("#storyCount").hover()
                     expect(pop).to_be_hidden()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 print("PASS fourth-panel short-word pronunciation tips fit viewport")
