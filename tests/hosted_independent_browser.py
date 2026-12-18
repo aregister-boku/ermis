@@ -5,15 +5,17 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
-origin="https://aregister-boku.github.io"
-KEY="ermis-independent-staging-v1"
+PRODUCTION=os.environ.get("ERMIS_PRODUCTION_CANDIDATE")=="1"
+origin=f"http://127.0.0.1:{server.server_port}" if PRODUCTION else "https://aregister-boku.github.io"
+base=origin+"/" if PRODUCTION else origin+"/ermis/staging/independent/"
+KEY="ermis-independent-production-v1" if PRODUCTION else "ermis-independent-staging-v1"
 try:
     with sync_playwright() as p:
         browser=getattr(p,os.environ.get("ERMIS_BROWSER","chromium")).launch()
         context=browser.new_context(viewport={"width":390,"height":844} if os.environ.get("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
         requests=[]
         def route(r):
-            if r.request.url.startswith(origin+"/ermis/") and r.request.method in ("GET","HEAD"): r.continue_()
+            if r.request.url.startswith(origin+("/" if PRODUCTION else "/ermis/")) and r.request.method in ("GET","HEAD"): r.continue_()
             else:
                 requests.append(r.request.url)
                 r.abort()
@@ -22,9 +24,9 @@ try:
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
-        expected=(ROOT/"staging/independent/index.html").read_bytes()
+        expected=(ROOT/("index.html" if PRODUCTION else "staging/independent/index.html")).read_bytes()
         for attempt in range(25):
-            response=page.goto(origin+"/ermis/staging/independent/?attempt="+str(attempt))
+            response=page.goto(base+"?attempt="+str(attempt))
             if response.body()==expected: break
             time.sleep(5)
         assert response.body()==expected,"Candidate bytes mismatch"
@@ -170,7 +172,7 @@ try:
         rp=rotation.new_page()
         rp.on("pageerror",lambda e:errors.append(str(e)))
         rp.on("dialog",lambda d:d.accept())
-        rr=rp.goto(origin+"/ermis/staging/independent/?rotation=1")
+        rr=rp.goto(base+"?rotation=1")
         assert rr.body()==expected,"Rotation candidate bytes mismatch"
         rp.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
         seen=set()
@@ -209,7 +211,7 @@ try:
         rp=restored.new_page()
         rp.on("pageerror",lambda e:errors.append(str(e)))
         rp.on("dialog",lambda d:d.accept())
-        rr=rp.goto(origin+"/ermis/staging/independent/?rotation=restore")
+        rr=rp.goto(base+"?rotation=restore")
         assert rr.body()==expected
         rp.wait_for_function("typeof S !== 'undefined' && typeof current !== 'undefined'")
         rp.evaluate("show('log')")
