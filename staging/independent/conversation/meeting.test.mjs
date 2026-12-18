@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {scenario,evaluate,createSession,submit,advance,summary,revealHelp} from './meeting.mjs';
+import {scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
 test("graph references and finite path",()=>{let node=scenario.start;const seen=new Set();while(node){assert(scenario.nodes[node]);assert(!seen.has(node));seen.add(node);node=scenario.nodes[node].next;}assert.equal(seen.size,4);});
@@ -13,4 +13,23 @@ test("independent mode does not reveal hints and advances unsupported",()=>{let 
 test("skip can recover all turns",()=>{let s=createSession();for(let i=0;i<4;i++)s=advance(s,{skip:true});assert(s.finished);assert.equal(summary(s).skipped,4);});
 test("completed sessions are idempotent",()=>{let s=createSession();for(let i=0;i<4;i++)s=advance(s,{skip:true});assert.equal(submit(s,"Γεια"),s);assert.equal(advance(s),s);assert.equal(revealHelp(s),s);});
 test("reject invalid modes",()=>assert.throws(()=>createSession("bad")));
+test("greeting combined with natural introduction",()=>{
+ for(const a of ["Γεια σου! Είμαι η Μαρια","Γεια σου! Με λένε Μαρία","Χαίρετε! Το όνομά μου είναι Μαρία","Είμαι ο Νίκος","Ονομάζομαι Μαρία"])assert.equal(evaluate("greeting",a),"pattern");
+ assert.equal(evaluate("greeting","Γεια σου! Ειμαι η Μαρια"),"pattern-accent");
+ assert.equal(evaluate("name","Είμαι η Μαρία"),"pattern");
+ for(const a of ["Γεια σου! Είμαι καλά","Γεια σου! Είμαι η","Γεια σου! Είμαι η 123"])assert.equal(evaluate("greeting",a),"unsupported");
+});
+test("early introduction avoids repeating the name question in both modes",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode);assert.equal(totalTurns(s),4);
+  s=advance(submit(s,"Γεια σου! Είμαι η Μαρια"));
+  assert.equal(s.node,"feeling");assert.equal(totalTurns(s),3);assert.equal(s.nameProvided,true);
+  s=advance(submit(s,"Καλά, ευχαριστώ"));s=advance(submit(s,"Αντίο"));
+  assert(s.finished);assert.deepEqual(summary(s),{completed:3,acceptedIndependent:2,pattern:1,assisted:0,unsupported:0,skipped:0});
+ }
+});
+test("unsupported retry and skip preserve appropriate path",()=>{
+ let s=submit(createSession(),"μήλο");s=advance(submit(s,"Γεια σου! Είμαι η Μαρια"));assert.equal(s.node,"feeling");assert.equal(summary(s).pattern,1);assert.equal(summary(s).unsupported,1);
+ s=advance(submit(createSession(),"Γεια σου! Είμαι η Μαρια"),{skip:true});assert.equal(s.node,"name");assert.equal(totalTurns(s),4);
+});
 console.log(count+" tests passed");
