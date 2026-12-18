@@ -58,3 +58,9 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Live cloud-browser smoke confirmed v1.15.0, Stories with visible English vocabulary and English-letter pronunciation hover (Καλά Χριστούγεννα), clickable Questions and ten-question count, Talk to Ermis direct entry and three conversation choices with no-history notice. Synthetic fresh profile only; owner physical-device smoke, personal history/backup, actual audio and qualified linguistic review remain separate. No wider pilot approval or new tracking.
 - Word PRD and Excel backlog v1.26 reconcile ERM-077–080, scoped production promotion and pending owner validation. 80 parent requirements and 185 acceptance tests retained. ERM-068 owner document review remains pending.
 - Rollback: exact v1.14.0 root `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` at merge `2f904936c2eb05f122d101d3e91ecb6098e0fbc7`; retain original backup and storage keys.
+
+
+## December 18 — Staging 20 hotfix candidate (owner production smoke findings)
+- ERM-079: recap pronunciation tooltip was constrained to the width of short Greek triggers, causing words to break into letters. Introductory and recap pronunciation tooltips now have a viewport-bounded text-sized width; recap rows are one per line. Add short-word fourth-panel mobile and desktop layout checks.
+- ERM-054: owner-entered greeting appears to have transposed ι and α (Γεαι σου! instead of Γεια σου!). Recognize only the explicit supported greeting spelling variants, explain the correct spelling and allow continuation; do not count spelling recognition as an exact independently accepted response. Unknown answers remain unsupported. Review shows spelling distinction. 24 conversation logic tests passed locally, browser checks pending.
+- Production stays v1.15.0 until staging acceptance and promotion approval; no storage, curriculum, analytics, access or audio changes.
