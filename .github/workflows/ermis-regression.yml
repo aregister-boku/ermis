@@ -65,6 +65,10 @@ jobs:
           ERMIS_BROWSER: ${{ matrix.browser }}
           ERMIS_MOBILE: ${{ matrix.mobile }}
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts --package-lock=false axe-core@4.10.2
       - name: Independent production browser matrix (local, no analytics)
         run: |
           if grep -q "const KEY='ermis-independent-production-v1'" index.html; then
