@@ -95,7 +95,7 @@ Owner requested incorporating product review recommendations and starting P0 wor
 
 | ID | Priority | Requirement / product outcome | Acceptance criteria | Status |
 |---|---|---|---|---|
-| ERM-068 | P0 | Single release truth and master reconciliation | Actual production/staging, merge and test evidence, audience/rights disposition, open risks, rollback and next release agree across README, doc index, controlling Markdown, Word PRD and Excel backlog. Historical facts remain dated. | In progress: Markdown reconciled; Office synchronization and verification pending |
+| ERM-068 | P0 | Single release truth and master reconciliation | Actual production/staging, merge and test evidence, audience/rights disposition, open risks, rollback and next release agree across README, doc index, controlling Markdown, Word PRD and Excel backlog. Historical facts remain dated. | In progress: Markdown and v1.23 Office candidates reconciled in PR #49; merge and owner verification pending |
 | ERM-069 | P0 | Weekly practice first-use / relevance | Fresh user with no published or personal recap can pick a curricular topic, start a requested 5/10/20-question set, maintain topic scope including reinforcement, resume on refresh and return to existing lesson workflow. No silently fabricated recap or unrelated practice. Desktop, mobile, keyboard and owner staging acceptance. | Candidate implementation, QA pending |
 | ERM-070 | P0 | Validate learning and product metrics for pilot | Define numerator/denominator/cohort and independent recall eligibility; synthetic tests distinguish retries, untested concepts, insufficient delay, retired items, consented browsers from people; verify provider consent, environment and QA exclusions; documented baseline and owner sign-off. No fake learner outcomes. | Open |
 | ERM-071 | P1 | First-use and practice consistency | New/returning entry points, clear recommended action and reason; 5/10/20 options, consistent 10 default when no preference, remember chosen length; timing estimates only from observations. Measure activation/time to value. | Planned |
@@ -120,4 +120,4 @@ North Star: distinct previously studied concept IDs independently recalled after
 - Live AI/general translation: deterministic evaluation limits costs and grading variability; revisit only if supported-response gaps materially limit learning and risk/accuracy feasibility is established.
 - Native app/additional languages/monetization: validate recurring usage, learning outcomes, rights and delivery economics first.
 
-The Markdown controlling decisions are updated; native Word and Excel master reconciliation remains a P0 deliverable under ERM-068, not silently closed.
+The Markdown controlling decisions and v1.23 Word/Excel master candidates are included in PR #49. Owner verification and merge confirmation remain P0 under ERM-068; prior evidence is retained.
