@@ -251,9 +251,12 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiv
 }
 
 if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('const storyKeyWords=')){
- const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore,storySpeaker,storyHighlightParts};')();
+ const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore,storySpeaker,storyHighlightParts,storyVocabCue};')();
  assert(story.storyScenes.every(s=>s.greek.split('\n').length===s.english.split('\n').length),'each story line has an aligned English translation');
  assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===10,'story lesson composition');
+ assert(story.storyKeyWords.every(([g,e,c])=>g&&e&&c&&/[A-Z]/.test(c)&&story.storyVocabCue(g)===c),'all 14 vocabulary entries have stress-marked pronunciation');
+ assert(story.storyScenes.every(scene=>scene.vocab.every(([g])=>story.storyVocabCue(g))),'all recap vocabulary has pronunciation');
+ assert(story.storyVocabCue('Καλά Χριστούγεννα!')==='kah-LAH khree-STOO-yeh-nah'&&story.storyVocabCue('unknown')==='','authored phrase and unknown cue');
  const speakers=story.storyScenes.flatMap(s=>s.greek.split('\n')).map(story.storySpeaker);
  assert(speakers.every(s=>s&&s.name&&s.key&&s.utterance)&&new Set(speakers.map(s=>s.key)).size===5,'five explicit speaker identities, all dialogue lines classified');
  assert(story.storySpeaker('Τι κάνεις;')===null,'quiz text not classified as dialogue');
