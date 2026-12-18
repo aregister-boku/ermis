@@ -251,7 +251,8 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiv
 }
 
 if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('const storyKeyWords=')){
- const story=new Function(block('const storyKeyWords=','function renderStory()')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore};')();
+ const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore};')();
+ assert(story.storyScenes.every(s=>s.greek.split('\n').length===s.english.split('\n').length),'each story line has an aligned English translation');
  assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===5,'story lesson composition');
  const dialogue=story.storyScenes.map(s=>s.greek).join(' ').toLocaleLowerCase('el');
  for(const word of ['καλά χριστούγεννα','καλή χρονιά','χρόνια πολλά','υγεία','χαρά','ευτυχία','με αγάπη','σ’ αγαπώ','αγάπη μου'])assert(dialogue.includes(word),'whiteboard phrase reused '+word);
