@@ -26,8 +26,10 @@ For the best experience, enable the standard Modern Greek keyboard on your devic
 | --- | --- |
 | Adaptive practice | Rotates through core competencies, prioritizes learning gaps and provides targeted reinforcement. |
 | Curriculum-aligned question bank | Original exercises covering vocabulary, the alphabet, spelling, verb conjugation, articles, noun plurals, possessives, adjectives, numbers, greetings and sentence construction. |
-| Structured dialogue exercises | Predefined Greek prompts and accepted answers; optional Meet Hermes conversation preview (ERM-054 partial): three scenarios, written pronunciation, guided alternatives and independent practice. |
-| Contextual feedback | Corrections, grammar explanations and English translations where applicable. |
+| Structured dialogue exercises | Predefined Greek prompts and accepted answers; optional Talk to Ermis conversation preview (ERM-054 partial): three scenarios, written pronunciation, guided alternatives and independent practice. |
+| Contextual feedback | Corrections, grammar explanations, same-family adjective-form diagnosis and English meanings where applicable. |
+| Illustrated stories | Original beginner Greek story, vocabulary pronunciation on hover, speaker-labeled dialogue with on-demand translations, and ten comprehension questions. |
+| Section badges | Completion coverage from independent unassisted successes; not a mastery certification. |
 | Individual learning dashboard | Independent accuracy, competency coverage, mastery evidence, verb proficiency and alphabet progress. |
 | Spaced repetition | Rule-based review scheduling informed by previous answers. |
 | 30-day learning calendar | Forward-looking study cycle with assessment checkpoints on days 1, 7, 14, 21 and 30. |
@@ -82,7 +84,7 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Production: v1.14.0 (independent curriculum, weekly topic practice, revised learning metrics and optional Hermes preview).** See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
+**Production candidate: v1.15.0 (independent curriculum, improved feedback, section badges, Talk to Ermis and the Saint Basil story).** Deployment verification is recorded in the release status. See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
 
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 

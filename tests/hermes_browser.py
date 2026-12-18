@@ -42,7 +42,7 @@ try:
           Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {constructor(text){this.text=text;}}});
         })()""")
         page.goto(base+"conversation/index.html")
-        expect(page.get_by_role("heading", name="Meet Hermes" if production else "Talk to Ermis")).to_be_visible()
+        expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
         expect(page.locator("#answer")).to_be_focused()
@@ -197,11 +197,12 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.14.0")
-            expect(page.locator("#hermesProduction")).to_be_visible()
+            expect(page.locator(".release-version")).to_contain_text("v1.15.0")
+            expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.locator("#hermesProduction a").click()
-            expect(page.get_by_role("heading",name="Meet Hermes" if production else "Talk to Ermis")).to_be_visible()
+            page.get_by_role("button",name="Talk to Ermis",exact=True).click()
+            page.get_by_role("link",name="Start a conversation with Ermis").click()
+            expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
             expect(page.get_by_text("Conversation preview · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
@@ -210,14 +211,14 @@ try:
             page.get_by_role("button",name="Continue").click()
             assert page.evaluate("JSON.stringify(localStorage)") == before
             page.get_by_role("link",name="Back to Ermis",exact=True).click()
-            expect(page.locator("#hermesProduction")).to_be_visible()
+            expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             print("PASS production discovery, return to root and no conversation storage writes")
         else:
             expect(page.locator("#hermesPrototype")).to_have_count(0)
             page.goto(base+"index.html?hermes=1")
             expect(page.locator("#hermesPrototype")).to_be_visible()
             page.locator("#hermesPrototype a").click()
-            expect(page.get_by_role("heading",name="Meet Hermes" if production else "Talk to Ermis")).to_be_visible()
+            expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             print("PASS discovery default-off and explicit opt-in")
         browser.close()
 finally:
