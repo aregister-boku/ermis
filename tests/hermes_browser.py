@@ -10,7 +10,9 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f"http://127.0.0.1:{server.server_port}/staging/independent/"
+origin = f"http://127.0.0.1:{server.server_port}"
+production = os.getenv("ERMIS_HERMES_TARGET") == "production"
+base = origin + ("/" if production else "/staging/independent/")
 try:
     with sync_playwright() as p:
         browser = getattr(p, os.getenv("ERMIS_BROWSER", "chromium")).launch()
@@ -20,16 +22,17 @@ try:
         errors, external = [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
         def route(r):
-            if r.request.url.startswith(base.split("/staging/")[0]+"/"): r.continue_()
+            if r.request.url.startswith(origin+"/"): r.continue_()
             else:
                 external.append(r.request.url)
                 r.abort()
         page.route("**/*", route)
-        page.goto(base+"characters/hermes/preview.html")
-        assert page.locator("tbody tr").count() == 7
-        assert page.evaluate("[...document.images].every(i => i.complete && i.naturalWidth > 0)")
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        print("PASS character preview image loading and viewport")
+        if not production:
+            page.goto(base+"characters/hermes/preview.html")
+            assert page.locator("tbody tr").count() == 7
+            assert page.evaluate("[...document.images].every(i => i.complete && i.naturalWidth > 0)")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            print("PASS character preview image loading and viewport")
         page.add_init_script("""(() => {
           window.__speechCalls=[];
           Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{
@@ -40,6 +43,7 @@ try:
         })()""")
         page.goto(base+"conversation/index.html")
         expect(page.get_by_role("heading", name="Meet Hermes")).to_be_visible()
+        assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
         expect(page.locator("#answer")).to_be_focused()
         page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.").click()
@@ -192,12 +196,29 @@ try:
         print("PASS body-and-movement scenario in both modes, verb agreement, alternate forms, pronunciation")
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
-        expect(page.locator("#hermesPrototype")).to_have_count(0)
-        page.goto(base+"index.html?hermes=1")
-        expect(page.locator("#hermesPrototype")).to_be_visible()
-        page.locator("#hermesPrototype a").click()
-        expect(page.get_by_role("heading",name="Meet Hermes")).to_be_visible()
-        print("PASS discovery default-off and explicit opt-in")
+        if production:
+            expect(page.locator(".release-version")).to_contain_text("v1.13.0")
+            expect(page.locator("#hermesProduction")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("#hermesProduction a").click()
+            expect(page.get_by_role("heading",name="Meet Hermes")).to_be_visible()
+            expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
+            expect(page.get_by_text("Conversation preview · No saved history")).to_be_visible()
+            before=page.evaluate("JSON.stringify(localStorage)")
+            page.get_by_role("button",name="Start conversation").click()
+            answer("Γεια σου!")
+            page.get_by_role("button",name="Continue").click()
+            assert page.evaluate("JSON.stringify(localStorage)") == before
+            page.get_by_role("link",name="Back to Ermis",exact=True).click()
+            expect(page.locator("#hermesProduction")).to_be_visible()
+            print("PASS production discovery, return to root and no conversation storage writes")
+        else:
+            expect(page.locator("#hermesPrototype")).to_have_count(0)
+            page.goto(base+"index.html?hermes=1")
+            expect(page.locator("#hermesPrototype")).to_be_visible()
+            page.locator("#hermesPrototype a").click()
+            expect(page.get_by_role("heading",name="Meet Hermes")).to_be_visible()
+            print("PASS discovery default-off and explicit opt-in")
         browser.close()
 finally:
     server.shutdown()

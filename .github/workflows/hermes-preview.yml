@@ -2,6 +2,9 @@ name: Hermes prototype checks
 on:
   pull_request:
     paths:
+      - 'index.html'
+      - 'conversation/**'
+      - 'characters/hermes/**'
       - 'staging/independent/conversation/**'
       - 'staging/independent/characters/hermes/**'
       - 'staging/independent/index.html'
@@ -19,6 +22,7 @@ jobs:
         with:
           node-version: '22'
       - run: node staging/independent/conversation/meeting.test.mjs
+      - run: node conversation/meeting.test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -41,3 +45,8 @@ jobs:
         env:
           ERMIS_BROWSER: ${{ matrix.browser }}
           ERMIS_MOBILE: ${{ matrix.mobile }}
+      - run: python tests/hermes_browser.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
+          ERMIS_MOBILE: ${{ matrix.mobile }}
+          ERMIS_HERMES_TARGET: production
