@@ -251,9 +251,12 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiv
 }
 
 if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('const storyKeyWords=')){
- const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore};')();
+ const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore,storySpeaker};')();
  assert(story.storyScenes.every(s=>s.greek.split('\n').length===s.english.split('\n').length),'each story line has an aligned English translation');
  assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===5,'story lesson composition');
+ const speakers=story.storyScenes.flatMap(s=>s.greek.split('\n')).map(story.storySpeaker);
+ assert(speakers.every(s=>s&&s.name&&s.key&&s.utterance)&&new Set(speakers.map(s=>s.key)).size===5,'five explicit speaker identities, all dialogue lines classified');
+ assert(story.storySpeaker('Τι κάνεις;')===null,'quiz text not classified as dialogue');
  const dialogue=story.storyScenes.map(s=>s.greek).join(' ').toLocaleLowerCase('el');
  for(const word of ['καλά χριστούγεννα','καλή χρονιά','χρόνια πολλά','υγεία','χαρά','ευτυχία','με αγάπη','σ’ αγαπώ','αγάπη μου'])assert(dialogue.includes(word),'whiteboard phrase reused '+word);
  for(const q of story.storyQuestions){assert(q.options.length===3&&new Set(q.options).size===3&&q.answer>=0&&q.answer<3&&q.explanation&&q.english,'three distinct choices and supported feedback');assert(dialogue.includes(q.options[q.answer].toLocaleLowerCase('el').replace(/[!?]$/,'')),'answer grounded in story '+q.greek);}

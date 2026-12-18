@@ -46,3 +46,7 @@ The owner reported valid Greek adjective καλό being described as unknown whe
 - ERM-079 P1: Stories tab with four original illustrated panels of Hermes and Saint Basil, beginner Greek, optional English subtitles, vocabulary and navigation. Draft linguistic and illustration review pending. No practice attempts or new data collection.
 - ERM-080 P1: Hermes top navigation opens existing conversation preview directly; existing guided and independent paths remain unchanged.
 Local logic regression passed; browser regression and owner staging review remain pending at proposal. No production code change, access expansion, pilot enrollment, audio recordings, or analytics configuration changes. The four new acceptance tests are not yet accepted.
+
+
+## December 18 — staging 14 usability refinement
+Staging 13 was published through PR #56 (bf18054115ab334c7c61a8eacf9b4be342f596a6), all premerge workflows passed and live story/hover translation verified. Owner reported dialogue speakers hard to distinguish and toolbar wrapping. Staging 14 proposes distinctly colored, text-labelled speaker dialogue blocks (Hermes olive, Saint Basil terracotta, child ochre, mother plum, family blue); colors are not the only cue, and translation remains on demand. Seven top-level buttons stay on one row; narrow screens scroll horizontally without page overflow, preserving readable labels and minimum 44px targets. No production, content, grading, storage, analytics or badge changes. Local logic tests pass; browser/owner review pending.
