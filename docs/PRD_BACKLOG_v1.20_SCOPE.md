@@ -140,3 +140,16 @@ Initial instructor review has been reported as encouraging, with additional feed
 - ERM-075: collect instructor feedback on wording, alternative answers, pronunciation, and observed usability. Triage confirmed defects separately from enhancement ideas. Avoid identifiable learner information or private correspondence in public GitHub.
 - ERM-059: current public Pages is not restricted hosting. Before independently inviting additional adult learners, confirm audience, appropriate access and distribution rights, consent and privacy notice, and owner go/no-go. Teacher preview is not a substitute for these gates.
 - ERM-070: after approval, record consented local aggregate independent baseline and matched follow-up with at least seven days between eligible delayed recalls; separate synthetic QA, owner testing, pre-enrollment and unclassified activity. Do not collect raw responses, names or full backups; no new analytics data/configuration authorized.
+
+
+## December 18 — owner production smoke acceptance
+The product owner reported all four requested v1.14.0 checks passed: original historical progress intact; five distinct word families where the available pool permits; incorrect/hinted answers behave correctly; original backup retained. This is owner-reported acceptance of the increment, not an independent inspection of personal history or a new backup restore test. ERM-069 accepted for production; ERM-061 scoped increment verification complete. ERM-070 local metrics are deployed but matched pilot outcome/baseline remains unavailable. Audio, production analytics preference behavior, qualified linguistic review, distribution rights and classroom access were not newly verified by these four checks. ERM-068 documentation owner review remains open.
+
+
+## December 18 — staging 13 feature scope (v1.25 documents)
+The owner reported valid Greek adjective καλό being described as unknown when καλοί was required, and requested topic badges, illustrated Greek stories with English subtitles, and a top-level Hermes tab. [Detailed requirements and story review](ERM-077_080_STORIES_BADGES_NAVIGATION.md).
+- ERM-077 P0: known same-family wrong adjective forms receive meaning and case/gender/number diagnosis, preserving grading and uncertainty for unknown forms.
+- ERM-078 P1: local topic completion badge after every current core item in that topic has at least one independent unassisted correct response. Proposed threshold, owner review pending; not mastery. Reuse existing dated evidence; no new storage or tracking.
+- ERM-079 P1: Stories tab with four original illustrated panels of Hermes and Saint Basil, beginner Greek, optional English subtitles, vocabulary and navigation. Draft linguistic and illustration review pending. No practice attempts or new data collection.
+- ERM-080 P1: Hermes top navigation opens existing conversation preview directly; existing guided and independent paths remain unchanged.
+Local logic regression passed; browser regression and owner staging review remain pending at proposal. No production code change, access expansion, pilot enrollment, audio recordings, or analytics configuration changes. The four new acceptance tests are not yet accepted.

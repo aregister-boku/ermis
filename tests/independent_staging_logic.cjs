@@ -226,3 +226,26 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  const ambiguous=measure([ev('x','a','2026-12-01'),ev('y','a','2026-12-08','correct','independent','',{time:null}),ev('z','a','2026-12-08')],ids,today);assert(ambiguous.delayed.length===0,'ambiguous same-day chronology excluded');
  console.log('PASS ERM-070 hand-calculated metric fixture: chronological gaps, mastery, date quality, missing evidence, corrections, transfer, rolling distinct IDs, no mutation');
 }
+
+// New feature candidate is staging-only. Production baseline remains unchanged.
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiveFormDiagnosis(')){
+ const adjective=new Function('seed','normalize','esc',block('function adjectiveFormDiagnosis(q,e)','function wordMeaningFeedback(q,e)')+';return adjectiveFormDiagnosis;')(bank,s=>s.normalize('NFC').trim().toLocaleLowerCase(),String);
+ const q=bank.find(q=>q.id==='ind-adj-good-3');
+ const actual=adjective(q,{grade:'incorrect',help:'',answer:'καλό'});
+ assert(actual.includes('means good')&&actual.includes('neuter singular')&&actual.includes('masculine plural')&&actual.includes('καλοί'),'known adjective feedback');
+ assert(!adjective(q,{grade:'incorrect',help:'',answer:'χαζό'}),'unrelated word not conflated');
+ assert(!adjective(q,{grade:'correct',help:'',answer:'καλοί'}),'correct excluded');
+ assert(!adjective(q,{grade:'incorrect',help:'reveal',answer:'καλό'}),'revealed excluded');
+ for(const item of bank.filter(q=>q.skill==='Adjective agreement')){
+  const family=item.id.slice(0,-1);
+  for(const other of bank.filter(q=>q.id.startsWith(family)&&q.id!==item.id))for(const answer of other.answers)if(!item.answers.includes(answer))assert(adjective(item,{grade:'incorrect',help:'',answer}),'missing agreement diagnosis '+item.id+' '+answer);
+ }
+ const badges=new Function('topicNames',block('function sectionAchievements(bank,independent)','function renderSectionAchievements(m)')+';return sectionAchievements;')({daily:'Daily',body:'Body'});
+ let sample=[{id:'a',topic:'daily'},{id:'b',topic:'daily'},{id:'c',topic:'daily',preview:true},{id:'d',topic:'body'}];
+ const event=(item,help='',phase='independent',grade='correct')=>({item,help,phase,grade});
+ assert(badges(sample,[]).every(b=>!b.earned),'no empty badges');
+ assert(!badges(sample,[event('a'),event('b','hint'),event('b','','reinforcement')])[0].earned,'hint and retry excluded');
+ assert(badges(sample,[event('a'),event('a'),event('b','','checkpoint')])[0].earned,'complete with independent exact IDs');
+ assert(!badges(sample,[event('a'),event('b','','checkpoint'),event('retired')])[1].earned,'other topic remains incomplete');
+ console.log('PASS adjective-family feedback and topic badge completion fixtures');
+}

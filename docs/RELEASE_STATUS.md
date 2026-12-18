@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.14.0, independent curriculum (517 question IDs, 739 listed answers); weekly topic selection, short-set variety, revised learning metrics, optional Hermes preview. Live version observed. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 12 learning metrics candidate, PR #52 merged, hosted/regression/migration passed and owner UX accepted. Includes Staging 11 short-set variety (PR #51), owner accepted. Promoted to production via PR #54; staging remains separate. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 13 candidate proposed in this change: adjective feedback, topic badges, Stories and direct Hermes navigation. Local logic passed; browser regression and owner UX review pending. Previous staging 12/11 accepted and promoted to v1.14.0 via PR #54. |
 
 ## Production acceptance evidence
 
@@ -20,16 +20,29 @@ Public Pages exposure is not authenticated access. Current production scope is o
 
 ## Rollback and next release
 
-If a significant regression is discovered, restore the exact previous production root blob `d9c99f268334950377d8ac96159e9b70077de846` (v1.13.0) via reviewed PR. Preserve storage keys, original backup and existing drafts; finish active sessions where possible and reconcile version-specific tests. Verify actual Pages version and historical data after rollback. Next: owner release smoke and document reconciliation, then instructor feedback and applicable pilot gates.
+If a significant regression is discovered, restore the exact previous production root blob `d9c99f268334950377d8ac96159e9b70077de846` (v1.13.0) via reviewed PR. Preserve storage keys, original backup and existing drafts; finish active sessions where possible and reconcile version-specific tests. Verify actual Pages version and historical data after rollback. Next: staging 13 browser regression and owner UX review; document owner review, instructor feedback and applicable pilot gates.
 
 ## December 18 — v1.14.0 deployment evidence (current)
-- [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; explicit owner approval and backup retention for this cutover have not been separately recorded.
+- [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; owner subsequently reported all four requested smoke checks passed (see below).
 - Premerge regression (50353815087), Hermes (50353815049) and migration (50353815055) passed. Postmerge [regression](https://github.com/aregister-boku/ermis/actions/runs/50355013310), [hosted staging](https://github.com/aregister-boku/ermis/actions/runs/50355013293) and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50355013445) passed.
 - Live production cloud browser displayed v1.14.0, zero saved answers in the test profile, weekly lesson practice option, My Progress independent accuracy and 7+ day retention empty states, metric definitions and Hermes entry. Read-only navigation only; personal history, actual production session completion, analytics preferences and device voice not reverified in this smoke.
-- ERM-069 deployed; owner staging acceptance retained, original-device five-question wrong/hinted behavior and history verification pending. ERM-061 live version confirmed; backup and personal-device checks pending. ERM-070 metric implementation deployed; pilot outcome baseline remains unavailable. ERM-068 v1.24 Word/Excel snapshots await owner review and post-cutover reconciliation.
+- ERM-069 deployed; owner staging acceptance retained, original-device five-question wrong/hinted behavior and history verified by owner report. ERM-061 live version confirmed; scoped smoke acceptance recorded. ERM-070 metric implementation deployed; pilot outcome baseline remains unavailable. ERM-068 v1.25 Word/Excel snapshots reconcile the latest decisions; owner document review remains pending.
 
 ## Instructor discovery and pilot next steps — proposed
 Initial instructor review has been reported as encouraging, with additional feedback expected and interest in involving other learners. This is qualitative discovery, not formal linguistic acceptance, enrollment, consent or evidence of learning outcomes.
 - ERM-075: collect instructor feedback on wording, alternative answers, pronunciation, and observed usability. Triage confirmed defects separately from enhancement ideas. Avoid identifiable learner information or private correspondence in public GitHub.
 - ERM-059: current public Pages is not restricted hosting. Before independently inviting additional adult learners, confirm audience, appropriate access and distribution rights, consent and privacy notice, and owner go/no-go. Teacher preview is not a substitute for these gates.
 - ERM-070: after approval, record consented local aggregate independent baseline and matched follow-up with at least seven days between eligible delayed recalls; separate synthetic QA, owner testing, pre-enrollment and unclassified activity. Do not collect raw responses, names or full backups; no new analytics data/configuration authorized.
+
+
+## December 18 — owner production smoke acceptance
+The product owner reported all four requested v1.14.0 checks passed: original historical progress intact; five distinct word families where the available pool permits; incorrect/hinted answers behave correctly; original backup retained. This is owner-reported acceptance of the increment, not an independent inspection of personal history or a new backup restore test. ERM-069 accepted for production; ERM-061 scoped increment verification complete. ERM-070 local metrics are deployed but matched pilot outcome/baseline remains unavailable. Audio, production analytics preference behavior, qualified linguistic review, distribution rights and classroom access were not newly verified by these four checks. ERM-068 documentation owner review remains open.
+
+
+## December 18 — staging 13 feature scope (v1.25 documents)
+The owner reported valid Greek adjective καλό being described as unknown when καλοί was required, and requested topic badges, illustrated Greek stories with English subtitles, and a top-level Hermes tab. [Detailed requirements and story review](ERM-077_080_STORIES_BADGES_NAVIGATION.md).
+- ERM-077 P0: known same-family wrong adjective forms receive meaning and case/gender/number diagnosis, preserving grading and uncertainty for unknown forms.
+- ERM-078 P1: local topic completion badge after every current core item in that topic has at least one independent unassisted correct response. Proposed threshold, owner review pending; not mastery. Reuse existing dated evidence; no new storage or tracking.
+- ERM-079 P1: Stories tab with four original illustrated panels of Hermes and Saint Basil, beginner Greek, optional English subtitles, vocabulary and navigation. Draft linguistic and illustration review pending. No practice attempts or new data collection.
+- ERM-080 P1: Hermes top navigation opens existing conversation preview directly; existing guided and independent paths remain unchanged.
+Local logic regression passed; browser regression and owner staging review remain pending at proposal. No production code change, access expansion, pilot enrollment, audio recordings, or analytics configuration changes. The four new acceptance tests are not yet accepted.
