@@ -58,3 +58,5 @@ Staging 14 PR #57 merged (b19d1860045524bbb6480e55f43b22334440bfbc); all premerg
 
 ## December 18 — staging 16 conversation branding
 Staging 15 PR #58 (170d3482d29c72c59ce193381e28d1247eaff7ce) merged, premerge workflows passed, hosted story step clicks verified. Owner requests a conversation entry consistent with the Ermis app name. Rename top-level feature to Talk to Ermis, matching entry heading, call to action, conversation setup and visible English companion label, scenario title and English dialogue descriptions. Greek Ερμής, fictional mythological story, stable scenario IDs, asset paths, answer grading and storage unchanged. Stage only; production remains unchanged. Local regression passed; browser CI and owner review pending.
+
+- **Independent staging 17:** Add hover/tap/focus translations for Greek story headings (title, vocabulary, comprehension questions, completion). Add browser regression coverage. Staging only; production unchanged.
