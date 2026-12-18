@@ -82,3 +82,22 @@ PRs #27–29 merged (grammar explanation, provenance, initial review package). O
 
 ## December 17 — teacher demonstration, scope deferral and reference remediation
 Owner intends linguistic review acceptance and will show Ermis to Eleni after Christmas. Owner explicitly deferred email-based sign-in. ERM-059 remains open/deferred for classroom pilot, not a blocker for supervised demonstration on the owner's device. Do not invite learners or claim authenticated access. PR33 merged after regression 50186211110; PR34 regression 50185924399 and migration 50185924311 passed; PR35 regression 50186746973 and migration 50186747019 passed and merged. Current independent staging source blob e94d67502a6a475c8252867d328a2ab5f395fca9; 517 IDs and 739 listed answers retained. Reference changes require exact-candidate hosted QA, qualified review and owner acceptance. See review/ERM-055_TRANSLATION_PRONUNCIATION_TRACE.md and related review evidence. Three P0 gates accepted (004, 040, 051), five open (016, 055, 056, 059 deferred, 061). No production promotion, rights clearance or authentication change authorized.
+
+## December 18 — release and pilot readiness reconciliation (current disposition)
+This supersedes earlier pending-release counts, not historical evidence. See [release status](RELEASE_STATUS.md) and PR37/48. Both postmerge v1.13.0 workflows passed (50245004162, 50245004130). Live cloud-browser Hermes smoke passed; personal-device recovery and actual voice remain owner verification items.
+
+| Gate | Current disposition | Remaining / next evidence |
+|---|---|---|
+| ERM-004 | Accepted scoped recovery/migration | Revalidate each release; owner v1.12.0 backup smoke reported PASS; v1.13.0 personal-device history not reverified. |
+| ERM-016 | Scoped owner acceptance for independent cutover; qualified review open | Teacher review, unsupported/alternative response audit, defect register; no certification claimed. |
+| ERM-040 | Accepted documented rotation scope | Regress when selection changes. |
+| ERM-051 | Accepted existing consented analytics scope | Provider-side receipt, QA exclusion and new outcome metrics verification tracked in ERM-070. |
+| ERM-055 | Scoped owner risk disposition for current independent release only | Historical rights/provenance, additional content and distribution review open; no legal certification. |
+| ERM-056 | Independent curriculum deployed and scoped owner accepted | 517 IDs/739 listed answers retained; qualified Greek review and A1 coverage remain open. |
+| ERM-059 | Open / deferred classroom access | No independent invitations before actual access approach, consent, rights and owner go/no-go. |
+| ERM-061 | v1.12.0 cutover accepted; v1.13.0 CI and live feature smoke passed | Actual owner device historical progress and audio checks remain; keep original backup. |
+| ERM-068 | In progress: documentation reconciliation | Current Markdown and README aligned; Word/Excel v1.22 masters need verified sync and approval. |
+| ERM-069 | Staging candidate: weekly lesson first-use | Test no recap, explicit topic selection, session start, scope, draft resume, existing recap workflow, mobile/keyboard, and owner staging acceptance. |
+| ERM-070 | Open: learning/product measurement | Validate local metric definitions with synthetic fixtures; verify consented-browsers reporting and receipt/exclusion before pilot targets. |
+
+Do not sum mixed scoped acceptances and deferred risks into a single misleading 'P0 complete' count. Classroom invitation and final pilot readiness remain separate from production preview deployment.

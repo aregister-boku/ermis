@@ -89,3 +89,35 @@ Owner requested retaining dedicated audio files on the backlog rather than imple
 
 ## Hermes v1.13.0 production preview candidate — December 17, 2026
 Owner requested promotion of accepted staging prototype (PR39–47). Scope: three fixed-response scenes, approximately written pronunciation and device speech, guided translated alternatives, independent review, seven project-created character expressions. Home discovery enabled in production only as a disclosed preview; no conversation history, mastery metrics, runtime AI or analytics collection. Existing independent curriculum and saved progress unchanged. ERM-054 remains partially implemented; qualified linguistic review, additional scenarios, adaptive selection, local conversation persistence and dedicated recorded audio (#42) remain outstanding. Candidate release requires CI and live smoke verification; reconcile Word/Excel masters at the next documentation refresh.
+
+## December 18 — product review priorities (current roadmap and requirements)
+Owner requested incorporating product review recommendations and starting P0 work. [Release status](RELEASE_STATUS.md) controls current deployment facts; [P0 acceptance](P0_ACCEPTANCE_v1.20.md) controls gate evidence. v1.13.0 is live; ERM-054 partial Hermes preview, not completed parent scope. Production content and historical progress remain preserved. Teacher and learner discovery, pilot authorization, qualified review and real measurement remain prerequisites for broader distribution. Do not copy proprietary interfaces or third-party dictionary content; use independent examples and verified sources.
+
+| ID | Priority | Requirement / product outcome | Acceptance criteria | Status |
+|---|---|---|---|---|
+| ERM-068 | P0 | Single release truth and master reconciliation | Actual production/staging, merge and test evidence, audience/rights disposition, open risks, rollback and next release agree across README, doc index, controlling Markdown, Word PRD and Excel backlog. Historical facts remain dated. | In progress: Markdown and v1.23 Office candidates reconciled in PR #49; merge and owner verification pending |
+| ERM-069 | P0 | Weekly practice first-use / relevance | Fresh user with no published or personal recap can pick a curricular topic, start a requested 5/10/20-question set, maintain topic scope including reinforcement, resume on refresh and return to existing lesson workflow. No silently fabricated recap or unrelated practice. Desktop, mobile, keyboard and owner staging acceptance. | Candidate implementation, QA pending |
+| ERM-070 | P0 | Validate learning and product metrics for pilot | Define numerator/denominator/cohort and independent recall eligibility; synthetic tests distinguish retries, untested concepts, insufficient delay, retired items, consented browsers from people; verify provider consent, environment and QA exclusions; documented baseline and owner sign-off. No fake learner outcomes. | Open |
+| ERM-071 | P1 | First-use and practice consistency | New/returning entry points, clear recommended action and reason; 5/10/20 options, consistent 10 default when no preference, remember chosen length; timing estimates only from observations. Measure activation/time to value. | Planned |
+| ERM-072 | P1 | Searchable contextual Greek reference | Offline/local search Greek and English, accents, accepted variants, article, conjugation, original examples, translations and visible pronunciation; practice matched items using existing bank IDs. Unknown words explicitly unavailable; no live translation API or copyrighted competitor content. | Planned |
+| ERM-073 | P1 | Recurring mistake patterns and retention loop | Identify repeatable error groups with minimum evidence, explain correction/context and uncertainty, launch targeted review, compare independent delayed recall; no overclaim of proficiency. | Planned |
+| ERM-074 | P1 | Natural Hermes dialogue | Context-aware deterministic acknowledgments, temporary nickname only, learner-friendly feedback and alternatives with conjugation/register context; preserve independent mode and ungraded unknowns; no runtime AI or new data collection. Parent ERM-054 remains partial. | Planned |
+| ERM-075 | P1 | Instructor and learner discovery | After applicable pilot gates, supervised teacher demo and proposed 5–10 learners over 4–6 weeks; qualitative evidence, observed onboarding, baseline/follow-up, consented anonymized reporting; no statistically reliable efficacy claim from small cohort. | Planned / access gated |
+| ERM-076 | P2 | Personal language knowledge graph | Link approved concept IDs across recognition, independent recall, grammar, sentence and conversation evidence, delayed recall; no mastery from untested dimensions. Spike only after reference and pilot outcomes. | Discovery |
+
+### Outcome-based roadmap
+1. Reliability: ERM-068/069/070 plus scoped content and live recovery gates; ERM-071/074 usability after P0.
+2. Validate demand: ERM-075, Eleni demonstration after Christmas, learner discovery, actual outcomes and portfolio evidence under ERM-060.
+3. Contextual learning: ERM-072/073, actions from mistakes and review follow-up.
+4. Conversational depth: ERM-054/074/076 and remaining scenarios, listening and persistence after evidence supports investment.
+
+### Proposed measurement hypotheses (not industry benchmarks or actual results)
+North Star: distinct previously studied concept IDs independently recalled after at least seven days per consented active browser per week; instrument and validate coverage denominator and deduplication before reporting. Pair eligible concept coverage with delay-eligible independent correct rate (proposed >=70%). Activation first completed practice >=80%; median first graded response <90 seconds; started practice completion >=80%; week-one return >=60%, week-four return >=40%; median weekly active study days >=3; Hermes completion >=70% only after consent/schema approval; audited confirmed grading defects <1%; optional learner satisfaction >=4/5. Initial hypotheses to validate, not release results; retain original pilot targets as historical until reviewed with owner. Do not equate anonymous opt-in browsers to users or infer efficacy from immediate retries. Verify actual source data/provider behavior separately.
+
+### Deliberate deferrals / revisit triggers
+- Prerecorded audio (issue #42): device voice interim, revisit persistent availability/quality needs; original/licensed assets and qualified review.
+- Authentication/cross-device: revisit before independent invitations or confirmed access/portability need; ERM-059 open.
+- Live AI/general translation: deterministic evaluation limits costs and grading variability; revisit only if supported-response gaps materially limit learning and risk/accuracy feasibility is established.
+- Native app/additional languages/monetization: validate recurring usage, learning outcomes, rights and delivery economics first.
+
+The Markdown controlling decisions and v1.23 Word/Excel master candidates are included in PR #49. Owner verification and merge confirmation remain P0 under ERM-068; prior evidence is retained.

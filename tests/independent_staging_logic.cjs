@@ -196,3 +196,5 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  assert(bank.every(q=>q.hint&&q.hint!=='Consider the requested grammatical form.'),'all hints populated');
  console.log('PASS ERM-016: all 383 generic grammatical hints replaced; 517 populated hints.');
 }
+
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE){for(const mode of modes){const pool=bank.filter(q=>h.eligibleForMode(q,"lesson",[mode]));assert(pool.length>0&&pool.every(q=>h.topicMatch(q,mode)),"weekly topic scope "+mode);const picks=h.balancedItems(pool,"lesson");assert(picks.every(q=>h.topicMatch(q,mode)),"weekly topic selected scope "+mode);}assert(bank.filter(q=>h.eligibleForMode(q,"lesson",[])).length===0,"empty weekly selection");assert(bank.filter(q=>h.eligibleForMode(q,"lesson",["Present tense"])).every(q=>q.skill==="Present tense"),"saved lesson skill scope");console.log("PASS weekly topic scopes and existing skill-based lessons");}

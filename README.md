@@ -26,7 +26,7 @@ For the best experience, enable the standard Modern Greek keyboard on your devic
 | --- | --- |
 | Adaptive practice | Rotates through core competencies, prioritizes learning gaps and provides targeted reinforcement. |
 | Curriculum-aligned question bank | Original exercises covering vocabulary, the alphabet, spelling, verb conjugation, articles, noun plurals, possessives, adjectives, numbers, greetings and sentence construction. |
-| Structured dialogue exercises | Predefined Greek prompts and accepted answers; interactive branching companions (ERM-054) are planned, not released. |
+| Structured dialogue exercises | Predefined Greek prompts and accepted answers; optional Meet Hermes conversation preview (ERM-054 partial): three scenarios, written pronunciation, guided alternatives and independent practice. |
 | Contextual feedback | Corrections, grammar explanations and English translations where applicable. |
 | Individual learning dashboard | Independent accuracy, competency coverage, mastery evidence, verb proficiency and alphabet progress. |
 | Spaced repetition | Rule-based review scheduling informed by previous answers. |
@@ -60,12 +60,12 @@ The browser application uses predefined question banks, accepted answers and det
 
 ## Hosting and maintenance
 
-Ermis is a self-contained HTML, CSS and JavaScript application. The branding is embedded in `index.html`; no build step, backend, API key or paid hosting service is required for the core application.
+Ermis is a static HTML, CSS and JavaScript application, with separate production conversation modules and character assets. The branding is embedded in `index.html`; no build step, backend, API key or paid hosting service is required for the core application.
 
 To publish on GitHub Pages:
 
 1. Create a public repository named `ermis`.
-2. Upload `index.html` and this `README.md` to the `main` branch at the repository root.
+2. Preserve the repository structure, including `index.html`, `conversation/`, `characters/`, and supporting documentation and legal notices.
 3. Open **Settings → Pages** and choose **Deploy from a branch**.
 4. Select `main` and `/ (root)`, then save.
 5. After deployment, verify the website and test practice, grading and progress persistence.
@@ -74,7 +74,7 @@ For the `aregister-boku/ermis` repository, the expected published address is [ar
 
 ### Publishing weekly class recaps
 
-Use the Weekly Lessons tab to save a class recap and download the public recap file. Upload `athena-lessons.json` alongside `index.html`. The legacy filename is intentional for compatibility with the current application. Keep earlier published recaps in the file and review the public content before committing it.
+Personal lesson notes are available locally. Published class recap loading is intentionally disabled in the independent build; do not upload class notes or identifiable student work. Instructor-approved recap distribution and appropriate access controls require separate review.
 
 ### Releasing updates
 
@@ -82,9 +82,7 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Production: v1.11.9. Independent curriculum staging: v1.11.10.**
-
-The independent preview remains separate from production; P0 rights, linguistic review, restricted pilot and final release gates remain open. ERM-054 Interactive Conversation Companions is in design, not a released feature.
+**Production: v1.13.0 (independent curriculum and optional Hermes preview).** See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
 
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
@@ -95,4 +93,4 @@ Feedback on incorrect answers, missing curriculum topics or usability issues is 
 See the [documentation index](docs/README.md) for the current PRD, backlog, acceptance decisions, feature specifications, design references and release history. Superseded masters are archived rather than maintained as parallel sources of truth.
 
 ## License and content provenance
-Ermis is proprietary software, available free for personal noncommercial educational use during the pilot. See [LICENSE](LICENSE), [Content and licensing](CONTENT_LICENSE.md), [Third-party notices](THIRD_PARTY_NOTICES.md), [Privacy](PRIVACY.md), and [Pilot terms](TERMS_OF_USE.md). Rights and provenance review remains open; legacy material and public repository history have not been cleared. The independent curriculum preview is not an authenticated or final release.
+Ermis is proprietary software, available free for personal noncommercial educational use during the pilot. See [LICENSE](LICENSE), [Content and licensing](CONTENT_LICENSE.md), [Third-party notices](THIRD_PARTY_NOTICES.md), [Privacy](PRIVACY.md), and [Pilot terms](TERMS_OF_USE.md). Rights and provenance review remains open; legacy material and public repository history have not been cleared. The independent curriculum is deployed, but public Pages is not authenticated classroom access; qualified review and broader distribution decisions remain open.

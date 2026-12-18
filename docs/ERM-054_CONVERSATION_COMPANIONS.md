@@ -7,7 +7,7 @@
 | Feature name | Interactive Conversation Companions |
 | Greek name | Μίλα με τον Ερμή |
 | Proposed priority | P1 |
-| Status | Proposed |
+| Status | Partial production preview (v1.13.0); full specification remains open |
 | Target audience | Adult Greek language learners |
 | Primary character | Hermes (Ερμής) |
 | Platform | Existing Ermis web application |
@@ -468,3 +468,7 @@ All statuses below are planned/design, not test results.
 | C-W13 Measurement | FR-C13 | Ten proposed events reviewed for allowlisted schema, consent, QA/environment isolation, receipt, no raw text; pilot baselines before formal targets |
 
 Release requires content review, privacy, accessibility (keyboard, screen reader, mobile), full regression and owner staging acceptance. No new application deployment authorized by this documentation change.
+
+
+## December 18 — actual released scope and next backlog
+[PR #48](https://github.com/aregister-boku/ermis/pull/48) promoted three fixed-response scenarios, seven expressions, written/device pronunciation, guided translated alternatives and independent review. This does not satisfy all FR-C01–C13. No adaptive conversation selection, saved history or conversation analytics. ERM-074 targets deterministic contextual acknowledgments and learner-friendly feedback; ERM-054 audio issue #42 remains deferred. [Authoritative release status](RELEASE_STATUS.md).
