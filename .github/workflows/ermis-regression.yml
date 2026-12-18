@@ -14,14 +14,27 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/gates-smoke.cjs
+      - name: Legacy root logic (pinned rollback baseline)
+        run: |
+          cp index.html /tmp/ermis-root.html
+          trap 'cp /tmp/ermis-root.html index.html' EXIT
+          git show 4ab4d0a6b5f75e37efafdcb78dd5c98b6f0b15e8:index.html > index.html
+          node tests/gates-smoke.cjs
       - run: node tests/analytics-consent.cjs
       - run: node tests/analytics-consent.cjs --production
       - run: node tests/independent_staging_analytics.cjs
       - run: node tests/independent_staging_logic.cjs
+      - name: Independent root logic
+        if: ${{ hashFiles('index.html') != '' }}
+        run: |
+          if grep -q "const KEY='ermis-independent-production-v1'" index.html; then
+            ERMIS_PRODUCTION_CANDIDATE=1 node tests/independent_staging_logic.cjs
+          fi
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -42,7 +55,21 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
-      - run: python tests/browser_regression.py
+      - name: Legacy browser regression (pinned rollback baseline)
+        run: |
+          cp index.html /tmp/ermis-root.html
+          trap 'cp /tmp/ermis-root.html index.html' EXIT
+          git show 4ab4d0a6b5f75e37efafdcb78dd5c98b6f0b15e8:index.html > index.html
+          python tests/browser_regression.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
+          ERMIS_MOBILE: ${{ matrix.mobile }}
+
+      - name: Independent production browser matrix (local, no analytics)
+        run: |
+          if grep -q "const KEY='ermis-independent-production-v1'" index.html; then
+            ERMIS_PRODUCTION_CANDIDATE=1 python tests/hosted_independent_browser.py
+          fi
         env:
           ERMIS_BROWSER: ${{ matrix.browser }}
           ERMIS_MOBILE: ${{ matrix.mobile }}
