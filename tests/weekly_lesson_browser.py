@@ -20,6 +20,8 @@ try:
         page.goto(base)
         expect(page.locator(".release-version")).to_contain_text("v1.14.0" if PRODUCTION else "story, badges and feedback candidate")
         if not PRODUCTION:
+            # The primary toolbar must remain one row even when the viewport is narrow.
+            assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===7 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
             page.get_by_role("button",name="Stories",exact=True).click()
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
             expect(page.locator("#storyKeyWords dt")).to_have_count(14)
@@ -28,6 +30,11 @@ try:
             page.locator("#storyNext").click()
             expect(page.locator("#storyCount")).to_have_text("1 of 4")
             expect(page.locator("#storyGreek")).to_contain_text("Καλά Χριστούγεννα")
+            expect(page.locator("#storyGreek .story-speaker-hermes")).to_have_count(2)
+            expect(page.locator("#storyGreek .story-speaker-basil")).to_have_count(1)
+            expect(page.locator(".story-speaker-hermes .story-speaker-label").first).to_have_text("Ερμής:")
+            expect(page.locator(".story-speaker-basil .story-speaker-label")).to_have_text("Άγιος Βασίλης:")
+            assert page.evaluate("getComputedStyle(document.querySelector('.story-speaker-hermes button')).color!==getComputedStyle(document.querySelector('.story-speaker-basil button')).color")
             page.wait_for_function("document.getElementById('storyImage').complete && document.getElementById('storyImage').naturalWidth>0")
             # Translations are hidden until requested; test hover, dismissal, touch-style activation and keyboard.
             line=page.locator("#storyGreek .story-translation").first
