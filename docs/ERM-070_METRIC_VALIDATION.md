@@ -49,3 +49,7 @@ No explicit false QA label returned for these categories; absence of a label is 
 
 ## December 18 — production deployment update
 v1.14.0 is live via PR #54; the live progress summary and measurement definitions were observed in a zero-answer test profile. See [release status](RELEASE_STATUS.md) for current release checks. This does not validate real learner outcomes, personal history or a consented cohort. Baseline protocol and exclusions remain unchanged.
+
+
+## December 18 — owner production smoke acceptance
+The product owner reported all four requested v1.14.0 checks passed: original historical progress intact; five distinct word families where the available pool permits; incorrect/hinted answers behave correctly; original backup retained. This is owner-reported acceptance of the increment, not an independent inspection of personal history or a new backup restore test. ERM-069 accepted for production; ERM-061 scoped increment verification complete. ERM-070 local metrics are deployed but matched pilot outcome/baseline remains unavailable. Audio, production analytics preference behavior, qualified linguistic review, distribution rights and classroom access were not newly verified by these four checks. ERM-068 documentation owner review remains open.
