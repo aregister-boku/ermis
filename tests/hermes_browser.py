@@ -30,10 +30,27 @@ try:
         assert page.evaluate("[...document.images].every(i => i.complete && i.naturalWidth > 0)")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         print("PASS character preview image loading and viewport")
+        page.add_init_script("""(() => {
+          window.__speechCalls=[];
+          Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{
+             getVoices:()=>[{lang:"el-GR",localService:true}],cancel(){},
+             speak(u){window.__speechCalls.push({text:u.text,lang:u.lang,rate:u.rate});u.onstart?.();u.onend?.();}
+          }});
+          Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {constructor(text){this.text=text;}}});
+        })()""")
         page.goto(base+"conversation/index.html")
         expect(page.get_by_role("heading", name="Meet Hermes")).to_be_visible()
         page.get_by_role("button",name="Start conversation").click()
         expect(page.locator("#answer")).to_be_focused()
+        page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.").click()
+        assert page.evaluate("window.__speechCalls[0].lang") == "el-GR"
+        assert page.evaluate("window.__speechCalls[0].text") == "Γεια σου! Είμαι ο Ερμής."
+        page.get_by_role("button",name="Show pronunciation: Γεια σου! Είμαι ο Ερμής.").click()
+        expect(page.locator(".pronunciation-cue").first).to_contain_text("YA soo!")
+        expect(page.locator(".pronunciation-cue").first).to_be_visible()
+        page.get_by_role("button",name="Show pronunciation: Γεια σου! Είμαι ο Ερμής.").click()
+        expect(page.locator(".pronunciation-cue").first).to_be_hidden()
+        print("PASS authored Greek speech control and optional written cue (mock speech API)")
         page.get_by_role("button",name="Show translation and hint").click()
         expect(page.locator("#hintText")).to_contain_text("Hello!")
         def answer(text):
@@ -57,6 +74,8 @@ try:
         page.locator('input[value="independent"]').check()
         page.get_by_role("button",name="Start conversation").click()
         expect(page.locator("#assistance")).to_be_hidden()
+        expect(page.locator("#transcript .pronunciation-cue")).to_have_count(0)
+        expect(page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.")).to_be_visible()
         answer("μήλο")
         expect(page.locator("#feedback")).to_have_text("Response recorded.")
         expect(page.get_by_role("button",name="Continue")).to_be_visible()
