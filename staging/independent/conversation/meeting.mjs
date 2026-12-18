@@ -26,7 +26,25 @@ export const extended=Object.freeze({
  farewell:scenario.nodes.farewell
  }
 });
-export const scenarios=Object.freeze({[scenario.id]:scenario,[extended.id]:extended});
+// Independently authored conversation practice mapped to existing body-topic competencies.
+export const body=Object.freeze({
+ id:"body-and-movement",title:"Body and movement",version:"1.0.0",companion:"hermes",level:"Beginner",
+ objectives:["Body vocabulary","Plural and possessive forms","Present tense: first, second, third person and first-person plural"],
+ curriculumTopics:["Body and movement"],start:"sight",
+ nodes:{
+ sight:{prompt:"Γεια σου! Με τι βλέπεις;",translation:"Hello! What do you see with?",hint:"Use βλέπω (I see) and τα μάτια μου (my eyes).",example:"Βλέπω με τα μάτια μου.",accepted:["βλέπω με τα μάτια μου","με τα μάτια μου","με τα μάτια","βλέπω με τα μάτια"],next:"hearing",expression:"welcoming",reciprocal:{questions:["με τι βλέπεις"],reply:"Βλέπω με τα μάτια μου."}},
+ hearing:{prompt:"Με τι ακούς;",translation:"What do you hear with?",hint:"Use ακούω (I hear) and τα αυτιά μου (my ears).",example:"Ακούω με τα αυτιά μου.",accepted:["ακούω με τα αυτιά μου","με τα αυτιά μου","με τα αυτιά","ακούω με τα αυτιά","ακούω με τα αφτιά μου","με τα αφτιά μου","με τα αφτιά","ακούω με τα αφτιά"],next:"breathing",expression:"attentive",reciprocal:{questions:["με τι ακούς"],reply:"Ακούω με τα αυτιά μου."}},
+ breathing:{prompt:"Αναπνέεις από τη μύτη ή από το στόμα;",translation:"Do you breathe through your nose or your mouth?",hint:"Use αναπνέω (I breathe), από τη μύτη (through the nose), or από το στόμα (through the mouth).",example:"Αναπνέω από τη μύτη.",accepted:["αναπνέω από τη μύτη","αναπνέω από τη μύτη μου","από τη μύτη","από τη μύτη μου","αναπνέω από το στόμα","αναπνέω από το στόμα μου","από το στόμα","από το στόμα μου","αναπνέω από τη μύτη και το στόμα","από τη μύτη και το στόμα","και από τα δύο","από τα δύο"],next:"mouth",expression:"attentive",reciprocal:{questions:["αναπνέεις από τη μύτη ή από το στόμα"],reply:"Αναπνέω από τη μύτη."}},
+ mouth:{prompt:"Πού είναι τα δόντια και η γλώσσα;",translation:"Where are the teeth and tongue?",hint:"Use στο στόμα (in the mouth) or στο στόμα μου (in my mouth).",example:"Είναι στο στόμα.",accepted:["είναι στο στόμα","στο στόμα","είναι στο στόμα μου","στο στόμα μου"],next:"fingers",expression:"attentive"},
+ fingers:{prompt:"Συνήθως πόσα δάχτυλα έχει ένα χέρι;",translation:"How many fingers does a hand usually have?",hint:"Try πέντε δάχτυλα (five fingers).",example:"Ένα χέρι έχει πέντε δάχτυλα.",accepted:["πέντε","5","πέντε δάχτυλα","πέντε δάκτυλα","5 δάχτυλα","5 δάκτυλα","ένα χέρι έχει πέντε δάχτυλα","το χέρι έχει πέντε δάχτυλα","έχει πέντε δάχτυλα","ένα χέρι έχει πέντε δάκτυλα","το χέρι έχει πέντε δάκτυλα","έχει πέντε δάκτυλα"],next:"walking",expression:"attentive"},
+ walking:{prompt:"Με τι περπατάς;",translation:"What do you walk with?",hint:"Use περπατάω or περπατώ (I walk) and τα πόδια μου (my feet/legs).",example:"Περπατάω με τα πόδια μου.",accepted:["περπατάω με τα πόδια μου","περπατώ με τα πόδια μου","περπατάω με τα πόδια","περπατώ με τα πόδια","με τα πόδια μου","με τα πόδια"],next:"running",expression:"attentive",reciprocal:{questions:["με τι περπατάς"],reply:"Περπατάω με τα πόδια μου."}},
+ running:{prompt:"Τρέχεις ή περπατάς συνήθως;",translation:"Do you usually run or walk?",hint:"Try Τρέχω, Περπατάω, or Τρέχω και περπατάω.",example:"Τρέχω και περπατάω.",accepted:["τρέχω","περπατάω","περπατώ","συνήθως τρέχω","συνήθως περπατάω","συνήθως περπατώ","τρέχω και περπατάω","τρέχω και περπατώ","περπατάω και τρέχω","περπατώ και τρέχω","δεν τρέχω","δεν περπατάω","δεν περπατώ","δεν τρέχω συνήθως","δεν τρέχω ούτε περπατάω"],next:"third",expression:"attentive",reciprocal:{questions:["τρέχεις ή περπατάς συνήθως","τι κάνεις συνήθως"],reply:"Συνήθως τρέχω."}},
+ third:{prompt:"Εγώ τρέχω. Τι κάνει ο Ερμής;",translation:"I am running. What is Hermes doing?",hint:"Change τρέχω (I run) to τρέχει (he runs).",example:"Ο Ερμής τρέχει.",knownErrors:{"ο ερμής τρέχω":"Use τρέχει for he runs; τρέχω is I run.","ο ερμής τρέχεις":"Use τρέχει for he runs; τρέχεις is you run.","τρέχω":"Use τρέχει for he runs; τρέχω is I run."},accepted:["ο ερμής τρέχει","τρέχει ο ερμής","τρέχει","αυτός τρέχει"],next:"plural",expression:"attentive"},
+ plural:{prompt:"Εσύ ακούς μουσική κι εγώ ακούω μουσική. Τι κάνουμε μαζί;",translation:"You are listening to music and I am listening to music. What are we doing together?",hint:"Use ακούμε (we listen), optionally with εμείς (we).",example:"Ακούμε μουσική.",knownErrors:{"ακούω μουσική":"Use ακούμε for we listen; ακούω is I listen.","ακούς μουσική":"Use ακούμε for we listen; ακούς is you listen.","εμείς ακούω μουσική":"Use ακούμε with εμείς (we).","ακούει μουσική":"Use ακούμε for we listen; ακούει is he/she listens."},accepted:["ακούμε μουσική","εμείς ακούμε μουσική","ακούμε μουσική μαζί","ακούμε μαζί μουσική","ακούμε"],next:"farewell",expression:"attentive"},
+ farewell:scenario.nodes.farewell
+ }
+});
+export const scenarios=Object.freeze({[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
 export const scenarioFor=s=>scenarios[s.scenarioId]||scenario;
 const normalize = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[;;?!.,·:…]/gu," ").replace(/\s+/gu," ").trim();
 const unaccent = s => normalize(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/gu,"σ");
@@ -80,7 +98,8 @@ export function submit(s,answer){
  if(result==="empty")return s;
  const n=scenarioFor(s).nodes[s.node];
  const reply=n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null;
- const attempt={answer,result,assisted:s.help,reply};
+ const correction=result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }
 export function advance(s,{skip=false}={}){
