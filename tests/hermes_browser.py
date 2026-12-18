@@ -74,6 +74,25 @@ try:
         assert not external, external
         assert not errors, errors
         print("PASS independent uniform submission, neutral avatars, skip, review, no storage or external requests")
+        for mode in ["guided", "independent"]:
+            page.get_by_role("button",name="Practice again").click()
+            page.locator(f'input[value="{mode}"]').check()
+            page.get_by_role("button",name="Start conversation").click()
+            answer("Γεια σου! Είμαι η Μαρια")
+            expect(page.locator("#feedback")).to_contain_text("Introduction pattern recognized" if mode=="guided" else "Response recorded.")
+            page.get_by_role("button",name="Continue").click()
+            expect(page.locator("#progress")).to_have_text("Turn 2 of 3")
+            expect(page.locator("#transcript")).to_contain_text("Χάρηκα! Τι κάνεις;")
+            expect(page.locator("#transcript")).not_to_contain_text("Πώς σε λένε;")
+            for response in ["Καλά, ευχαριστώ","Αντίο"]:
+                answer(response)
+                page.get_by_role("button",name="Continue").click()
+            expect(page.locator("#reviewStats")).to_contain_text("3 of 3 turns completed")
+            expect(page.locator("#reviewStats")).to_contain_text("1 introductions recognized")
+            expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
+        assert not external, external
+        assert not errors, errors
+        print("PASS combined greeting and introduction, context-aware branching in both modes")
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         expect(page.locator("#hermesPrototype")).to_have_count(0)

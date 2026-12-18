@@ -1,4 +1,4 @@
-import {scenario,createSession,revealHelp,submit,advance,summary} from "./meeting.mjs";
+import {scenario,createSession,revealHelp,submit,advance,summary,totalTurns} from "./meeting.mjs?v=1.1.0";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};
@@ -12,7 +12,7 @@ function line(who,text,expression="neutral"){
 function nextPrompt(){
  if(session.finished){review(false);return;}
  const node=scenario.nodes[session.node];
- $("progress").textContent="Turn "+(session.turns.length+1)+" of "+Object.keys(scenario.nodes).length;
+ $("progress").textContent="Turn "+(session.turns.length+1)+" of "+totalTurns(session);
  line("Hermes",node.prompt,session.mode==="guided"?node.expression:"neutral");
  $("assistance").hidden=session.mode!=="guided";$("hintText").hidden=true;$("hintText").textContent="";
  $("feedback").textContent="";$("continue").hidden=true;$("reply").hidden=false;$("answer").value="";$("answer").focus();
@@ -40,7 +40,7 @@ $("exit").addEventListener("click",()=>{if(confirm("End this conversation and re
 function review(early){
  show("review");$("reviewTitle").textContent=early?"Conversation ended":"Conversation complete";
  $("review").querySelector("img").src="../characters/hermes/hermes-"+(early?"neutral":"celebrating")+".webp";
- const stats=summary(session);$("reviewStats").textContent=stats.completed+" of 4 turns completed · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.skipped+" moved on · "+stats.unsupported+" turns with unsupported responses.";
+ const stats=summary(session);$("reviewStats").textContent=stats.completed+" of "+totalTurns(session)+" turns completed · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.skipped+" moved on · "+stats.unsupported+" turns with unsupported responses.";
  $("reviewTurns").replaceChildren();
  const turns=[...session.turns];if(early&&session.node&&session.attempts.length)turns.push({node:session.node,attempts:session.attempts,skipped:false});
  for(const turn of turns){const n=scenario.nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading);
