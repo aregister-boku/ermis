@@ -16,3 +16,6 @@ Browser/device/keyboard/screen-reader review and owner feedback; independent qua
 
 ## Owner acceptance correction
 A learner naturally greeted Hermes and introduced herself in one utterance but the original fixed greeting list rejected it. Add finite introduction-pattern recognition, context-aware next prompt, dynamic turn counts and regression tests for both modes. The generic test name is fictional; personal names remain ungraded. No production or data model changes.
+
+## Pronunciation preview
+Every authored Hermes utterance and review example has an explicit Listen control, using an available device/browser Greek speech voice at a slightly slower rate. Prefer local Greek voices; the platform may use its own speech service for fixed authored phrases only. Never transmit or synthesize learner answers. Optional approximate stress-marked written cues in guided conversations and post-session review; independent mode can listen to the prompt without revealing written cues or grading feedback. If no Greek voice exists, show a clear fallback rather than selecting an English voice. Automated tests mock the speech API; real device voice availability, pronunciation quality and qualified linguistic review remain owner acceptance items. No microphone or speech grading in this phase.
