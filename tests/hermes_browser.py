@@ -112,6 +112,31 @@ try:
         assert not external, external
         assert not errors, errors
         print("PASS combined greeting and introduction, context-aware branching in both modes")
+        for mode in ["guided", "independent"]:
+            page.get_by_role("button",name="Practice again").click()
+            page.locator('input[value="getting-to-know-you"]').check()
+            page.locator(f'input[value="{mode}"]').check()
+            page.get_by_role("button",name="Start conversation").click()
+            expect(page.locator("#scenarioTitle")).to_have_text("Getting to know you")
+            expect(page.locator("#progress")).to_have_text("Turn 1 of 9")
+            answer("Γεια σου! Είμαι η Μαρία")
+            page.get_by_role("button",name="Continue").click()
+            expect(page.locator("#progress")).to_have_text("Turn 2 of 8")
+            answer("Καλά, ευχαριστώ. Εσύ;")
+            expect(page.locator("#transcript")).to_contain_text("Εγώ είμαι καλά, ευχαριστώ!")
+            page.get_by_role("button",name="Continue").click()
+            answer("Είμαι από την Αμερική. Εσύ;")
+            expect(page.locator("#transcript")).to_contain_text("Είμαι από την Ελλάδα!")
+            page.get_by_role("button",name="Continue").click()
+            for response in ["Μένω στο Ντένβερ","Μιλάω λίγο ελληνικά","Μου αρέσει να διαβάζω","Πίνω καφέ","Αντίο"]:
+                answer(response)
+                page.get_by_role("button",name="Continue").click()
+            expect(page.locator("#reviewStats")).to_contain_text("8 of 8 turns completed")
+            expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not external, external
+        assert not errors, errors
+        print("PASS extended scenario in both modes, reciprocal questions, eight-turn path and review")
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         expect(page.locator("#hermesPrototype")).to_have_count(0)
