@@ -30,6 +30,8 @@ try:
         page.wait_for_function("!!session && !!current && !startingPractice")
         assert page.evaluate("session.mode==='lesson' && session.target===5 && [current,...session.queue].every(x=>x.q.topic==='body')")
         assert page.evaluate("lessonFocus[0]==='topic-body'")
+        original_ids=page.evaluate('[current,...session.queue].map(x=>x.q.id)')
+        assert page.evaluate('new Set([current,...session.queue].map(x=>shortWordKey(x.q))).size===5')
         expect(page.locator("#lessonFocusLabel")).to_contain_text("Body and movement")
         page.locator("#answer").fill("synthetic draft")
         page.reload()
@@ -41,8 +43,22 @@ try:
         page.locator("#submitAnswer").click()
         page.wait_for_function("checked")
         assert page.evaluate("[current,...session.queue].every(x=>x.q.topic==='body')")
-        page.locator('#feedback [data-practice-action="finish"]').click()
+        assert page.evaluate("session.reinforcements===0 && session.target===5 && session.max===5")
+        assert page.evaluate("[current,...session.queue].map(x=>x.q.id)")==original_ids
+        for i in range(1,5):
+            page.locator('#feedback [data-practice-action="next"]').click()
+            assert page.evaluate("current.q.id")==original_ids[i]
+            if i==1:
+                page.locator("#answerHint").click()
+            page.locator("#answer").fill(page.evaluate("current.q.answers[0]"))
+            page.locator("#submitAnswer").click()
+            page.wait_for_function("checked")
+            assert page.evaluate("session.reinforcements===0 && session.max===5")
+        page.locator('#feedback [data-practice-action="next"]').click()
         page.wait_for_function("!session")
+        expect(page.get_by_role("heading",name="Review complete")).to_be_visible()
+        expect(page.get_by_role("button",name="Review my mistakes")).to_be_visible()
+        assert page.evaluate("S.sessions.at(-1).n===5 && S.sessions.at(-1).completed")
         page.evaluate("""() => {S.lessons.push({id:'synthetic-lesson',date:today(),title:'Sample class',topics:'Present tense',changes:'',review:'',privateNote:'',skills:['Present tense']});save();show('lessons')}""")
         page.get_by_text("My personal lesson history",exact=True).click()
         page.locator("#lessonHistory [data-practice]").click()

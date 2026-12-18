@@ -121,3 +121,7 @@ North Star: distinct previously studied concept IDs independently recalled after
 - Native app/additional languages/monetization: validate recurring usage, learning outcomes, rights and delivery economics first.
 
 The Markdown controlling decisions and v1.23 Word/Excel master candidates are included in PR #49. Owner verification and merge confirmation remain P0 under ERM-068; prior evidence is retained.
+
+
+### ERM-069 / ERM-040 owner acceptance follow-up — short sets
+Owner reported a repeated word in five-question weekly practice after a wrong or assisted response. Existing remediation may substitute a related question; distinct prompts can also share a noun or verb family. For requested five-question sets, prioritize distinct known lexical families over rotation freshness (fall back only if the eligible pool has too few families), do not replace planned questions with immediate reinforcement, retain corrections and the Review my mistakes action after completion. Longer sessions retain scoped reinforcement. Do not change saved drafts, bank IDs, grading, production or persistence. Test across all topics and modes, browser wrong/assisted/refresh/complete cases, and preserve existing regression tests. Staging 11 candidate pending owner acceptance; PR #49 merged but ERM-069 not closed.
