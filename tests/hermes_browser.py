@@ -143,19 +143,31 @@ try:
             page.locator(f'input[value="{mode}"]').check()
             page.get_by_role("button",name="Start conversation").click()
             expect(page.locator("#scenarioTitle")).to_have_text("Body and movement")
-            expect(page.locator("#progress")).to_have_text("Turn 1 of 10")
+            expect(page.locator("#progress")).to_have_text("Turn 1 of 12")
             expect(page.get_by_role("button",name="Listen to Greek: Γεια σου! Με τι βλέπεις;")).to_be_visible()
-            for response in ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Πέντε δάχτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]:
+            for response in ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Τρώω ψωμί. Εσύ;","Πίνω νερό. Τι πίνεις;","Πέντε δάχτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]:
+                if response.startswith("Τρώω") and mode=="guided":
+                    answer("Τρως ψωμί")
+                    expect(page.locator("#feedback")).to_contain_text("Use τρώω")
+                if response.startswith("Πίνω") and mode=="guided":
+                    answer("Πίνεις νερό")
+                    expect(page.locator("#feedback")).to_contain_text("Use πίνω")
                 if response=="Ο Ερμής τρέχει" and mode=="guided":
                     answer("Ο Ερμής τρέχω")
                     expect(page.locator("#feedback")).to_contain_text("Use τρέχει")
                 answer(response)
+                if response.startswith("Τρώω"):
+                    expect(page.locator("#transcript")).to_contain_text("Τρώω ψωμί.")
+                if response.startswith("Πίνω"):
+                    expect(page.locator("#transcript")).to_contain_text("Πίνω καφέ.")
                 if response.startswith("Βλέπω"):
                     expect(page.locator("#transcript")).to_contain_text("Βλέπω με τα μάτια μου.")
                 page.get_by_role("button",name="Continue").click()
-            expect(page.locator("#reviewStats")).to_contain_text("10 of 10 turns completed")
+            expect(page.locator("#reviewStats")).to_contain_text("12 of 12 turns completed")
             if mode=="guided":
                 expect(page.locator("#reviewTurns")).to_contain_text("Use τρέχει")
+                expect(page.locator("#reviewTurns")).to_contain_text("Use τρώω")
+                expect(page.locator("#reviewTurns")).to_contain_text("Use πίνω")
             else:
                 expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
