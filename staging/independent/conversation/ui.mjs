@@ -1,5 +1,5 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns} from "./meeting.mjs?v=1.6.0";
-import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.6.0";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns} from "./meeting.mjs?v=1.6.1";
+import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.6.1";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};
@@ -8,14 +8,11 @@ function pronunciationControls(text,showCue){
  const listen=document.createElement("button");listen.type="button";listen.className="secondary audio-button";listen.textContent="Listen";listen.setAttribute("aria-label","Listen to Greek: "+text);
  const status=document.createElement("span");status.className="audio-status";status.setAttribute("role","status");
  listen.addEventListener("click",()=>speakGreek(text,{onStatus:message=>{status.textContent=message;}}));
- controls.append(listen);
  if(showCue&&cues[text]){
-  const toggle=document.createElement("button");toggle.type="button";toggle.className="secondary audio-button";toggle.textContent="Pronunciation";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Show pronunciation: "+text);
-  const cue=document.createElement("p");cue.className="pronunciation-cue";cue.hidden=true;cue.textContent=cues[text]+" (approximate)";
-  toggle.addEventListener("click",()=>{cue.hidden=!cue.hidden;toggle.setAttribute("aria-expanded",String(!cue.hidden));});
-  controls.append(toggle,cue);
+  const cue=document.createElement("p");cue.className="pronunciation-cue";cue.lang="en";cue.textContent="Pronunciation: "+cues[text]+" (approximate)";
+  controls.append(cue);
  }
- controls.append(status);return controls;
+ controls.append(listen,status);return controls;
 }
 function line(who,text,expression="neutral",translation=null){
  const div=document.createElement("div");div.className="message"+(who==="You"?" learner":"");

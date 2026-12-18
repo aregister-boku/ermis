@@ -32,3 +32,6 @@ Body and movement now has twelve turns. Adds τρώω and πίνω to the existi
 
 ## Guided retry improvement — owner feedback
 Translate the Greek retry message, retain specific known-error explanations, and automatically show the current question translation, a supported Greek example and its English meaning, with pronunciation controls and an optional editable prefill (never submits automatically). Generic unsupported responses remain ungraded, since they may be valid Greek beyond the prototype’s answer bank. Showing an example makes the turn assisted. Review includes English example translations for all three scenarios; independent mode does not expose suggestions until review. No grading, persistence or production changes beyond guided assistance; linguistic review pending.
+
+## Visible pronunciation — owner feedback
+Written pronunciation is now automatically visible, labelled and stress-marked for every authored Greek prompt, reply, guided suggested response and review example. Remove the extra reveal step. Listen remains available, using device speech; independent practice still shows only Listen and defers written pronunciation to review. The existing approximate cues and qualified linguistic review limitations remain; prerecorded audio remains backlog.

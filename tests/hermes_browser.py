@@ -45,12 +45,9 @@ try:
         page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.").click()
         assert page.evaluate("window.__speechCalls[0].lang") == "el-GR"
         assert page.evaluate("window.__speechCalls[0].text") == "Γεια σου! Είμαι ο Ερμής."
-        page.get_by_role("button",name="Show pronunciation: Γεια σου! Είμαι ο Ερμής.").click()
-        expect(page.locator(".pronunciation-cue").first).to_contain_text("YA soo!")
+        expect(page.locator(".pronunciation-cue").first).to_contain_text("Pronunciation: YA soo!")
         expect(page.locator(".pronunciation-cue").first).to_be_visible()
-        page.get_by_role("button",name="Show pronunciation: Γεια σου! Είμαι ο Ερμής.").click()
-        expect(page.locator(".pronunciation-cue").first).to_be_hidden()
-        print("PASS authored Greek speech control and optional written cue (mock speech API)")
+        print("PASS authored Greek speech control and immediately visible written cue (mock speech API)")
         def answer(text):
             page.locator("#answer").fill(text)
             page.get_by_role("button",name="Send").click()
@@ -59,6 +56,8 @@ try:
         expect(page.locator("#transcript")).to_contain_text("Can you say it another way?")
         expect(page.locator("#suggestion")).to_contain_text("Γεια σου!")
         expect(page.locator("#suggestion")).to_contain_text("Hello!")
+        expect(page.locator("#suggestion .pronunciation-cue")).to_be_visible()
+        expect(page.locator("#suggestion .pronunciation-cue")).to_contain_text("Pronunciation: YA soo!")
         page.locator("#suggestion").get_by_role("button",name="Listen to Greek: Γεια σου!").click()
         assert page.evaluate("window.__speechCalls.at(-1).text") == "Γεια σου!"
         page.get_by_role("button",name="Use example").click()
@@ -75,6 +74,7 @@ try:
         expect(page.locator("#reviewStats")).to_contain_text("1 assisted")
         expect(page.locator("#reviewStats")).to_contain_text("1 turns with unsupported")
         expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
+        expect(page.locator("#reviewTurns .pronunciation-cue").first).to_be_visible()
         print("PASS guided hint/retry/completion/review")
         page.get_by_role("button",name="Practice again").click()
         page.locator('input[value="independent"]').check()
@@ -158,11 +158,15 @@ try:
                     expect(page.locator("#feedback")).to_contain_text("Use τρώω")
                     expect(page.locator("#suggestion")).to_contain_text("Τρώω ψωμί.")
                     expect(page.locator("#suggestion")).to_contain_text("I eat bread.")
+                    expect(page.locator("#suggestion .pronunciation-cue")).to_be_visible()
+                    expect(page.locator("#suggestion .pronunciation-cue")).to_contain_text("TRO-o pso-MEE.")
                 if response.startswith("Πίνω") and mode=="guided":
                     answer("Πίνεις νερό")
                     expect(page.locator("#feedback")).to_contain_text("Use πίνω")
                     expect(page.locator("#suggestion")).to_contain_text("Πίνω νερό.")
                     expect(page.locator("#suggestion")).to_contain_text("I drink water.")
+                    expect(page.locator("#suggestion .pronunciation-cue")).to_be_visible()
+                    expect(page.locator("#suggestion .pronunciation-cue")).to_contain_text("PEE-no neh-RO.")
                 if response=="Ο Ερμής τρέχει" and mode=="guided":
                     answer("Ο Ερμής τρέχω")
                     expect(page.locator("#feedback")).to_contain_text("Use τρέχει")
