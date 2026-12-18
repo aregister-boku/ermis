@@ -137,6 +137,31 @@ try:
         assert not external, external
         assert not errors, errors
         print("PASS extended scenario in both modes, reciprocal questions, eight-turn path and review")
+        for mode in ["guided", "independent"]:
+            page.get_by_role("button",name="Practice again").click()
+            page.locator('input[value="body-and-movement"]').check()
+            page.locator(f'input[value="{mode}"]').check()
+            page.get_by_role("button",name="Start conversation").click()
+            expect(page.locator("#scenarioTitle")).to_have_text("Body and movement")
+            expect(page.locator("#progress")).to_have_text("Turn 1 of 10")
+            expect(page.get_by_role("button",name="Listen to Greek: Γεια σου! Με τι βλέπεις;")).to_be_visible()
+            for response in ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Πέντε δάχτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]:
+                if response=="Ο Ερμής τρέχει" and mode=="guided":
+                    answer("Ο Ερμής τρέχω")
+                    expect(page.locator("#feedback")).to_contain_text("Use τρέχει")
+                answer(response)
+                if response.startswith("Βλέπω"):
+                    expect(page.locator("#transcript")).to_contain_text("Βλέπω με τα μάτια μου.")
+                page.get_by_role("button",name="Continue").click()
+            expect(page.locator("#reviewStats")).to_contain_text("10 of 10 turns completed")
+            if mode=="guided":
+                expect(page.locator("#reviewTurns")).to_contain_text("Use τρέχει")
+            else:
+                expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not external, external
+        assert not errors, errors
+        print("PASS body-and-movement scenario in both modes, verb agreement, alternate forms, pronunciation")
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         expect(page.locator("#hermesPrototype")).to_have_count(0)
