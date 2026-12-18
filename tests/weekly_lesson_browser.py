@@ -17,7 +17,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("weekly practice candidate")
+        expect(page.locator(".release-version")).to_contain_text("learning metrics candidate")
         page.get_by_role("button",name="Practice",exact=True).click()
         page.locator("#mode").select_option("lesson")
         expect(page.locator("#weeklyTopicPicker")).to_be_visible()
@@ -68,6 +68,24 @@ try:
         page.wait_for_function("!!session && !!current && !startingPractice")
         assert page.evaluate("session.mode==='lesson' && [current,...session.queue].every(x=>x.q.skill==='Present tense')")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        # Check rendered metric cards with a controlled local-only history.
+        page.evaluate("""() => {
+            session=null;current=null;delete S.activePractice;
+            const a='ind-noun-36-gr', b='ind-noun-37-gr';
+            const event=(id,item,ago,grade='correct',phase='independent',help='')=>({
+                id,item,session:'metric-fixture',date:addDays(today(),-ago),time:addDays(today(),-ago)+'T12:00:00Z',grade,phase,help,gap:99,unseen:true,due:today(),skill:'Vocabulary'
+            });
+            S.events=[event('metric-1',a,14),event('metric-2',a,7),event('metric-3',a,0),event('metric-4',b,6),event('metric-5',b,0,'incorrect'),event('metric-6',b,-1),event('metric-7','retired-id',3)];
+            S.sessions=[];show('dashboard');
+        }""")
+        def metric_card(label):
+            return page.locator('#metrics .metric').filter(has=page.locator('.eyebrow',has_text=label))
+        expect(metric_card('7+ day retention')).to_contain_text('2 / 2 eligible checks')
+        expect(metric_card('Recalled items this week')).to_contain_text('1 / 1')
+        expect(metric_card('Core mastery')).to_contain_text('1 / 517')
+        expect(metric_card('Archived curriculum attempts')).to_contain_text('1')
+        expect(metric_card('Excluded history')).to_contain_text('1 invalid/future date')
+        expect(page.locator('#progressSummary')).to_contain_text('2 / 2 eligible checks')
         assert not errors,errors
         browser.close()
         print("PASS fresh weekly topic selection, empty state, scoped practice/reinforcement, refresh recovery, saved lesson workflow")

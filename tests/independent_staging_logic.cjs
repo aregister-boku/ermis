@@ -208,3 +208,21 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
  const mouth=bank.filter(q=>q.id.startsWith('ind-noun-40-'));assert(new Set(mouth.map(key)).size===1,'same noun family across directions and forms');const picks=h.balancedItems(mouth,'vocab');assert(picks.length===mouth.length,'small pool retains distinct prompts');
  }finally{requestedLimit='20';Math.random=rng;for(const k of Object.keys(h.S))delete h.S[k];Object.assign(h.S,initial)}console.log('PASS short-set variety: '+tested+' seeded selections, lexical families and narrow-pool fallback');
 }
+
+// ERM-070: chronological exact-item evidence (no browser/storage or provider data required).
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+ const measure=new Function(block('function metricDate(d)','function dashboardEvidence()')+';return learningEvidence')();
+ const today='2026-12-18',ids=new Set(['a','b','c','d','e','f','g','h']);
+ const ev=(id,item,date,grade='correct',phase='independent',help='',extra={})=>({id,item,date,time:date+'T12:00:00Z',grade,phase,help,session:'s',gap:99,unseen:true,...extra});
+ const fixtures=[ev('a1','a','2026-12-01'),ev('a2','a','2026-12-08'),ev('a3','a','2026-12-18'),ev('b1','b','2026-12-12'),ev('b2','b','2026-12-18'),ev('c1','c','2026-12-01'),ev('c2','c','2026-12-16','correct','reinforcement'),ev('c3','c','2026-12-18'),ev('d1','d','2026-12-01'),ev('d2','d','2026-12-08'),ev('d3','d','2026-12-18','incorrect'),ev('d4','d','2026-12-18','correct','reinforcement','',{time:'2026-12-18T13:00:00Z'}),ev('e1','e','2026-12-18','correct','checkpoint'),ev('f1','f','2026-12-01'),ev('f2','f','2026-12-08','correct','independent','hint'),ev('g1','g','2026-12-01','incorrect'),ev('g2','g','2026-12-08'),ev('g3','g','2026-12-18','incorrect'),ev('h1','h','2026-12-18','correct','independent',undefined,{help:undefined}),ev('future','a','2026-12-19','incorrect'),ev('invalid','a','2026-11-31'),ev('archived','retired','2026-12-18'),ev('active','a','2026-12-18','incorrect','checkpoint','',{session:'open'})];
+ const before=JSON.stringify(fixtures);const m=measure([...fixtures].reverse(),ids,today,'open');
+ assert(JSON.stringify(fixtures)===before,'no mutation');assert(m.historical.length===20,'dated records including retired');assert(m.current.length===19,'active IDs');assert(m.measured.length===18&&m.unclassified===1,'missing help excluded');assert(m.invalidDates===2,'invalid date/future excluded');
+ assert(m.i.length===16&&m.r.length===2,'known independent vs reinforcement');
+ assert(m.delayed.map(e=>e.id).sort().join()===['a2','a3','d2','d3','f2','g2','g3'].sort().join(),'real delayed gaps including assisted failures; ignores persisted gap flags and immediate retries');
+ assert(m.delayed.filter(e=>e.grade==='correct'&&!e.help).length===4,'correct delayed numerator');assert(m.mastered.size===1&&m.mastered.has('a'),'only a meets mastery, latest reinforcement cannot repair independent lapse');
+ assert(m.transfer.length===1&&m.transfer[0].id==='e1','only unseen checkpoint by chronology');assert(m.weekRecalled.size===1&&m.weekRecalled.has('a')&&m.weekEligible.size===3,'weekly distinct eligible IDs and recalled IDs');
+ assert(m.missed.size===3&&m.corrected.size===1&&m.corrected.has('g'),'later-day independent correction');assert(m.repeated.length===1&&m.repeated[0].id==='g3','post-correction repeat');
+ const blank=measure([],ids,today);assert(blank.i.length===0&&blank.delayed.length===0&&blank.mastered.size===0,'untested and zero denominator');
+ const ambiguous=measure([ev('x','a','2026-12-01'),ev('y','a','2026-12-08','correct','independent','',{time:null}),ev('z','a','2026-12-08')],ids,today);assert(ambiguous.delayed.length===0,'ambiguous same-day chronology excluded');
+ console.log('PASS ERM-070 hand-calculated metric fixture: chronological gaps, mastery, date quality, missing evidence, corrections, transfer, rolling distinct IDs, no mutation');
+}
