@@ -21,3 +21,6 @@ Public Pages exposure is not authenticated access. Current production scope is o
 ## Rollback and next release
 
 If a production defect is discovered, revert the scoped release commit or restore the exact accepted prior production root blob `d1f1d85ec6a0b8131e8a941a7165abed5e2c60bc` (v1.12.0) via reviewed PR; preserve production and staging keys and original user backups. Re-run regression, migration/rollback, live smoke and record the actual deployed version. Next candidate: ERM-069 first-use weekly practice, staged only until owner acceptance and applicable gates. ERM-068 v1.23 Word/Excel revisions are included in PR #49; merged; owner review remains open; no new release authorization from documentation alone.
+
+## ERM-069 / ERM-070 follow-up — 2026-12-18
+Owner accepted staging 11 short-set behavior (PR #51); production root remains v1.13.0. Staging 12 learning metrics candidate is proposed, not yet accepted. See [ERM-070 validation](ERM-070_METRIC_VALIDATION.md). No production deployment authorized.
