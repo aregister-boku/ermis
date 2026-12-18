@@ -249,3 +249,13 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiv
  assert(!badges(sample,[event('a'),event('b','','checkpoint'),event('retired')])[1].earned,'other topic remains incomplete');
  console.log('PASS adjective-family feedback and topic badge completion fixtures');
 }
+
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('const storyKeyWords=')){
+ const story=new Function(block('const storyKeyWords=','function renderStory()')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore};')();
+ assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===5,'story lesson composition');
+ const dialogue=story.storyScenes.map(s=>s.greek).join(' ').toLocaleLowerCase('el');
+ for(const word of ['καλά χριστούγεννα','καλή χρονιά','χρόνια πολλά','υγεία','χαρά','ευτυχία','με αγάπη','σ’ αγαπώ','αγάπη μου'])assert(dialogue.includes(word),'whiteboard phrase reused '+word);
+ for(const q of story.storyQuestions){assert(q.options.length===3&&new Set(q.options).size===3&&q.answer>=0&&q.answer<3&&q.explanation&&q.english,'three distinct choices and supported feedback');assert(dialogue.includes(q.options[q.answer].toLocaleLowerCase('el').replace(/[!?]$/,'')),'answer grounded in story '+q.greek);}
+ assert(story.storyScore([0,1,2,1,0])===5&&story.storyScore([1,1,2,1,0])===4&&story.storyScore([])===0,'first answer score');
+ console.log('PASS holiday story key words, story-grounded answer options, and score fixtures');
+}
