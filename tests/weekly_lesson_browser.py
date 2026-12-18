@@ -41,7 +41,7 @@ try:
         page.locator("#submitAnswer").click()
         page.wait_for_function("checked")
         assert page.evaluate("[current,...session.queue].every(x=>x.q.topic==='body')")
-        page.locator("#answerEnd").click()
+        page.locator('#feedback [data-practice-action="finish"]').click()
         page.wait_for_function("!session")
         page.evaluate("""() => {S.lessons.push({id:'synthetic-lesson',date:today(),title:'Sample class',topics:'Present tense',changes:'',review:'',privateNote:'',skills:['Present tense']});save();show('lessons')}""")
         page.locator("#lessonHistory [data-practice]").click()
