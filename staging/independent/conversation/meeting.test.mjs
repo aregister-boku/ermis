@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
+import {extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
@@ -47,5 +47,21 @@ test("Greek speech prefers local Greek voice and excludes learner text",()=>{
  assert(!speakGreek("private learner text",opts));assert.equal(played.length,1);
  assert(!speakGreek("Γεια σου!",{...opts,speech:{getVoices:()=>[]}}));assert.match(status.at(-1),/No Greek voice/);
  assert(!speakGreek("Γεια σου!",{...opts,speech:null}));assert.match(status.at(-1),/unavailable/);
+});
+test("extended scenario has nine nodes and complete pronunciation",()=>{
+ let node=extended.start;const seen=new Set();while(node){assert(!seen.has(node));seen.add(node);const n=extended.nodes[node];assert(cues[n.prompt]);assert(cues[n.example]);if(n.reciprocal)assert(cues[n.reciprocal.reply]);node=n.next;}assert.equal(seen.size,9);
+});
+test("extended scenario responds to reciprocal questions in both modes",()=>{
+ for(const mode of ["guided","independent"]){
+ let s=createSession(mode,extended.id);assert.equal(totalTurns(s),9);
+ s=advance(submit(s,"Γεια σου! Είμαι η Μαρία"));assert.equal(totalTurns(s),8);
+ s=submit(s,"Καλά, ευχαριστώ. Εσύ;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");s=advance(s);
+ assert.equal(s.node,"origin");s=submit(s,"Είμαι από την Αμερική. Από πού είσαι;");assert.equal(s.attempts.at(-1).reply,"Είμαι από την Ελλάδα!");s=advance(s);
+ for(const [answer,reply] of [["Μένω στην Αθήνα. Εσύ;","Μένω στην Αθήνα."],["Μιλάω λίγο ελληνικά.",null],["Μου αρέσει να διαβάζω. Εσύ;","Μου αρέσει να ταξιδεύω."],["Πίνω νερό. Εσύ;","Πίνω καφέ."],["Αντίο",null]]){s=submit(s,answer);assert.notEqual(s.attempts.at(-1).result,"unsupported");assert.equal(s.attempts.at(-1).reply,reply);s=advance(s);}
+ assert(s.finished);assert.equal(summary(s).completed,8);
+ }
+ assert.equal(evaluate("origin","μήλο. Εσύ;",extended.id),"unsupported");
+ assert.equal(evaluate("origin","Ειμαι απο την Αμερικη. Εσυ;",extended.id),"accent");
+ assert.throws(()=>createSession("guided","missing"));
 });
 console.log(count+" tests passed");

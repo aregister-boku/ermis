@@ -10,7 +10,22 @@ export const cues=Object.freeze({
  "Τα λέμε!":"ta LEH-meh!",
  "Μπορείς να το πεις αλλιώς;":"bo-REES na to pees a-LYOS?",
  "Ωραία!":"o-REH-a!",
- "Πολύ καλά!":"po-LEE ka-LA!"
+ "Πολύ καλά!":"po-LEE ka-LA!",
+ "Εγώ είμαι καλά, ευχαριστώ!":"eh-GHO EE-meh ka-LA, ef-kha-ree-STO!",
+ "Από πού είσαι;":"a-PO poo EE-seh?",
+ "Είμαι από την Αμερική.":"EE-meh a-PO teen a-meh-ree-KEE.",
+ "Είμαι από την Ελλάδα!":"EE-meh a-PO teen eh-LA-dha!",
+ "Πού μένεις;":"poo MEH-nees?",
+ "Μένω στο Ντένβερ.":"MEH-no sto DEN-ver.",
+ "Μένω στην Αθήνα.":"MEH-no steen a-THEE-na.",
+ "Μιλάς ελληνικά;":"mee-LAS eh-lee-nee-KA?",
+ "Μιλάω λίγο ελληνικά.":"mee-LA-o LEE-gho eh-lee-nee-KA.",
+ "Ναι, μιλάω ελληνικά.":"neh, mee-LA-o eh-lee-nee-KA.",
+ "Τι σου αρέσει να κάνεις;":"tee soo a-REH-see na KA-nees?",
+ "Μου αρέσει να διαβάζω.":"moo a-REH-see na dhya-VA-zo.",
+ "Μου αρέσει να ταξιδεύω.":"moo a-REH-see na ta-ksee-DHEH-vo.",
+ "Τι πίνεις συνήθως;":"tee PEE-nees see-NEE-thos?",
+ "Πίνω καφέ.":"PEE-no ka-FEH."
 });
 export const voiceFor=voices=>voices.filter(v=>/^el(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(!!b.localService)-Number(!!a.localService))[0];
 // Only authored phrases, never learner responses, can reach the browser speech API.
