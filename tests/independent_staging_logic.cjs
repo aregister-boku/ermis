@@ -228,7 +228,7 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
 }
 
 // New feature candidate is staging-only. Production baseline remains unchanged.
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiveFormDiagnosis(')){
+if(script.includes('function adjectiveFormDiagnosis(')){
  const adjective=new Function('seed','normalize','esc',block('function adjectiveFormDiagnosis(q,e)','function wordMeaningFeedback(q,e)')+';return adjectiveFormDiagnosis;')(bank,s=>s.normalize('NFC').trim().toLocaleLowerCase(),String);
  const q=bank.find(q=>q.id==='ind-adj-good-3');
  const actual=adjective(q,{grade:'incorrect',help:'',answer:'καλό'});
@@ -250,7 +250,7 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiv
  console.log('PASS adjective-family feedback and topic badge completion fixtures');
 }
 
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('const storyKeyWords=')){
+if(script.includes('const storyKeyWords=')){
  const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore,storySpeaker,storyHighlightParts,storyVocabCue};')();
  assert(story.storyScenes.every(s=>s.greek.split('\n').length===s.english.split('\n').length),'each story line has an aligned English translation');
  assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===10,'story lesson composition');
