@@ -21,6 +21,28 @@ The home and progress summary consume the same assessment as the detailed dashbo
 
 ## Evidence and open gates
 - Local deterministic fixture: hand-calculated dated attempts, stale gap/unseen flags, reinforcement, assisted failures, chronological ordering, future/invalid dates, retired IDs, active checkpoint, ambiguous timestamps, blank denominator and no mutation. Existing logic regression passed (517 questions, 739 accepted answers, 330 seeded short-set selections).
-- Browser fixture verifies the displayed summary and full dashboard using synthetic records, with external traffic denied. Requires CI browser execution; not claimed passed locally.
+- Browser fixture verifies the displayed summary and full dashboard using synthetic records, with external traffic denied. Passed in Chromium and WebKit CI; hosted acceptance passed postmerge.
 - PostHog project inspection: practice, question and app event types exist; question_answered schema exposes environment, phase, assisted, correct, seconds, delayed_recall and synthetic_qa. Staging and production environment labels exist. Schema deliberately has no question or session ID; provider delayed_recall flag is not the above seven-day metric. Event presence is not proof of real learner behavior, exact completion pairing, consent compliance or learning efficacy. Do not equate opt-in browser identities with people. Missing synthetic_qa on older events is not proof of real usage. No new data collection.
-- P0 remains open pending CI/hosted checks, owner verification and consented pilot baseline/provider exclusions; no production authorization or outcome claim. Office masters still require reconciliation of this candidate decision after acceptance.
+- P0 remains open pending consented pilot baseline and approved cohort definition. Owner UX acceptance does not establish numerical outcome validation or efficacy; no production authorization.
+
+## Hosted and owner acceptance — December 18
+PR #52 merged at 5a06020511c7efdf6baf05d42bfe4125e266bef9. [Hosted staging](https://github.com/aregister-boku/ermis/actions/runs/50347271908), [regression](https://github.com/aregister-boku/ermis/actions/runs/50347272001), and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50347271780) passed. Owner responded “looks good” after requested staging review; UX acceptance only, not independently observed numeric history. Production remains v1.13.0.
+
+## Provider receipt and QA segmentation — December 18
+Read-only PostHog project 813211 trends query, period December 1–18, 2026 (through query time; partial final day), total events, broken down by environment and synthetic_qa. Counts are event receipts, not distinct sessions, people or pilot participants.
+
+| Event | Production marked QA | Production unclassified | Staging marked QA | Staging unclassified |
+|---|---:|---:|---:|---:|
+| question_answered | 10 | 18 | 10 | 33 |
+| practice_started | 2 | 2 | 2 | 8 |
+| practice_completed | 2 | 0 | 2 | 2 |
+| practice_ended_early | 0 | 2 | 0 | 6 |
+
+No explicit false QA label returned for these categories; absence of a label is not proof of authentic learner behavior. Prior seven saved insights exclude production QA=true and staging, retaining unclassified production traffic; appropriate for receipt debugging, not a validated pilot cohort. Do not backfill guesses or discard history. No data/settings modified. Provider query: [PostHog receipt breakdown](https://us.posthog.com/project/813211/insights/new#q=%7B%22kind%22%3A%22InsightVizNode%22%2C%22source%22%3A%7B%22breakdownFilter%22%3A%7B%22breakdown_limit%22%3A25%2C%22breakdowns%22%3A%5B%7B%22property%22%3A%22environment%22%2C%22type%22%3A%22event%22%7D%2C%7B%22property%22%3A%22synthetic_qa%22%2C%22type%22%3A%22event%22%7D%5D%7D%2C%22dateRange%22%3A%7B%22date_from%22%3A%222026-12-01%22%2C%22date_to%22%3A%222026-12-18%22%7D%2C%22interval%22%3A%22day%22%2C%22kind%22%3A%22TrendsQuery%22%2C%22properties%22%3A%5B%5D%2C%22series%22%3A%5B%7B%22event%22%3A%22question_answered%22%2C%22kind%22%3A%22EventsNode%22%2C%22math%22%3A%22total%22%7D%2C%7B%22event%22%3A%22practice_started%22%2C%22kind%22%3A%22EventsNode%22%2C%22math%22%3A%22total%22%7D%2C%7B%22event%22%3A%22practice_completed%22%2C%22kind%22%3A%22EventsNode%22%2C%22math%22%3A%22total%22%7D%2C%7B%22event%22%3A%22practice_ended_early%22%2C%22kind%22%3A%22EventsNode%22%2C%22math%22%3A%22total%22%7D%5D%7D%7D).
+
+## Pilot baseline exit protocol (proposed; no invitations authorized)
+1. Owner approves audience, access/rights decision and consented measurement protocol before learner recruitment (ERM-059).
+2. Define positively identified pilot opt-in browser cohort and enrollment date/window using a privacy-reviewed approach; synthetic=true, staging, owner testing, pre-enrollment and ambiguous traffic excluded. Do not treat browser IDs as people. No new labels or identifiers transmitted without separate approval.
+3. Record initial independent checkpoint as baseline (date, eligible item count, correct/attempted, coverage), and later matched assessment plus eligible delayed recall. Local exact-ID aggregate only; approved consented reporting with no raw answers, typed names or full backups. Missing denominator is not zero; report sample sizes and attrition. A minimum seven-day spacing is necessary for the delayed metric. Initial 30-day follow-up proposed, not a commitment or an efficacy proof.
+4. Reconcile local counts from controlled practice history and consented aggregate records; compare matched items and windows, report uncertainty and limitations. Provider usage is a separate opt-in-browser engagement signal and cannot measure exact item retention or pair sessions under current payload.
+5. Owner accepts the measurement baseline and exclusions, independently of production promotion or wider classroom distribution. Until then report “pilot baseline unavailable,” not a zero percent result or learning improvement claim.
