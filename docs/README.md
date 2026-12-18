@@ -4,17 +4,19 @@ Start here. This index distinguishes current product requirements, acceptance de
 
 ## Current product control
 
+**Start with [authoritative release status](RELEASE_STATUS.md)** for current production/staging, release evidence, audience restrictions and rollback.
+
 | Document | Purpose |
 |---|---|
-| [Word PRD](Ermis_PRD.docx) | Product requirements master; v1.21 reconciliation candidate in PR #22; section 20 controls conflicting older statements. |
-| [Excel product backlog](Ermis_Product_Backlog.xlsx) | Master requirement and acceptance register; v1.21 candidate: 67 parent IDs, 172 test records; native Office review pending. |
+| [Word PRD](Ermis_PRD.docx) | Product requirements master; v1.22 master merged in PR #38, predates latest production and roadmap decisions; ERM-068 reconciliation pending. |
+| [Excel product backlog](Ermis_Product_Backlog.xlsx) | Master requirement and acceptance register; v1.22 master merged in PR #38; ERM-068 reconciliation to the latest decisions pending. |
 | [Current scope and backlog decisions](PRD_BACKLOG_v1.20_SCOPE.md) | Controlling Markdown decisions, including ERM-051–067. Read latest dated sections. |
-| [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) | Dated test evidence, scoped owner decisions and six outstanding independent-release P0 gates. |
-| [ERM-054 conversation companions](ERM-054_CONVERSATION_COMPANIONS.md) | Hermes feature requirements and work-package traceability, P1 design only. |
+| [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) | Dated test evidence and current scoped gate dispositions; distinguish release acceptance from qualified review and pilot readiness. |
+| [ERM-054 conversation companions](ERM-054_CONVERSATION_COMPANIONS.md) | Hermes feature requirements and work-package traceability; partial production preview, not full acceptance. |
 | [Independent staging preview](INDEPENDENT_STAGING_PREVIEW.md) | Earlier staging increments; see latest acceptance evidence for current disposition. |
 | [Content provenance inventory](INDEPENDENT_CONTENT_PROVENANCE.csv) | 517-ID inventory; rights and linguistic review remain open. |
 
-Use dated scope and acceptance decisions if older master sections disagree. The v1.21 binaries are under draft PR #22 until visual inspection and native workbook recalculation are complete. This organization change does not authorize an application release.
+Use the release status plus latest dated scope and acceptance decisions if older Office-master sections disagree. PR #38 merged v1.22; verified Office master synchronization to the December 18 decisions remains open under ERM-068.
 
 ## Design and learning quality
 
