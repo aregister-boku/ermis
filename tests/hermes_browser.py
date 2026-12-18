@@ -42,7 +42,7 @@ try:
           Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {constructor(text){this.text=text;}}});
         })()""")
         page.goto(base+"conversation/index.html")
-        expect(page.get_by_role("heading", name="Meet Hermes")).to_be_visible()
+        expect(page.get_by_role("heading", name="Meet Hermes" if production else "Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
         expect(page.locator("#answer")).to_be_focused()
@@ -201,7 +201,7 @@ try:
             expect(page.locator("#hermesProduction")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.locator("#hermesProduction a").click()
-            expect(page.get_by_role("heading",name="Meet Hermes")).to_be_visible()
+            expect(page.get_by_role("heading",name="Meet Hermes" if production else "Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
             expect(page.get_by_text("Conversation preview · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
@@ -217,7 +217,7 @@ try:
             page.goto(base+"index.html?hermes=1")
             expect(page.locator("#hermesPrototype")).to_be_visible()
             page.locator("#hermesPrototype a").click()
-            expect(page.get_by_role("heading",name="Meet Hermes")).to_be_visible()
+            expect(page.get_by_role("heading",name="Meet Hermes" if production else "Talk to Ermis")).to_be_visible()
             print("PASS discovery default-off and explicit opt-in")
         browser.close()
 finally:
