@@ -198,10 +198,10 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  console.log('PASS ERM-016: all 383 generic grammatical hints replaced; 517 populated hints.');
 }
 
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){for(const mode of modes){const pool=bank.filter(q=>h.eligibleForMode(q,"lesson",[mode]));assert(pool.length>0&&pool.every(q=>h.topicMatch(q,mode)),"weekly topic scope "+mode);const picks=h.balancedItems(pool,"lesson");assert(picks.every(q=>h.topicMatch(q,mode)),"weekly topic selected scope "+mode);}assert(bank.filter(q=>h.eligibleForMode(q,"lesson",[])).length===0,"empty weekly selection");assert(bank.filter(q=>h.eligibleForMode(q,"lesson",["Present tense"])).every(q=>q.skill==="Present tense"),"saved lesson skill scope");console.log("PASS weekly topic scopes and existing skill-based lessons");}
+{for(const mode of modes){const pool=bank.filter(q=>h.eligibleForMode(q,"lesson",[mode]));assert(pool.length>0&&pool.every(q=>h.topicMatch(q,mode)),"weekly topic scope "+mode);const picks=h.balancedItems(pool,"lesson");assert(picks.every(q=>h.topicMatch(q,mode)),"weekly topic selected scope "+mode);}assert(bank.filter(q=>h.eligibleForMode(q,"lesson",[])).length===0,"empty weekly selection");assert(bank.filter(q=>h.eligibleForMode(q,"lesson",["Present tense"])).every(q=>q.skill==="Present tense"),"saved lesson skill scope");console.log("PASS weekly topic scopes and existing skill-based lessons");}
 
 // Short-set word diversity: repeat only if all eligible lexical families are exhausted.
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+{
  const key=new Function('seed','unaccent','promptKey',block('function shortWordKey(q)','function recentRotation()')+';return shortWordKey')(bank,s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),h.promptKey);
  const initial=structuredClone(h.S),rng=Math.random;requestedLimit='5';let tested=0;
  try{for(let seedNumber=1;seedNumber<=30;seedNumber++){let n=seedNumber;Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);for(const mode of [...modes,'adaptive','vocab','verbs']){const pool=bank.filter(q=>h.eligibleForMode(q,mode));const picks=h.balancedItems(pool,mode);assert(picks.length===Math.min(5,pool.length),'short set length '+mode);assert(new Set(picks.map(key)).size===Math.min(picks.length,new Set(pool.map(key)).size),'short word families '+mode);h.rememberSet(picks,mode);tested++;}}
@@ -210,7 +210,7 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
 }
 
 // ERM-070: chronological exact-item evidence (no browser/storage or provider data required).
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+{
  const measure=new Function(block('function metricDate(d)','function dashboardEvidence()')+';return learningEvidence')();
  const today='2026-12-18',ids=new Set(['a','b','c','d','e','f','g','h']);
  const ev=(id,item,date,grade='correct',phase='independent',help='',extra={})=>({id,item,date,time:date+'T12:00:00Z',grade,phase,help,session:'s',gap:99,unseen:true,...extra});

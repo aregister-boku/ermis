@@ -71,6 +71,12 @@ jobs:
           ERMIS_BROWSER: ${{ matrix.browser }}
           ERMIS_MOBILE: ${{ matrix.mobile }}
 
+      - name: Production weekly lesson, metrics and same-origin v1.13.0 recovery
+        run: ERMIS_PRODUCTION_CANDIDATE=1 python tests/weekly_lesson_browser.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
+          ERMIS_MOBILE: ${{ matrix.mobile }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
