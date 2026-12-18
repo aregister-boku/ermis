@@ -1,10 +1,12 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const production=process.argv.includes('--production');
+const independent=production&&htmlCandidate();
+function htmlCandidate(){return fs.readFileSync('index.html','utf8').includes("const KEY='ermis-independent-production-v1'");}
 const environment=production?'production':'staging';
 const html=fs.readFileSync(production?'index.html':'staging/index.html','utf8');
-assert.ok(html.includes(production?"const KEY='athena-class-v1'":"const KEY='ermis-staging-class-v1'"));
+assert.ok(html.includes(production?(independent?"const KEY='ermis-independent-production-v1'":"const KEY='athena-class-v1'"):"const KEY='ermis-staging-class-v1'"));
 const code=html.slice(html.indexOf('const ermisAnalytics='),html.indexOf('\nconst KEY='));
-const store=new Map(),sent=[]; if(production)store.set('ermis-analytics-staging-consent-v1','yes');let sequence=0,fail=false,offline=false;
+const store=new Map(),sent=[]; if(production)store.set('ermis-analytics-staging-consent-v1','yes');if(independent){store.set('ermis-analytics-production-consent-v1','yes');store.set('ermis-analytics-independent-staging-consent-v1','yes');}let sequence=0,fail=false,offline=false;
 const ctx={localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},crypto:{randomUUID:()=> '12345678-1234-4234-8234-'+String(++sequence).padStart(12,'0')},fetch:(url,opts)=>{sent.push({url,opts,body:JSON.parse(opts.body)});return offline?Promise.reject(Error('offline')):Promise.resolve({ok:!fail})},setTimeout:()=>1,clearTimeout:()=>{},document:{getElementById:()=>null,addEventListener:()=>{}},window:{addEventListener:()=>{}}};
 const boot=()=>{const c=vm.createContext({...ctx});vm.runInContext(code+'\nthis.a=ermisAnalytics;',c);return c.a};
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
@@ -18,7 +20,7 @@ a.capture('practice_completed',{mode:'adaptive',answered:5,independent:5,correct
 a.capture('grading_overridden',{reason:'PRIVATE'});await settle();
 assert.deepEqual(sent.map(x=>x.body.event),['app_opened','practice_started',...Array(5).fill('question_answered'),'practice_completed','grading_overridden']);
 assert.ok(!JSON.stringify(sent).includes('PRIVATE'));assert.equal(sent[2].body.properties.correct,true);
-assert.equal(sent[2].body.properties.$geoip_disable,true);assert.equal(sent[2].body.properties.$process_person_profile,false);assert.equal(sent[2].body.properties.environment,environment);assert.equal(sent[2].opts.credentials,'omit');assert.equal(sent[2].opts.referrerPolicy,'no-referrer');
+assert.equal(sent[2].body.properties.$geoip_disable,true);assert.equal(sent[2].body.properties.$process_person_profile,false);assert.equal(sent[2].body.properties.environment,environment);if(independent)assert.equal(sent[2].body.properties.app_version,'1.12.0');assert.equal(sent[2].opts.credentials,'omit');assert.equal(sent[2].opts.referrerPolicy,'no-referrer');
 assert.equal(a.pendingCount(),0);let n=sent.length;a.capture('unknown',{answer:'PRIVATE'});a.capture('feature_viewed',{page:'PRIVATE'});assert.equal(sent.length,n);
 fail=true;a.capture('practice_ended_early',{mode:'adaptive',answered:2});await settle();assert.equal(a.pendingCount(),1);const original=sent.at(-1).body;
 a.capture('feature_viewed',{page:'home'});await settle();assert.equal(a.pendingCount(),2);

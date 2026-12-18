@@ -15,3 +15,17 @@ Reconcile Word/Excel masters; confirm exact candidate owner acceptance, qualifie
 
 ## After authorized cutover
 Verify deployed root bytes/version, new practice, wrong-answer feedback, refresh/resume, import and backup, old-key preservation, opt-in/opt-out and production analytics tagging. If critical defect, restore pinned root blob in a new commit; preserve both learning stores and export new progress before rollback where possible. Verify Pages deployment and root smoke tests after rollback. No real learner data or backups committed. No gates closed by this plan.
+
+
+## December 17 — explicit product-owner release decisions
+Owner Andrea Register expressly approved:
+1. Independent curriculum as the next production baseline.
+2. Current linguistic review for product-owner purposes, with teacher feedback tracked separately.
+3. Deferral of classroom access and email-based authentication.
+4. Hermes and expanded analytics reserved for subsequent releases.
+5. Confirmation of source and distribution rights for retained content and graphics.
+6. Production promotion after all applicable release checks pass.
+
+Decision applies to v1.12.0 candidate root blob `d1f1d85ec6a0b8131e8a941a7165abed5e2c60bc`, PR37 head at decision `014816fb7c3df713e3db5746a23bc61327310b73` (517 question IDs, 739 listed accepted answers; privacy link accessibility correction). Material changes to curriculum or release scope require renewed acceptance. ERM-016 owner portion accepted; independent qualified review not established. Item-level reviewer fields must not imply independent review. ERM-056 baseline owner-approved; remaining applicable validation and rights evidence required. ERM-059 deferred; no learner invitations. ERM-055 owner confirmation instruction recorded, but specific source/license evidence and public distribution clearance are not established by checkbox approval; verify and document retained assets and historical exposure before closing. ERM-061 conditional deployment authorization recorded; no unconditional merge authorization. Three previously accepted gates (004, 040, 051) retain scoped acceptance. Word/Excel synchronization remains outstanding; do not claim it complete.
+
+Initial candidate migration 50188748353 passed both browser engines; regression 50188748327 found missing axe dependency and undersized privacy link target, corrected in PR37. At decision time regression 50189320589 and migration 50189321175 were still running; exact corrected candidate full results pending. No promotion yet.

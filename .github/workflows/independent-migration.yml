@@ -34,9 +34,16 @@ jobs:
       ERMIS_MOBILE: ${{ matrix.mobile }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: python tests/independent_migration.py
+      - name: Production candidate migration and rollback
+        run: |
+          if grep -q "const KEY='ermis-independent-production-v1'" index.html; then
+            ERMIS_PRODUCTION_CANDIDATE=1 python tests/independent_migration.py
+          fi
