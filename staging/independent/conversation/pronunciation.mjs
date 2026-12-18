@@ -25,7 +25,26 @@ export const cues=Object.freeze({
  "Μου αρέσει να διαβάζω.":"moo a-REH-see na dhya-VA-zo.",
  "Μου αρέσει να ταξιδεύω.":"moo a-REH-see na ta-ksee-DHEH-vo.",
  "Τι πίνεις συνήθως;":"tee PEE-nees see-NEE-thos?",
- "Πίνω καφέ.":"PEE-no ka-FEH."
+ "Πίνω καφέ.":"PEE-no ka-FEH.",
+ "Γεια σου! Με τι βλέπεις;":"YA soo! meh tee VLEH-pees?",
+ "Βλέπω με τα μάτια μου.":"VLEH-po meh ta MA-tya moo.",
+ "Με τι ακούς;":"meh tee a-KOOS?",
+ "Ακούω με τα αυτιά μου.":"a-KOO-o meh ta af-TYA moo.",
+ "Αναπνέεις από τη μύτη ή από το στόμα;":"a-na-PNEH-ees a-PO tee MEE-tee ee a-PO to STO-ma?",
+ "Αναπνέω από τη μύτη.":"a-na-PNEH-o a-PO tee MEE-tee.",
+ "Πού είναι τα δόντια και η γλώσσα;":"poo EE-neh ta DHON-dya keh ee GHLO-sa?",
+ "Είναι στο στόμα.":"EE-neh sto STO-ma.",
+ "Συνήθως πόσα δάχτυλα έχει ένα χέρι;":"see-NEE-thos PO-sa DHA-khtee-la EH-khee EH-na KHEH-ree?",
+ "Ένα χέρι έχει πέντε δάχτυλα.":"EH-na KHEH-ree EH-khee PEN-deh DHA-khtee-la.",
+ "Με τι περπατάς;":"meh tee per-pa-TAS?",
+ "Περπατάω με τα πόδια μου.":"per-pa-TA-o meh ta PO-dhya moo.",
+ "Τρέχεις ή περπατάς συνήθως;":"TREH-khees ee per-pa-TAS see-NEE-thos?",
+ "Τρέχω και περπατάω.":"TREH-kho keh per-pa-TA-o.",
+ "Συνήθως τρέχω.":"see-NEE-thos TREH-kho.",
+ "Εγώ τρέχω. Τι κάνει ο Ερμής;":"eh-GHO TREH-kho. tee KA-nee o er-MEES?",
+ "Ο Ερμής τρέχει.":"o er-MEES TREH-khee.",
+ "Εσύ ακούς μουσική κι εγώ ακούω μουσική. Τι κάνουμε μαζί;":"eh-SEE a-KOOS moo-see-KEE kee eh-GHO a-KOO-o moo-see-KEE. tee KA-noo-meh ma-ZEE?",
+ "Ακούμε μουσική.":"a-KOO-meh moo-see-KEE."
 });
 export const voiceFor=voices=>voices.filter(v=>/^el(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(!!b.localService)-Number(!!a.localService))[0];
 // Only authored phrases, never learner responses, can reach the browser speech API.
