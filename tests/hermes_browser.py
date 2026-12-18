@@ -197,7 +197,7 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.13.0")
+            expect(page.locator(".release-version")).to_contain_text("v1.14.0")
             expect(page.locator("#hermesProduction")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.locator("#hermesProduction a").click()
