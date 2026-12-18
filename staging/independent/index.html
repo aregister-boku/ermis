@@ -868,4 +868,4 @@ const target=e=>e.target instanceof Element?e.target.closest('.tr-word'):null;
 document.addEventListener('pointerover',e=>{const a=target(e);if(a&&e.pointerType==='mouse')reveal(a);});document.addEventListener('pointerout',e=>{if(target(e)===anchor&&e.pointerType==='mouse'&&!anchor?.contains(e.relatedTarget))hide();});document.addEventListener('focusin',e=>{const a=target(e);if(a)reveal(a);else hide();});document.addEventListener('focusout',e=>{if(target(e)===anchor)hide();});document.addEventListener('click',e=>{const a=target(e);if(a){reveal(a);}else hide();});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();const a=target(e);if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();reveal(a);}});window.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);refresh();
 })();
 
-</script></body></html>
+</script><script src="conversation/discovery.js" defer></script></body></html>
