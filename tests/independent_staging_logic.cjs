@@ -251,15 +251,19 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function adjectiv
 }
 
 if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('const storyKeyWords=')){
- const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore,storySpeaker};')();
+ const story=new Function(block('const storyKeyWords=','function storyTranslation(')+';return {storyKeyWords,storyScenes,storyQuestions,storyScore,storySpeaker,storyHighlightParts};')();
  assert(story.storyScenes.every(s=>s.greek.split('\n').length===s.english.split('\n').length),'each story line has an aligned English translation');
- assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===5,'story lesson composition');
+ assert(story.storyKeyWords.length===14&&story.storyScenes.length===4&&story.storyQuestions.length===10,'story lesson composition');
  const speakers=story.storyScenes.flatMap(s=>s.greek.split('\n')).map(story.storySpeaker);
  assert(speakers.every(s=>s&&s.name&&s.key&&s.utterance)&&new Set(speakers.map(s=>s.key)).size===5,'five explicit speaker identities, all dialogue lines classified');
  assert(story.storySpeaker('Τι κάνεις;')===null,'quiz text not classified as dialogue');
  const dialogue=story.storyScenes.map(s=>s.greek).join(' ').toLocaleLowerCase('el');
  for(const word of ['καλά χριστούγεννα','καλή χρονιά','χρόνια πολλά','υγεία','χαρά','ευτυχία','με αγάπη','σ’ αγαπώ','αγάπη μου'])assert(dialogue.includes(word),'whiteboard phrase reused '+word);
- for(const q of story.storyQuestions){assert(q.options.length===3&&new Set(q.options).size===3&&q.answer>=0&&q.answer<3&&q.explanation&&q.english,'three distinct choices and supported feedback');assert(dialogue.includes(q.options[q.answer].toLocaleLowerCase('el').replace(/[!?]$/,'')),'answer grounded in story '+q.greek);}
- assert(story.storyScore([0,1,2,1,0])===5&&story.storyScore([1,1,2,1,0])===4&&story.storyScore([])===0,'first answer score');
+ for(const q of story.storyQuestions.slice(0,5)){assert(q.options.length===3&&new Set(q.options).size===3&&q.answer>=0&&q.answer<3&&q.explanation&&q.english,'three distinct choices and supported feedback');assert(dialogue.includes(q.options[q.answer].toLocaleLowerCase('el').replace(/[!?]$/,'')),'answer grounded in story '+q.greek);}
+ const tf=story.storyQuestions.slice(5);assert(tf.every(q=>q.type==='true-false'&&q.options.join('|')==='Σωστό|Λάθος'&&q.english&&q.explanation)&&tf.map(q=>q.answer).join(',')==='0,1,0,1,0','true/false choices and answer key');
+ const marked=story.storyScenes.flatMap(s=>s.greek.split('\n')).flatMap(line=>{const utterance=story.storySpeaker(line).utterance;const parts=story.storyHighlightParts(utterance);assert(parts.join('')===utterance,'highlighting preserves text');return parts.filter((_,i)=>i%2).map(x=>x.toLocaleLowerCase('el'));});
+ for(const term of ['καλά χριστούγεννα','καλή χρονιά','χρόνια πολλά','υγεία','χαρά','ευτυχία','με αγάπη','σ’ αγαπώ','αγάπη μου','δώρα','βιβλία','πίνω','πίνεις','τρώω','τρως','έχουμε'])assert(marked.includes(term),'highlighted '+term);
+ assert(story.storyHighlightParts('χαράδρα').length===1,'no substring matches');
+ assert(story.storyScore([0,1,2,1,0,0,1,0,1,0])===10&&story.storyScore([1,1,2,1,0,0,1,0,1,0])===9&&story.storyScore([])===0,'mixed exercise score');
  console.log('PASS holiday story key words, story-grounded answer options, and score fixtures');
 }
