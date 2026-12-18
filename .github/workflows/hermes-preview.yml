@@ -1,0 +1,43 @@
+name: Hermes prototype checks
+on:
+  pull_request:
+    paths:
+      - 'staging/independent/conversation/**'
+      - 'staging/independent/characters/hermes/**'
+      - 'staging/independent/index.html'
+      - 'tests/hermes_browser.py'
+      - '.github/workflows/hermes-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node staging/independent/conversation/meeting.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            mobile: '0'
+          - browser: webkit
+            mobile: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/hermes_browser.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
+          ERMIS_MOBILE: ${{ matrix.mobile }}
