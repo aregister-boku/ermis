@@ -51,14 +51,20 @@ try:
         page.get_by_role("button",name="Show pronunciation: Γεια σου! Είμαι ο Ερμής.").click()
         expect(page.locator(".pronunciation-cue").first).to_be_hidden()
         print("PASS authored Greek speech control and optional written cue (mock speech API)")
-        page.get_by_role("button",name="Show translation and hint").click()
-        expect(page.locator("#hintText")).to_contain_text("Hello!")
         def answer(text):
             page.locator("#answer").fill(text)
             page.get_by_role("button",name="Send").click()
         answer("μήλο")
         expect(page.locator("#feedback")).to_contain_text("cannot evaluate")
-        answer("Γεια σου!")
+        expect(page.locator("#transcript")).to_contain_text("Can you say it another way?")
+        expect(page.locator("#suggestion")).to_contain_text("Γεια σου!")
+        expect(page.locator("#suggestion")).to_contain_text("Hello!")
+        page.locator("#suggestion").get_by_role("button",name="Listen to Greek: Γεια σου!").click()
+        assert page.evaluate("window.__speechCalls.at(-1).text") == "Γεια σου!"
+        page.get_by_role("button",name="Use example").click()
+        expect(page.locator("#answer")).to_have_value("Γεια σου!")
+        page.get_by_role("button",name="Send").click()
+        expect(page.locator("#suggestion")).to_be_hidden()
         expect(page.locator("#feedback")).to_contain_text("Supported response")
         page.get_by_role("button",name="Continue").click()
         for text in ["Με λένε Άννα","Καλά, ευχαριστώ","Αντίο"]:
@@ -78,6 +84,7 @@ try:
         expect(page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.")).to_be_visible()
         answer("μήλο")
         expect(page.locator("#feedback")).to_have_text("Response recorded.")
+        expect(page.locator("#suggestion")).to_be_hidden()
         expect(page.get_by_role("button",name="Continue")).to_be_visible()
         page.get_by_role("button",name="Continue").click()
         answer("Με λένε Άννα")
@@ -149,9 +156,13 @@ try:
                 if response.startswith("Τρώω") and mode=="guided":
                     answer("Τρως ψωμί")
                     expect(page.locator("#feedback")).to_contain_text("Use τρώω")
+                    expect(page.locator("#suggestion")).to_contain_text("Τρώω ψωμί.")
+                    expect(page.locator("#suggestion")).to_contain_text("I eat bread.")
                 if response.startswith("Πίνω") and mode=="guided":
                     answer("Πίνεις νερό")
                     expect(page.locator("#feedback")).to_contain_text("Use πίνω")
+                    expect(page.locator("#suggestion")).to_contain_text("Πίνω νερό.")
+                    expect(page.locator("#suggestion")).to_contain_text("I drink water.")
                 if response=="Ο Ερμής τρέχει" and mode=="guided":
                     answer("Ο Ερμής τρέχω")
                     expect(page.locator("#feedback")).to_contain_text("Use τρέχει")
@@ -167,6 +178,7 @@ try:
             if mode=="guided":
                 expect(page.locator("#reviewTurns")).to_contain_text("Use τρέχει")
                 expect(page.locator("#reviewTurns")).to_contain_text("Use τρώω")
+                expect(page.locator("#reviewStats")).to_contain_text("3 assisted")
                 expect(page.locator("#reviewTurns")).to_contain_text("Use πίνω")
             else:
                 expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
