@@ -44,6 +44,7 @@ try:
         page.locator('#feedback [data-practice-action="finish"]').click()
         page.wait_for_function("!session")
         page.evaluate("""() => {S.lessons.push({id:'synthetic-lesson',date:today(),title:'Sample class',topics:'Present tense',changes:'',review:'',privateNote:'',skills:['Present tense']});save();show('lessons')}""")
+        page.get_by_text("My personal lesson history",exact=True).click()
         page.locator("#lessonHistory [data-practice]").click()
         expect(page.locator("#weeklyTopic")).to_have_value("")
         page.locator("#limit").select_option("5")
