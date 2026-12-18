@@ -1,6 +1,6 @@
 // Candidate-only checks. No network or learner data. Run: node tests/independent-curriculum.cjs
 const fs=require('node:fs');const assertNode=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../staging/independent/index.html'),'utf8');
+const html=fs.readFileSync(require('node:path').join(__dirname,process.env.ERMIS_PRODUCTION_CANDIDATE?'../index.html':'../staging/independent/index.html'),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);
 const assert=(x,m)=>assertNode.ok(x,m);
 const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),block=(from,to)=>script.slice(script.indexOf(from),script.indexOf(to,script.indexOf(from)));
