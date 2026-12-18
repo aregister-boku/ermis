@@ -4,8 +4,8 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.14.0, independent curriculum (517 question IDs, 739 listed answers); weekly topic selection, short-set variety, revised learning metrics, optional Hermes preview. Live version observed. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 13 candidate proposed in this change: adjective feedback, topic badges, Stories and direct Hermes navigation. Local logic passed; browser regression and owner UX review pending. Previous staging 12/11 accepted and promoted to v1.14.0 via PR #54. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.15.0 (517 question IDs, 739 listed answers); adjective feedback, badges, Stories and Talk to Ermis; live version verified. Owner-device smoke pending. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 19, accepted for production promotion; staged regression and hosted acceptance passed. |
 
 ## Production acceptance evidence
 
@@ -20,9 +20,9 @@ Public Pages exposure is not authenticated access. Current production scope is o
 
 ## Rollback and next release
 
-If a significant regression is discovered, restore the exact previous production root blob `d9c99f268334950377d8ac96159e9b70077de846` (v1.13.0) via reviewed PR. Preserve storage keys, original backup and existing drafts; finish active sessions where possible and reconcile version-specific tests. Verify actual Pages version and historical data after rollback. Next: staging 13 browser regression and owner UX review; document owner review, instructor feedback and applicable pilot gates.
+If a significant regression is discovered, restore the exact previous production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` (v1.14.0) via reviewed PR. Preserve storage keys, original backup and existing drafts; finish active sessions where possible and reconcile version-specific tests. Verify actual Pages version and historical data after rollback. Next: owner v1.15.0 production smoke and document review, instructor feedback and applicable pilot gates.
 
-## December 18 — v1.14.0 deployment evidence (current)
+## December 18 — v1.14.0 deployment evidence (historical)
 - [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; owner subsequently reported all four requested smoke checks passed (see below).
 - Premerge regression (50353815087), Hermes (50353815049) and migration (50353815055) passed. Postmerge [regression](https://github.com/aregister-boku/ermis/actions/runs/50355013310), [hosted staging](https://github.com/aregister-boku/ermis/actions/runs/50355013293) and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50355013445) passed.
 - Live production cloud browser displayed v1.14.0, zero saved answers in the test profile, weekly lesson practice option, My Progress independent accuracy and 7+ day retention empty states, metric definitions and Hermes entry. Read-only navigation only; personal history, actual production session completion, analytics preferences and device voice not reverified in this smoke.
@@ -67,9 +67,17 @@ Staging 15 PR #58 (170d3482d29c72c59ce193381e28d1247eaff7ce) merged, premerge wo
 
 
 ## December 18 — v1.15.0 release candidate (owner-approved cutover)
-The owner explicitly approved promoting independent staging 19 after review and asked to reconcile PRD/backlog. Candidate production root preserves the existing production storage and consent keys, 517 curriculum IDs, analytics allowlist, and actual v1.14.0 rollback root `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` (merge `2f904936c2eb05f122d101d3e91ecb6098e0fbc7`). Staging 19 premerge and postmerge regression, migration and hosted acceptance passed; production candidate local logic, analytics, and conversation tests passed. Production CI and live verification still required.
+The owner explicitly approved promoting independent staging 19 after review and asked to reconcile PRD/backlog. Candidate production root preserves the existing production storage and consent keys, 517 curriculum IDs, analytics allowlist, and actual v1.14.0 rollback root `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` (merge `2f904936c2eb05f122d101d3e91ecb6098e0fbc7`). Staging 19 premerge and postmerge regression, migration and hosted acceptance passed; production candidate local logic, analytics, and conversation tests passed. Production CI and live verification subsequently passed; see deployment evidence below.
 - ERM-077 P0: diagnose known same-family wrong adjective forms without changing correct-answer criteria or confidently assigning meaning to unknown inputs.
 - ERM-078 P1: topic completion badge for every current core item independently correct without help; badges indicate coverage, not mastery.
 - ERM-079 P1: original four illustrated Saint Basil scenes; 14 introductory words/phrases and recap vocabulary with on-demand approximate written pronunciation and visible English meanings; highlighted words, speaker labels/colors, hover/tap/focus English dialogue/question/heading translations, clickable numbered stages, five multiple-choice plus five true/false questions, English corrective explanations and score/restart. Practice only, no graded history or analytics.
 - ERM-080 P1: single-row top-level Talk to Ermis tab, consistent naming, direct conversation access, horizontal scrolling on narrow screens. ERM-054 remains partial (fixed responses, no saved conversation history or recorded audio).
-Owner approved this scope for promotion; owner production device smoke and qualified linguistic review remain pending. No authorization of broader classroom access or new telemetry, no new legal clearance. ERM-059, ERM-055, ERM-016 qualified review, ERM-070 pilot outcomes and recorded audio remain open/deferred; ERM-068 Office reconciliation follows.
+Owner approved this scope for promotion; owner production device smoke and qualified linguistic review remain pending. No authorization of broader classroom access or new telemetry, no new legal clearance. ERM-059, ERM-055, ERM-016 qualified review, ERM-070 pilot outcomes and recorded audio remain open/deferred; ERM-068 Office reconciliation v1.26 complete; owner document review pending.
+
+
+## December 18 — v1.15.0 production deployment and documentation reconciliation
+- [PR #63](https://github.com/aregister-boku/ermis/pull/63) merged at `e541f12971b3effb34ca1deaca408b8546548326`; root blob `bfc614ac62802aa0852132fbf4046c1d4e308b1d`.
+- All premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50392749877) (logic, privacy, Chromium/WebKit browser and accessibility), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50392749836), and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50392749848).
+- Live cloud-browser smoke confirmed v1.15.0, Stories with visible English vocabulary and English-letter pronunciation hover (Καλά Χριστούγεννα), clickable Questions and ten-question count, Talk to Ermis direct entry and three conversation choices with no-history notice. Synthetic fresh profile only; owner physical-device smoke, personal history/backup, actual audio and qualified linguistic review remain separate. No wider pilot approval or new tracking.
+- Word PRD and Excel backlog v1.26 reconcile ERM-077–080, scoped production promotion and pending owner validation. 80 parent requirements and 185 acceptance tests retained. ERM-068 owner document review remains pending.
+- Rollback: exact v1.14.0 root `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` at merge `2f904936c2eb05f122d101d3e91ecb6098e0fbc7`; retain original backup and storage keys.

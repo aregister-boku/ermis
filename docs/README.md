@@ -8,16 +8,16 @@ Start here. This index distinguishes current product requirements, acceptance de
 
 | Document | Purpose |
 |---|---|
-| [Word PRD](Ermis_PRD.docx) | Product requirements master; v1.25; section 22 controls current release and roadmap. |
-| [Excel product backlog](Ermis_Product_Backlog.xlsx) | Master requirement and acceptance register; v1.25; 80 requirements, 185 acceptance tests. |
+| [Word PRD](Ermis_PRD.docx) | Product requirements master; v1.26; section 22 controls current release and roadmap. |
+| [Excel product backlog](Ermis_Product_Backlog.xlsx) | Master requirement and acceptance register; v1.26; 80 requirements, 185 acceptance tests. |
 | [Current scope and backlog decisions](PRD_BACKLOG_v1.20_SCOPE.md) | Controlling Markdown decisions, including ERM-051–080. Read latest dated sections. |
 | [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) | Dated test evidence and current scoped gate dispositions; distinguish release acceptance from qualified review and pilot readiness. |
 | [ERM-054 conversation companions](ERM-054_CONVERSATION_COMPANIONS.md) | Hermes feature requirements and work-package traceability; partial production preview, not full acceptance. |
-| [ERM-077–080 stories, badges and navigation](ERM-077_080_STORIES_BADGES_NAVIGATION.md) | Staging 13 feature specification and review checklist. |
+| [ERM-077–080 stories, badges and navigation](ERM-077_080_STORIES_BADGES_NAVIGATION.md) | Staging 19 / production v1.15.0 feature specification and review checklist. |
 | [Independent staging preview](INDEPENDENT_STAGING_PREVIEW.md) | Earlier staging increments; see latest acceptance evidence for current disposition. |
 | [Content provenance inventory](INDEPENDENT_CONTENT_PROVENANCE.csv) | 517-ID inventory; rights and linguistic review remain open. |
 
-Use the release status plus latest dated scope and acceptance decisions if older Office-master sections disagree. PR #49 merged the v1.23 revisions. v1.25 reconciles v1.14.0 owner smoke acceptance and staging 13 feature scope; owner document review remains open under ERM-068. See [ERM-070 metric validation](ERM-070_METRIC_VALIDATION.md).
+Use the release status plus latest dated scope and acceptance decisions if older Office-master sections disagree. PR #49 merged the v1.23 revisions. v1.26 reconciles v1.15.0 production promotion and staging 19 scope; prior v1.14.0 owner smoke retained; owner document review remains open under ERM-068. See [ERM-070 metric validation](ERM-070_METRIC_VALIDATION.md).
 
 ## Design and learning quality
 

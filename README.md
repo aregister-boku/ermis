@@ -84,7 +84,7 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Production candidate: v1.15.0 (independent curriculum, improved feedback, section badges, Talk to Ermis and the Saint Basil story).** Deployment verification is recorded in the release status. See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
+**Production: v1.15.0 (independent curriculum, improved feedback, section badges, Talk to Ermis and the Saint Basil story).** Live version verified; owner-device smoke pending. Evidence is recorded in the release status. See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
 
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
