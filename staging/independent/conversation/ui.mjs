@@ -1,15 +1,31 @@
 import {scenario,createSession,revealHelp,submit,advance,summary,totalTurns} from "./meeting.mjs?v=1.1.0";
+import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.0.0";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};
+function pronunciationControls(text,showCue){
+ const controls=document.createElement("div");controls.className="pronunciation-controls";
+ const listen=document.createElement("button");listen.type="button";listen.className="secondary audio-button";listen.textContent="Listen";listen.setAttribute("aria-label","Listen to Greek: "+text);
+ const status=document.createElement("span");status.className="audio-status";status.setAttribute("role","status");
+ listen.addEventListener("click",()=>speakGreek(text,{onStatus:message=>{status.textContent=message;}}));
+ controls.append(listen);
+ if(showCue&&cues[text]){
+  const toggle=document.createElement("button");toggle.type="button";toggle.className="secondary audio-button";toggle.textContent="Pronunciation";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Show pronunciation: "+text);
+  const cue=document.createElement("p");cue.className="pronunciation-cue";cue.hidden=true;cue.textContent=cues[text]+" (approximate)";
+  toggle.addEventListener("click",()=>{cue.hidden=!cue.hidden;toggle.setAttribute("aria-expanded",String(!cue.hidden));});
+  controls.append(toggle,cue);
+ }
+ controls.append(status);return controls;
+}
 function line(who,text,expression="neutral"){
  const div=document.createElement("div");div.className="message"+(who==="You"?" learner":"");
  const bubble=document.createElement("div");bubble.className="bubble";
  const name=document.createElement("strong");name.textContent=who;
  const p=document.createElement("p");p.lang="el";p.textContent=text;
- bubble.append(name,p);if(who==="Hermes")div.append(avatar(expression));div.append(bubble);$("transcript").append(div);
+ bubble.append(name,p);if(who==="Hermes"){div.append(avatar(expression));if(cues[text])bubble.append(pronunciationControls(text,session.mode==="guided"));}div.append(bubble);$("transcript").append(div);
 }
 function nextPrompt(){
+ stopGreek();
  if(session.finished){review(false);return;}
  const node=scenario.nodes[session.node];
  $("progress").textContent="Turn "+(session.turns.length+1)+" of "+totalTurns(session);
@@ -38,14 +54,15 @@ $("continue").addEventListener("click",()=>{session=advance(session);nextPrompt(
 $("skip").addEventListener("click",()=>{session=advance(session,{skip:true});nextPrompt();});
 $("exit").addEventListener("click",()=>{if(confirm("End this conversation and review your completed turns?"))review(true);});
 function review(early){
+ stopGreek();
  show("review");$("reviewTitle").textContent=early?"Conversation ended":"Conversation complete";
  $("review").querySelector("img").src="../characters/hermes/hermes-"+(early?"neutral":"celebrating")+".webp";
  const stats=summary(session);$("reviewStats").textContent=stats.completed+" of "+totalTurns(session)+" turns completed · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.skipped+" moved on · "+stats.unsupported+" turns with unsupported responses.";
  $("reviewTurns").replaceChildren();
  const turns=[...session.turns];if(early&&session.node&&session.attempts.length)turns.push({node:session.node,attempts:session.attempts,skipped:false});
- for(const turn of turns){const n=scenario.nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading);
+ for(const turn of turns){const n=scenario.nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading,pronunciationControls(n.prompt,true));
  for(const a of turn.attempts){const p=document.createElement("p");p.textContent=a.answer+" — "+({accepted:"Accepted",accent:"Meaning recognized; accents differ",pattern:"Introduction pattern recognized","pattern-accent":"Introduction pattern recognized; accents differ",unsupported:"Not evaluated"}[a.result]);row.append(p);}
- const example=document.createElement("p");example.textContent=(turn.skipped?"Moved on. ":"")+"Example response: "+n.example+" | Hermes’s question or message: "+n.translation;row.append(example);$("reviewTurns").append(row);}
+ const example=document.createElement("p");example.textContent=(turn.skipped?"Moved on. ":"")+"Example response: "+n.example+" | Hermes’s question or message: "+n.translation;row.append(example,pronunciationControls(n.example,true));$("reviewTurns").append(row);}
  $("reviewTitle").focus();
 }
-$("restart").addEventListener("click",()=>{session=null;$("transcript").replaceChildren();$("reviewTurns").replaceChildren();show("setup");$("start").focus();});
+$("restart").addEventListener("click",()=>{stopGreek();session=null;$("transcript").replaceChildren();$("reviewTurns").replaceChildren();show("setup");$("start").focus();});
