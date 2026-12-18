@@ -1,5 +1,5 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns} from "./meeting.mjs?v=1.3.0";
-import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.3.0";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns} from "./meeting.mjs?v=1.4.0";
+import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.4.0";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};
@@ -43,7 +43,7 @@ $("reply").addEventListener("submit",e=>{
  e.preventDefault();const answer=$("answer").value.trim();const newer=submit(session,answer);if(newer===session)return;session=newer;
  line("You",answer);$("answer").value="";
  const result=session.attempts.at(-1).result;
- if(result==="unsupported"&&session.mode==="guided"){line("Hermes","Μπορείς να το πεις αλλιώς;","thoughtful");$("feedback").textContent="This prototype cannot evaluate that response. Try another expression or move on.";return;}
+ if(result==="unsupported"&&session.mode==="guided"){line("Hermes","Μπορείς να το πεις αλλιώς;","thoughtful");$("feedback").textContent=session.attempts.at(-1).correction||"This prototype cannot evaluate that response. Try another expression or move on.";return;}
  if(session.mode==="guided"){
  const feedback={accepted:"Supported response — well done.",accent:"Meaning recognized; check the accents in the example.",pattern:"Introduction pattern recognized; the name itself is not graded.","pattern-accent":"Introduction pattern recognized; check the accents."};
  $("feedback").textContent=feedback[result];
@@ -64,7 +64,7 @@ function review(early){
  $("reviewTurns").replaceChildren();
  const turns=[...session.turns];if(early&&session.node&&session.attempts.length)turns.push({node:session.node,attempts:session.attempts,skipped:false});
  for(const turn of turns){const n=scenarioFor(session).nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading,pronunciationControls(n.prompt,true));
- for(const a of turn.attempts){const p=document.createElement("p");p.textContent=a.answer+" — "+({accepted:"Accepted",accent:"Meaning recognized; accents differ",pattern:"Introduction pattern recognized","pattern-accent":"Introduction pattern recognized; accents differ",unsupported:"Not evaluated"}[a.result]);row.append(p);}
+ for(const a of turn.attempts){const p=document.createElement("p");p.textContent=a.answer+" — "+({accepted:"Accepted",accent:"Meaning recognized; accents differ",pattern:"Introduction pattern recognized","pattern-accent":"Introduction pattern recognized; accents differ",unsupported:"Not evaluated"}[a.result])+(a.correction?" · "+a.correction:"");row.append(p);}
  const example=document.createElement("p");example.textContent=(turn.skipped?"Moved on. ":"")+"Example response: "+n.example+" | Hermes’s question or message: "+n.translation;row.append(example,pronunciationControls(n.example,true));$("reviewTurns").append(row);}
  $("reviewTitle").focus();
 }
