@@ -45,7 +45,7 @@ try:
             expect(page.locator("#storyImage")).to_be_hidden()
             expect(page.locator("#storyStepVocab")).to_have_attribute("aria-current","step")
             page.locator("#storyStepQuiz").click()
-            expect(page.locator("#storyCount")).to_have_text("Question 1 of 5")
+            expect(page.locator("#storyCount")).to_have_text("Question 1 of 10")
             expect(page.locator("#storyStepQuiz")).to_have_attribute("aria-current","step")
             page.locator('button[aria-describedby="story-tip-heading-quiz"]').click()
             expect(page.locator("#story-tip-heading-quiz")).to_be_visible()
@@ -59,6 +59,7 @@ try:
             expect(page.locator("#storyStepRead")).to_have_attribute("aria-current","step")
             expect(page.locator("#storyCount")).to_have_text("1 of 4")
             expect(page.locator("#storyGreek")).to_contain_text("Καλά Χριστούγεννα")
+            expect(page.locator("#storyGreek mark.story-keyword").first).to_have_text("Καλά Χριστούγεννα")
             expect(page.locator("#storyGreek .story-speaker-hermes")).to_have_count(2)
             expect(page.locator("#storyGreek .story-speaker-basil")).to_have_count(1)
             expect(page.locator(".story-speaker-hermes .story-speaker-label").first).to_have_text("Ερμής:")
@@ -88,6 +89,7 @@ try:
             for i in range(2,5):
                 page.locator("#storyNext").click()
                 expect(page.locator("#storyCount")).to_have_text(f"{i} of 4")
+                assert page.locator("#storyGreek mark.story-keyword").count()>0
                 if i==2:
                     page.locator("#storyStepVocab").click()
                     expect(page.locator("#storyCount")).to_have_text("Vocabulary")
@@ -95,7 +97,7 @@ try:
                     expect(page.locator("#storyCount")).to_have_text("2 of 4")
             expect(page.locator("#storyGreek")).to_contain_text("υγεία, χαρά και ευτυχία")
             page.locator("#storyNext").click()
-            expect(page.locator("#storyCount")).to_have_text("Question 1 of 5")
+            expect(page.locator("#storyCount")).to_have_text("Question 1 of 10")
             expect(page.locator("#storyNext")).to_be_disabled()
             qtip=page.locator("#storyQuestion [role=tooltip]")
             expect(qtip).to_be_hidden()
@@ -104,16 +106,21 @@ try:
             expect(qtip).to_contain_text("What does Hermes")
             page.keyboard.press("Escape")
             expect(qtip).to_be_hidden()
-            for i,choice in enumerate([1,1,2,1,0]):
-                expect(page.locator("#storyCount")).to_have_text(f"Question {i+1} of 5")
+            for i,choice in enumerate([1,1,2,1,0,0,0,0,1,0]):
+                expect(page.locator("#storyCount")).to_have_text(f"Question {i+1} of 10")
+                if i>=5:
+                    expect(page.locator("#storyExerciseType")).to_contain_text("True or false?")
+                    expect(page.locator("#storyOptions button")).to_have_text(["Σωστό","Λάθος"])
+                else:
+                    expect(page.locator("#storyExerciseType")).to_have_text("Multiple choice")
                 page.locator("#storyOptions button").nth(choice).click()
-                expect(page.locator("#storyFeedback")).to_contain_text("Not quite." if i==0 else "Correct!")
+                expect(page.locator("#storyFeedback")).to_contain_text("Not quite." if i in (0,6) else "Correct!")
                 expect(page.locator("#storyOptions button").nth(choice)).to_be_disabled()
                 if i==1:
                     page.locator("#storyStepVocab").click()
                     expect(page.locator("#storyCount")).to_have_text("Vocabulary")
                     page.locator("#storyStepQuiz").click()
-                    expect(page.locator("#storyCount")).to_have_text("Question 2 of 5")
+                    expect(page.locator("#storyCount")).to_have_text("Question 2 of 10")
                     expect(page.locator("#storyFeedback")).to_contain_text("Correct!")
                     expect(page.locator("#storyOptions button").nth(choice)).to_be_disabled()
                     page.locator("#storyPrev").click()
@@ -121,7 +128,7 @@ try:
                     page.locator("#storyNext").click()
                     expect(page.locator("#storyFeedback")).to_contain_text("Correct!")
                 page.locator("#storyNext").click()
-            expect(page.locator("#storyResult")).to_have_text("4 of 5 correct")
+            expect(page.locator("#storyResult")).to_have_text("8 of 10 correct")
             page.locator('button[aria-describedby="story-tip-heading-done"]').click()
             expect(page.locator("#story-tip-heading-done")).to_be_visible()
             expect(page.locator("#story-tip-heading-done")).to_have_text("Well done!")
@@ -130,7 +137,7 @@ try:
             page.locator("#storyStepVocab").click()
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
             page.locator("#storyStepQuiz").click()
-            expect(page.locator("#storyResult")).to_have_text("4 of 5 correct")
+            expect(page.locator("#storyResult")).to_have_text("8 of 10 correct")
             page.locator("#storyNext").click()
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
             assert page.evaluate("storyAnswers.length===0")
