@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
+import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
@@ -63,5 +63,23 @@ test("extended scenario responds to reciprocal questions in both modes",()=>{
  assert.equal(evaluate("origin","μήλο. Εσύ;",extended.id),"unsupported");
  assert.equal(evaluate("origin","Ειμαι απο την Αμερικη. Εσυ;",extended.id),"accent");
  assert.throws(()=>createSession("guided","missing"));
+});
+test("body scenario exercises five curriculum verbs, accents, plurals and reciprocal questions",()=>{
+ let node=body.start;const seen=new Set();while(node){assert(!seen.has(node));seen.add(node);const n=body.nodes[node];assert(cues[n.prompt]);assert(cues[n.example]);if(n.reciprocal)assert(cues[n.reciprocal.reply]);node=n.next;}assert.equal(seen.size,10);
+ for(const mode of ["guided","independent"]){
+ let s=createSession(mode,body.id);assert.equal(totalTurns(s),10);
+ for(const answer of ["Βλέπω με τα μάτια μου. Εσύ;","Ακούω με τα αφτιά μου","Αναπνέω από τη μύτη","Στο στόμα","Πέντε δάκτυλα","Περπατώ με τα πόδια μου","Τρέχω και περπατώ","Ο Ερμής τρέχει","Ακούμε μουσική","Αντίο"]){
+ s=submit(s,answer);assert.equal(s.attempts.at(-1).result,"accepted");if(s.node==="sight")assert.equal(s.attempts.at(-1).reply,"Βλέπω με τα μάτια μου.");s=advance(s);}
+ assert(s.finished);assert.equal(summary(s).completed,10);assert.equal(totalTurns(s),10);}
+ assert.equal(evaluate("hearing","Ακουω με τα αυτια μου",body.id),"accent");
+ assert.equal(evaluate("sight","Ακούω με τα αυτιά μου",body.id),"unsupported");
+ assert.equal(evaluate("third","Ο Ερμής τρέχω",body.id),"unsupported");
+ assert.equal(evaluate("plural","Ακούω μουσική",body.id),"unsupported");
+});
+test("body scenario gives limited explicit conjugation corrections",()=>{
+ let s=createSession("guided",body.id);for(let i=0;i<7;i++)s=advance(s,{skip:true});assert.equal(s.node,"third");
+ s=submit(s,"Ο Ερμής τρέχω");assert.match(s.attempts.at(-1).correction,/Use τρέχει/);assert.equal(advance(s),s);
+ s=advance(submit(s,"Ο Ερμής τρέχει"));assert.equal(s.node,"plural");s=submit(s,"Ακούω μουσική");assert.match(s.attempts.at(-1).correction,/Use ακούμε/);
+ s=submit(s,"μήλο");assert.equal(s.attempts.at(-1).correction,null);
 });
 console.log(count+" tests passed");
