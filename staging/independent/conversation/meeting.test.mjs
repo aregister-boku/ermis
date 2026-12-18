@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
+import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
 test("graph references and finite path",()=>{let node=scenario.start;const seen=new Set();while(node){assert(scenario.nodes[node]);assert(!seen.has(node));seen.add(node);node=scenario.nodes[node].next;}assert.equal(seen.size,4);});
@@ -31,5 +32,20 @@ test("early introduction avoids repeating the name question in both modes",()=>{
 test("unsupported retry and skip preserve appropriate path",()=>{
  let s=submit(createSession(),"μήλο");s=advance(submit(s,"Γεια σου! Είμαι η Μαρια"));assert.equal(s.node,"feeling");assert.equal(summary(s).pattern,1);assert.equal(summary(s).unsupported,1);
  s=advance(submit(createSession(),"Γεια σου! Είμαι η Μαρια"),{skip:true});assert.equal(s.node,"name");assert.equal(totalTurns(s),4);
+});
+test("pronunciation covers authored prompts, examples and replies",()=>{
+ for(const n of Object.values(scenario.nodes)){assert(cues[n.prompt]);assert(cues[n.example]);}
+ for(const p of ["Ωραία!","Πολύ καλά!","Μπορείς να το πεις αλλιώς;"])assert(cues[p]);
+});
+test("Greek speech prefers local Greek voice and excludes learner text",()=>{
+ const v={lang:"el-GR",localService:true};const voices=[{lang:"en-US",localService:true},{lang:"el",localService:false},v];
+ assert.equal(voiceFor(voices),v);assert.equal(voiceFor([{lang:"en-US"}]),undefined);
+ let played=[];let status=[];class U{constructor(text){this.text=text;}}
+ const speech={getVoices:()=>voices,cancel(){},speak(u){played.push(u);u.onstart();u.onend();}};
+ const opts={speech,Utterance:U,onStatus:s=>status.push(s)};
+ assert(speakGreek("Γεια σου!",opts));assert.equal(played[0].text,"Γεια σου!");assert.equal(played[0].lang,"el-GR");assert.equal(played[0].voice,v);assert.equal(played[0].rate,0.85);
+ assert(!speakGreek("private learner text",opts));assert.equal(played.length,1);
+ assert(!speakGreek("Γεια σου!",{...opts,speech:{getVoices:()=>[]}}));assert.match(status.at(-1),/No Greek voice/);
+ assert(!speakGreek("Γεια σου!",{...opts,speech:null}));assert.match(status.at(-1),/unavailable/);
 });
 console.log(count+" tests passed");
