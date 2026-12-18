@@ -1,14 +1,15 @@
 """Same-origin explicit backup migration/rollback rehearsal using actual checked-in apps.
 Synthetic disposable profiles only. No external network, no deployment changes."""
-import json, os
+import json, os, subprocess
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 ORIGIN="https://ermis-migration.invalid"
-OLD=ROOT/"index.html"
-NEW=ROOT/"staging/independent/index.html"
+PRODUCTION=os.environ.get("ERMIS_PRODUCTION_CANDIDATE")=="1"
+OLD_BYTES=subprocess.check_output(["git","show","4ab4d0a6b5f75e37efafdcb78dd5c98b6f0b15e8:index.html"],cwd=ROOT)
+NEW=ROOT/("index.html" if PRODUCTION else "staging/independent/index.html")
 OLD_KEY="athena-class-v1"
-NEW_KEY="ermis-independent-staging-v1"
+NEW_KEY="ermis-independent-production-v1" if PRODUCTION else "ermis-independent-staging-v1"
 DRAFT="SYNTHETIC_MIGRATION_DRAFT"
 NOTE="SYNTHETIC_MIGRATION_NOTE"
 def state(page,key):
@@ -42,7 +43,7 @@ def main():
         ctx=browser.new_context(accept_downloads=True,viewport={"width":390,"height":844} if os.environ.get("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
         errors=[]
         def route(r):
-            if r.request.url==ORIGIN+"/old":r.fulfill(status=200,content_type="text/html; charset=utf-8",body=OLD.read_bytes())
+            if r.request.url==ORIGIN+"/old":r.fulfill(status=200,content_type="text/html; charset=utf-8",body=OLD_BYTES)
             elif r.request.url==ORIGIN+"/new":r.fulfill(status=200,content_type="text/html; charset=utf-8",body=NEW.read_bytes())
             elif r.request.url.startswith(ORIGIN+"/"):r.fulfill(status=404,body="")
             else:r.abort()
