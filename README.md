@@ -82,7 +82,7 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Production: v1.13.0 (independent curriculum and optional Hermes preview).** See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
+**Production: v1.14.0 (independent curriculum, weekly topic practice, revised learning metrics and optional Hermes preview).** See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
 
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
