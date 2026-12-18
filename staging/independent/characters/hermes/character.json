@@ -1,0 +1,40 @@
+{
+  "id": "hermes",
+  "name": "Hermes",
+  "greekName": "Ερμής",
+  "version": "1.0.0",
+  "defaultExpression": "neutral",
+  "independentAssessmentExpression": "neutral",
+  "chatAvatarPx": 56,
+  "feedbackAvatarPx": 96,
+  "expressions": {
+    "neutral": {
+      "src": "hermes-neutral.webp",
+      "purpose": "Default conversation and assessment"
+    },
+    "welcoming": {
+      "src": "hermes-welcoming.webp",
+      "purpose": "Conversation opening"
+    },
+    "attentive": {
+      "src": "hermes-attentive.webp",
+      "purpose": "Waiting for learner input"
+    },
+    "encouraging": {
+      "src": "hermes-encouraging.webp",
+      "purpose": "Supportive guided feedback"
+    },
+    "explaining": {
+      "src": "hermes-explaining.webp",
+      "purpose": "Requested guided assistance"
+    },
+    "thoughtful": {
+      "src": "hermes-thoughtful.webp",
+      "purpose": "Neutral recovery or reflection"
+    },
+    "celebrating": {
+      "src": "hermes-celebrating.webp",
+      "purpose": "Conversation completion"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+"""Browser acceptance for the draft Meeting Hermes prototype, no internet or learner data."""
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+import os
+import threading
+from playwright.sync_api import sync_playwright, expect
+ROOT = Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_): pass
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}/staging/independent/"
+try:
+    with sync_playwright() as p:
+        browser = getattr(p, os.getenv("ERMIS_BROWSER", "chromium")).launch()
+        mobile = os.getenv("ERMIS_MOBILE") == "1"
+        context = browser.new_context(viewport={"width":390 if mobile else 1440,"height":844 if mobile else 1000})
+        page = context.new_page()
+        errors, external = [], []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        def route(r):
+            if r.request.url.startswith(base.split("/staging/")[0]+"/"): r.continue_()
+            else:
+                external.append(r.request.url)
+                r.abort()
+        page.route("**/*", route)
+        page.goto(base+"characters/hermes/preview.html")
+        assert page.locator("tbody tr").count() == 7
+        assert page.evaluate("[...document.images].every(i => i.complete && i.naturalWidth > 0)")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        print("PASS character preview image loading and viewport")
+        page.goto(base+"conversation/index.html")
+        expect(page.get_by_role("heading", name="Meet Hermes")).to_be_visible()
+        page.get_by_role("button",name="Start conversation").click()
+        expect(page.locator("#answer")).to_be_focused()
+        page.get_by_role("button",name="Show translation and hint").click()
+        expect(page.locator("#hintText")).to_contain_text("Hello!")
+        def answer(text):
+            page.locator("#answer").fill(text)
+            page.get_by_role("button",name="Send").click()
+        answer("μήλο")
+        expect(page.locator("#feedback")).to_contain_text("cannot evaluate")
+        answer("Γεια σου!")
+        expect(page.locator("#feedback")).to_contain_text("Supported response")
+        page.get_by_role("button",name="Continue").click()
+        for text in ["Με λένε Άννα","Καλά, ευχαριστώ","Αντίο"]:
+            answer(text)
+            page.get_by_role("button",name="Continue").click()
+        expect(page.locator("#reviewTitle")).to_have_text("Conversation complete")
+        expect(page.locator("#reviewStats")).to_contain_text("4 of 4")
+        expect(page.locator("#reviewStats")).to_contain_text("1 assisted")
+        expect(page.locator("#reviewStats")).to_contain_text("1 turns with unsupported")
+        expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
+        print("PASS guided hint/retry/completion/review")
+        page.get_by_role("button",name="Practice again").click()
+        page.locator('input[value="independent"]').check()
+        page.get_by_role("button",name="Start conversation").click()
+        expect(page.locator("#assistance")).to_be_hidden()
+        answer("μήλο")
+        expect(page.locator("#feedback")).to_have_text("Response recorded.")
+        expect(page.get_by_role("button",name="Continue")).to_be_visible()
+        page.get_by_role("button",name="Continue").click()
+        answer("Με λένε Άννα")
+        expect(page.locator("#feedback")).to_have_text("Response recorded.")
+        page.get_by_role("button",name="Continue").click()
+        assert page.locator("#transcript img").evaluate_all("imgs=>imgs.every(i=>i.src.endsWith('hermes-neutral.webp'))")
+        page.get_by_role("button",name="Move on").click()
+        answer("Αντίο")
+        page.get_by_role("button",name="Continue").click()
+        expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
+        assert not external, external
+        assert not errors, errors
+        print("PASS independent uniform submission, neutral avatars, skip, review, no storage or external requests")
+        # Only test discovery after the privacy checks above: existing staging app has its own consent system.
+        page.goto(base+"index.html")
+        expect(page.locator("#hermesPrototype")).to_have_count(0)
+        page.goto(base+"index.html?hermes=1")
+        expect(page.locator("#hermesPrototype")).to_be_visible()
+        page.locator("#hermesPrototype a").click()
+        expect(page.get_by_role("heading",name="Meet Hermes")).to_be_visible()
+        print("PASS discovery default-off and explicit opt-in")
+        browser.close()
+finally:
+    server.shutdown()
