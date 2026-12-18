@@ -29,3 +29,19 @@ Owner Andrea Register expressly approved:
 Decision applies to v1.12.0 candidate root blob `d1f1d85ec6a0b8131e8a941a7165abed5e2c60bc`, PR37 head at decision `014816fb7c3df713e3db5746a23bc61327310b73` (517 question IDs, 739 listed accepted answers; privacy link accessibility correction). Material changes to curriculum or release scope require renewed acceptance. ERM-016 owner portion accepted; independent qualified review not established. Item-level reviewer fields must not imply independent review. ERM-056 baseline owner-approved; remaining applicable validation and rights evidence required. ERM-059 deferred; no learner invitations. ERM-055 owner confirmation instruction recorded, but specific source/license evidence and public distribution clearance are not established by checkbox approval; verify and document retained assets and historical exposure before closing. ERM-061 conditional deployment authorization recorded; no unconditional merge authorization. Three previously accepted gates (004, 040, 051) retain scoped acceptance. Word/Excel synchronization remains outstanding; do not claim it complete.
 
 Initial candidate migration 50188748353 passed both browser engines; regression 50188748327 found missing axe dependency and undersized privacy link target, corrected in PR37. At decision time regression 50189320589 and migration 50189321175 were still running; exact corrected candidate full results pending. No promotion yet.
+
+
+## Production acceptance and closure — December 17, 2026
+Supersedes earlier pending-state statements above. PR #38 merged Word PRD and Excel backlog v1.22; PR #37 merged release commit `e8e0e8d7b347c34f59dba7f4002fe1cda9867469`, exact root blob `d1f1d85ec6a0b8131e8a941a7165abed5e2c60bc`. Synchronized head regression 50191133498 and migration 50191133438 passed. Post-merge regression 50191563707, migration 50191563667 and hosted independent staging acceptance 50191563706 all passed.
+
+Owner Andrea Register reported PASS for all eight live production smoke checks:
+1. Home displays v1.12.0 · Independent curriculum.
+2. All independent curriculum topics available.
+3. Five-question adaptive practice completed.
+4. Incorrect-answer feedback, translation and pronunciation checked.
+5. Refresh during practice retained progress.
+6. Completed practice displayed in My Progress.
+7. Original backup restored and historical progress verified; retain original backup.
+8. Analytics preferences available in Help.
+
+These are owner-reported live checks, not independently observed physical-device tests. No real learner data recorded in repository. Exact candidate automated checks and owner live acceptance support ERM-061 closure for v1.12.0 deployment/migration scope; do not imply fresh live PostHog receipt or opt-out tests, legal certification, or qualified linguistic sign-off. Owner accepted scoped content risk (project-created graphic, ordinary Greek words/translations and independent expressions); historical provenance review remains separate. Qualified teacher review deferred until after Christmas. ERM-059 classroom access/authentication deferred; no learner invitations. Retain rollback baseline and both data stores. Next planned feature ERM-054 Hermes, isolated branch; expanded analytics later. Binary masters v1.22 predate live acceptance; next documentation increment should incorporate this closure evidence without rewriting historical tests.
