@@ -62,3 +62,5 @@ Staging 15 PR #58 (170d3482d29c72c59ce193381e28d1247eaff7ce) merged, premerge wo
 - **Independent staging 17:** Add hover/tap/focus translations for Greek story headings (title, vocabulary, comprehension questions, completion). Add browser regression coverage. Staging only; production unchanged.
 
 - **Independent staging 18:** Highlight target vocabulary and its taught inflected forms within Saint Basil dialogue; retain speaker styling and line translations. Add five beginner present-tense true/false comprehension items after the existing five multiple-choice questions, with English translation and corrective feedback. Combined 10-item practice score; no graded history or analytics expansion. Automated logic and browser regression coverage added; production unchanged.
+
+- **Independent staging 19:** Show authored, approximate stress-marked pronunciation on hover/tap/keyboard focus for all 14 introductory story vocabulary entries and every scene recap vocabulary entry. Keep visible English meanings and existing dialogue/question translation tooltips. Browser and logic regression coverage added. Recorded audio remains deferred; production unchanged.
