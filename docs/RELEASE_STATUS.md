@@ -54,3 +54,7 @@ Staging 13 was published through PR #56 (bf18054115ab334c7c61a8eacf9b4be342f596a
 
 ## December 18 — staging 15 story step navigation
 Staging 14 PR #57 merged (b19d1860045524bbb6480e55f43b22334440bfbc); all premerge workflows passed, live colored speaker dialogue and seven-tab single-row toolbar verified. Owner requests clickable numbered story steps. Staging 15 replaces passive step labels with three keyboard-accessible buttons: Vocabulary, Story, Questions. Jump freely between stages, retain current scene/question and first selections within the in-memory lesson, retain completed result when revisiting Questions; explicit Read again resets the lesson. Current step is marked visually and with aria-current. No new storage, event, score, curriculum or production changes. Local regression passed; browser CI and owner testing pending.
+
+
+## December 18 — staging 16 conversation branding
+Staging 15 PR #58 (170d3482d29c72c59ce193381e28d1247eaff7ce) merged, premerge workflows passed, hosted story step clicks verified. Owner requests a conversation entry consistent with the Ermis app name. Rename top-level feature to Talk to Ermis, matching entry heading, call to action, conversation setup and visible English companion label, scenario title and English dialogue descriptions. Greek Ερμής, fictional mythological story, stable scenario IDs, asset paths, answer grading and storage unchanged. Stage only; production remains unchanged. Local regression passed; browser CI and owner review pending.
