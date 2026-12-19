@@ -26,9 +26,9 @@ For the best experience, enable the standard Modern Greek keyboard on your devic
 | --- | --- |
 | Adaptive practice | Rotates through core competencies, prioritizes learning gaps and provides targeted reinforcement. |
 | Curriculum-aligned question bank | Original exercises covering vocabulary, the alphabet, spelling, verb conjugation, articles, noun plurals, possessives, adjectives, numbers, greetings and sentence construction. |
-| Structured dialogue exercises | Predefined Greek prompts and accepted answers; optional Talk to Ermis conversation preview (ERM-054 partial): three scenarios, written pronunciation, guided alternatives and independent practice. |
+| Structured dialogue exercises | Predefined Greek prompts and accepted answers; optional Talk to Ermis conversation preview (ERM-054 partial): three scenarios, written pronunciation, guided alternatives and independent practice; explicit greeting spelling correction. |
 | Contextual feedback | Corrections, grammar explanations, same-family adjective-form diagnosis and English meanings where applicable. |
-| Illustrated stories | Original beginner Greek story, vocabulary pronunciation on hover, speaker-labeled dialogue with on-demand translations, and ten comprehension questions. |
+| Illustrated stories | Original beginner Greek story, readable vocabulary pronunciation on hover, focus or tap, speaker-labeled dialogue with on-demand translations, and ten comprehension questions. |
 | Section badges | Completion coverage from independent unassisted successes; not a mastery certification. |
 | Individual learning dashboard | Independent accuracy, competency coverage, mastery evidence, verb proficiency and alphabet progress. |
 | Spaced repetition | Rule-based review scheduling informed by previous answers. |
@@ -89,6 +89,10 @@ Replace `index.html` in the same repository and keep the published origin stable
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
 Feedback on incorrect answers, missing curriculum topics or usability issues is welcome. Please include the question, expected answer, observed behavior and application version, without sharing private learning records publicly.
+
+## Current release
+
+v1.15.1 — approved Staging 20 hotfix, merged via [PR #67](https://github.com/aregister-boku/ermis/pull/67). See the [release status](docs/RELEASE_STATUS.md) for verified evidence and open gates.
 
 ## Product documentation
 
