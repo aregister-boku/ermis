@@ -3,3 +3,5 @@
 .pronunciation-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.pronunciation-controls .audio-button{min-height:44px;padding:6px 10px;font-size:14px}.pronunciation-controls .pronunciation-cue{width:100%;font-size:14px;color:var(--muted);margin:0}.audio-status{font-size:13px;flex-basis:100%;color:var(--muted)}.audio-status:empty{display:none}.review-row .pronunciation-controls{margin:5px 0 12px}
 
 #suggestion{border:1px solid var(--line);border-radius:8px;background:#eef0e7;padding:12px;margin:12px 0;overflow-wrap:anywhere}#suggestion p{margin:4px 0 8px}#suggestion > button{margin-top:12px}
+
+#setup label[for=nickname]{display:block;font-weight:600;margin-bottom:4px}#nicknameHelp{margin:5px 0 12px}#suggestion details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}#suggestion summary{cursor:pointer;font-weight:600;min-height:44px;display:list-item;padding:8px 0}#suggestion details button{margin-top:8px}#suggestion summary:focus-visible{outline:3px solid #788263;outline-offset:3px}
