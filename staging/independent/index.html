@@ -457,7 +457,7 @@ function storyVocabPronunciation(greek,id){const cue=storyVocabCue(greek);return
 function toggleStoryTranslation(button){const wrap=button.parentElement,wasOpen=wrap.classList.contains('open');document.querySelectorAll('.story-translation.open').forEach(el=>el.classList.remove('open'));wrap.classList.toggle('open',!wasOpen);wrap.classList.toggle('dismissed',wasOpen);}
 document.addEventListener('click',e=>{if(!e.target.closest('.story-translation'))document.querySelectorAll('.story-translation.open').forEach(el=>el.classList.remove('open'));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const items=document.querySelectorAll('.story-translation.open,.story-translation:hover,.story-translation:focus-within');items.forEach(el=>{el.classList.remove('open');el.classList.add('dismissed');});}});
-document.addEventListener('pointerout',e=>{const wrap=e.target.closest?.('.story-translation');if(wrap&&!wrap.contains(e.relatedTarget))wrap.classList.remove('dismissed');});
+document.addEventListener('pointerout',e=>{const wrap=e.target.closest?.('.story-translation');if(wrap&&!wrap.contains(e.relatedTarget)&&!wrap.contains(document.activeElement))wrap.classList.remove('dismissed');});
 document.addEventListener('focusout',e=>{const wrap=e.target.closest?.('.story-translation');if(wrap&&!wrap.contains(e.relatedTarget)){wrap.classList.remove('dismissed');wrap.classList.remove('open');}});
 function renderStory(){
  for(const [phase,id] of [['vocab','storyLessonVocab'],['read','storyLessonRead'],['quiz','storyLessonQuiz'],['done','storyLessonDone']])$(id).hidden=phase!==storyPhase;
