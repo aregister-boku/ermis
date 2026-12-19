@@ -1,10 +1,10 @@
-# Ermis release status — 2026-12-18
+# Ermis release status — 2026-12-19
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence; neither a proposal nor a merged staging change establishes production readiness.
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.17.0 (517 question IDs, 739 listed answers); ERM-072 contextual reference, 118 entries; prior features unchanged. Live version and reference smoke verified; owner-device smoke pending. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.17.0 (517 question IDs, 739 listed answers); ERM-072 contextual reference, 118 entries; prior features unchanged. Live version and reference smoke verified; v1.18.0 merged in PR #81, Pages still served v1.17.0 at first checks; owner-device smoke pending. |
 | [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 27 recurring mistake patterns owner-approved for v1.18.0 promotion. Staging 26 accepted and promoted to v1.17.0. |
 
 ## Production acceptance evidence
