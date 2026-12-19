@@ -92,7 +92,7 @@ Feedback on incorrect answers, missing curriculum topics or usability issues is 
 
 ## Current release
 
-v1.15.1 — approved Staging 20 hotfix, merged via [PR #67](https://github.com/aregister-boku/ermis/pull/67). See the [release status](docs/RELEASE_STATUS.md) for verified evidence and open gates.
+v1.16.0 — owner-approved Staging 24 dialogue promotion via [PR #76](https://github.com/aregister-boku/ermis/pull/76). See the [release status](docs/RELEASE_STATUS.md) for verified evidence and open gates.
 
 ## Product documentation
 
