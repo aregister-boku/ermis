@@ -47,7 +47,29 @@ export const cues=Object.freeze({
  "Εγώ τρέχω. Τι κάνει ο Ερμής;":"eh-GHO TREH-kho. tee KA-nee o er-MEES?",
  "Ο Ερμής τρέχει.":"o er-MEES TREH-khee.",
  "Εσύ ακούς μουσική κι εγώ ακούω μουσική. Τι κάνουμε μαζί;":"eh-SEE a-KOOS moo-see-KEE kee eh-GHO a-KOO-o moo-see-KEE. tee KA-noo-meh ma-ZEE?",
- "Ακούμε μουσική.":"a-KOO-meh moo-see-KEE."
+ "Ακούμε μουσική.":"a-KOO-meh moo-see-KEE.",
+ "Καταλαβαίνω.":"ka-ta-la-VEH-no.",
+ "Χαίρομαι!":"KHEH-ro-meh!",
+ "Ακριβώς!":"a-kree-VOS!",
+ "Σιγά σιγά!":"see-GHA see-GHA!",
+ "Να είσαι καλά!":"na EE-seh ka-LA!",
+ "Α, μάλιστα!":"a, MA-lee-sta!",
+ "Μπράβο!":"BRA-vo!",
+ "Μου αρέσει και το διάβασμα.":"moo a-REH-see keh to DHYA-vaz-ma.",
+ "Μου αρέσει η μουσική!":"moo a-REH-see ee moo-see-KEE!",
+ "Κι εγώ πίνω καφέ.":"kee eh-GHO PEE-no ka-FEH.",
+ "Κι εγώ πίνω νερό.":"kee eh-GHO PEE-no neh-RO.",
+ "Μου αρέσει το ψωμί!":"moo a-REH-see to pso-MEE!",
+ "Μου αρέσουν τα μήλα!":"moo a-REH-soon ta MEE-la!",
+ "Χαίρετε!":"KHEH-reh-teh!",
+ "Είμαι η Άννα.":"EE-meh ee AH-na.",
+ "Έτσι κι έτσι.":"EH-tsee kee EH-tsee.",
+ "Μιλώ λίγα ελληνικά.":"mee-LO LEE-gha eh-lee-nee-KA.",
+ "Τρώω μήλα.":"TRO-o MEE-la.",
+ "Περπατώ με τα πόδια μου.":"per-pa-TO meh ta PO-dhya moo.",
+ "Τρέχει.":"TREH-khee.",
+ "Ακούμε μουσική μαζί.":"a-KOO-meh moo-see-KEE ma-ZEE.",
+ "Αντίο!":"an-DEE-o!"
 });
 export const voiceFor=voices=>voices.filter(v=>/^el(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(!!b.localService)-Number(!!a.localService))[0];
 // Only authored phrases, never learner responses, can reach the browser speech API.

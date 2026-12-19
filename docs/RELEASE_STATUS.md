@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.15.1 (517 question IDs, 739 listed answers); prior features plus pronunciation layout and greeting spelling hotfix; live version verified. Owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 20, both hotfixes owner-approved and promoted; regression and hosted acceptance passed. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 21 ERM-074 candidate (staged promotion and hosted acceptance pending); predecessor Staging 20 promoted. |
 
 ## Production acceptance evidence
 
@@ -95,3 +95,10 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - ERM-054: recognize the explicit supported transposition Γεαι σου → Γεια σου; explain spelling in guided mode and allow continuation, retain spelling distinction in review. No fuzzy acceptance of arbitrary Greek; parent feature remains partial.
 - Premerge CI passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50425093291), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50425093248), [migration and rollback](https://github.com/aregister-boku/ermis/actions/runs/50425093284). Both viewport checks and same-origin upgrade/rollback from v1.15.0 included. Live Pages smoke confirmed footer v1.15.1 using a fresh synthetic browser profile; owner physical-device and historical-progress smoke remain separate.
 - No change to storage, curriculum, consent, classroom permissions or recorded-audio backlog. Rollback target is exact v1.15.0 root `bfc614ac62802aa0852132fbf4046c1d4e308b1d` at merge `e541f12971b3effb34ca1deaca408b8546548326`; revert PR #67 code/tests together, preserve original backup and storage keys. Office masters v1.27, 80 requirements and 185 acceptance tests retained; owner document review (ERM-068) remains open.
+
+
+## December 18 — ERM-074 Staging 21 candidate
+- Guided conversation: static contextual acknowledgments for recognized feelings, languages, interests, food/drink and body exercises; supportive response to feeling tired, rather than generic praise. Opening and short meeting support explicit reciprocal how-are-you questions. Additional authored beginner feeling responses, including first-person masculine/feminine tired and happy forms.
+- Guided help offers the primary example and a curated alternative with English, written pronunciation, local device voice, and a register/person explanation where available. Alternative selection is assisted. Unknowns remain unevaluated, and existing exact/accents/spelling/pattern distinctions are retained.
+- Optional nickname is a single validated form of address for the guided opening only (maximum 24 characters); ephemeral, not inferred from typed introduction, not sent to speech, not stored or tracked. Restart clears it. Independent responses remain recorded neutrally with no coaching or corrective acknowledgments before review; genuine authored reciprocal replies remain available.
+- 28 conversation logic checks passed locally (including the previous 24 regression checks). Browser regression and owner acceptance are required before a production promotion. Staging only; production remains v1.15.1. This is a bounded first increment, not unrestricted dialogue, adaptive scenario selection, runtime AI or full ERM-054 acceptance. Office masters remain v1.27 pending release reconciliation.
