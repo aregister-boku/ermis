@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.16.0 (517 question IDs, 739 listed answers); scoped natural dialogue promotion, prior features unchanged. Live version and conversation smoke verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 25 contextual reference candidate; owner validation pending. Staging 24 dialogue accepted and promoted to v1.16.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 26 contextual reference search/navigation refinement; owner validation pending. Staging 24 dialogue accepted and promoted to v1.16.0. |
 
 ## Production acceptance evidence
 
@@ -141,3 +141,7 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Focused practice uses at most five exact existing question IDs, the existing topic mode and persistence mechanism; does not replace existing active practice. Existing curriculum and production v1.16.0 are unchanged. Local pure search tests passed; CI browser, privacy and migration checks and product-owner staging acceptance pending. Qualified language review remains open.
 
 - Staging 25 merged in [PR #77](https://github.com/aregister-boku/ermis/pull/77) at `43c45c2edbd1477b0248250dc35999ec692cbf7d`. All premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50454692775), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50454692809), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50454692716). Both Chromium and WebKit reference tests passed (lookup/aliases, exact-ID practice, refresh, active-session protection, no graded lookup events). Hosted staging footer Staging 25 verified; Reference tab and English lookup “drink” displayed πίνω, present-tense conjugation and pronunciation, example and focused practice link. No production promotion; owner staging review and qualified linguistic review pending. Word/Excel masters remain v1.28 pending acceptance.
+
+## ERM-072 — Staging 26 search and navigation refinement
+- Product owner reported that “to eat” also returned meat and to breathe, and requested Reference on the right side of the toolbar. Replace arbitrary substring/cross-field matching with contiguous whole-word matching (last word may be a prefix for typing). Exact matches rank first; Greek accents and accepted forms remain searchable. Verified local logic: “to eat”, “eat”, “I eat”, and “to ea” return only τρώω; “meat” returns το κρέας; “to breathe” returns αναπνέω.
+- Move Reference after My Progress, before Help, maintaining single-line navigation. Automated browser checks assert exact order and search result counts. Staging-only; no production, curriculum, progress, or analytics change. Owner acceptance pending.
