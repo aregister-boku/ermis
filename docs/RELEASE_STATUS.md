@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.15.1 (517 question IDs, 739 listed answers); prior features plus pronunciation layout and greeting spelling hotfix; live version verified. Owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 22 ERM-074 greeting-continuity candidate; predecessor Staging 21 tested by owner; two findings addressed pending retest. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 22 ERM-074 greeting-continuity fixes merged; all three premerge workflows passed; owner retest and hosted verification remain separate. |
 
 ## Production acceptance evidence
 
@@ -110,3 +110,5 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Owner reported that a supplied nickname was used for greeting but Ermis then asked for a name again, and a plain Γεια σου received no conversational reply. Guided opening now treats a valid supplied nickname as already-known context and omits the redundant name turn in both introduction scenarios; body and independent mode retain their original counts. No introduction credit is awarded merely for a nickname. A fresh session forgets it.
 - A recognized guided greeting now produces an immediate authored acknowledgment, Χαίρομαι που είσαι εδώ! (I’m glad you’re here!), with English meaning, approximate pronunciation and Listen. An authored reciprocal reply takes precedence to avoid duplication; unsupported responses remain ungraded. The next prompt remains behind Continue for review. No personal text sent to audio or storage.
 - 30 conversation logic checks passed locally; browser and regression release gates, hosting verification and owner retest remain separate. Staging only; production v1.15.1 and Office masters v1.27 unchanged.
+
+- Staging 22 [PR #72](https://github.com/aregister-boku/ermis/pull/72) merged at `0e47761c9b0205c68dfb7da321f7a0a2846a0625`. All premerge workflows passed: [conversation](https://github.com/aregister-boku/ermis/actions/runs/50449870722), [regression](https://github.com/aregister-boku/ermis/actions/runs/50449870683), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50449870681). Both Chromium and WebKit verify the exact nickname/plain-greeting regression. No production promotion; owner acceptance remains pending.
