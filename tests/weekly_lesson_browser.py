@@ -184,7 +184,7 @@ try:
             assert page.evaluate("storyAnswers.length===0")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
-            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.16.0")
+            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.16.0" if PRODUCTION else "conversation/index.html")
             page.get_by_role("button",name="My Progress",exact=True).click()
             page.get_by_text("Section badges",exact=True).click()
             expect(page.locator("#sectionAchievements article")).to_have_count(8)
