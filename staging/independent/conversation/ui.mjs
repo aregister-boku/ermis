@@ -1,5 +1,5 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor} from "./meeting.mjs?v=1.7.1";
-import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.7.1";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.7.2";
+import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.7.2";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};
@@ -69,7 +69,22 @@ function showSuggestion(n){
 $("reply").addEventListener("submit",e=>{
  e.preventDefault();const answer=$("answer").value.trim();const newer=submit(session,answer);if(newer===session)return;session=newer;
  line("You",answer);$("answer").value="";
- const result=session.attempts.at(-1).result;
+ const attempt=session.attempts.at(-1);
+ const result=attempt.result;
+ if(result==="reciprocal-only"){
+  const guided=session.mode==="guided";
+  line("Ermis",attempt.reply,guided?"attentive":"neutral",guided?reciprocalTranslations[attempt.reply]:null);
+  if(session.node==="feeling"){
+   line("Ermis","Εσύ πώς είσαι;",guided?"attentive":"neutral",guided?"And how are you?":null);
+  }else if(session.node==="farewell"){
+   line("Ermis","Τα λέμε!",guided?"attentive":"neutral",guided?"See you!":null);
+  }else{
+   const node=scenarioFor(session).nodes[session.node];
+   line("Ermis",node.prompt,guided?node.expression:"neutral");
+  }
+  $("feedback").textContent=guided?"Question understood! Now it’s your turn.":"Your turn.";
+  clearSuggestion();$("answer").focus();return;
+ }
  if(result==="unsupported"&&session.mode==="guided"){line("Ermis","Μπορείς να το πεις αλλιώς;","thoughtful","Can you say it another way?");$("feedback").textContent=session.attempts.at(-1).correction||"This prototype cannot evaluate that response. It may still be valid Greek. Try the example below or write your own response.";session=revealHelp(session);showSuggestion(scenarioFor(session).nodes[session.node]);return;}
  clearSuggestion();
  if(session.mode==="guided"){
@@ -81,7 +96,7 @@ $("reply").addEventListener("submit",e=>{
  if(ack)line("Ermis",ack.text,"attentive",ack.translation);
  }else{$("feedback").textContent="Response recorded.";}
  const reciprocal=session.attempts.at(-1).reply;
- if(reciprocal)line("Ermis",reciprocal,session.mode==="guided"?"attentive":"neutral");
+ if(reciprocal)line("Ermis",reciprocal,session.mode==="guided"?"attentive":"neutral",session.mode==="guided"?reciprocalTranslations[reciprocal]:null);
  $("assistance").hidden=true;$("reply").hidden=true;$("continue").hidden=false;$("continue").focus();
 });
 $("continue").addEventListener("click",()=>{session=advance(session);nextPrompt();});
@@ -95,7 +110,7 @@ function review(early){
  $("reviewTurns").replaceChildren();
  const turns=[...session.turns];if(early&&session.node&&session.attempts.length)turns.push({node:session.node,attempts:session.attempts,skipped:false});
  for(const turn of turns){const n=scenarioFor(session).nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading,pronunciationControls(n.prompt,true));
- for(const a of turn.attempts){const p=document.createElement("p");p.textContent=a.answer+" — "+({accepted:"Accepted",accent:"Meaning recognized; accents differ",spelling:"Greeting recognized; spelling differs",pattern:"Introduction pattern recognized","pattern-accent":"Introduction pattern recognized; accents differ",unsupported:"Not evaluated"}[a.result])+(a.correction?" · "+a.correction:"");row.append(p);}
+ for(const a of turn.attempts){const p=document.createElement("p");p.textContent=a.answer+" — "+({accepted:"Accepted",accent:"Meaning recognized; accents differ",spelling:"Greeting recognized; spelling differs",pattern:"Introduction pattern recognized","pattern-accent":"Introduction pattern recognized; accents differ",unsupported:"Not evaluated","reciprocal-only":"Question answered (not graded)"}[a.result])+(a.correction?" · "+a.correction:"");row.append(p);}
  const example=document.createElement("p");example.textContent=(turn.skipped?"Moved on. ":"")+"Example response: ";const greek=document.createElement("span");greek.lang="el";greek.textContent=n.example;example.append(greek," — "+n.exampleTranslation+" | Ermis’s question or message: "+n.translation);row.append(example,pronunciationControls(n.example,true));$("reviewTurns").append(row);}
  $("reviewTitle").focus();
 }

@@ -7,6 +7,6 @@
   const img=document.createElement("img");img.src="characters/hermes/hermes-welcoming.webp";img.width=96;img.height=96;img.alt="";
   const details=document.createElement("div");const title=document.createElement("h3");title.textContent="Meet Hermes";
   const note=document.createElement("p");note.textContent="Try a short beginner conversation in Greek. Prototype: no saved history.";
-  const link=document.createElement("a");link.href="conversation/index.html";link.className="btn";link.textContent="Start conversation";
+  const link=document.createElement("a");link.href="conversation/index.html?release=23";link.className="btn";link.textContent="Start conversation";
   details.append(title,note,link);card.append(img,details);intro.after(card);
 })();
