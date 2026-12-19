@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.17.0 (517 question IDs, 739 listed answers); ERM-072 contextual reference, 118 entries; prior features unchanged. Live version and reference smoke verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 27 recurring mistake pattern candidate; owner acceptance pending. Staging 26 accepted and promoted to v1.17.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 27 recurring mistake patterns owner-approved for v1.18.0 promotion. Staging 26 accepted and promoted to v1.17.0. |
 
 ## Production acceptance evidence
 
@@ -167,3 +167,7 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Staging 27 [PR #80](https://github.com/aregister-boku/ermis/pull/80) merged at `9cbdc55bf779398689a96c7ecb25fe48e1ba3c81` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50458224926), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50458224962), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50458224922). Chromium and WebKit passed the new pattern logic and browser checks (empty state, two-date threshold, exact IDs, active session protection, draft recovery, unchanged graded attempt count). Pages propagation and owner acceptance pending; production v1.17.0 unchanged.
 
 - Live Pages verified Staging 27 footer and My Progress → Recurring mistakes. Existing synthetic staging history remained at five answers and one study day; the panel correctly displayed the insufficient-evidence message. No answers, settings or learner history were changed during hosted smoke. Populated states and focused practice verified with synthetic fixtures in CI; owner acceptance remains pending.
+
+## v1.18.0 — owner-approved ERM-073 release candidate
+- Owner accepted Staging 27 recurring mistake patterns for promotion. My Progress identifies repeated unassisted wrong/partial answers across two distinct days in a 30-day window, offers review of up to five unresolved exact current IDs, and presents later-day corrections and eligible 7+ day exact-item recall without claiming mastery or causation. Existing 517-question curriculum, 118-entry reference, practice, conversation, storage and privacy controls remain unchanged. No new data collection or scoring rules.
+- Rollback: restore v1.17.0 root blob `3f642ade07207e74050a0455de2f7bf42aee2a2d` and version-matched conversation header/tests from `e12a2d0d563a05cceb1f3ecd63a7ac8d511b82fe` via reviewed PR; preserve learner backups and drafts. Qualified language review, owner production-device smoke and pilot gates remain separate. Promotion gated on CI and hosted verification.

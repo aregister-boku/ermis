@@ -92,7 +92,7 @@ Feedback on incorrect answers, missing curriculum topics or usability issues is 
 
 ## Current release
 
-v1.17.0 — owner-approved Staging 26 contextual reference promotion deployed via [PR #79](https://github.com/aregister-boku/ermis/pull/79); live Pages version and reference smoke verified. See the [release status](docs/RELEASE_STATUS.md) for verified evidence and open gates.
+v1.18.0 — owner-approved Staging 27 recurring mistake patterns promotion candidate. See the [release status](docs/RELEASE_STATUS.md) for evidence and open gates.
 
 ## Product documentation
 

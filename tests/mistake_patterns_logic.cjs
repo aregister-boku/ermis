@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../staging/independent/index.html'),'utf8');
+const source=fs.readFileSync(path.join(__dirname,process.env.ERMIS_PRODUCTION_CANDIDATE==='1'?'../index.html':'../staging/independent/index.html'),'utf8');
 const i=source.indexOf('function metricDate('),j=source.indexOf('function sectionAchievements(',i);
 const k=source.indexOf('// ERM-073:'),l=source.indexOf('const patternGuidance=',k);
 const day=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
