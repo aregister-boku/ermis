@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.15.1 (517 question IDs, 739 listed answers); prior features plus pronunciation layout and greeting spelling hotfix; live version verified. Owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 21 ERM-074 candidate (staged promotion and hosted acceptance pending); predecessor Staging 20 promoted. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 21 ERM-074 candidate merged via PR #70; all premerge workflows passed. Hosted acceptance and owner testing remain separate; predecessor Staging 20 promoted. |
 
 ## Production acceptance evidence
 
@@ -102,3 +102,5 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Guided help offers the primary example and a curated alternative with English, written pronunciation, local device voice, and a register/person explanation where available. Alternative selection is assisted. Unknowns remain unevaluated, and existing exact/accents/spelling/pattern distinctions are retained.
 - Optional nickname is a single validated form of address for the guided opening only (maximum 24 characters); ephemeral, not inferred from typed introduction, not sent to speech, not stored or tracked. Restart clears it. Independent responses remain recorded neutrally with no coaching or corrective acknowledgments before review; genuine authored reciprocal replies remain available.
 - 28 conversation logic checks passed locally (including the previous 24 regression checks). Browser regression and owner acceptance are required before a production promotion. Staging only; production remains v1.15.1. This is a bounded first increment, not unrestricted dialogue, adaptive scenario selection, runtime AI or full ERM-054 acceptance. Office masters remain v1.27 pending release reconciliation.
+
+- Staging-only promotion: [PR #70](https://github.com/aregister-boku/ermis/pull/70) merged at `db44544e3afb365155cfd3c08cac9793ad148076`. [Conversation](https://github.com/aregister-boku/ermis/actions/runs/50430656156), [regression](https://github.com/aregister-boku/ermis/actions/runs/50430656155) and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50430656152) premerge workflows all passed. Chromium and mobile WebKit conversation checks verified nickname privacy, coaching, reciprocal replies and independent neutrality. Production root and conversation modules verified unchanged; owner physical-device acceptance and Office-master release reconciliation pending.
