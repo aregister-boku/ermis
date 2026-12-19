@@ -20,6 +20,7 @@ try:
   assert page.evaluate("referenceEntries(S.bank).every(e=>e.ids.every(id=>S.bank.some(q=>q.id===id && !q.preview && q.topic===e.topic)))")
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
   assert page.evaluate("(()=>{const b=[...document.querySelectorAll('#nav button')];return b.length===8&&b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1)})()")
+  assert page.locator("#nav button").all_text_contents()==["Home","Practice","Lessons","Talk to Ermis","Stories","My Progress","Reference","Help"]
   query=page.get_by_label("Search Greek or English")
   query.fill("πινω");card=page.locator(".ref-card").first
   expect(card.get_by_role("heading")).to_have_text("πίνω")
@@ -29,6 +30,8 @@ try:
   query.fill("hand");expect(card.get_by_role("heading")).to_have_text("το χέρι");expect(card).to_contain_text("τα χέρια")
   query.fill("χέρια");expect(card.get_by_role("heading")).to_have_text("το χέρι")
   query.fill("καλοί");expect(card.get_by_role("heading")).to_have_text("καλός")
+  for term,greek in [("to eat","τρώω"),("eat","τρώω"),("I eat","τρώω"),("meat","το κρέας"),("to breathe","αναπνέω")]:
+   query.fill(term);expect(page.locator(".ref-card")).to_have_count(1);expect(card.get_by_role("heading")).to_have_text(greek)
   query.fill("zzzzzz");expect(page.locator("#referenceCount")).to_contain_text("No matching entries")
   expect(page.get_by_text("Not in this reference yet")).to_be_visible()
   page.get_by_role("button",name="Clear",exact=True).click()

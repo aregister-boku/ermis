@@ -10,6 +10,10 @@ console.log('entries',entries.length,entries.reduce((o,e)=>(o[e.type]=(o[e.type]
 assert.equal(entries.filter(e=>e.type==='noun').length,58);assert.equal(entries.filter(e=>e.type==='verb').length,18);
 assert.equal(seed.length,517);assert.ok(entries.every(e=>e.ids.length&&e.ids.every(id=>seed.some(q=>q.id===id&&q.topic===e.topic&&!q.preview))));
 for(const [q,expected] of [['πινω','πίνω'],['πινεις','πίνω'],['drink','πίνω'],['χέρια','το χέρι'],['hand','το χέρι'],['καλοί','καλός'],['eat','τρώω'],['τρωνε','τρώω'],['Γεια σου','Γεια σου'],['2','δύο']])assert.equal(search(q)[0]?.entry.greek,expected,q);
+for(const term of ['to eat','eat','I eat','to ea'])assert.deepEqual(Array.from(search(term),x=>x.entry.greek),['τρώω'],term);
+assert.deepEqual(Array.from(search('meat'),x=>x.entry.greek),['το κρέας']);
+assert.deepEqual(Array.from(search('to breathe'),x=>x.entry.greek),['αναπνέω']);
+assert.deepEqual(Array.from(search('to be'),x=>x.entry.greek),['είμαι']);
 assert.equal(search('zzzzzz').length,0);assert.equal(search('','verb','food').length,2);
 assert.equal(entries.find(e=>e.greek==='τρώω').forms.length,6);
 assert.ok(entries.find(e=>e.greek==='το χέρι').forms.some(f=>f.values.includes('τα χέρια')));
