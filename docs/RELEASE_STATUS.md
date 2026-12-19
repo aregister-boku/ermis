@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.17.0 (517 question IDs, 739 listed answers); ERM-072 contextual reference, 118 entries; prior features unchanged. Live version and reference smoke verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 26 contextual reference search/navigation refinement; owner accepted and promoted to v1.17.0. Staging 24 dialogue accepted and promoted to v1.16.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 27 recurring mistake pattern candidate; owner acceptance pending. Staging 26 accepted and promoted to v1.17.0. |
 
 ## Production acceptance evidence
 
@@ -157,3 +157,9 @@ Owner approved this scope for promotion; owner production device smoke and quali
 
 ## v1.17.0 — live production evidence
 - Hosted Pages footer v1.17.0 verified in a fresh synthetic browser; navigation order Home, Practice, Lessons, Talk to Ermis, Stories, My Progress, Reference, Help. Reference displayed 118 entries; `to eat` returned exactly one entry, τρώω, with present-tense forms, visible pronunciation, example and five-question focused-practice button. No real learner data was used; owner-device historical progress and qualified review remain separate. PR #79 passed all premerge workflows; postmerge migration/rollback passed. Postmerge regression still running at this evidence checkpoint.
+
+## ERM-073 — Staging 27 recurring mistake patterns
+- Candidate adds a Recurring mistakes panel under My Progress. For current non-preview IDs, group unassisted incorrect/partial independent or completed checkpoint attempts from the last 30 calendar days by observed article/accents or current question skill. Minimum two separate days; count each affected question-day once and ignore duplicate event IDs, hints/reveals, immediate reinforcement, retired/preview IDs, active checkpoints, overridden grades, invalid/future dates. This identifies observed difficulty, not a linguistic diagnosis.
+- Show affected questions, evidence days, question-day misses and brief practice advice. Offer up to five unresolved exact IDs (no invented attempts, no new data/schema or query telemetry, no replacing active practice); later-day independent unassisted correct answers clear the item's recommendation, without establishing mastery. Exact-item unassisted 7+ day checks after the observed miss are descriptive, not causal outcome claims. Insufficient evidence has an explicit empty state; show up to six prioritized patterns.
+- Existing 517-ID curriculum and production v1.17.0 unaffected. Local synthetic logic checks passed; hosted browser CI and owner acceptance pending. Word/Excel v1.29 masters remain unchanged until scope acceptance. Qualified review and pilot gates remain open.
+- v1.17.0 postmerge migration/rollback and regression both passed: [migration](https://github.com/aregister-boku/ermis/actions/runs/50457714715) and [regression](https://github.com/aregister-boku/ermis/actions/runs/50457714739). Owner physical-device smoke remains separate.
