@@ -1,5 +1,5 @@
 export const scenario = Object.freeze({
-  id:"meeting-hermes", title:"Meeting Ermis", version:"1.2.0", companion:"hermes", level:"Beginner",
+  id:"meeting-hermes", title:"Meeting Ermis", version:"1.2.1", companion:"hermes", level:"Beginner",
   objectives:["Informal greetings","Introduce yourself","Respond to how-are-you questions","Say goodbye"],
   curriculumTopics:["Greetings and introductions","Everyday expressions"],
   start:"greeting",
@@ -12,7 +12,7 @@ export const scenario = Object.freeze({
 });
 // Extended variant of the approved introduction scenario, using finite A1 response lists.
 export const extended=Object.freeze({
- id:"getting-to-know-you",title:"Getting to know you",version:"1.1.0",companion:"hermes",level:"Beginner",
+ id:"getting-to-know-you",title:"Getting to know you",version:"1.1.1",companion:"hermes",level:"Beginner",
  objectives:["Greetings","Origin and residence","Languages","Interests","Everyday drinks","Reciprocal questions"],
  curriculumTopics:["Greetings and introductions","Everyday expressions","Present-tense verbs"],start:"greeting",
  nodes:{
@@ -92,12 +92,13 @@ export function evaluate(nodeId,answer,scenarioId=scenario.id){
  if(greetingSpelling(n,answer))return "spelling";
  return "unsupported";
 }
-// Opt-in nickname stays in the current session; it is only a display form of address.
+// An opt-in nickname stays in the guided session; it is not a graded introduction.
 export const validNickname=value=>typeof value==="string"&&Array.from(value.trim()).length<=24&&/^[\p{L}][\p{L}\p{M}'’\-]*$/u.test(value.trim().normalize("NFC"));
 export function createSession(mode="guided",scenarioId=scenario.id,nickname=""){
  if(!scenarios[scenarioId])throw Error("Unknown scenario");
  if(!["guided","independent"].includes(mode))throw Error("Unknown mode");
- return {mode,scenarioId,nickname:validNickname(nickname)?nickname.trim().normalize("NFC"):"",node:scenarios[scenarioId].start,turns:[],attempts:[],help:false,finished:false,nameProvided:false};
+ const displayName=mode==="guided"&&validNickname(nickname)?nickname.trim().normalize("NFC"):"";
+ return {mode,scenarioId,nickname:displayName,node:scenarios[scenarioId].start,turns:[],attempts:[],help:false,finished:false,nameProvided:!!displayName&&Object.hasOwn(scenarios[scenarioId].nodes,"name")};
 }
 export function revealHelp(s){
  if(s.finished||s.mode!=="guided")return s;
@@ -122,12 +123,12 @@ const step=say("Σιγά σιγά!","Step by step!");
 const goodbye=say("Να είσαι καλά!","Take care!");
 export function acknowledgmentFor(s){
  const a=s.attempts.at(-1);
- if(s.mode!=="guided"||!a||!["accepted","accent"].includes(a.result))return null;
+ if(s.mode!=="guided"||!a||!(["accepted","accent"].includes(a.result)||(s.node==="greeting"&&["pattern","pattern-accent","spelling"].includes(a.result))))return null;
  // Reciprocal answers already form a natural response. No duplicate acknowledgment.
  if(a.reply&&s.node!=="feeling")return null;
  const v=unaccent(a.answer);
  switch(s.node){
-  case "greeting": return null;
+  case "greeting": return say("Χαίρομαι που είσαι εδώ!","I’m glad you’re here!");
   case "feeling":
    if(v.includes("κουρασμ")||v.includes("οχι")||v.includes("δεν ειμαι καλα"))return neutral;
    if(v.includes("ετσι κι ετσι"))return neutral;
@@ -179,9 +180,10 @@ export function advance(s,{skip=false}={}){
  if(!skip&&(!latest||(latest.result==="unsupported"&&s.mode==="guided")))return s;
  const node=scenarioFor(s).nodes[s.node];
  const turn={node:s.node,attempts:s.attempts,skipped:skip,assisted:s.help};
- const nameProvided=s.node==="greeting"&&!skip&&latest?.result.startsWith("pattern");
- const next=nameProvided?"feeling":node.next;
- return {...s,node:next,turns:[...s.turns,turn],attempts:[],help:false,finished:next===null,nameProvided:s.nameProvided||nameProvided};
+ const introductionRecognized=s.node==="greeting"&&!skip&&latest?.result.startsWith("pattern");
+ const skipName=s.node==="greeting"&&(s.nameProvided||introductionRecognized);
+ const next=skipName?"feeling":node.next;
+ return {...s,node:next,turns:[...s.turns,turn],attempts:[],help:false,finished:next===null,nameProvided:s.nameProvided||!!introductionRecognized};
 }
 export function summary(s){
  const first=s.turns.map(t=>({turn:t,attempt:t.attempts[0]}));

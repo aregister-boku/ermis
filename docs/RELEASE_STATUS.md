@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.15.1 (517 question IDs, 739 listed answers); prior features plus pronunciation layout and greeting spelling hotfix; live version verified. Owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 21 ERM-074 candidate merged via PR #70; all premerge workflows passed. Hosted acceptance and owner testing remain separate; predecessor Staging 20 promoted. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 22 ERM-074 greeting-continuity candidate; predecessor Staging 21 tested by owner; two findings addressed pending retest. |
 
 ## Production acceptance evidence
 
@@ -104,3 +104,9 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - 28 conversation logic checks passed locally (including the previous 24 regression checks). Browser regression and owner acceptance are required before a production promotion. Staging only; production remains v1.15.1. This is a bounded first increment, not unrestricted dialogue, adaptive scenario selection, runtime AI or full ERM-054 acceptance. Office masters remain v1.27 pending release reconciliation.
 
 - Staging-only promotion: [PR #70](https://github.com/aregister-boku/ermis/pull/70) merged at `db44544e3afb365155cfd3c08cac9793ad148076`. [Conversation](https://github.com/aregister-boku/ermis/actions/runs/50430656156), [regression](https://github.com/aregister-boku/ermis/actions/runs/50430656155) and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50430656152) premerge workflows all passed. Chromium and mobile WebKit conversation checks verified nickname privacy, coaching, reciprocal replies and independent neutrality. Production root and conversation modules verified unchanged; owner physical-device acceptance and Office-master release reconciliation pending.
+
+
+## ERM-074 Staging 22 — owner-reported greeting continuity fixes
+- Owner reported that a supplied nickname was used for greeting but Ermis then asked for a name again, and a plain Γεια σου received no conversational reply. Guided opening now treats a valid supplied nickname as already-known context and omits the redundant name turn in both introduction scenarios; body and independent mode retain their original counts. No introduction credit is awarded merely for a nickname. A fresh session forgets it.
+- A recognized guided greeting now produces an immediate authored acknowledgment, Χαίρομαι που είσαι εδώ! (I’m glad you’re here!), with English meaning, approximate pronunciation and Listen. An authored reciprocal reply takes precedence to avoid duplication; unsupported responses remain ungraded. The next prompt remains behind Continue for review. No personal text sent to audio or storage.
+- 30 conversation logic checks passed locally; browser and regression release gates, hosting verification and owner retest remain separate. Staging only; production v1.15.1 and Office masters v1.27 unchanged.
