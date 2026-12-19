@@ -106,4 +106,18 @@ test("automatically offered example marks a retry as assisted but does not grade
  let s=submit(createSession(),"μήλο");s=revealHelp(s);s=advance(submit(s,"Γεια σου!"));assert.equal(summary(s).assisted,1);assert.equal(summary(s).acceptedIndependent,0);
  s=submit(createSession("independent"),"μήλο");assert.equal(revealHelp(s),s);s=advance(s);assert.equal(summary(s).assisted,0);
 });
+
+test("recognize transposed greeting letters without awarding exact correctness",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=submit(createSession(mode),"Γεαι σου!");
+  assert.equal(s.attempts.at(-1).result,"spelling");
+  assert.match(s.attempts.at(-1).correction,/Γεια σου!/);
+  s=advance(s);assert.equal(s.node,"name");assert.equal(summary(s).acceptedIndependent,0);assert.equal(summary(s).unsupported,0);
+ }
+ for(const a of ["Γεαι","ΓΕΑΙ ΣΟΥ!","Γεαι σας"])assert.equal(evaluate("greeting",a),"spelling");
+ assert.equal(evaluate("greeting","Γεια σου!"),"accepted");
+ assert.equal(evaluate("greeting","Γεαι μήλο"),"unsupported");
+ assert.equal(evaluate("feeling","Γεαι σου"),"unsupported");
+});
+
 console.log(count+" tests passed");

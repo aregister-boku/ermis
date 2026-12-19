@@ -71,6 +71,12 @@ function matchReciprocal(n,v){
  }
  return null;
 }
+// Narrow, explicit spelling recovery: do not fuzzy-match arbitrary Greek responses.
+function greetingSpelling(n,answer){
+ const v=unaccent(answer);
+ const corrected={"γεαι":"γεια","γεαι σου":"γεια σου","γεαι σασ":"γεια σασ"}[v];
+ return corrected&&n.accepted?.some(a=>unaccent(a)===corrected)?"Γεια"+(corrected.endsWith(" σου")?" σου":corrected.endsWith(" σασ")?" σας":"")+"!":null;
+}
 export function evaluate(nodeId,answer,scenarioId=scenario.id){
  const n=scenarios[scenarioId]?.nodes[nodeId]; if(!n)throw Error("Unknown node");
  if(typeof answer!=="string" || !answer.trim() || answer.length>160)return "empty";
@@ -83,6 +89,7 @@ export function evaluate(nodeId,answer,scenarioId=scenario.id){
  if(n.reciprocal){const pair=matchReciprocal(n,v);if(pair)return pair;}
  if(n.accepted.some(a=>normalize(a)===v))return "accepted";
  if(n.accepted.some(a=>unaccent(a)===unaccent(v)))return "accent";
+ if(greetingSpelling(n,answer))return "spelling";
  return "unsupported";
 }
 export function createSession(mode="guided",scenarioId=scenario.id){
@@ -100,7 +107,7 @@ export function submit(s,answer){
  if(result==="empty")return s;
  const n=scenarioFor(s).nodes[s.node];
  const reply=n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null;
- const correction=result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const correction=result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }

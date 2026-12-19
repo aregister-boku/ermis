@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.15.0" if PRODUCTION else "story, badges and feedback candidate")
+        expect(page.locator(".release-version")).to_contain_text("v1.15.1" if PRODUCTION else "story, badges and feedback candidate")
         if True: # Shared staging and production story/navigation acceptance.
             # The primary toolbar must remain one row even when the viewport is narrow.
             assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===7 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
@@ -120,24 +120,23 @@ try:
                     page.locator("#storyStepRead").click()
                     expect(page.locator("#storyCount")).to_have_text("2 of 4")
             expect(page.locator("#storyGreek")).to_contain_text("υγεία, χαρά και ευτυχία")
-            if not PRODUCTION:
-                recap=page.locator("#storyVocab")
-                if not recap.is_visible():
-                    page.get_by_text("Words to remember",exact=True).click()
-                for item in recap.locator("button").all():
-                    page.locator("#storyCount").hover()
-                    item.click()
-                    pop=page.locator("#"+item.get_attribute("aria-describedby"))
-                    expect(pop).to_be_visible()
-                    bounds=pop.bounding_box()
-                    assert bounds["width"]>=150, bounds
-                    assert bounds["x"]>=0 and bounds["x"]+bounds["width"]<=page.evaluate("innerWidth"), bounds
-                    assert bounds["height"]<135, bounds
-                    page.keyboard.press("Escape")
-                    page.locator("#storyCount").hover()
-                    expect(pop).to_be_hidden()
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                print("PASS fourth-panel short-word pronunciation tips fit viewport")
+            recap=page.locator("#storyVocab")
+            if not recap.is_visible():
+                page.get_by_text("Words to remember",exact=True).click()
+            for item in recap.locator("button").all():
+                page.locator("#storyCount").hover()
+                item.click()
+                pop=page.locator("#"+item.get_attribute("aria-describedby"))
+                expect(pop).to_be_visible()
+                bounds=pop.bounding_box()
+                assert bounds["width"]>=150, bounds
+                assert bounds["x"]>=0 and bounds["x"]+bounds["width"]<=page.evaluate("innerWidth"), bounds
+                assert bounds["height"]<135, bounds
+                page.keyboard.press("Escape")
+                page.locator("#storyCount").hover()
+                expect(pop).to_be_hidden()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            print("PASS fourth-panel short-word pronunciation tips fit viewport")
             page.locator("#storyNext").click()
             expect(page.locator("#storyCount")).to_have_text("Question 1 of 10")
             expect(page.locator("#storyNext")).to_be_disabled()
@@ -263,9 +262,9 @@ try:
         assert not errors,errors
         if PRODUCTION:
             # Upgrade and rollback an actual preceding root on the same isolated local origin.
-            # Source is the previously accepted v1.14.0 commit, not a handwritten backup.
-            prior=subprocess.check_output(["git","show","2f904936c2eb05f122d101d3e91ecb6098e0fbc7:index.html"],cwd=ROOT)
-            assert b"v1.14.0" in prior
+            # Source is the previously accepted v1.15.0 commit, not a handwritten backup.
+            prior=subprocess.check_output(["git","show","e541f12971b3effb34ca1deaca408b8546548326:index.html"],cwd=ROOT)
+            assert b"v1.15.0" in prior
             migration=browser.new_context(viewport={"width":390,"height":844} if os.getenv("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
             previous_url=origin+"/prior-production.html"
             def route_previous(route):
@@ -281,7 +280,7 @@ try:
             old.on("pageerror",lambda e:old_errors.append(str(e)))
             old.on("dialog",lambda d:d.accept())
             old.goto(previous_url)
-            expect(old.locator(".release-version")).to_contain_text("v1.14.0")
+            expect(old.locator(".release-version")).to_contain_text("v1.15.0")
             old.get_by_role("button",name="Practice",exact=True).click()
             old.locator("#mode").select_option("topic-body")
             old.locator("#limit").select_option("5")
@@ -291,32 +290,32 @@ try:
             old.locator("#submitAnswer").click()
             old.wait_for_function("checked")
             old.locator('#feedback [data-practice-action="next"]').click()
-            old.locator("#answer").fill("retained synthetic v1.14 draft")
-            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.14 draft'")
+            old.locator("#answer").fill("retained synthetic v1.15.0 draft")
+            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.15.0 draft'")
             baseline=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
             old.goto(base)
-            expect(old.locator(".release-version")).to_contain_text("v1.15.0")
+            expect(old.locator(".release-version")).to_contain_text("v1.15.1")
             old.wait_for_function("!!session && !!current")
             old.get_by_role("button",name="Practice",exact=True).click()
-            expect(old.locator("#answer")).to_have_value("retained synthetic v1.14 draft")
+            expect(old.locator("#answer")).to_have_value("retained synthetic v1.15.0 draft")
             assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==baseline
             old.locator("#answer").fill(old.evaluate("current.q.answers[0]"))
             old.locator("#submitAnswer").click()
             old.wait_for_function("checked")
             old.locator('#feedback [data-practice-action="next"]').click()
-            old.locator("#answer").fill("retained synthetic v1.15 draft")
-            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.15 draft'")
+            old.locator("#answer").fill("retained synthetic v1.15.1 draft")
+            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.15.1 draft'")
             updated=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
             assert len(updated["events"])==len(baseline["events"])+1 and updated["events"][:-1]==baseline["events"]
-            assert updated["events"][-1]["applicationVersion"]=="1.15.0"
+            assert updated["events"][-1]["applicationVersion"]=="1.15.1"
             old.goto(previous_url)
             old.wait_for_function("!!session && !!current")
             old.get_by_role("button",name="Practice",exact=True).click()
-            expect(old.locator("#answer")).to_have_value("retained synthetic v1.15 draft")
+            expect(old.locator("#answer")).to_have_value("retained synthetic v1.15.1 draft")
             assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==updated
             assert not old_errors,old_errors
             migration.close()
-            print("PASS same-origin v1.14.0 to v1.15.0 upgrade and rollback with original/added history and typed draft")
+            print("PASS same-origin v1.15.0 to v1.15.1 upgrade and rollback with original/added history and typed draft")
         browser.close()
         print("PASS fresh weekly topic selection, empty state, scoped practice/reinforcement, refresh recovery, saved lesson workflow")
 finally:
