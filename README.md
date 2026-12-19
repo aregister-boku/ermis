@@ -84,7 +84,7 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Production: v1.17.0 last observed live; v1.18.0 merged after passing release checks, Pages verification pending.** Owner-device smoke pending. Evidence is recorded in the release status. See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
+**Production: v1.18.0 (recurring mistake patterns and retention loop).** Live version and new panel verified. Owner-device smoke pending. Evidence is recorded in the release status. See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
 
 Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
 
@@ -92,7 +92,7 @@ Feedback on incorrect answers, missing curriculum topics or usability issues is 
 
 ## Current release
 
-v1.18.0 — owner-approved recurring mistake patterns merged via PR #81; Pages verification pending. See the [release status](docs/RELEASE_STATUS.md) for evidence and open gates.
+v1.18.0 — owner-approved recurring mistake patterns deployed via PR #81; live verification passed. See the [release status](docs/RELEASE_STATUS.md) for evidence and open gates.
 
 ## Product documentation
 

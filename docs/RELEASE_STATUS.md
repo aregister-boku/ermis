@@ -4,8 +4,8 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.17.0 (517 question IDs, 739 listed answers); ERM-072 contextual reference, 118 entries; prior features unchanged. Live version and reference smoke verified; v1.18.0 merged in PR #81, Pages still served v1.17.0 at first checks; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 27 recurring mistake patterns owner-approved for v1.18.0 promotion. Staging 26 accepted and promoted to v1.17.0. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.18.0 (517 question IDs, 739 listed answers); ERM-073 recurring mistake patterns, ERM-072 reference (118 entries); live version and new panel verified; owner-device smoke pending. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 27 recurring mistake patterns owner-approved and promoted to v1.18.0. Staging 26 accepted and promoted to v1.17.0. |
 
 ## Production acceptance evidence
 
@@ -172,4 +172,7 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Owner accepted Staging 27 recurring mistake patterns for promotion. My Progress identifies repeated unassisted wrong/partial answers across two distinct days in a 30-day window, offers review of up to five unresolved exact current IDs, and presents later-day corrections and eligible 7+ day exact-item recall without claiming mastery or causation. Existing 517-question curriculum, 118-entry reference, practice, conversation, storage and privacy controls remain unchanged. No new data collection or scoring rules.
 - Rollback: restore v1.17.0 root blob `3f642ade07207e74050a0455de2f7bf42aee2a2d` and version-matched conversation header/tests from `e12a2d0d563a05cceb1f3ecd63a7ac8d511b82fe` via reviewed PR; preserve learner backups and drafts. Qualified language review, owner production-device smoke and pilot gates remain separate. Promotion gated on CI and hosted verification.
 
-- [PR #81](https://github.com/aregister-boku/ermis/pull/81) merged at `31eea218385bbd7038a030a74dd0abed6823d4ef` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50460587451), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50460587462), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50460587443). Word/Excel masters v1.30 reconcile the owner-approved scope. Pages propagation and owner production-device smoke pending.
+- [PR #81](https://github.com/aregister-boku/ermis/pull/81) merged at `31eea218385bbd7038a030a74dd0abed6823d4ef` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50460587451), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50460587462), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50460587443). Word/Excel masters v1.30 reconcile the owner-approved scope. Pages verified below; owner production-device smoke pending.
+
+## v1.18.0 — hosted production verification (December 19)
+- Live Pages footer `v1.18.0 · Independent curriculum` and My Progress → Recurring mistakes verified. Fresh synthetic profile had zero answers and zero study days, and the new panel correctly explained the two-distinct-day threshold. No learner data or settings changed during this smoke. Populated states and focused review verified via premerge synthetic Chromium/WebKit tests. Owner device/historical progress, qualified review and postmerge workflow evidence remain open separately.
