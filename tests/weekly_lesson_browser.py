@@ -323,3 +323,7 @@ finally:
 
 import sys
 subprocess.check_call([sys.executable,str(ROOT/'tests'/'reference_browser.py')])
+
+if not PRODUCTION:
+    subprocess.check_call(['node',str(ROOT/'tests'/'mistake_patterns_logic.cjs')])
+    subprocess.check_call([sys.executable,str(ROOT/'tests'/'mistake_patterns_browser.py')])
