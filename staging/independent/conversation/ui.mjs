@@ -1,5 +1,5 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.7.2";
-import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.7.2";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.7.3";
+import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.7.3";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};
@@ -82,15 +82,15 @@ $("reply").addEventListener("submit",e=>{
    const node=scenarioFor(session).nodes[session.node];
    line("Ermis",node.prompt,guided?node.expression:"neutral");
   }
-  $("feedback").textContent=guided?"Question understood! Now it’s your turn.":"Your turn.";
-  clearSuggestion();$("answer").focus();return;
+  $("feedback").textContent=guided?(session.node==="feeling"?"Ermis answered your question. Now tell him how you are.":"Question understood! Now it’s your turn."):"Your turn.";
+  clearSuggestion();$("hintText").hidden=true;$("hintText").textContent="";$("answer").focus();return;
  }
  if(result==="unsupported"&&session.mode==="guided"){line("Ermis","Μπορείς να το πεις αλλιώς;","thoughtful","Can you say it another way?");$("feedback").textContent=session.attempts.at(-1).correction||"This prototype cannot evaluate that response. It may still be valid Greek. Try the example below or write your own response.";session=revealHelp(session);showSuggestion(scenarioFor(session).nodes[session.node]);return;}
  clearSuggestion();
  if(session.mode==="guided"){
  const feedback={accepted:"Supported response — well done.",accent:"Meaning recognized; check the accents in the example.",pattern:"Introduction pattern recognized; the name itself is not graded.","pattern-accent":"Introduction pattern recognized; check the accents."};
  $("feedback").textContent=result==="spelling"?session.attempts.at(-1).correction:feedback[result];
- const coach=coachingFor(session);
+ const coach=responseCoachingFor(session);
  if(coach&&result==="accepted")$("feedback").textContent+=" "+coach.detail;
  const ack=acknowledgmentFor(session);
  if(ack)line("Ermis",ack.text,"attentive",ack.translation);
