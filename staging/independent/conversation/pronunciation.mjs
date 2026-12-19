@@ -50,6 +50,7 @@ export const cues=Object.freeze({
  "Ακούμε μουσική.":"a-KOO-meh moo-see-KEE.",
  "Καταλαβαίνω.":"ka-ta-la-VEH-no.",
  "Χαίρομαι!":"KHEH-ro-meh!",
+ "Χαίρομαι που είσαι εδώ!":"KHEH-ro-meh poo EE-seh eh-DHO!",
  "Ακριβώς!":"a-kree-VOS!",
  "Σιγά σιγά!":"see-GHA see-GHA!",
  "Να είσαι καλά!":"na EE-seh ka-LA!",

@@ -154,4 +154,25 @@ test("nickname is optional, validated, session-only and not a speech phrase",()=
  assert(validNickname("Νίκο"));assert(validNickname("Andrea"));assert(!validNickname("a b"));assert(!validNickname("<script>"));assert(!validNickname("A".repeat(25)));
  const s=createSession("guided",scenario.id,"Νίκο");assert.equal(s.nickname,"Νίκο");assert.equal(createSession().nickname,"");assert(!Object.hasOwn(cues,s.nickname));
 });
+test("nickname skips redundant name question and adjusts turn count without awarding an introduction",()=>{
+ for(const [id,turns] of [[scenario.id,3],[extended.id,8]]){
+  let s=createSession("guided",id,"Νίκο");assert.equal(totalTurns(s),turns);
+  s=submit(s,"Γεια σου");assert.equal(s.attempts.at(-1).result,"accepted");assert.equal(acknowledgmentFor(s).text,"Χαίρομαι που είσαι εδώ!");
+  s=advance(s);assert.equal(s.node,"feeling");assert.equal(totalTurns(s),turns);assert.equal(summary(s).pattern,0);
+  assert.equal(summary(s).acceptedIndependent,1);
+  let skipped=advance(createSession("guided",id,"Νίκο"),{skip:true});assert.equal(skipped.node,"feeling");
+  const without=createSession("guided",id);assert.equal(advance(submit(without,"Γεια σου")).node,"name");
+  const independent=createSession("independent",id,"Νίκο");assert.equal(independent.nickname,"");assert.equal(totalTurns(independent),turns+1);assert.equal(advance(submit(independent,"Γεια σου")).node,"name");
+ }
+ assert.equal(totalTurns(createSession("guided",body.id,"Νίκο")),12);
+ let s=createSession("guided",scenario.id,"Νίκο");for(const a of ["Γεια σου","Καλά","Αντίο"])s=advance(submit(s,a));assert(s.finished);assert.equal(summary(s).completed,3);assert.equal(summary(s).pattern,0);
+});
+test("greeting acknowledgment is immediately available with translation and pronunciation; no false or double reply",()=>{
+ for(const a of ["Γεια σου","Χαίρετε","Καλημερα","Γεαι σου","Γεια σου! Με λένε Άννα"]){
+  const ack=acknowledgmentFor(submit(createSession(),a));assert.equal(ack.text,"Χαίρομαι που είσαι εδώ!");assert.equal(ack.translation,"I’m glad you’re here!");assert(cues[ack.text]);
+ }
+ assert.equal(acknowledgmentFor(submit(createSession(),"Γεια σου! Τι κάνεις;")),null);
+ assert.equal(acknowledgmentFor(submit(createSession(),"μήλο")),null);
+ assert.equal(acknowledgmentFor(submit(createSession("independent"),"Γεια σου")),null);
+});
 console.log(count+" tests passed");
