@@ -2,7 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const s=fs.readFileSync(path.join(__dirname,process.env.ERMIS_PRODUCTION_CANDIDATE==='1'?'../index.html':'../staging/independent/index.html'),'utf8');
 const read=(key)=>{const i=s.indexOf('const '+key+'=');const start=i+('const '+key+'=').length;const end=s.indexOf('];',start)+1;return JSON.parse(s.slice(start,end))};
 const seed=read('seed'),verbs=read('verbDefs');
-const start=s.indexOf('// ERM-072: local searchable'),end=s.indexOf('initReference();restorePractice()',start);
+const start=s.indexOf('// ERM-072: local searchable'),end=s.indexOf('\ninitReference();',start);
+assert.ok(start>=0&&end>start,'Reference module boundary must exist');
 const c=vm.createContext({verbDefs:verbs,seed});
 vm.runInContext(s.slice(start,end),c);
 const entries=vm.runInContext('referenceEntries(seed)',c), search=(q,t='all',topic='all')=>c.referenceSearch(entries,q,t,topic);
