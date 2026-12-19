@@ -176,3 +176,8 @@ Owner approved this scope for promotion; owner production device smoke and quali
 
 ## v1.18.0 — hosted production verification (December 19)
 - Live Pages footer `v1.18.0 · Independent curriculum` and My Progress → Recurring mistakes verified. Fresh synthetic profile had zero answers and zero study days, and the new panel correctly explained the two-distinct-day threshold. No learner data or settings changed during this smoke. Populated states and focused review verified via premerge synthetic Chromium/WebKit tests. Owner device/historical progress, qualified review and postmerge workflow evidence remain open separately.
+
+## ERM-071 — Staging 28 first-use and practice consistency candidate
+- First-time Home recommendation describes why a mixed beginner review is useful; returning learners see a recommendation based on existing history. An unfinished practice is the primary Continue review action with the recorded count and draft; starting a fresh set is explicit.
+- Home and Practice offer 5, 10 and 20 in increasing order, default 10, with a shared locally saved `lastPracticeLimit` preference. Preference changes do not resize an active set; reference and recurring-pattern exact-ID sets remain capped at five without overriding the preference. No estimated duration, additional tracking, storage key or grading/curriculum change. Existing recorded history and backup format retained.
+- Local JavaScript syntax, unchanged curriculum seed and recurring-pattern logic checks passed. New isolated desktop/mobile browser regression checks are wired into CI. Product-owner staging approval, production promotion and qualified review remain open. Production v1.18.0 unchanged.
