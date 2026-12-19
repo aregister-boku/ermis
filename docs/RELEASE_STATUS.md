@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.16.0 (517 question IDs, 739 listed answers); scoped natural dialogue promotion, prior features unchanged. Live version and conversation smoke verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 24 owner-approved, all three premerge workflows passed and hosted conversation checks verified. v1.16.0 production promotion verified. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 25 contextual reference candidate; owner validation pending. Staging 24 dialogue accepted and promoted to v1.16.0. |
 
 ## Production acceptance evidence
 
@@ -134,3 +134,8 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - [PR #76](https://github.com/aregister-boku/ermis/pull/76) merged at `7b25840da99301b6aeacd8875dad34d01ad3e331` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50453644925), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50453644853), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50453644878). Earlier runs exposed link expectations; fixed environment-specific assertion, rerun passed. Postmerge migration/rollback passed; regression workflow [50453904761](https://github.com/aregister-boku/ermis/actions/runs/50453904761) tracked separately.
 - Live Pages synthetic-browser smoke confirmed root footer v1.16.0, Talk to Ermis versioned link, preview header, guided nickname three-turn flow, greeting acknowledgment, skipped redundant name prompt, and lowercase εσύ; answered with “Εγώ είμαι καλά, ευχαριστώ!” followed by “Εσύ πώς είσαι;” and English guidance rather than redundant suggestion. No real learner data used; owner physical-device and historical-progress smoke remains separate.
 - Word PRD and Excel backlog v1.28 merged; testing formula retained, 80 requirements and 185 test cases. Scoped ERM-074 increment deployed; full ERM-054 and pilot access, qualified review, rights, metrics and recorded audio remain open. Owner document review remains open.
+
+
+## ERM-072 — Staging 25 contextual reference candidate
+- New Reference tab: 118 curriculum-derived entries (58 nouns, 18 verbs, five adjective sets, 21 counting numbers, 16 expressions). Greek/English search, accent-insensitive lookup, accepted forms, topic/type filters, original example sentences on selected entries, written pronunciation where existing cues cover the text; explicit missing cue and no-result states. No live translation API, recorded audio, new curriculum items or query storage/analytics.
+- Focused practice uses at most five exact existing question IDs, the existing topic mode and persistence mechanism; does not replace existing active practice. Existing curriculum and production v1.16.0 are unchanged. Local pure search tests passed; CI browser, privacy and migration checks and product-owner staging acceptance pending. Qualified language review remains open.

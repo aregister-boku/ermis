@@ -270,3 +270,5 @@ if(script.includes('const storyKeyWords=')){
  assert(story.storyScore([0,1,2,1,0,0,1,0,1,0])===10&&story.storyScore([1,1,2,1,0,0,1,0,1,0])===9&&story.storyScore([])===0,'mixed exercise score');
  console.log('PASS holiday story key words, story-grounded answer options, and score fixtures');
 }
+
+require('./reference_logic.cjs');

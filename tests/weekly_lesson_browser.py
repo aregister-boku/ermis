@@ -21,7 +21,7 @@ try:
         expect(page.locator(".release-version")).to_contain_text("v1.16.0" if PRODUCTION else "story, badges and feedback candidate")
         if True: # Shared staging and production story/navigation acceptance.
             # The primary toolbar must remain one row even when the viewport is narrow.
-            assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===7 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
+            assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===(location.pathname==='/'?7:8) && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
             page.get_by_role("button",name="Stories",exact=True).click()
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
             # Greek story headings use the same accessible hover/tap translation as dialogue.
@@ -320,3 +320,7 @@ try:
         print("PASS fresh weekly topic selection, empty state, scoped practice/reinforcement, refresh recovery, saved lesson workflow")
 finally:
     server.shutdown()
+
+if not PRODUCTION:
+    import sys
+    subprocess.check_call([sys.executable,str(ROOT/'tests'/'reference_browser.py')])

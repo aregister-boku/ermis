@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const s=fs.readFileSync(path.join(__dirname,'../staging/independent/index.html'),'utf8');
+const read=(key)=>{const i=s.indexOf('const '+key+'=');const start=i+('const '+key+'=').length;const end=s.indexOf('];',start)+1;return JSON.parse(s.slice(start,end))};
+const seed=read('seed'),verbs=read('verbDefs');
+const start=s.indexOf('// ERM-072: local searchable'),end=s.indexOf('initReference();restorePractice()',start);
+const c=vm.createContext({verbDefs:verbs,seed});
+vm.runInContext(s.slice(start,end),c);
+const entries=vm.runInContext('referenceEntries(seed)',c), search=(q,t='all',topic='all')=>c.referenceSearch(entries,q,t,topic);
+console.log('entries',entries.length,entries.reduce((o,e)=>(o[e.type]=(o[e.type]||0)+1,o),{}));
+assert.equal(entries.filter(e=>e.type==='noun').length,58);assert.equal(entries.filter(e=>e.type==='verb').length,18);
+assert.equal(seed.length,517);assert.ok(entries.every(e=>e.ids.length&&e.ids.every(id=>seed.some(q=>q.id===id&&q.topic===e.topic&&!q.preview))));
+for(const [q,expected] of [['πινω','πίνω'],['πινεις','πίνω'],['drink','πίνω'],['χέρια','το χέρι'],['hand','το χέρι'],['καλοί','καλός'],['eat','τρώω'],['τρωνε','τρώω'],['Γεια σου','Γεια σου'],['2','δύο']])assert.equal(search(q)[0]?.entry.greek,expected,q);
+assert.equal(search('zzzzzz').length,0);assert.equal(search('','verb','food').length,2);
+assert.equal(entries.find(e=>e.greek==='τρώω').forms.length,6);
+assert.ok(entries.find(e=>e.greek==='το χέρι').forms.some(f=>f.values.includes('τα χέρια')));
+console.log('PASS reference search, curriculum fidelity, accepted forms, filters and no invented lookup result');
