@@ -472,3 +472,11 @@ Release requires content review, privacy, accessibility (keyboard, screen reader
 
 ## December 18 — actual released scope and next backlog
 [PR #48](https://github.com/aregister-boku/ermis/pull/48) promoted three fixed-response scenarios, seven expressions, written/device pronunciation, guided translated alternatives and independent review. This does not satisfy all FR-C01–C13. No adaptive conversation selection, saved history or conversation analytics. ERM-074 targets deterministic contextual acknowledgments and learner-friendly feedback; ERM-054 audio issue #42 remains deferred. [Authoritative release status](RELEASE_STATUS.md).
+
+
+## December 18 — v1.15.1 production hotfix promotion
+- Owner confirmed both Staging 20 fixes and authorized promotion. [PR #67](https://github.com/aregister-boku/ermis/pull/67) merged at `521b20f04d84f7a9ede49f7957de9c571d17489d`; root blob `1b42bbb2af92bd092d6385346cd695c0cec7252d`.
+- ERM-079: readable viewport-bounded pronunciation popovers on vocabulary and recap, one recap item per row, dismissal via Escape and focus/pointer handling. Existing English translations stay visible in the vocabulary list.
+- ERM-054: recognize the explicit supported transposition Γεαι σου → Γεια σου; explain spelling in guided mode and allow continuation, retain spelling distinction in review. No fuzzy acceptance of arbitrary Greek; parent feature remains partial.
+- Premerge CI passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50425093291), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50425093248), [migration and rollback](https://github.com/aregister-boku/ermis/actions/runs/50425093284). Both viewport checks and same-origin upgrade/rollback from v1.15.0 included. Live Pages smoke confirmed footer v1.15.1 using a fresh synthetic browser profile; owner physical-device and historical-progress smoke remain separate.
+- No change to storage, curriculum, consent, classroom permissions or recorded-audio backlog. Rollback target is exact v1.15.0 root `bfc614ac62802aa0852132fbf4046c1d4e308b1d` at merge `e541f12971b3effb34ca1deaca408b8546548326`; revert PR #67 code/tests together, preserve original backup and storage keys. Office masters v1.27, 80 requirements and 185 acceptance tests retained; owner document review (ERM-068) remains open.
