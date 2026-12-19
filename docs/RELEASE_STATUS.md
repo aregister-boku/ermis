@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.16.0 (517 question IDs, 739 listed answers); scoped natural dialogue promotion, prior features unchanged. Live version and conversation smoke verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 26 contextual reference search/navigation refinement; owner validation pending. Staging 24 dialogue accepted and promoted to v1.16.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 26 contextual reference search/navigation refinement; owner accepted; v1.17.0 production candidate. Staging 24 dialogue accepted and promoted to v1.16.0. |
 
 ## Production acceptance evidence
 
@@ -147,3 +147,8 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Move Reference after My Progress, before Help, maintaining single-line navigation. Automated browser checks assert exact order and search result counts. Staging-only; no production, curriculum, progress, or analytics change. Owner acceptance pending.
 
 - Staging 26 [PR #78](https://github.com/aregister-boku/ermis/pull/78) merged at `673879818ae395cfc68fbe409b1fc7862d4a853e` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50456155418), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50456155462), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50456155531). Chromium and WebKit reference checks passed. Live Staging 26 verified: Reference after My Progress and before Help; “to eat” returned exactly one entry, τρώω, with conjugation/pronunciation and practice link. Product owner review pending. Production v1.16.0 unchanged.
+
+## v1.17.0 — ERM-072 owner-approved release candidate
+- Owner accepted Staging 26 search and navigation. Promote local contextual reference, whole-word/prefix search, accent and inflected form lookup, pronunciation, original examples and focused practice from existing question IDs. Reference is after My Progress and before Help. No new question IDs, storage keys, external translation service or search telemetry. Qualified language review and owner production-device smoke remain open.
+- Rollback: restore v1.16.0 root blob `4134fc9763d7566af20128351ad99fe064515e3e` and version-matched conversation header/tests from commit `7b25840da99301b6aeacd8875dad34d01ad3e331` via reviewed PR; retain original learner backup and active drafts.
+- Production promotion gated on regression, migration/rollback and conversation CI and hosted Pages verification.

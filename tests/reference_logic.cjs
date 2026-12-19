@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const s=fs.readFileSync(path.join(__dirname,'../staging/independent/index.html'),'utf8');
+const s=fs.readFileSync(path.join(__dirname,process.env.ERMIS_PRODUCTION_CANDIDATE==='1'?'../index.html':'../staging/independent/index.html'),'utf8');
 const read=(key)=>{const i=s.indexOf('const '+key+'=');const start=i+('const '+key+'=').length;const end=s.indexOf('];',start)+1;return JSON.parse(s.slice(start,end))};
 const seed=read('seed'),verbs=read('verbDefs');
 const start=s.indexOf('// ERM-072: local searchable'),end=s.indexOf('initReference();restorePractice()',start);
