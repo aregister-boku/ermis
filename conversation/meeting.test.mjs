@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns} from './meeting.mjs';
+import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from './meeting.mjs';
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
@@ -7,7 +7,7 @@ test("graph references and finite path",()=>{let node=scenario.start;const seen=
 test("greeting alternatives, casing and punctuation",()=>{for(const a of ["Γεια σου!","ΓΕΙΑ ΣΟΥ","Χαίρετε","Καλημέρα"])assert.equal(evaluate("greeting",a),"accepted");});
 test("accent-only distinction",()=>{assert.equal(evaluate("greeting","Καλημερα"),"accent");assert.equal(evaluate("feeling","Καλα, ευχαριστω"),"accent");});
 test("proper introduction pattern is not graded as name",()=>{for(const a of ["Με λένε Άννα","Με λένε Andrea","Το όνομά μου είναι Νίκος"])assert.equal(evaluate("name",a),"pattern");assert.equal(evaluate("name","Με λενε Αννα"),"pattern-accent");assert.equal(evaluate("name","Άννα"),"unsupported");});
-test("unexpected alternatives stay unsupported",()=>{assert.equal(evaluate("feeling","Είμαι κουρασμένη"),"unsupported");assert.equal(evaluate("farewell","<script>"),"unsupported");assert.equal(evaluate("greeting",""),"empty");assert.equal(evaluate("greeting","α".repeat(161)),"empty");});
+test("unexpected alternatives stay unsupported",()=>{assert.equal(evaluate("feeling","Έχω ένα βιβλίο"),"unsupported");assert.equal(evaluate("farewell","<script>"),"unsupported");assert.equal(evaluate("greeting",""),"empty");assert.equal(evaluate("greeting","α".repeat(161)),"empty");});
 test("guided path, assistance and completion",()=>{let s=createSession();s=advance(submit(s,"Γεια σου"));s=advance(submit(s,"Με λένε Άννα"));s=revealHelp(s);s=advance(submit(s,"Καλά"));s=advance(submit(s,"Αντίο"));assert(s.finished);assert.deepEqual(summary(s),{completed:4,acceptedIndependent:2,pattern:1,assisted:1,unsupported:0,skipped:0});});
 test("unsupported guided retry remains same node",()=>{let s=submit(createSession(),"μήλο");assert.equal(advance(s),s);s=revealHelp(s);s=advance(submit(s,"Γεια σου"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
 test("independent mode does not reveal hints and advances unsupported",()=>{let s=createSession("independent");assert.equal(revealHelp(s),s);s=advance(submit(s,"μήλο"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
@@ -120,4 +120,118 @@ test("recognize transposed greeting letters without awarding exact correctness",
  assert.equal(evaluate("feeling","Γεαι σου"),"unsupported");
 });
 
+test("short meeting supports reciprocal questions and additional beginner feelings",()=>{
+ for(const a of ["Είμαι καλά, ευχαριστώ","Είμαι κουρασμένη","Είμαι κουρασμένος","Δεν είμαι καλά","Είμαι χαρούμενη"])assert.equal(evaluate("feeling",a),"accepted");
+ for(const mode of ["guided","independent"]){
+  let opening=submit(createSession(mode),"Γεια σου! Τι κάνεις;");assert.equal(opening.attempts.at(-1).result,"accepted");assert.equal(opening.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");assert.equal(advance(opening).node,"name");
+  let s=createSession(mode);s=advance(submit(s,"Γεια σου! Με λένε Άννα"));
+  s=submit(s,"Καλά, ευχαριστώ. Εσύ;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+  assert.equal(acknowledgmentFor(s)?.text,mode==="guided"?"Χαίρομαι!":undefined);
+  s=advance(s);s=advance(submit(s,"Αντίο"));assert(s.finished);assert.equal(summary(s).acceptedIndependent,2);
+ }
+});
+test("context-aware answers distinguish feelings, interests and drinks",()=>{
+ for(const [id,answer,expected] of [["feeling","Είμαι κουρασμένη","Καταλαβαίνω."],["feeling","Καλά","Χαίρομαι!"],["hobby","Μου αρέσει να διαβάζω","Μου αρέσει και το διάβασμα."],["language","Δεν μιλάω ελληνικά","Σιγά σιγά!"],["drink","Πίνω νερό","Κι εγώ πίνω νερό."],["drink","Δεν πίνω καφέ","Καταλαβαίνω."]]){
+  const s=submit({...createSession("guided",extended.id),node:id},answer);
+  assert.equal(acknowledgmentFor(s).text,expected);
+  assert.equal(acknowledgmentFor({...s,mode:"independent"}),null);
+ }
+ const s=submit({...createSession(),node:"feeling"},"Έχω ένα βιβλίο");assert.equal(acknowledgmentFor(s),null);assert.equal(advance(s),s);
+});
+test("every authored contextual acknowledgment and coached alternative has translation, cue and supported answer",()=>{
+ for(const sc of [scenario,extended,body])for(const [id,node] of Object.entries(sc.nodes)){
+  const session={...createSession("guided",sc.id),node:id};
+  for(const a of node.accepted){
+   const ack=acknowledgmentFor(submit(session,a));
+   if(ack){assert(ack.translation);assert(cues[ack.text],ack.text);}
+  }
+  const coach=coachingFor(session);
+  if(coach){assert(coach.detail);assert(coach.alternative.translation);assert(cues[coach.alternative.text]);assert.notEqual(evaluate(id,coach.alternative.text,sc.id),"unsupported");}
+  assert.equal(coachingFor({...session,mode:"independent"}),null);
+ }
+});
+test("nickname is optional, validated, session-only and not a speech phrase",()=>{
+ assert(validNickname("Νίκο"));assert(validNickname("Andrea"));assert(!validNickname("a b"));assert(!validNickname("<script>"));assert(!validNickname("A".repeat(25)));
+ const s=createSession("guided",scenario.id,"Νίκο");assert.equal(s.nickname,"Νίκο");assert.equal(createSession().nickname,"");assert(!Object.hasOwn(cues,s.nickname));
+});
+test("nickname skips redundant name question and adjusts turn count without awarding an introduction",()=>{
+ for(const [id,turns] of [[scenario.id,3],[extended.id,8]]){
+  let s=createSession("guided",id,"Νίκο");assert.equal(totalTurns(s),turns);
+  s=submit(s,"Γεια σου");assert.equal(s.attempts.at(-1).result,"accepted");assert.equal(acknowledgmentFor(s).text,"Χαίρομαι που είσαι εδώ!");
+  s=advance(s);assert.equal(s.node,"feeling");assert.equal(totalTurns(s),turns);assert.equal(summary(s).pattern,0);
+  assert.equal(summary(s).acceptedIndependent,1);
+  let skipped=advance(createSession("guided",id,"Νίκο"),{skip:true});assert.equal(skipped.node,"feeling");
+  const without=createSession("guided",id);assert.equal(advance(submit(without,"Γεια σου")).node,"name");
+  const independent=createSession("independent",id,"Νίκο");assert.equal(independent.nickname,"");assert.equal(totalTurns(independent),turns+1);assert.equal(advance(submit(independent,"Γεια σου")).node,"name");
+ }
+ assert.equal(totalTurns(createSession("guided",body.id,"Νίκο")),12);
+ let s=createSession("guided",scenario.id,"Νίκο");for(const a of ["Γεια σου","Καλά","Αντίο"])s=advance(submit(s,a));assert(s.finished);assert.equal(summary(s).completed,3);assert.equal(summary(s).pattern,0);
+});
+test("greeting acknowledgment is immediately available with translation and pronunciation; no false or double reply",()=>{
+ for(const a of ["Γεια σου","Χαίρετε","Καλημερα","Γεαι σου","Γεια σου! Με λένε Άννα"]){
+  const ack=acknowledgmentFor(submit(createSession(),a));assert.equal(ack.text,"Χαίρομαι που είσαι εδώ!");assert.equal(ack.translation,"I’m glad you’re here!");assert(cues[ack.text]);
+ }
+ assert.equal(acknowledgmentFor(submit(createSession(),"Γεια σου! Τι κάνεις;")),null);
+ assert.equal(acknowledgmentFor(submit(createSession(),"μήλο")),null);
+ assert.equal(acknowledgmentFor(submit(createSession("independent"),"Γεια σου")),null);
+});
+test("standalone reciprocal questions are answered, not graded or advanced",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode);
+  s=advance(submit(s,"Γεια σου"));s=advance(submit(s,"Με λένε Μαρία"));
+  for(const a of ["Τι κάνετε","Τι κάνεις","Πώς είστε;","Εσύ;","Κι εσύ;","Τι κανεις"]){
+   assert.equal(evaluate("feeling",a),"reciprocal-only");
+   s=submit(s,a);
+   assert.equal(s.attempts.at(-1).result,"reciprocal-only");
+   assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+   assert.equal(advance(s),s);
+   assert.equal(acknowledgmentFor(s),null);
+  }
+  s=advance(submit(s,"Καλά ευχαριστώ"));assert.equal(s.node,"farewell");
+  s=submit(s,"Εσύ;");assert.equal(s.attempts.at(-1).result,"reciprocal-only");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");assert.equal(advance(s),s);
+  s=advance(submit(s,"Αντίο"));assert(s.finished);assert.equal(summary(s).acceptedIndependent,3);assert.equal(summary(s).unsupported,0);
+ }
+});
+test("combined polite and short questions are supported without accepting unrelated answers",()=>{
+ for(const a of ["Καλά ευχαριστώ. Τι κάνετε;","Καλά ευχαριστώ. Εσείς;","Καλά ευχαριστώ. Πώς είστε;"]){
+  const s=submit({...createSession(),node:"feeling"},a);
+  assert.equal(s.attempts.at(-1).result,"accepted");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+ }
+ assert.equal(evaluate("feeling","Μήλο. Τι κάνετε;"),"unsupported");
+ assert.equal(evaluate("farewell","Εσύ;"),"unsupported");
+ assert.equal(evaluate("greeting","Εσύ;"),"unsupported");
+});
+test("extended farewell uses the preceding topic and all reciprocal replies have a translation and cue",()=>{
+ for(const sc of [scenario,extended,body])for(const node of Object.values(sc.nodes)){
+  if(node.reciprocal){assert(reciprocalTranslations[node.reciprocal.reply]);assert(cues[node.reciprocal.reply]);}
+ }
+ let s={...createSession("guided",extended.id),node:"drink"};
+ s=advance(submit(s,"Πίνω νερό"));s=submit(s,"Εσύ;");
+ assert.equal(s.attempts.at(-1).reply,"Πίνω καφέ.");
+ assert(cues["Εσύ πώς είσαι;"]);
+});
+test("elliptical questions at introduction and name receive contextual answers",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode);
+  s=submit(s,"Εσύ;");assert.equal(s.attempts.at(-1).result,"reciprocal-only");
+  assert.equal(s.attempts.at(-1).reply,"Με λένε Ερμή.");assert.equal(advance(s),s);
+  s=advance(submit(s,"Γεια σου"));assert.equal(s.node,"name");
+  for(const q of ["Εσύ;","Κι εσύ;","Πώς σε λένε;","Πώς σας λένε;"]){
+   s=submit(s,q);assert.equal(s.attempts.at(-1).result,"reciprocal-only");
+   assert.equal(s.attempts.at(-1).reply,"Με λένε Ερμή.");assert.equal(advance(s),s);
+  }
+  s=submit(s,"Τι κάνεις;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+  s=advance(submit(s,"Με λένε Άννα"));assert.equal(s.node,"feeling");
+  s=advance(s,{skip:true});s=submit(s,"Εσύ;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+ }
+ assert(cues["Με λένε Ερμή."]);assert.equal(reciprocalTranslations["Με λένε Ερμή."],"My name is Ermis.");
+});
+test("feedback does not suggest asking a question already asked",()=>{
+ let s={...createSession(),node:"feeling"};
+ assert(responseCoachingFor(submit(s,"Καλά")));
+ for(const q of ["Εσύ;","Τι κάνεις;","Καλά, ευχαριστώ. Εσύ;"]){
+  const asked=submit(s,q);assert(asked.attempts.at(-1).reply);assert.equal(responseCoachingFor(asked),null);assert.match(coachingFor(asked).detail,/already asked/);
+  assert.equal(responseCoachingFor(submit(asked,"Καλά")),null);
+ }
+});
 console.log(count+" tests passed");

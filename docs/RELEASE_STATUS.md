@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.15.1 (517 question IDs, 739 listed answers); prior features plus pronunciation layout and greeting spelling hotfix; live version verified. Owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 22 ERM-074 greeting-continuity fixes merged; all three premerge workflows passed; owner retest and hosted verification remain separate. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 24 owner-approved, all three premerge workflows passed and hosted conversation checks verified. v1.16.0 promotion candidate. |
 
 ## Production acceptance evidence
 
@@ -123,3 +123,9 @@ Owner approved this scope for promotion; owner production device smoke and quali
 ## ERM-074 Staging 24 — conversational coaching continuity
 - Owner reported that after asking Εσύ; Ermis suggested asking how he was. Exact turn and loaded version are unknown. Existing Staging 23 reciprocal replies were verified; a reproducible gap is that generic feedback could recommend asking Εσύ; even after a reciprocal question was answered on the same turn. Suppress repeated coaching, clear stale hints, and give a contextual instruction to answer about oneself after Ermis responds.
 - Recognize standalone Εσύ; at the opening/name prompts as an inquiry about Ermis’s name, and explicit well-being questions across the introduction flow. Preserve contextual farewell follow-up even if the prior topic was skipped; question-only replies are ungraded and leave the active turn open. Guided replies retain translation, pronunciation and Listen, no data retention. 35 local engine checks passed; browser/CI and owner acceptance pending. Production v1.15.1 unchanged; Office masters v1.27 pending reconciliation.
+
+
+## v1.16.0 — approved ERM-074 conversation promotion
+- Product owner explicitly approved Staging 24 and production promotion. Staging 24 premerge CI passed: [conversation](https://github.com/aregister-boku/ermis/actions/runs/50451537624), [regression](https://github.com/aregister-boku/ermis/actions/runs/50451537617), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50451537555). Hosted Staging 24 verified lowercase εσύ;, authored reply, follow-up and absence of redundant coaching. 35 engine tests.
+- Production candidate v1.16.0 promotes Staging 21–24 conversation functionality only: nickname is ephemeral and skips redundant name prompts in guided introductions; greeting acknowledgment; contextual feedback/alternatives; reciprocal short and explicit questions; question-only replies ungraded, independent mode neutral; nickname never spoken or saved. Three scenarios; no runtime AI, recorded audio, conversation history or new data processing. ERM-074 scoped increment accepted, broader natural dialogue and ERM-054 remain partial. Existing 517-question curriculum, stories, badges, progress storage and consent gates unchanged.
+- Rollback target: v1.15.1 root blob `1b42bbb2af92bd092d6385346cd695c0cec7252d` at `1dde1a92e355189e9b4c4fb8352744e2c4a5f7db`; revert release code and tests together; retain original backup and drafts. Production CI, merge and hosted smoke evidence recorded separately. Owner physical-device smoke remains separate; classroom access, rights, qualified review and pilot metrics remain open.
