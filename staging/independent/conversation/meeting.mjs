@@ -5,8 +5,8 @@ export const scenario = Object.freeze({
   start:"greeting",
   nodes:{
     greeting:{prompt:"Γεια σου! Είμαι ο Ερμής.",translation:"Hello! I’m Ermis.",hint:"Try Γεια σου or Χαίρετε. You can also introduce yourself now: Γεια σου! Είμαι η Άννα.",example:"Γεια σου!",exampleTranslation:"Hello!",accepted:["γεια σου","γεια","χαίρετε","γεια σας","καλημέρα","καλησπέρα"],next:"name",expression:"welcoming",reciprocal:{questions:["τι κάνεις","τι κάνετε","πώς είσαι","πώς είστε"],allowShort:false,reply:"Εγώ είμαι καλά, ευχαριστώ!"}},
-    name:{prompt:"Πώς σε λένε;",translation:"What is your name?",hint:"Use Με λένε, Είμαι ο/η or Το όνομά μου είναι followed by a name or nickname.",example:"Με λένε Άννα.",exampleTranslation:"My name is Anna.",accepted:[],next:"feeling",expression:"attentive",type:"name"},
-    feeling:{prompt:"Χάρηκα! Τι κάνεις;",translation:"Nice to meet you! How are you?",hint:"Try Καλά, ευχαριστώ or Πολύ καλά. You can also ask Εσύ; or Τι κάνεις;",example:"Καλά, ευχαριστώ.",exampleTranslation:"Fine, thank you.",accepted:["καλά","καλά ευχαριστώ","πολύ καλά","πολύ καλά ευχαριστώ","μια χαρά","μια χαρά ευχαριστώ","είμαι καλά","είμαι καλά ευχαριστώ","είμαι πολύ καλά","είμαι πολύ καλά ευχαριστώ","καλά και εσύ","καλά κι εσύ","καλά ευχαριστώ και εσύ","καλά ευχαριστώ κι εσύ","έτσι κι έτσι","όχι πολύ καλά","δεν είμαι καλά","είμαι κουρασμένη","είμαι κουρασμένος","κουρασμένη","κουρασμένος","είμαι χαρούμενη","είμαι χαρούμενος","χαρούμενη","χαρούμενος"],next:"farewell",expression:"attentive",reciprocal:{questions:["τι κάνεις","τι κάνετε","πώς είσαι","πώς είστε"],reply:"Εγώ είμαι καλά, ευχαριστώ!"}},
+    name:{prompt:"Πώς σε λένε;",translation:"What is your name?",hint:"Use Με λένε, Είμαι ο/η or Το όνομά μου είναι followed by a name or nickname.",example:"Με λένε Άννα.",exampleTranslation:"My name is Anna.",accepted:[],next:"feeling",expression:"attentive",type:"name",reciprocal:{questions:["πώς σε λένε","πώς σας λένε"],reply:"Με λένε Ερμή."}},
+    feeling:{prompt:"Χάρηκα! Τι κάνεις;",translation:"Nice to meet you! How are you?",hint:"Try Καλά, ευχαριστώ or Πολύ καλά. You can also say Έτσι κι έτσι.",example:"Καλά, ευχαριστώ.",exampleTranslation:"Fine, thank you.",accepted:["καλά","καλά ευχαριστώ","πολύ καλά","πολύ καλά ευχαριστώ","μια χαρά","μια χαρά ευχαριστώ","είμαι καλά","είμαι καλά ευχαριστώ","είμαι πολύ καλά","είμαι πολύ καλά ευχαριστώ","καλά και εσύ","καλά κι εσύ","καλά ευχαριστώ και εσύ","καλά ευχαριστώ κι εσύ","έτσι κι έτσι","όχι πολύ καλά","δεν είμαι καλά","είμαι κουρασμένη","είμαι κουρασμένος","κουρασμένη","κουρασμένος","είμαι χαρούμενη","είμαι χαρούμενος","χαρούμενη","χαρούμενος"],next:"farewell",expression:"attentive",reciprocal:{questions:["τι κάνεις","τι κάνετε","πώς είσαι","πώς είστε"],reply:"Εγώ είμαι καλά, ευχαριστώ!"}},
     farewell:{prompt:"Τα λέμε! Καλή συνέχεια!",translation:"See you! Have a good rest of your day!",hint:"Try Τα λέμε or Αντίο.",example:"Τα λέμε!",exampleTranslation:"See you!",accepted:["τα λέμε","αντίο","γεια σου","γεια","γεια σας","στο καλό","καλή συνέχεια","ευχαριστώ τα λέμε","τα λέμε καλή συνέχεια"],next:null,expression:"attentive"}
   }
 });
@@ -72,23 +72,30 @@ function matchReciprocal(n,v){
  return null;
 }
 // A question on its own is conversational, not a graded answer.
+const shortQuestions=["εσύ","και εσύ","κι εσύ","εσείς","και εσείς","κι εσείς"];
+const isShortQuestion=answer=>shortQuestions.some(q=>unaccent(q)===unaccent(answer));
 const matchesQuestion=(n,answer,short=true)=>n?.reciprocal&&[
  ...n.reciprocal.questions,
- ...(short&&n.reciprocal.allowShort!==false?["εσύ","και εσύ","κι εσύ","εσείς","και εσείς","κι εσείς"]:[])
+ ...(short&&n.reciprocal.allowShort!==false?shortQuestions:[])
 ].some(q=>unaccent(q)===unaccent(answer));
 function questionReply(s,answer){
  const nodes=scenarioFor(s).nodes;
  const n=nodes[s.node];
  if(matchesQuestion(n,answer))return n.reciprocal.reply;
+ // In an introduction, an elliptical "And you?" refers to the name being discussed.
+ if(s.node==="greeting"&&isShortQuestion(answer))return "Με λένε Ερμή.";
+ // Explicit questions about Ermis's well-being are unambiguous anywhere in the introduction scenarios.
+ if(Object.hasOwn(nodes,"name")&&matchesQuestion(nodes.feeling,answer,false))return nodes.feeling.reciprocal.reply;
  // A late "And you?" belongs to the previous topic, not the goodbye.
  if(s.node==="farewell"){
   const prev=s.turns.at(-1);
-  if(prev&&!prev.skipped&&matchesQuestion(nodes[prev.node],answer))return nodes[prev.node].reciprocal.reply;
+  if(prev&&matchesQuestion(nodes[prev.node],answer))return nodes[prev.node].reciprocal.reply;
  }
  return null;
 }
 export const reciprocalTranslations=Object.freeze({
  "Εγώ είμαι καλά, ευχαριστώ!":"I’m well, thank you!",
+ "Με λένε Ερμή.":"My name is Ermis.",
  "Είμαι από την Ελλάδα!":"I’m from Greece!",
  "Μένω στην Αθήνα.":"I live in Athens.",
  "Ναι, μιλάω ελληνικά.":"Yes, I speak Greek.",
@@ -114,7 +121,7 @@ export function evaluate(nodeId,answer,scenarioId=scenario.id){
  if(n.type==="name"||nodeId==="greeting"){
   if(introduction(v))return "pattern";
   if(introduction(unaccent(v),true))return "pattern-accent";
-  if(n.type==="name")return "unsupported";
+  if(n.type==="name")return matchesQuestion(n,answer)?"reciprocal-only":"unsupported";
  }
  if(n.reciprocal){const pair=matchReciprocal(n,v);if(pair)return pair;}
  if(n.accepted.some(a=>normalize(a)===v))return "accepted";
@@ -194,7 +201,7 @@ export function acknowledgmentFor(s){
 const coaching=Object.freeze({
  greeting:{detail:"Γεια σου is informal singular; Γεια σας and Χαίρετε are polite options.",alternative:say("Χαίρετε!","Hello! (polite)")},
  name:{detail:"Με λένε works with any name; Είμαι ο/η uses the appropriate article.",alternative:say("Είμαι η Άννα.","I’m Anna.")},
- feeling:{detail:"You can answer with a short phrase or ask Εσύ; (And you?).",alternative:say("Έτσι κι έτσι.","So-so.")},
+ feeling:{detail:"A short answer such as Καλά, ευχαριστώ is enough. To ask the other person back, you can add Εσύ; (And you?).",alternative:say("Έτσι κι έτσι.","So-so.")},
  language:{detail:"Μιλάω and μιλώ both mean I speak.",alternative:say("Μιλώ λίγα ελληνικά.","I speak a little Greek.")},
  eating:{detail:"Τρώω means I eat; τρως means you eat; τρώει means he/she eats.",alternative:say("Τρώω μήλα.","I eat apples.")},
  drink:{detail:"Πίνω means I drink; πίνεις means you drink; πίνει means he/she drinks.",alternative:say("Πίνω νερό.","I drink water.")},
@@ -205,7 +212,15 @@ const coaching=Object.freeze({
  farewell:{detail:"Τα λέμε is a casual goodbye; Αντίο is another valid option.",alternative:say("Αντίο!","Goodbye!")}
 });
 export function coachingFor(s){
- return s.mode==="guided"?coaching[s.node]||null:null;
+ if(s.mode!=="guided")return null;
+ const coach=coaching[s.node]||null;
+ if(s.node==="feeling"&&s.attempts.some(a=>a.reply))return {...coach,detail:"You have already asked Ermis how he is. Now tell him how you are."};
+ return coach;
+}
+// Never suggest a reciprocal question the learner already asked on this turn.
+export function responseCoachingFor(s){
+ if(s.attempts.some(a=>a.reply))return null;
+ return coachingFor(s);
 }
 export function advance(s,{skip=false}={}){
  if(s.finished)return s;

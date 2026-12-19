@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor,reciprocalTranslations} from './meeting.mjs';
+import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from './meeting.mjs';
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
@@ -209,5 +209,29 @@ test("extended farewell uses the preceding topic and all reciprocal replies have
  s=advance(submit(s,"Πίνω νερό"));s=submit(s,"Εσύ;");
  assert.equal(s.attempts.at(-1).reply,"Πίνω καφέ.");
  assert(cues["Εσύ πώς είσαι;"]);
+});
+test("elliptical questions at introduction and name receive contextual answers",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode);
+  s=submit(s,"Εσύ;");assert.equal(s.attempts.at(-1).result,"reciprocal-only");
+  assert.equal(s.attempts.at(-1).reply,"Με λένε Ερμή.");assert.equal(advance(s),s);
+  s=advance(submit(s,"Γεια σου"));assert.equal(s.node,"name");
+  for(const q of ["Εσύ;","Κι εσύ;","Πώς σε λένε;","Πώς σας λένε;"]){
+   s=submit(s,q);assert.equal(s.attempts.at(-1).result,"reciprocal-only");
+   assert.equal(s.attempts.at(-1).reply,"Με λένε Ερμή.");assert.equal(advance(s),s);
+  }
+  s=submit(s,"Τι κάνεις;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+  s=advance(submit(s,"Με λένε Άννα"));assert.equal(s.node,"feeling");
+  s=advance(s,{skip:true});s=submit(s,"Εσύ;");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+ }
+ assert(cues["Με λένε Ερμή."]);assert.equal(reciprocalTranslations["Με λένε Ερμή."],"My name is Ermis.");
+});
+test("feedback does not suggest asking a question already asked",()=>{
+ let s={...createSession(),node:"feeling"};
+ assert(responseCoachingFor(submit(s,"Καλά")));
+ for(const q of ["Εσύ;","Τι κάνεις;","Καλά, ευχαριστώ. Εσύ;"]){
+  const asked=submit(s,q);assert(asked.attempts.at(-1).reply);assert.equal(responseCoachingFor(asked),null);assert.match(coachingFor(asked).detail,/already asked/);
+  assert.equal(responseCoachingFor(submit(asked,"Καλά")),null);
+ }
 });
 console.log(count+" tests passed");

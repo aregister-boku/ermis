@@ -6,6 +6,7 @@ export const cues=Object.freeze({
  "Τα λέμε! Καλή συνέχεια!":"ta LEH-meh! ka-LEE see-NEH-khya!",
  "Εσύ πώς είσαι;":"eh-SEE pos EE-seh?",
  "Γεια σου!":"YA soo!",
+ "Με λένε Ερμή.":"meh LEH-neh er-MEE.",
  "Με λένε Άννα.":"meh LEH-neh AH-na.",
  "Καλά, ευχαριστώ.":"ka-LA, ef-kha-ree-STO.",
  "Τα λέμε!":"ta LEH-meh!",
