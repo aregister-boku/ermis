@@ -4,8 +4,8 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.16.0 (517 question IDs, 739 listed answers); scoped natural dialogue promotion, prior features unchanged. Live version and conversation smoke verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 26 contextual reference search/navigation refinement; owner accepted; v1.17.0 production candidate. Staging 24 dialogue accepted and promoted to v1.16.0. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.17.0 (517 question IDs, 739 listed answers); ERM-072 contextual reference, 118 entries; prior features unchanged. Live version and reference smoke verified; owner-device smoke pending. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 26 contextual reference search/navigation refinement; owner accepted and promoted to v1.17.0. Staging 24 dialogue accepted and promoted to v1.16.0. |
 
 ## Production acceptance evidence
 
@@ -154,3 +154,6 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - Production promotion gated on regression, migration/rollback and conversation CI and hosted Pages verification.
 
 - [PR #79](https://github.com/aregister-boku/ermis/pull/79) merged at `e12a2d0d563a05cceb1f3ecd63a7ac8d511b82fe` after all premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50457438357), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50457438350), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50457438678). Chromium/WebKit browser, accessibility and reference checks passed; hosted recovery intentionally skipped on PR. Official Word/Excel masters v1.29 reconcile the owner-approved scope; 80 requirements and 185 acceptance cases retained, all original formulas preserved. Pages propagation and owner device smoke remain pending; no broader pilot closure.
+
+## v1.17.0 — live production evidence
+- Hosted Pages footer v1.17.0 verified in a fresh synthetic browser; navigation order Home, Practice, Lessons, Talk to Ermis, Stories, My Progress, Reference, Help. Reference displayed 118 entries; `to eat` returned exactly one entry, τρώω, with present-tense forms, visible pronunciation, example and five-question focused-practice button. No real learner data was used; owner-device historical progress and qualified review remain separate. PR #79 passed all premerge workflows; postmerge migration/rollback passed. Postmerge regression still running at this evidence checkpoint.
