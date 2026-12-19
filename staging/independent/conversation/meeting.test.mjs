@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor} from './meeting.mjs';
+import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor,reciprocalTranslations} from './meeting.mjs';
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
@@ -174,5 +174,40 @@ test("greeting acknowledgment is immediately available with translation and pron
  assert.equal(acknowledgmentFor(submit(createSession(),"Γεια σου! Τι κάνεις;")),null);
  assert.equal(acknowledgmentFor(submit(createSession(),"μήλο")),null);
  assert.equal(acknowledgmentFor(submit(createSession("independent"),"Γεια σου")),null);
+});
+test("standalone reciprocal questions are answered, not graded or advanced",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode);
+  s=advance(submit(s,"Γεια σου"));s=advance(submit(s,"Με λένε Μαρία"));
+  for(const a of ["Τι κάνετε","Τι κάνεις","Πώς είστε;","Εσύ;","Κι εσύ;","Τι κανεις"]){
+   assert.equal(evaluate("feeling",a),"reciprocal-only");
+   s=submit(s,a);
+   assert.equal(s.attempts.at(-1).result,"reciprocal-only");
+   assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+   assert.equal(advance(s),s);
+   assert.equal(acknowledgmentFor(s),null);
+  }
+  s=advance(submit(s,"Καλά ευχαριστώ"));assert.equal(s.node,"farewell");
+  s=submit(s,"Εσύ;");assert.equal(s.attempts.at(-1).result,"reciprocal-only");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");assert.equal(advance(s),s);
+  s=advance(submit(s,"Αντίο"));assert(s.finished);assert.equal(summary(s).acceptedIndependent,3);assert.equal(summary(s).unsupported,0);
+ }
+});
+test("combined polite and short questions are supported without accepting unrelated answers",()=>{
+ for(const a of ["Καλά ευχαριστώ. Τι κάνετε;","Καλά ευχαριστώ. Εσείς;","Καλά ευχαριστώ. Πώς είστε;"]){
+  const s=submit({...createSession(),node:"feeling"},a);
+  assert.equal(s.attempts.at(-1).result,"accepted");assert.equal(s.attempts.at(-1).reply,"Εγώ είμαι καλά, ευχαριστώ!");
+ }
+ assert.equal(evaluate("feeling","Μήλο. Τι κάνετε;"),"unsupported");
+ assert.equal(evaluate("farewell","Εσύ;"),"unsupported");
+ assert.equal(evaluate("greeting","Εσύ;"),"unsupported");
+});
+test("extended farewell uses the preceding topic and all reciprocal replies have a translation and cue",()=>{
+ for(const sc of [scenario,extended,body])for(const node of Object.values(sc.nodes)){
+  if(node.reciprocal){assert(reciprocalTranslations[node.reciprocal.reply]);assert(cues[node.reciprocal.reply]);}
+ }
+ let s={...createSession("guided",extended.id),node:"drink"};
+ s=advance(submit(s,"Πίνω νερό"));s=submit(s,"Εσύ;");
+ assert.equal(s.attempts.at(-1).reply,"Πίνω καφέ.");
+ assert(cues["Εσύ πώς είσαι;"]);
 });
 console.log(count+" tests passed");
