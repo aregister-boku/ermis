@@ -36,6 +36,10 @@ try:
         page.evaluate("show('home')")
         expect(page.locator(".home-greeting")).to_contain_text("Γεια σου! Τι κάνεις;")
         expect(page.locator(".home-greeting-meaning")).to_have_text("Hello! How are you?")
+        if not PRODUCTION:
+            from greek_translation_checks import check_greek_translation
+            check_greek_translation(page)
+            page.reload()
         page.get_by_role("button",name="Content & licensing",exact=True).click()
         expect(page.locator("#contentLicensingTitle")).to_be_visible()
         expect(page.locator("#contentLicensing")).to_contain_text("personal, noncommercial educational use")

@@ -19,6 +19,10 @@ try:
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
         expect(page.locator(".release-version")).to_contain_text("v1.20.0" if PRODUCTION else "story, badges and feedback candidate")
+        if not PRODUCTION:
+            from greek_translation_checks import check_greek_translation
+            check_greek_translation(page)
+            page.reload()
         if True: # Shared staging and production story/navigation acceptance.
             # The primary toolbar must remain one row even when the viewport is narrow.
             assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===8 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
