@@ -330,3 +330,5 @@ subprocess.check_call([sys.executable,str(ROOT/'tests'/'mistake_patterns_browser
 subprocess.check_call([sys.executable,str(ROOT/'tests'/'first_use_browser.py')])
 
 subprocess.check_call([sys.executable,str(ROOT/'tests'/'hint_trust_browser.py')])
+
+subprocess.check_call([sys.executable,str(ROOT/'tests'/'consent_banner_browser.py')])
