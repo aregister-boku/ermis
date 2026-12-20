@@ -47,7 +47,7 @@ def check_greek_translation(page):
     page.evaluate("document.querySelector('#erm086-fixture').remove()")
     page.get_by_role("button",name="Stories",exact=True).click()
     story=page.locator('button[aria-describedby="story-tip-heading-title"]')
-    story.focus()
+    story.press("Enter")
     expect(page.locator("#story-tip-heading-title")).to_have_text("Hermes and Saint Basil")
     expect(page.locator("#story-tip-heading-title")).to_be_visible()
     page.keyboard.press("Escape")
