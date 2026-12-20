@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.19.0" if PRODUCTION else "story, badges and feedback candidate")
+        expect(page.locator(".release-version")).to_contain_text("v1.20.0" if PRODUCTION else "story, badges and feedback candidate")
         if True: # Shared staging and production story/navigation acceptance.
             # The primary toolbar must remain one row even when the viewport is narrow.
             assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===8 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
@@ -184,7 +184,7 @@ try:
             assert page.evaluate("storyAnswers.length===0")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
-            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.19.0" if PRODUCTION else "conversation/index.html")
+            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.20.0" if PRODUCTION else "conversation/index.html")
             page.get_by_role("button",name="My Progress",exact=True).click()
             page.get_by_text("Section badges",exact=True).click()
             expect(page.locator("#sectionAchievements article")).to_have_count(8)
@@ -296,7 +296,7 @@ try:
             old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.18.1 draft'")
             baseline=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
             old.goto(base)
-            expect(old.locator(".release-version")).to_contain_text("v1.19.0")
+            expect(old.locator(".release-version")).to_contain_text("v1.20.0")
             assert old.evaluate("ermisAnalytics.read()==='no'")
             expect(old.locator("#ermisAnalyticsNotice")).to_be_hidden()
             old.wait_for_function("!!session && !!current")
@@ -307,19 +307,19 @@ try:
             old.locator("#submitAnswer").click()
             old.wait_for_function("checked")
             old.locator('#feedback [data-practice-action="next"]').click()
-            old.locator("#answer").fill("retained synthetic v1.19.0 draft")
-            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.19.0 draft'")
+            old.locator("#answer").fill("retained synthetic v1.20.0 draft")
+            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.20.0 draft'")
             updated=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
             assert len(updated["events"])==len(baseline["events"])+1 and updated["events"][:-1]==baseline["events"]
-            assert updated["events"][-1]["applicationVersion"]=="1.19.0"
+            assert updated["events"][-1]["applicationVersion"]=="1.20.0"
             old.goto(previous_url)
             old.wait_for_function("!!session && !!current")
             old.get_by_role("button",name="Practice",exact=True).click()
-            expect(old.locator("#answer")).to_have_value("retained synthetic v1.19.0 draft")
+            expect(old.locator("#answer")).to_have_value("retained synthetic v1.20.0 draft")
             assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==updated
             assert not old_errors,old_errors
             migration.close()
-            print("PASS same-origin v1.18.1 to v1.19.0 upgrade and rollback with original/added history and typed draft")
+            print("PASS same-origin v1.18.1 to v1.20.0 upgrade and rollback with original/added history and typed draft")
         browser.close()
         print("PASS fresh weekly topic selection, empty state, scoped practice/reinforcement, refresh recovery, saved lesson workflow")
 finally:
