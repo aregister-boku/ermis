@@ -1,11 +1,11 @@
-# Ermis release status — 2026-12-19
+# Ermis release status — 2026-12-20
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence; neither a proposal nor a merged staging change establishes production readiness.
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.18.0 (517 question IDs, 739 listed answers); ERM-073 recurring mistake patterns, ERM-072 reference (118 entries); live version and new panel verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 31 alignment, hint trust and optional consent bar deployed; hosted exact-byte Chromium/WebKit acceptance passed. Owner acceptance, original-symptom retest and postmerge regression confirmation pending. Production v1.18.0 unchanged. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.20.0 (517 question IDs, 739 listed answers); ERM-085 secondary-surface polish, v1.19.0 hint/alignment/consent improvements retained. Owner Staging 33 acceptance 5/5; premerge CI and public production smoke passed. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 33 conversation and lesson polish; automated and owner five-check acceptance passed. Promoted to production v1.20.0. |
 
 ## Production acceptance evidence
 
@@ -20,7 +20,7 @@ Public Pages exposure is not authenticated access. Current production scope is o
 
 ## Rollback and next release
 
-If a significant regression is discovered, revert PR #76 via reviewed PR to the exact previous production root `1b42bbb2af92bd092d6385346cd695c0cec7252d` (v1.15.1; commit `1dde1a92e355189e9b4c4fb8352744e2c4a5f7db`) and matching conversation modules/tests. Preserve storage keys, original backup and existing drafts; finish active sessions where possible and reconcile version-specific tests. Verify actual Pages version and historical data after rollback. Next: owner v1.16.0 production smoke and document review, instructor feedback and applicable pilot gates.
+If a significant regression is discovered, revert PR #89 via reviewed PR to the previous verified production v1.19.0 root blob `c278ca4f91d20f39e1e16ad684dc38176c571dbd` (prior main commit `ebcb43d3dfacff8258aa9f04da6ddcd97a860021`) and matching conversation modules and version-specific tests. Preserve storage keys, original backup and existing drafts; verify Pages and historical data after rollback. Next: owner production smoke, ERM-086 Greek-only interactive translation recommendation, instructor feedback, applicable pilot gates, and ERM-068 Office master reconciliation.
 
 ## December 18 — v1.14.0 deployment evidence (historical)
 - [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; owner subsequently reported all four requested smoke checks passed (see below).
@@ -205,3 +205,8 @@ Desktop formative review reported a hint click with no visible text and subseque
 ### Staging 31 verification — December 20
 - [PR #85](https://github.com/aregister-boku/ermis/pull/85) merged at `5ec16acf213e330a5f946c7d83920afce3d938b4`. All three premerge suites passed ([regression including ERM-081/082](https://github.com/aregister-boku/ermis/actions/runs/50650322005), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50650321950), [migration](https://github.com/aregister-boku/ermis/actions/runs/50650321958)). Desktop/mobile synthetic tests pass including footer legal-link access prior to consent, compact bar, explicit opt-in/decline, mock receipt, withdrawal, draft retention and resumed primary action alignment. Existing hint tests passed in both engines. No actual user analytics or personal history used.
 - [Hosted independent staging acceptance](https://github.com/aregister-boku/ermis/actions/runs/50650616185) passed (exact deployed bytes, Chromium desktop, WebKit mobile and independent logic); the previous hosted alignment and footer blockers are cleared in automated scope. [Postmerge migration](https://github.com/aregister-boku/ermis/actions/runs/50650616203) passed; [postmerge regression](https://github.com/aregister-boku/ermis/actions/runs/50650616136) still running at this checkpoint. Production root HTML verified unchanged (`346045aeeab1e395008345a276190f18531aa870`). Owner retest of original hint symptom, first-use banner on fresh browser and physical mobile keyboard remain pending. No production promotion, learner history changes or wider pilot authorization. Office v1.30 masters remain the approved production baseline.
+
+
+## December 20 — v1.20.0 production acceptance
+- [PR #89](https://github.com/aregister-boku/ermis/pull/89) squash merged at `cef00a258705a6f7b1095297e4442fdf8dc5878e` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50693989082), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50693989003), and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50693989012). [Pages deployment](https://github.com/aregister-boku/ermis/actions/runs/50694336637) succeeded; [postmerge migration](https://github.com/aregister-boku/ermis/actions/runs/50694337529) passed. [Postmerge regression](https://github.com/aregister-boku/ermis/actions/runs/50694337495) was running when recorded.
+- Public production v1.20.0 verified in Chrome: Home footer, explicit no-published-recap state, Talk to Ermis portrait and link, conversation version and synthetic guided greeting `Γεια σου!` accepted with only Continue visible and focused; returned to Home with zero graded answers. No personal history, consent preferences or actual learner records modified by this smoke. Owner-reported Staging 33 five of five checks passed; production physical-device smoke not independently repeated. ERM-085 released and accepted in scoped staging; wider learner pilot and qualified review gates unchanged.
