@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.18.0 (517 question IDs, 739 listed answers); ERM-073 recurring mistake patterns, ERM-072 reference (118 entries); live version and new panel verified; owner-device smoke pending. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 28 first-use and practice consistency deployed and hosted smoke verified; owner acceptance pending. Production v1.18.0 unchanged. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 29 hint trust deployed and version verified; owner acceptance and original-symptom retest pending. Hosted desktop alignment check failed; promotion blocked. Production v1.18.0 unchanged. |
 
 ## Production acceptance evidence
 
@@ -186,4 +186,8 @@ Owner approved this scope for promotion; owner production device smoke and quali
 
 ## ERM-081 — Staging 29 hint trust candidate (December 20)
 
-Desktop formative review reported a hint click with no visible text and subsequent assisted attribution. Inspected the current production and staged banks: 517/517 hints are nonblank; the original symptom's cause remains unconfirmed. Candidate relocates the hint to an accessible live region directly adjacent to the input, hides unavailable hint buttons, verifies a visible nonblank cue before marking assistance, and restores valid draft hints. No new collection, curriculum changes, or retroactive edits to historical records. CI and hosted acceptance pending; production unchanged. Additional feedback triaged in the controlling scope under ERM-082–089.
+Desktop formative review reported a hint click with no visible text and subsequent assisted attribution. Inspected the current production and staged banks: 517/517 hints are nonblank; the original symptom's cause remains unconfirmed. Candidate relocates the hint to an accessible live region directly adjacent to the input, hides unavailable hint buttons, verifies a visible nonblank cue before marking assistance, and restores valid draft hints. No new collection, curriculum changes, or retroactive edits to historical records. Premerge CI passed; postmerge verification results below; production unchanged. Additional feedback triaged in the controlling scope under ERM-082–089.
+
+### Staging 29 verification (December 20)
+- [PR #83](https://github.com/aregister-boku/ermis/pull/83) squash merged at `87a8f990a4db1dbc8d3962b312f1b3342bffeead`; all three premerge suites passed ([regression](https://github.com/aregister-boku/ermis/actions/runs/50645887005), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50645887007), [migration](https://github.com/aregister-boku/ermis/actions/runs/50645887025)). Hosted Pages banner/footer verified Staging 29, with no learner data or settings changed. Root production HTML blob remains unchanged. Postmerge [migration](https://github.com/aregister-boku/ermis/actions/runs/50646164668) passed; [regression](https://github.com/aregister-boku/ermis/actions/runs/50646164697) was still running at this checkpoint.
+- [Hosted acceptance](https://github.com/aregister-boku/ermis/actions/runs/50646164652): WebKit mobile and independent logic passed; Chromium desktop recovery and feedback matrix passed, but Home card/button alignment failed (56px difference, 2px tolerance). Cause not investigated; do not promote until resolved and hosted checks pass. Owner retest of original hint symptom remains open; no retroactive changes to historical metrics. Word/Excel v1.30 production baseline remains unchanged pending approval.
