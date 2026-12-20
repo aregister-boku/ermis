@@ -52,7 +52,7 @@ try:
             page.evaluate("show('home')")
             layout=page.evaluate("""() => {
                 const rect=s=>document.querySelector(s).getBoundingClientRect();
-                const a=rect(document.querySelector('#homeContinue:not([hidden])')?'#homeContinue':'#dashboardStart'),b=rect('#home .independent-topic .chapter-primary');
+                const a=rect(document.querySelector('.practice-primary-actions #homeContinue:not([hidden])')?'#homeContinue':'#dashboardStart'),b=rect('#home .independent-topic .chapter-primary');
                 const h=rect('#homePracticeTitle'),k=rect('#home .independent-topic h3');
                 const l=rect('#home .review-links'),m=rect('#home .independent-topic>.text-action');
                 const list=rect('#home .topic-overview');
