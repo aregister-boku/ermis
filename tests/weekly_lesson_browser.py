@@ -328,3 +328,5 @@ subprocess.check_call(['node',str(ROOT/'tests'/'mistake_patterns_logic.cjs')])
 subprocess.check_call([sys.executable,str(ROOT/'tests'/'mistake_patterns_browser.py')])
 
 subprocess.check_call([sys.executable,str(ROOT/'tests'/'first_use_browser.py')])
+
+subprocess.check_call([sys.executable,str(ROOT/'tests'/'hint_trust_browser.py')])
