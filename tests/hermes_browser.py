@@ -352,7 +352,7 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.18.1")
+            expect(page.locator(".release-version")).to_contain_text("v1.19.0")
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()

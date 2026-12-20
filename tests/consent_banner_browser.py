@@ -20,7 +20,7 @@ try:
     else: r.abort()
    context.route("**/*",route)
    page=context.new_page();page.on("pageerror",lambda e:errors.append(str(e)))
-   page.goto(origin+"/staging/independent/")
+   page.goto(origin+("/" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "/staging/independent/"))
    notice=page.locator("#ermisAnalyticsNotice")
    expect(notice).to_be_visible()
    expect(page.locator(".home-greeting")).to_be_in_viewport()
@@ -77,6 +77,11 @@ try:
    expect(page.locator("#ermisAnalyticsStatus")).to_contain_text("enabled")
    page.wait_for_function("ermisAnalytics.pendingCount()===0")
    assert receipts, "no mock opt-in receipt"
+   expected_env="production" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "staging"
+   assert all(json.loads(x)["properties"]["environment"]==expected_env for x in receipts)
+   if expected_env=="production":
+    assert page.evaluate("typeof ermisDiagnostics === 'undefined'")
+    assert all(json.loads(x)["properties"]["app_version"]=="1.19.0" for x in receipts)
    assert all("synthetic draft" not in (x or "") for x in receipts)
    page.locator("#help [data-ermis-analytics-choice=no]").click()
    expect(page.locator("#ermisAnalyticsStatus")).to_contain_text("disabled")

@@ -13,7 +13,7 @@ try:
   context.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
   page=context.new_page();errors=[]
   page.on("pageerror",lambda e:errors.append(str(e)))
-  page.goto(origin+"/staging/independent/")
+  page.goto(origin+("/" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "/staging/independent/"))
   nav=lambda label:page.get_by_role("button",name=label,exact=True).click()
   length=lambda n:page.locator(f'[data-length="{n}"]')
   expect(page.locator("#homePracticeTitle")).to_have_text("Your first review")
