@@ -39,6 +39,12 @@ try:
    else:
     assert notice.evaluate("(el)=>getComputedStyle(el).position")=="static"
    assert page.evaluate("ermisAnalytics.read()===null") and not receipts
+   # Regression: the undecided-consent banner must not obstruct footer legal links.
+   page.get_by_role("button",name="Content & licensing",exact=True).click()
+   expect(page.locator("#contentLicensingTitle")).to_be_visible()
+   assert page.evaluate("ermisAnalytics.read()===null") and not receipts
+   page.get_by_role("button",name="Home",exact=True).click()
+   expect(notice).to_be_visible()
    notice.get_by_role("button",name="Privacy details").click()
    expect(page.locator("#analyticsPrivacyHeading")).to_be_focused()
    expect(page.locator("#ermisAnalyticsStatus")).to_contain_text("not yet enabled")
