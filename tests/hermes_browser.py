@@ -46,6 +46,9 @@ try:
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
         expect(page.locator("#answer")).to_be_focused()
+        if not production:
+            expect(page.locator("#continue")).to_be_hidden()
+            expect(page.locator("#skip")).to_be_visible()
         page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.").click()
         assert page.evaluate("window.__speechCalls[0].lang") == "el-GR"
         assert page.evaluate("window.__speechCalls[0].text") == "Γεια σου! Είμαι ο Ερμής."
@@ -54,9 +57,14 @@ try:
         print("PASS authored Greek speech control and immediately visible written cue (mock speech API)")
         def answer(text):
             page.locator("#answer").fill(text)
-            page.get_by_role("button",name="Send").click()
+            page.locator("#reply button[type=submit]").click()
         answer("μήλο")
         expect(page.locator("#feedback")).to_contain_text("cannot evaluate")
+        if not production:
+            expect(page.locator("#continue")).to_be_hidden()
+            expect(page.locator("#skip")).to_be_visible()
+            expect(page.locator("#send")).to_have_text("Try again")
+            expect(page.locator("#answer")).to_be_focused()
         expect(page.locator("#transcript")).to_contain_text("Can you say it another way?")
         expect(page.locator("#suggestion")).to_contain_text("Γεια σου!")
         expect(page.locator("#suggestion")).to_contain_text("Hello!")
@@ -66,12 +74,25 @@ try:
         assert page.evaluate("window.__speechCalls.at(-1).text") == "Γεια σου!"
         page.get_by_role("button",name="Use example").click()
         expect(page.locator("#answer")).to_have_value("Γεια σου!")
-        page.get_by_role("button",name="Send").click()
+        page.locator("#reply button[type=submit]").click()
         expect(page.locator("#suggestion")).to_be_hidden()
         expect(page.locator("#feedback")).to_contain_text("Supported response")
+        if not production:
+            expect(page.locator("#skip")).to_be_hidden()
+            expect(page.locator("#continue")).to_be_focused()
+            before=page.locator("#progress").inner_text()
+            page.locator("#skip").evaluate("(el)=>el.click()")
+            expect(page.locator("#progress")).to_have_text(before)
         page.get_by_role("button",name="Continue").click()
         for text in ["Με λένε Άννα","Καλά, ευχαριστώ","Αντίο"]:
+            if not production:
+                expect(page.locator("#skip")).to_be_visible()
+                expect(page.locator("#continue")).to_be_hidden()
+                expect(page.locator("#send")).to_have_text("Send")
             answer(text)
+            if not production:
+                expect(page.locator("#skip")).to_be_hidden()
+                expect(page.locator("#continue")).to_be_focused()
             page.get_by_role("button",name="Continue").click()
         expect(page.locator("#reviewTitle")).to_have_text("Conversation complete")
         expect(page.locator("#reviewStats")).to_contain_text("4 of 4")
@@ -88,6 +109,9 @@ try:
         expect(page.get_by_role("button",name="Listen to Greek: Γεια σου! Είμαι ο Ερμής.")).to_be_visible()
         answer("μήλο")
         expect(page.locator("#feedback")).to_have_text("Response recorded.")
+        if not production:
+            expect(page.locator("#skip")).to_be_hidden()
+            expect(page.locator("#continue")).to_be_focused()
         expect(page.locator("#suggestion")).to_be_hidden()
         expect(page.get_by_role("button",name="Continue")).to_be_visible()
         page.get_by_role("button",name="Continue").click()
@@ -99,6 +123,8 @@ try:
         answer("Αντίο")
         page.get_by_role("button",name="Continue").click()
         expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
+        if not production:
+            expect(page.locator("#reviewStats")).to_contain_text("1 moved on")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
         page.goto(base+"conversation/index.html")
@@ -128,7 +154,7 @@ try:
         page.get_by_text("Another way to say it",exact=True).click()
         page.get_by_role("button",name="Use alternative").click()
         expect(page.locator("#answer")).to_have_value("Χαίρετε!")
-        page.get_by_role("button",name="Send").click()
+        page.locator("#reply button[type=submit]").click()
         expect(page.locator("#transcript")).to_contain_text("Χαίρομαι που είσαι εδώ!")
         page.get_by_role("button",name="Continue").click()
         expect(page.locator("#progress")).to_have_text("Turn 2 of 3")
@@ -370,6 +396,27 @@ try:
             print("PASS production discovery, return to root and no conversation storage writes")
         else:
             expect(page.locator("#hermesPrototype")).to_have_count(0)
+            page.get_by_role("button",name="Lessons",exact=True).click()
+            expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
+            expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
+            expect(page.locator("#journalDetails")).to_be_visible()
+            page.get_by_role("button",name="Talk to Ermis",exact=True).click()
+            portrait=page.locator(".hermes-entry img")
+            expect(portrait).to_be_visible()
+            page.wait_for_function("document.querySelector('.hermes-entry img').complete && document.querySelector('.hermes-entry img').naturalWidth>0")
+            expect(portrait).to_have_attribute("src","characters/hermes/hermes-neutral.webp")
+            entry=page.get_by_role("link",name="Start a conversation with Ermis")
+            expect(entry).to_be_visible()
+            assert entry.bounding_box()["height"]>=44
+            assert entry.evaluate("(el)=>getComputedStyle(el).backgroundColor")=="rgb(52, 69, 49)"
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            entry.focus()
+            expect(entry).to_be_focused()
+            entry.press("Enter")
+            expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
+            page.get_by_role("link",name="Back to Ermis staging").click()
+            expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
+            print("PASS ERM-085: portrait, styled keyboard-accessible entry, recap empty state, conversation action separation")
             page.goto(base+"index.html?hermes=1")
             expect(page.locator("#hermesPrototype")).to_be_visible()
             page.locator("#hermesPrototype a").click()

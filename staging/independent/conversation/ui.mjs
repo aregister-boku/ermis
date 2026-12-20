@@ -29,7 +29,7 @@ function nextPrompt(){
  const display=session.mode==="guided"&&session.turns.length===0&&session.nickname?node.prompt.replace("Γεια σου!","Γεια σου, "+session.nickname+"!"):node.prompt;
  line("Ermis",node.prompt,session.mode==="guided"?node.expression:"neutral",null,display);
  $("assistance").hidden=session.mode!=="guided";$("hintText").hidden=true;$("hintText").textContent="";
- $("feedback").textContent="";clearSuggestion();$("continue").hidden=true;$("reply").hidden=false;$("answer").value="";$("answer").focus();
+ $("feedback").textContent="";clearSuggestion();$("continue").hidden=true;$("skip").hidden=false;$("reply").hidden=false;$("send").textContent="Send";$("answer").value="";$("answer").focus();
 }
 $("start").addEventListener("click",()=>{
  const nickname=$("nickname").value.trim();
@@ -67,7 +67,7 @@ function showSuggestion(n){
  box.hidden=false;
 }
 $("reply").addEventListener("submit",e=>{
- e.preventDefault();const answer=$("answer").value.trim();const newer=submit(session,answer);if(newer===session)return;session=newer;
+ e.preventDefault();if(!session||session.finished||$("reply").hidden)return;const answer=$("answer").value.trim();const newer=submit(session,answer);if(newer===session)return;session=newer;
  line("You",answer);$("answer").value="";
  const attempt=session.attempts.at(-1);
  const result=attempt.result;
@@ -83,9 +83,9 @@ $("reply").addEventListener("submit",e=>{
    line("Ermis",node.prompt,guided?node.expression:"neutral");
   }
   $("feedback").textContent=guided?(session.node==="feeling"?"Ermis answered your question. Now tell him how you are.":"Question understood! Now it’s your turn."):"Your turn.";
-  clearSuggestion();$("hintText").hidden=true;$("hintText").textContent="";$("answer").focus();return;
+  clearSuggestion();$("hintText").hidden=true;$("hintText").textContent="";$("send").textContent="Send";$("answer").focus();return;
  }
- if(result==="unsupported"&&session.mode==="guided"){line("Ermis","Μπορείς να το πεις αλλιώς;","thoughtful","Can you say it another way?");$("feedback").textContent=session.attempts.at(-1).correction||"This prototype cannot evaluate that response. It may still be valid Greek. Try the example below or write your own response.";session=revealHelp(session);showSuggestion(scenarioFor(session).nodes[session.node]);return;}
+ if(result==="unsupported"&&session.mode==="guided"){line("Ermis","Μπορείς να το πεις αλλιώς;","thoughtful","Can you say it another way?");$("feedback").textContent=session.attempts.at(-1).correction||"This prototype cannot evaluate that response. It may still be valid Greek. Try the example below or write your own response.";session=revealHelp(session);showSuggestion(scenarioFor(session).nodes[session.node]);$("send").textContent="Try again";$("answer").focus();return;}
  clearSuggestion();
  if(session.mode==="guided"){
  const feedback={accepted:"Supported response — well done.",accent:"Meaning recognized; check the accents in the example.",pattern:"Introduction pattern recognized; the name itself is not graded.","pattern-accent":"Introduction pattern recognized; check the accents."};
@@ -97,10 +97,10 @@ $("reply").addEventListener("submit",e=>{
  }else{$("feedback").textContent="Response recorded.";}
  const reciprocal=session.attempts.at(-1).reply;
  if(reciprocal)line("Ermis",reciprocal,session.mode==="guided"?"attentive":"neutral",session.mode==="guided"?reciprocalTranslations[reciprocal]:null);
- $("assistance").hidden=true;$("reply").hidden=true;$("continue").hidden=false;$("continue").focus();
+ $("assistance").hidden=true;$("reply").hidden=true;$("skip").hidden=true;$("continue").hidden=false;$("continue").focus();
 });
-$("continue").addEventListener("click",()=>{session=advance(session);nextPrompt();});
-$("skip").addEventListener("click",()=>{session=advance(session,{skip:true});nextPrompt();});
+$("continue").addEventListener("click",()=>{if(!session||$("continue").hidden||$("practice").hidden)return;session=advance(session);nextPrompt();});
+$("skip").addEventListener("click",()=>{if(!session||$("skip").hidden||$("practice").hidden)return;session=advance(session,{skip:true});nextPrompt();});
 $("exit").addEventListener("click",()=>{if(confirm("End this conversation and review your completed turns?"))review(true);});
 function review(early){
  stopGreek();
