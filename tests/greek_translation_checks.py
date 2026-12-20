@@ -30,6 +30,23 @@ def check_greek_translation(page):
     expect(page.locator("#sharedLessons .tr-word")).to_have_count(0)
     page.get_by_text("Greetings and everyday expressions",exact=True).click()
     page.wait_for_function("document.querySelector('#learningTopics .tr-word') !== null")
+    page.get_by_text("Everyday requests and reactions",exact=True).click()
+    phrases=page.locator("#everydayRequests .tr-phrase")
+    expect(phrases).to_have_count(10)
+    expect(page.locator("#everydayRequests td:not([lang=el]) .tr-phrase, #everydayRequests td:not([lang=el]) .tr-word")).to_have_count(0)
+    expect(phrases.first).to_have_text("Περίμενε λίγο")
+    expect(phrases.first).to_have_attribute("lang","el")
+    for i in range(10):
+        phrase=phrases.nth(i)
+        phrase.click()
+        expect(tip).to_be_visible()
+        expect(tip).to_contain_text("Pronunciation (approx.):")
+        assert page.evaluate("""() => {const t=document.querySelector('#tr-tooltip');return t.textContent.endsWith('Pronunciation (approx.):')===false}""")
+        page.keyboard.press("Escape")
+        expect(tip).to_be_hidden()
+    phrases.first.press("Enter")
+    expect(tip).to_contain_text("peh-REE-meh-neh LEE-ghoh")
+    page.keyboard.press("Escape")
     # A dynamic mixed-language fixture tests token boundaries, unknown words and nested controls.
     page.evaluate("""() => {
         const fixture=document.createElement('p');fixture.id='erm086-fixture';
