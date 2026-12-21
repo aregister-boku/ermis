@@ -349,7 +349,7 @@ try:
         expect(metric_card('Core mastery')).to_contain_text('1 / 517')
         expect(metric_card('Archived curriculum attempts')).to_contain_text('1')
         expect(metric_card('Excluded history')).to_contain_text('1 invalid/future date')
-        expect(page.locator('#progressSummary')).to_contain_text('2 / 2 eligible checks' if PRODUCTION else '2 of 2 delayed answers correct without help')
+        expect(page.locator('#progressSummary')).to_contain_text('2 of 2 delayed answers correct without help')
         assert not errors,errors
         if PRODUCTION:
             # Upgrade and rollback an actual preceding root on the same isolated local origin.
