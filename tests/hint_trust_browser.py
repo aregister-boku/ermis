@@ -44,7 +44,7 @@ try:
   expect(page.locator("#tr-tooltip")).to_be_hidden()
   expect(page.locator("#answerHint")).to_have_attribute("aria-expanded","false")
   assert page.evaluate("help===''")
-  expected=page.evaluate("current.q.hint.trim()")
+  expected=page.evaluate("hintCopy(current.q)")
   page.locator("#answerHint").click();expect(page.locator("#hintText")).to_be_visible()
   expect(page.locator("#hintText")).to_have_text("Hint: "+expected)
   expect(page.locator("#hintText")).to_be_in_viewport()
