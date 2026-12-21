@@ -373,7 +373,7 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.21.0")
+            expect(page.locator(".release-version")).to_contain_text("v1.22.0")
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_role("button",name="Lessons",exact=True).click()
@@ -389,7 +389,7 @@ try:
             entry.press("Enter")
             expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
-            expect(page.get_by_text("Conversation preview · v1.21.0 · No saved history")).to_be_visible()
+            expect(page.get_by_text("Conversation preview · v1.22.0 · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
             page.get_by_role("button",name="Start conversation").click()
             answer("Γεια σου!")

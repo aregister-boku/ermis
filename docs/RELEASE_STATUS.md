@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.21.0 (517 question IDs, 739 listed answers); ERM-086 Greek-only translation, ten phrase pronunciation controls and hint safeguards. Owner approved promotion; premerge CI, Pages deployment and public production pronunciation smoke passed. Original unsolicited hint cause unconfirmed. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 36 learner-friendly scoring (ERM-083) and direct keyboard help (ERM-087 partial); premerge CI, Pages deployment, hosted acceptance and live smoke passed; owner acceptance pending. Production v1.21.0 unchanged. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 37 / v1.22.0-rc.37: scoring integrity, direct keyboard help and hint cues; premerge and postmerge regression, migration and hosted acceptance passed. Owner requested production promotion; v1.22.0 candidate pending production CI and deployment. |
 
 ## Production acceptance evidence
 
@@ -20,7 +20,7 @@ Public Pages exposure is not authenticated access. Current production scope is o
 
 ## Rollback and next release
 
-If a significant regression is discovered, revert PR #92 via reviewed PR to the previous verified production v1.20.0 root blob `afbd28533ce3ac2db86e8133f8dfa2cbe058e8f3` (prior main commit `bd2f2ca184954850814e942d9d271a1a838de002`) and matching conversation modules and version-specific tests. Preserve storage keys, original backup and existing drafts; verify Pages and historical data after rollback. Next: owner production smoke, ERM-083 learner-friendly metrics, ERM-084 topic-centered navigation, instructor feedback, applicable pilot gates, and ERM-068 Office master reconciliation.
+If a significant regression is discovered, revert PR #92 via reviewed PR to the previous verified production v1.20.0 root blob `afbd28533ce3ac2db86e8133f8dfa2cbe058e8f3` (prior main commit `bd2f2ca184954850814e942d9d271a1a838de002`) and matching conversation modules and version-specific tests. Preserve storage keys, original backup and existing drafts; verify Pages and historical data after rollback. Next: gate v1.22.0 production promotion, then owner production smoke, ERM-084 topic-centered navigation, instructor feedback, applicable pilot gates, and ERM-068 Office master reconciliation.
 
 ## December 18 — v1.14.0 deployment evidence (historical)
 - [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; owner subsequently reported all four requested smoke checks passed (see below).
