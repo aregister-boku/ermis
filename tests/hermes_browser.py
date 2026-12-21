@@ -42,6 +42,8 @@ try:
           Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {constructor(text){this.text=text;}}});
         })()""")
         page.goto(base+"conversation/index.html")
+        if not production:
+            expect(page.get_by_text("v1.22.0-rc.37 · Staging 37 · No saved history")).to_be_visible()
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
