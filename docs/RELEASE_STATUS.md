@@ -1,11 +1,15 @@
-# Ermis release status — 2026-12-21
+# Ermis release status — 2026-12-22
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.22.0 (517 question IDs, 739 listed answers); ERM-083 scoring/first-daily-answer integrity, ERM-081 hint cues/disclosure, ERM-087 keyboard anchor; required CI, Pages, postmerge regression/migration and owner-reported live production acceptance passed. Nonblocking follow-ups remain. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 37 / v1.22.0-rc.37: scoring integrity, direct keyboard help and hint cues; premerge and postmerge regression, migration and hosted acceptance passed. Promoted to v1.22.0; public Pages deployment and owner-reported live acceptance passed. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 38 / v1.23.0-rc.38 candidate: ERM-078 visible Greek heritage badge collection and one-time live award. Staging-only; premerge, Pages, hosted and owner acceptance to be recorded separately. Previously deployed Staging 37 was promoted to production v1.22.0. |
+
+## December 22 — ERM-078 badge visibility candidate
+
+Staging 38 adds an always-visible section badge collection above recurring practice patterns, eight original illustrated medallions with English and Greek names (mythological figures and Christian saints depicted distinctly and respectfully), larger dark-olive serif heading, earned count and responsive progress cards. Show a brief inline award only when a newly qualifying saved answer changes existing badge eligibility; no replay on refresh, navigation, repeat correct answers or historical imports. Active checkpoint results are disclosed only after ending the assessment; existing eligibility and storage remain unchanged. Motion is brief, optional via reduced-motion preference, and does not interrupt keyboard flow. No new telemetry or runtime data collection. Production v1.22.0 remains unchanged; owner staging acceptance required.
 
 ## Office master reconciliation — December 21
 
