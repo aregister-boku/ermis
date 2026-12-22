@@ -20,11 +20,12 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.23.0-rc.38")
+        expect(page.locator(".release-version")).to_contain_text("v1.23.0-rc.39")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
         expect(page.locator("#badgeEarnedCount")).to_have_text("0 of 8 earned")
+        expect(page.locator('.badge-intro')).to_contain_text('Unassisted answers in a separate revisit session count toward badges')
         expect(page.locator("#sectionAchievements article")).to_have_count(8)
         expect(page.locator("#sectionAchievements .earned")).to_have_count(0)
         expect(page.locator(".badge-celebration")).to_have_count(0)
@@ -64,9 +65,13 @@ try:
         expect(page.locator(".badge-celebration")).to_have_count(0)
         assert not page.evaluate("badgeEarnedSnapshot().has('daily')")
         page.evaluate("finish(true)")
-        # Genuine unaided success celebrates exactly once, without moving focus to a dialog.
-        start(target)
+        # A separate same-day revisit is qualifying coverage but not an additional headline attempt.
+        headline_before=page.evaluate("JSON.stringify(firstDailyRecall(dashboardEvidence().i))")
+        start(target,"mistakes")
+        assert page.evaluate("session.mode==='mistakes' && current.phase==='independent'")
         answer()
+        assert page.evaluate("JSON.stringify(firstDailyRecall(dashboardEvidence().i))")==headline_before
+        # Genuine unaided success celebrates exactly once, without moving focus to a dialog.
         award=page.locator(".badge-celebration[data-new-badge=daily]")
         expect(award).to_have_count(1)
         expect(award).to_contain_text("You earned Hermes")
@@ -108,6 +113,6 @@ try:
         assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).events.length===S.events.length && !Object.keys(JSON.parse(localStorage.getItem(KEY))).some(k=>/badge|award/i.test(k))")
         assert not errors, errors
         browser.close()
-        print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")
+        print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, separate revisit coverage and unchanged headline, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")
 finally:
     server.shutdown()

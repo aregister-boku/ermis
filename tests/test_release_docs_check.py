@@ -1,5 +1,5 @@
 import unittest
-from release_docs_check import check
+from release_docs_check import check, check_staging
 
 class ReleaseDocsCheckTests(unittest.TestCase):
     def setUp(self):
@@ -28,6 +28,24 @@ class ReleaseDocsCheckTests(unittest.TestCase):
 
     def test_duplicate_production_rows(self):
         self.assertTrue(check(self.readme, self.index, self.register * 2, self.html))
+
+class StagingReleaseLabelTests(unittest.TestCase):
+    def setUp(self):
+        self.register = "| [Independent staging](https://example.com/staging) | Staging 39 / v1.23.0-rc.39 candidate |"
+        self.stage = 'STAGING · v1.23.0 release candidate 39 <span class="release-version">v1.23.0-rc.39 · Independent curriculum · Staging 39</span>'
+        self.talk = '<header><a>Back</a><span>v1.23.0-rc.39 · Staging 39 · No saved history</span></header>'
+
+    def test_aligned(self):
+        self.assertEqual(check_staging(self.register, self.stage, self.talk), [])
+
+    def test_stale_talk(self):
+        self.assertTrue(check_staging(self.register, self.stage, self.talk.replace("rc.39", "rc.37").replace("Staging 39", "Staging 37")))
+
+    def test_stale_banner(self):
+        self.assertTrue(check_staging(self.register, self.stage.replace("release candidate 39", "release candidate 38"), self.talk))
+
+    def test_stale_register(self):
+        self.assertTrue(check_staging(self.register.replace("rc.39", "rc.38"), self.stage, self.talk))
 
 if __name__ == "__main__":
     unittest.main()
