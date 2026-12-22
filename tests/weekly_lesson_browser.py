@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.22.0" if PRODUCTION else "v1.23.0-rc.39")
+        expect(page.locator(".release-version")).to_contain_text("v1.23.0" if PRODUCTION else "v1.23.0-rc.39")
         from greek_translation_checks import check_greek_translation
         check_greek_translation(page)
         page.reload()
@@ -191,12 +191,9 @@ try:
             assert page.evaluate("storyAnswers.length===0")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
-            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.22.0" if PRODUCTION else "conversation/index.html")
+            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.23.0" if PRODUCTION else "conversation/index.html")
             page.get_by_role("button",name="My Progress",exact=True).click()
-            if PRODUCTION:
-                page.get_by_text("Section badges",exact=True).click()
-            else:
-                expect(page.get_by_role("heading",name="Section badges")).to_be_visible()
+            expect(page.get_by_role("heading",name="Section badges")).to_be_visible()
             expect(page.locator("#sectionAchievements article")).to_have_count(8)
             expect(page.locator("#sectionAchievements .earned")).to_have_count(0)
             assert page.evaluate("S.events.length===0")
@@ -355,65 +352,66 @@ try:
         expect(page.locator('#progressSummary')).to_contain_text('2 of 2 delayed answers correct without help')
         assert not errors,errors
         if PRODUCTION:
-            # Upgrade and rollback an actual preceding root on the same isolated local origin.
-            # Source is the previously accepted v1.18.1 commit, not a handwritten backup.
-            prior=subprocess.check_output(["git","show","2a75b05489f743518ebbfb8f2037e27466e9002a:index.html"],cwd=ROOT)
-            assert b"v1.18.1" in prior
-            migration=browser.new_context(viewport={"width":390,"height":844} if os.getenv("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
-            previous_url=origin+"/prior-production.html"
-            def route_previous(route):
-                if route.request.url==previous_url:
-                    route.fulfill(status=200,content_type="text/html; charset=utf-8",body=prior)
-                elif route.request.url.startswith(origin+"/") and route.request.method in ("GET","HEAD"):
-                    route.continue_()
-                else:
-                    route.abort()
-            migration.route("**/*",route_previous)
-            old=migration.new_page()
-            old_errors=[]
-            old.on("pageerror",lambda e:old_errors.append(str(e)))
-            old.on("dialog",lambda d:d.accept())
-            old.goto(previous_url)
-            expect(old.locator(".release-version")).to_contain_text("v1.18.1")
-            old.evaluate("ermisAnalytics.choose(false)")
-            assert old.evaluate("ermisAnalytics.read()==='no'")
-            old.get_by_role("button",name="Practice",exact=True).click()
-            old.locator("#mode").select_option("topic-body")
-            old.locator("#limit").select_option("5")
-            old.locator("#sessionStart").click()
-            old.wait_for_function("!!session && !!current && !startingPractice")
-            old.locator("#answer").fill(old.evaluate("current.q.answers[0]"))
-            old.locator("#submitAnswer").click()
-            old.wait_for_function("checked")
-            old.locator('#feedback [data-practice-action="next"]').click()
-            old.locator("#answer").fill("retained synthetic v1.18.1 draft")
-            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.18.1 draft'")
-            baseline=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
-            old.goto(base)
-            expect(old.locator(".release-version")).to_contain_text("v1.22.0")
-            assert old.evaluate("ermisAnalytics.read()==='no'")
-            expect(old.locator("#ermisAnalyticsNotice")).to_be_hidden()
-            old.wait_for_function("!!session && !!current")
-            old.get_by_role("button",name="Practice",exact=True).click()
-            expect(old.locator("#answer")).to_have_value("retained synthetic v1.18.1 draft")
-            assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==baseline
-            old.locator("#answer").fill(old.evaluate("current.q.answers[0]"))
-            old.locator("#submitAnswer").click()
-            old.wait_for_function("checked")
-            old.locator('#feedback [data-practice-action="next"]').click()
-            old.locator("#answer").fill("retained synthetic v1.22.0 draft")
-            old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.22.0 draft'")
-            updated=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
-            assert len(updated["events"])==len(baseline["events"])+1 and updated["events"][:-1]==baseline["events"]
-            assert updated["events"][-1]["applicationVersion"]=="1.22.0"
-            old.goto(previous_url)
-            old.wait_for_function("!!session && !!current")
-            old.get_by_role("button",name="Practice",exact=True).click()
-            expect(old.locator("#answer")).to_have_value("retained synthetic v1.22.0 draft")
-            assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==updated
-            assert not old_errors,old_errors
-            migration.close()
-            print("PASS same-origin v1.18.1 to v1.22.0 upgrade and rollback with original/added history and typed draft")
+            for prior_version,prior_sha in (("v1.18.1","2a75b05489f743518ebbfb8f2037e27466e9002a"),("v1.22.0","a599beb89bbbd13c0d481663de4ba5a04266c3ed")):
+                # Upgrade and rollback an actual preceding root on the same isolated local origin.
+                # Source is an actual accepted production commit, not a handwritten backup.
+                prior=subprocess.check_output(["git","show",prior_sha+":index.html"],cwd=ROOT)
+                assert prior_version.encode() in prior
+                migration=browser.new_context(viewport={"width":390,"height":844} if os.getenv("ERMIS_MOBILE")=="1" else {"width":1440,"height":900})
+                previous_url=origin+"/prior-production.html"
+                def route_previous(route):
+                    if route.request.url==previous_url:
+                        route.fulfill(status=200,content_type="text/html; charset=utf-8",body=prior)
+                    elif route.request.url.startswith(origin+"/") and route.request.method in ("GET","HEAD"):
+                        route.continue_()
+                    else:
+                        route.abort()
+                migration.route("**/*",route_previous)
+                old=migration.new_page()
+                old_errors=[]
+                old.on("pageerror",lambda e:old_errors.append(str(e)))
+                old.on("dialog",lambda d:d.accept())
+                old.goto(previous_url)
+                expect(old.locator(".release-version")).to_contain_text(prior_version)
+                old.evaluate("ermisAnalytics.choose(false)")
+                assert old.evaluate("ermisAnalytics.read()==='no'")
+                old.get_by_role("button",name="Practice",exact=True).click()
+                old.locator("#mode").select_option("topic-body")
+                old.locator("#limit").select_option("5")
+                old.locator("#sessionStart").click()
+                old.wait_for_function("!!session && !!current && !startingPractice")
+                old.locator("#answer").fill(old.evaluate("current.q.answers[0]"))
+                old.locator("#submitAnswer").click()
+                old.wait_for_function("checked")
+                old.locator('#feedback [data-practice-action="next"]').click()
+                old.locator("#answer").fill("retained synthetic "+prior_version+" draft")
+                old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==="+repr("retained synthetic "+prior_version+" draft"))
+                baseline=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
+                old.goto(base)
+                expect(old.locator(".release-version")).to_contain_text("v1.23.0")
+                assert old.evaluate("ermisAnalytics.read()==='no'")
+                expect(old.locator("#ermisAnalyticsNotice")).to_be_hidden()
+                old.wait_for_function("!!session && !!current")
+                old.get_by_role("button",name="Practice",exact=True).click()
+                expect(old.locator("#answer")).to_have_value("retained synthetic "+prior_version+" draft")
+                assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==baseline
+                old.locator("#answer").fill(old.evaluate("current.q.answers[0]"))
+                old.locator("#submitAnswer").click()
+                old.wait_for_function("checked")
+                old.locator('#feedback [data-practice-action="next"]').click()
+                old.locator("#answer").fill("retained synthetic v1.23.0 draft")
+                old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.23.0 draft'")
+                updated=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
+                assert len(updated["events"])==len(baseline["events"])+1 and updated["events"][:-1]==baseline["events"]
+                assert updated["events"][-1]["applicationVersion"]=="1.23.0"
+                old.goto(previous_url)
+                old.wait_for_function("!!session && !!current")
+                old.get_by_role("button",name="Practice",exact=True).click()
+                expect(old.locator("#answer")).to_have_value("retained synthetic v1.23.0 draft")
+                assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==updated
+                assert not old_errors,old_errors
+                migration.close()
+                print(f"PASS same-origin {prior_version} to v1.23.0 upgrade and rollback with original/added history and typed draft")
         browser.close()
         print("PASS fresh weekly topic selection, empty state, scoped practice/reinforcement, refresh recovery, saved lesson workflow")
 finally:
