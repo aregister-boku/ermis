@@ -30,6 +30,21 @@ def check(readme, index, register, html, root_changed=False):
         errors.append(f"Production root {footer[0]} and register {rows[0]} disagree; reconcile the verified deployment")
     return errors
 
+def check_staging(register, stage, conversation):
+    """Require one current staging version across the register, root and Talk."""
+    rows = re.findall(r"^\|\s*\[Independent staging\]\([^\n]+?\)\s*\|\s*Staging (\d+) / (" + VERSION + r")\b", register, re.M)
+    footers = re.findall(r'<span class="release-version">\s*(' + VERSION + r')\s*·[^<]+?Staging (\d+)\b', stage)
+    banners = re.findall(r'STAGING · (v\d+\.\d+\.\d+) release candidate (\d+)\b', stage)
+    talks = re.findall(r'<header>[^\n]*?<span>\s*(' + VERSION + r')\s*· Staging (\d+)\b', conversation)
+    if not all(len(x) == 1 for x in (rows, footers, banners, talks)):
+        return ["Independent staging register, root footer/banner and Talk header must each identify a single candidate"]
+    number, version = rows[0]
+    stable, rc = banners[0]
+    expected = (version, number)
+    if footers[0] != expected or talks[0] != expected or (stable + "-rc." + rc, rc) != expected or not version.endswith("-rc." + number):
+        return ["Independent staging release label mismatch: register, root and Talk must agree"]
+    return []
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="")
@@ -44,6 +59,7 @@ def main():
         root_changed = result.returncode == 1
     files = ["README.md", "docs/README.md", "docs/RELEASE_STATUS.md", "index.html"]
     errors = check(*( (ROOT / name).read_text(encoding="utf-8") for name in files), root_changed=root_changed)
+    errors += check_staging((ROOT / "docs/RELEASE_STATUS.md").read_text(encoding="utf-8"), (ROOT / "staging/independent/index.html").read_text(encoding="utf-8"), (ROOT / "staging/independent/conversation/index.html").read_text(encoding="utf-8"))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
