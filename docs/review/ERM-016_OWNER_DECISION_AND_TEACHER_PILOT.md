@@ -1,5 +1,7 @@
 # ERM-016 — Owner decision and teacher validation plan
 
+Historical decision record: dated statuses below apply to the checkpoint described. See [current release status](../RELEASE_STATUS.md) for operative deployment and audience restrictions.
+
 Decision recorded 2026-12-17. Andrea Register stated her intention to accept the linguistic review and demonstrate Ermis to Eleni after Christmas 2026. This records owner intent, not item-level sign-off or qualified independent linguistic acceptance. The review guide identifies 517 questions and 736 listed answers in its PR #27 snapshot; final candidate identity and completion of corrections must be reconciled before formal closure.
 
 ## Gate disposition

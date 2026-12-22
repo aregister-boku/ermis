@@ -1,7 +1,26 @@
 # P0 acceptance workstream — independent curriculum
-Decision date: 2026-12-16. No gate closed by this update. No application promotion or repository visibility change.
+Initial decision date: 2026-12-16. Earlier candidate sections retain historical evidence.
 
-## Candidate evidence
+## Current scoped dispositions — December 21, 2026
+
+Current production is documented in [RELEASE_STATUS.md](RELEASE_STATUS.md). v1.22.0 passed required CI, Pages deployment, postmerge regression and migration and owner-reported live acceptance. This is scoped release acceptance, not a global P0 closure or wider pilot authorization.
+
+| Gate | Current disposition / remaining action |
+|---|---|
+| ERM-004 / ERM-061 | Scoped recovery and migration accepted; current regression and migration passed; owner reported reload persistence. Preserve original backup and existing storage keys. |
+| ERM-016 / ERM-056 | Independent curriculum deployed and scoped owner acceptance retained (517 IDs/739 listed answers); qualified language review, alternative answers and coverage gaps remain open. ERM-100 optional matching pronoun handling released; instructor follow-up pending. |
+| ERM-040 | Prior rotation acceptance retained; broader repeated narrow-pool/word-family review remains open. |
+| ERM-051 / ERM-082 | Existing consented scope and automated consent/privacy regression passed; provider-side receipt/QA exclusion and fresh-profile manual consent retest remain open. |
+| ERM-055 | Scoped owner risk acceptance is not legal certification; historical provenance/rights and broader distribution review remain open. |
+| ERM-059 | Restricted access deferred; no independent learner invitations or broader rollout authorized. |
+| ERM-068 | Markdown reconciliation in progress; Office v1.30 is still the prior v1.18.0 scope snapshot pending reconciliation and owner review. |
+| ERM-069 / ERM-070 / ERM-083 | Short fixed sets released; v1.22.0 owner accepted first-daily-answer integrity and same-day revisits. Later-day metric/feedback copy and matched pilot outcomes remain open. |
+
+## Historical gate evidence
+
+The dated sections below are checkpoint evidence, not current deployment or invitation authorization.
+
+## Initial candidate evidence (historical)
 Branch feature/independent-greek-curriculum; exact tested candidate HTML blob 372d12e35ad478771c2dc23c807a47969949be87. Latest test/workflow commit 6d5c972844e0ef265d2f280a2e4165f2b346a38c.
 - 499 items, 8 topics, 181 reused IDs. Initial audit found one lost sigma-context qualification, corrected in e66fe2d53d81716093b7eb4354523cf2b2fb8844. All others matched prior normalized prompt, skill and accepted-answer set; no duplicate normalized prompts found. Exact equivalence is a technical comparison, not independent linguistic review.
 - Extracted JS checks executed: all 617 listed answer variants graded correct; final sigma rejected in the medial-sigma question; missing article in neuter genitive graded partial; 32 twenty-item topic sets checked for scope, size, duplicate prompts and unused-first rotation; 6 migration assertions including archive retention, compatible draft, merged snapshot and repeat-import idempotence. These do not prove all valid Greek alternatives are accepted.
@@ -9,7 +28,7 @@ Branch feature/independent-greek-curriculum; exact tested candidate HTML blob 37
 - Candidate learning and analytics storage isolated from legacy staging/production. Mock analytics checks passed: old consent ignored, explicit opt-in, topic label, no raw answers/notes in payload, staging/version labels and privacy flags, retry stability, opt-out cleanup and no further sends. No live external analytics traffic generated.
 - Reproducible tests: tests/independent-curriculum.cjs, tests/independent-analytics.cjs, tests/independent_browser.py. Candidate-only Actions run [49964726128](https://github.com/aregister-boku/ermis/actions/runs/49964726128) completed successfully: candidate logic, desktop Chromium and mobile WebKit (3/3 jobs). Browser checks exercised topic navigation, grading, typed draft reload, archived retired-draft import, no analytics before consent, and axe audit of the topic screen. This is targeted candidate QA, not the full release matrix. Original production regression remains separate; full candidate release matrix remains required.
 
-## P0 status and exit criteria
+## Initial P0 status and exit criteria (historical)
 | ID | Work completed in this increment | Remaining |
 |---|---|---|
 | ERM-004 | Local migration logic and synthetic backup checks | Actual same-origin upgrade and rollback with real-format synthetic fixtures; owner recovery acceptance |
@@ -83,7 +102,7 @@ PRs #27–29 merged (grammar explanation, provenance, initial review package). O
 ## December 17 — teacher demonstration, scope deferral and reference remediation
 Owner intends linguistic review acceptance and will show Ermis to Eleni after Christmas. Owner explicitly deferred email-based sign-in. ERM-059 remains open/deferred for classroom pilot, not a blocker for supervised demonstration on the owner's device. Do not invite learners or claim authenticated access. PR33 merged after regression 50186211110; PR34 regression 50185924399 and migration 50185924311 passed; PR35 regression 50186746973 and migration 50186747019 passed and merged. Current independent staging source blob e94d67502a6a475c8252867d328a2ab5f395fca9; 517 IDs and 739 listed answers retained. Reference changes require exact-candidate hosted QA, qualified review and owner acceptance. See review/ERM-055_TRANSLATION_PRONUNCIATION_TRACE.md and related review evidence. Three P0 gates accepted (004, 040, 051), five open (016, 055, 056, 059 deferred, 061). No production promotion, rights clearance or authentication change authorized.
 
-## December 18 — release and pilot readiness reconciliation (current disposition)
+## December 18 — release and pilot readiness reconciliation (historical disposition)
 This supersedes earlier pending-release counts, not historical evidence. See [release status](RELEASE_STATUS.md) and PR37/48. Both postmerge v1.13.0 workflows passed (50245004162, 50245004130). Live cloud-browser Hermes smoke passed; personal-device recovery and actual voice remain owner verification items.
 
 | Gate | Current disposition | Remaining / next evidence |
@@ -108,7 +127,7 @@ Do not sum mixed scoped acceptances and deferred risks into a single misleading 
 - PostHog project 813211, December 1–18 (partial day): anonymous event receipt by environment and synthetic_qa. All observed practice event categories either explicitly synthetic or missing QA classification. Existing dashboard excludes marked QA, but missing labels are not evidence of authentic pilot participation. Strict eligible pilot cohort not established. See [metric validation](ERM-070_METRIC_VALIDATION.md). ERM-070 remains open for approved cohort/baseline; no data deleted, no analytics settings changed, no learner invitations.
 - Production root blob unchanged `d9c99f268334950377d8ac96159e9b70077de846`; staging blob `83c44032188d6e28cf4dcb4c3294d7bd1b2ef55d`. v1.24 master revisions proposed for owner review; ERM-068 remains open until review. No production release authorization.
 
-## December 18 — v1.14.0 deployment evidence (current)
+## December 18 — v1.14.0 deployment evidence (historical)
 - [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; explicit owner approval and backup retention for this cutover have not been separately recorded.
 - Premerge regression (50353815087), Hermes (50353815049) and migration (50353815055) passed. Postmerge [regression](https://github.com/aregister-boku/ermis/actions/runs/50355013310), [hosted staging](https://github.com/aregister-boku/ermis/actions/runs/50355013293) and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50355013445) passed.
 - Live production cloud browser displayed v1.14.0, zero saved answers in the test profile, weekly lesson practice option, My Progress independent accuracy and 7+ day retention empty states, metric definitions and Hermes entry. Read-only navigation only; personal history, actual production session completion, analytics preferences and device voice not reverified in this smoke.

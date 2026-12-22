@@ -1,4 +1,6 @@
 # ERM-070 — Learning metrics validation (P0)
+
+Historical decision record: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
 2026-12-18 · Staging 12 candidate; not a production cutover.
 
 ## Measurement contract

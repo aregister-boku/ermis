@@ -1,4 +1,6 @@
 # Independent curriculum — hosted staging preview
+
+Historical decision record: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
 Version v1.11.10. Exact candidate HTML blob 372d12e35ad478771c2dc23c807a47969949be87, targeted regression run 49964726128 (3/3 successful). Separate public testing path: https://aregister-boku.github.io/ermis/staging/independent/ . Existing root production and legacy staging paths unchanged. Learning storage key ermis-independent-staging-v1; independent analytics consent/ID/queue, staging environment only. Use synthetic data or a copy of a backup for migration tests. Do not recruit classmates or treat this preview as rights-cleared or access restricted. Full P0 acceptance remains outstanding. Publication initiated; verify Pages deployment and exact hosted version separately.
 
 ## Staging 3 — owner UX findings, 2026-12-16
