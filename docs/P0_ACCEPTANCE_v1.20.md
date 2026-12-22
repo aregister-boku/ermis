@@ -13,7 +13,7 @@ Current production is documented in [RELEASE_STATUS.md](RELEASE_STATUS.md). v1.2
 | ERM-051 / ERM-082 | Existing consented scope and automated consent/privacy regression passed; provider-side receipt/QA exclusion and fresh-profile manual consent retest remain open. |
 | ERM-055 | Scoped owner risk acceptance is not legal certification; historical provenance/rights and broader distribution review remain open. |
 | ERM-059 | Restricted access deferred; no independent learner invitations or broader rollout authorized. |
-| ERM-068 | Markdown reconciliation in progress; Office v1.30 is still the prior v1.18.0 scope snapshot pending reconciliation and owner review. |
+| ERM-068 | Markdown and Office v1.31 reconciled to v1.22.0; 100 tracked IDs and 220 acceptance-test records; owner master review remains open. |
 | ERM-069 / ERM-070 / ERM-083 | Short fixed sets released; v1.22.0 owner accepted first-daily-answer integrity and same-day revisits. Later-day metric/feedback copy and matched pilot outcomes remain open. |
 
 ## Historical gate evidence
@@ -181,3 +181,9 @@ Owner approved this scope for promotion; owner production device smoke and quali
 - [PR #76](https://github.com/aregister-boku/ermis/pull/76) merged at `7b25840da99301b6aeacd8875dad34d01ad3e331` after all three premerge workflows passed: [regression](https://github.com/aregister-boku/ermis/actions/runs/50453644925), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50453644853), [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50453644878). Earlier runs exposed link expectations; fixed environment-specific assertion, rerun passed. Postmerge migration/rollback passed; regression workflow [50453904761](https://github.com/aregister-boku/ermis/actions/runs/50453904761) tracked separately.
 - Live Pages synthetic-browser smoke confirmed root footer v1.16.0, Talk to Ermis versioned link, preview header, guided nickname three-turn flow, greeting acknowledgment, skipped redundant name prompt, and lowercase εσύ; answered with “Εγώ είμαι καλά, ευχαριστώ!” followed by “Εσύ πώς είσαι;” and English guidance rather than redundant suggestion. No real learner data used; owner physical-device and historical-progress smoke remains separate.
 - Word PRD and Excel backlog v1.28 merged; testing formula retained, 80 requirements and 185 test cases. Scoped ERM-074 increment deployed; full ERM-054 and pilot access, qualified review, rights, metrics and recorded audio remain open. Owner document review remains open.
+
+
+## December 21 — ERM-068 Office master reconciliation
+
+- v1.31 Word/Excel masters preserve prior dated evidence (80 existing IDs and 185 prior test records), add ERM-081–100 and 35 scoped or follow-up acceptance-test records. Formula rollups cover all 100 IDs and 220 tests. Technical acceptance and owner-reported functional acceptance are distinct from broader gates and future work.
+- PR #96 release consistency guard and Pages passed; [postmerge regression](https://github.com/aregister-boku/ermis/actions/runs/50943480910) passed after retry of cancelled WebKit job. Current app remains v1.22.0; owner master review, qualified language/rights/access review, pilot baseline and manual follow-ups remain open. No new learner authorization or telemetry.
