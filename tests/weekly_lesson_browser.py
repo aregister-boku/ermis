@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.22.0" if PRODUCTION else "v1.22.0-rc.37")
+        expect(page.locator(".release-version")).to_contain_text("v1.22.0" if PRODUCTION else "v1.23.0-rc.38")
         from greek_translation_checks import check_greek_translation
         check_greek_translation(page)
         page.reload()
@@ -193,7 +193,10 @@ try:
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
             expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.22.0" if PRODUCTION else "conversation/index.html")
             page.get_by_role("button",name="My Progress",exact=True).click()
-            page.get_by_text("Section badges",exact=True).click()
+            if PRODUCTION:
+                page.get_by_text("Section badges",exact=True).click()
+            else:
+                expect(page.get_by_role("heading",name="Section badges")).to_be_visible()
             expect(page.locator("#sectionAchievements article")).to_have_count(8)
             expect(page.locator("#sectionAchievements .earned")).to_have_count(0)
             assert page.evaluate("S.events.length===0")
