@@ -471,3 +471,9 @@ Next: broader hint audit and original intermittent symptom follow-up if reproduc
 ## December 22 — v1.23.0 production promotion candidate (ERM-078)
 
 Owner authorized promotion of RC39; staged version-label fix, badge clarification and both retried WebKit checks accepted as automated evidence. Apply scoped visible eight-medallion collection, existing completion rule and one-time live celebration to the production baseline only; no scoring, storage, curriculum, analytics schema or access changes. Production-specific tests verify exact unaided coverage/revisit, no historical re-award, checkpoint deferral, reduced motion, the real v1.22.0 and v1.18.1 same-origin history/draft upgrade and rollback, consistent version labels. Keep all other known UX follow-ups open, including generic hints and counts-first display. See [release status](RELEASE_STATUS.md) for verified deployment, not a candidate claim. Office v1.31 reconciliation remains outstanding.
+
+## December 22 — v1.23.0 production deployment (ERM-078)
+
+- [PR #100](https://github.com/aregister-boku/ermis/pull/100) promoted Staging 39 to v1.23.0; Pages and live root, My Progress and Talk version verified. Eight illustrated badges show section completion, not mastery or retention; exact unaided separate-session revisits may count toward the badge while first-daily headline excludes same-day repeats. No data model, scoring, analytics or curriculum change.
+- Full Chromium/WebKit application regression and conversation passed on identical code; final migration workflow uses pinned Playwright 1.56.0 image to avoid apt installation timeouts. Both premerge and postmerge legacy migration/rollback rehearsals passed. See [release register](RELEASE_STATUS.md) for evidence and verification scope.
+- Owner personal-device smoke, broader pilot gates, known UX follow-ups and Word/Excel v1.31 master reconciliation remain open. No wider rollout authorization.
