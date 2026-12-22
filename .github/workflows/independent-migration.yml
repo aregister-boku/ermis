@@ -20,6 +20,13 @@ permissions:
 jobs:
   migration:
     runs-on: ubuntu-24.04
+    # Match the Python package and browser binaries; avoid transient apt mirror timeouts.
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.56.0-noble@sha256:a7f6cf3ae520c9d670ad956572c13747ed5abdbba5123a01526f873ed1662528
+      options: --user 1001 --ipc=host
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 12
     strategy:
       fail-fast: false
@@ -40,7 +47,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps ${{ matrix.browser }}
       - run: python tests/independent_migration.py
       - name: Production candidate migration and rollback
         run: |
