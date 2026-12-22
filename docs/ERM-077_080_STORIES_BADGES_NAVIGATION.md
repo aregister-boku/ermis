@@ -83,3 +83,7 @@ Acceptance: collection is visible directly beneath My Progress summary, before r
 ### Staging 39 — clarify badge coverage versus accuracy
 
 Reviewer observed +2 badge coverage on separate unaided same-day revisit answers and no change to the 7/15 first-daily headline. Preserve this intentional distinction for owner acceptance: exact unaided correct independent/revisit-only and completed-checkpoint IDs count once toward section coverage; aided and immediate in-session reinforcement answers do not. No qualification or historical-data change; My Progress explains the distinction explicitly. A targeted synthetic browser assertion verifies first-daily evidence remains unchanged when a separate revisit earns a badge. Align Talk and root release labels; register and CI validate both. Staging only; no promotion authorized.
+
+### v1.23.0 production candidate
+
+Owner authorized promotion of Staging 39. Copy the identical reviewed illustrated badge asset into the production path and apply only badge collection, live award and explanatory changes onto the established production baseline. Preserve all learning, persistence and privacy contracts. Both staging browser engines and retried WebKit accessibility passed, and hosted staging version-label evidence is recorded on PR #99. Production-specific dual-engine tests and live deployment evidence to be recorded in the authoritative release register. No new learner recruitment or access expansion.

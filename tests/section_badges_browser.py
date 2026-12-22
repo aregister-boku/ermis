@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 origin = f"http://127.0.0.1:{server.server_port}"
-base = origin + "/staging/independent/"
+PRODUCTION = os.getenv("ERMIS_PRODUCTION_CANDIDATE") == "1"
+base = origin + ("/" if PRODUCTION else "/staging/independent/")
 try:
     with sync_playwright() as p:
         browser = getattr(p, os.getenv("ERMIS_BROWSER", "chromium")).launch(**({"executable_path": os.environ["ERMIS_BROWSER_EXECUTABLE"]} if os.getenv("ERMIS_BROWSER_EXECUTABLE") else {}))
@@ -20,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.23.0-rc.39")
+        expect(page.locator(".release-version")).to_contain_text("v1.23.0" if PRODUCTION else "v1.23.0-rc.39")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()

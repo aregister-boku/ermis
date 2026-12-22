@@ -45,6 +45,15 @@ def check_staging(register, stage, conversation):
         return ["Independent staging release label mismatch: register, root and Talk must agree"]
     return []
 
+def check_production_bundle(html, stage, conversation):
+    """Check the candidate root, Talk and future staging production baseline."""
+    footer = re.findall(r'<span class="release-version">\s*(' + VERSION + r')\b', html)
+    talk = re.findall(r'<header>[^\n]*?<span>Conversation preview · (' + VERSION + r')\b', conversation)
+    baseline = re.findall(r'<span class="release-version">[^<]+?Production baseline (' + VERSION + r')\b', stage)
+    if not all(len(x) == 1 for x in (footer, talk, baseline)) or not footer == talk == baseline:
+        return ["Production root, Talk and independent staging production baseline must match"]
+    return []
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="")
@@ -60,6 +69,7 @@ def main():
     files = ["README.md", "docs/README.md", "docs/RELEASE_STATUS.md", "index.html"]
     errors = check(*( (ROOT / name).read_text(encoding="utf-8") for name in files), root_changed=root_changed)
     errors += check_staging((ROOT / "docs/RELEASE_STATUS.md").read_text(encoding="utf-8"), (ROOT / "staging/independent/index.html").read_text(encoding="utf-8"), (ROOT / "staging/independent/conversation/index.html").read_text(encoding="utf-8"))
+    errors += check_production_bundle((ROOT / "index.html").read_text(encoding="utf-8"), (ROOT / "staging/independent/index.html").read_text(encoding="utf-8"), (ROOT / "conversation/index.html").read_text(encoding="utf-8"))
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

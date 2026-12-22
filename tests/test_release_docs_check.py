@@ -1,5 +1,5 @@
 import unittest
-from release_docs_check import check, check_staging
+from release_docs_check import check, check_staging, check_production_bundle
 
 class ReleaseDocsCheckTests(unittest.TestCase):
     def setUp(self):
@@ -46,6 +46,21 @@ class StagingReleaseLabelTests(unittest.TestCase):
 
     def test_stale_register(self):
         self.assertTrue(check_staging(self.register.replace("rc.39", "rc.38"), self.stage, self.talk))
+
+class ProductionBundleLabelTests(unittest.TestCase):
+    def setUp(self):
+        self.html = '<span class="release-version">v1.23.0 · Independent curriculum</span>'
+        self.stage = '<span class="release-version">v1.23.0-rc.39 · Staging 39 · Production baseline v1.23.0</span>'
+        self.talk = '<header><a>Back</a><span>Conversation preview · v1.23.0 · No saved history</span></header>'
+
+    def test_match(self):
+        self.assertEqual(check_production_bundle(self.html, self.stage, self.talk), [])
+
+    def test_stale_talk(self):
+        self.assertTrue(check_production_bundle(self.html, self.stage, self.talk.replace("v1.23.0", "v1.22.0")))
+
+    def test_stale_baseline(self):
+        self.assertTrue(check_production_bundle(self.html, self.stage.replace("baseline v1.23.0", "baseline v1.22.0"), self.talk))
 
 if __name__ == "__main__":
     unittest.main()
