@@ -7,7 +7,7 @@
 | Feature name | Interactive Conversation Companions |
 | Greek name | Μίλα με τον Ερμή |
 | Proposed priority | P1 |
-| Status | Partial production preview (v1.13.0); full specification remains open |
+| Status | Partial production preview, initially released in v1.13.0; full specification remains open. See [release status](RELEASE_STATUS.md) for current version. |
 | Target audience | Adult Greek language learners |
 | Primary character | Hermes (Ερμής) |
 | Platform | Existing Ermis web application |

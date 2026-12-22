@@ -5,8 +5,8 @@ Ermis is an independently developed, AI-assisted Modern Greek learning applicati
 
 ## Where the content comes from
 - General Modern Greek vocabulary, grammar, alphabet and common expressions are linguistic subject matter, not claimed as proprietary.
-- The independent curriculum candidate contains AI-assisted practice prompts, explanations, references and adapted application components, with owner testing and ongoing review. Individual provenance and independent linguistic review are not complete.
-- Earlier prototypes drew on classroom material, including a commercial textbook and class exercises. The independent candidate is intended to replace publisher-specific content; legacy material and historical repository copies still require rights review.
+- The deployed independent curriculum contains AI-assisted practice prompts, explanations, references and adapted application components, with owner testing and ongoing review. Individual provenance and independent linguistic review are not complete.
+- Earlier prototypes drew on classroom material, including a commercial textbook and class exercises. The independent curriculum replaced the publisher-specific production curriculum; legacy material and historical repository copies still require rights review.
 - Kypros Learn Greek Online, FSI/DLI Greek courses, a Greek handwriting workbook and supplemental classroom examples have been considered as educational references. Their mention is not evidence of authorized incorporation, publisher approval or an open license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - A1/CEFR is a proposed learning-coverage framework, not a claim of certification or affiliation.
 

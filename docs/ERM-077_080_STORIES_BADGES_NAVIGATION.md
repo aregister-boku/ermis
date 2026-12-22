@@ -1,5 +1,5 @@
 # Staging 13 — adjective feedback, topic badges, illustrated stories, Hermes navigation
-2026-12-18 · Product owner requests; candidate only; production remains v1.14.0.
+Initial scope recorded 2026-12-18; subsequently deployed in v1.15.0 with v1.15.1 refinements. See [release status](RELEASE_STATUS.md) for current version. Dated candidate statements below are historical.
 
 The owner reported valid Greek adjective καλό being described as unknown when καλοί was required, and requested topic badges, illustrated Greek stories with English subtitles, and a top-level Hermes tab. 
 - ERM-077 P0: known same-family wrong adjective forms receive meaning and case/gender/number diagnosis, preserving grading and uncertainty for unknown forms.

@@ -1,4 +1,6 @@
 # Ermis analytics — staging requirements / backlog addendum
+
+Historical decision record: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
 Status: implementation candidate; production gate open. Base release v1.11.8 QA8.
 Priority P0: instrument opt-in usage before pilot recruitment. No account creation.
 - Default: no analytics network requests or browser analytics ID until affirmative consent. Equal decline button. Persistent choice; withdrawal in Help removes ID and stops future sends. No retroactive deletion implied.
@@ -27,4 +29,4 @@ This addendum does not replace the existing binary PRD/backlog; reconcile them b
 - Companion v1.18 PRD/backlog files prepared from latest v1.17 library copies; binary publication to GitHub remains pending. Preserve older evidence and open non-analytics requirements; do not treat this as global product acceptance.
 
 ## Production reconciliation — December 14, 2026
-PR #17 merged as v1.11.9. See [release reconciliation v1.19](RELEASE_RECONCILIATION_v1.19.md) for current status and remaining acceptance gates. Prior statements of unchanged production above are historical. Production receipt and synthetic QA exclusion remain open.
+PR #17 merged as v1.11.9. See [release reconciliation v1.19](RELEASE_RECONCILIATION_v1.19.md) for the historical release reconciliation. Prior statements of unchanged production above are historical. Production receipt and synthetic QA exclusion remain open.

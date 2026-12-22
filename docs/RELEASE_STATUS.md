@@ -1,16 +1,16 @@
 # Ermis release status — 2026-12-20
 
-This is the authoritative release snapshot. Dated acceptance records retain historical evidence; neither a proposal nor a merged staging change establishes production readiness.
+This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.22.0 (517 question IDs, 739 listed answers); ERM-083 scoring/first-daily-answer integrity, ERM-081 hint cues/disclosure, ERM-087 keyboard anchor; required CI, Pages, postmerge regression/migration and owner-reported live production acceptance passed. Nonblocking follow-ups remain. |
 | [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 37 / v1.22.0-rc.37: scoring integrity, direct keyboard help and hint cues; premerge and postmerge regression, migration and hosted acceptance passed. Promoted to v1.22.0; public Pages deployment and owner-reported live acceptance passed. |
 
-## Historical pre-deployment checkpoint
+## Historical pre-deployment checkpoint (superseded by final v1.22.0 acceptance below)
 [PR #95](https://github.com/aregister-boku/ermis/pull/95) squash merged at `63ca7a429c2f1b3095f8f924a5bf51ffde5a1f79`; production root blob `c6400908a3c28bb737facf783e974bec7f315d36`. Initial browser regression failed only at the obsolete retention-copy assertion after the new ERM-083 scenarios passed. Corrected assertion (same 2-of-2 count, new copy); [full regression](https://github.com/aregister-boku/ermis/actions/runs/50708877654), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50708877672), and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50708877657) subsequently passed. Postmerge [regression](https://github.com/aregister-boku/ermis/actions/runs/50709474549) and [migration](https://github.com/aregister-boku/ermis/actions/runs/50709474473) in progress when inspected. Public Pages version and owner production smoke not yet verified; do not represent as deployed. No Office master reconciliation.
 
-## Production acceptance evidence
+## Earlier production acceptance evidence (historical)
 
 - Original independent cutover: PR #37; owner reported all eight production smoke checks passed for v1.12.0, including historical progress and original backup restore. See [cutover record](releases/INDEPENDENT_PRODUCTION_CUTOVER_PLAN.md).
 - Hermes promotion: [PR #48](https://github.com/aregister-boku/ermis/pull/48), merge `28bf1ce0f5cace5c56dc1d0c9999cb8eddad234a`, production root blob `d9c99f268334950377d8ac96159e9b70077de846`. Owner requested promotion after staged feedback. All three premerge workflow suites passed. Postmerge [regression](https://github.com/aregister-boku/ermis/actions/runs/50245004162) and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50245004130) passed.
@@ -24,6 +24,10 @@ Public Pages exposure is not authenticated access. Current production scope is o
 ## Rollback and next release
 
 If a significant regression is discovered, revert PR #95 via reviewed PR to the previous verified production v1.21.0 root blob `b5a1c671ba6474e378318afc9b6ddd9deedddc1d` (prior main commit `ccd903171d9b42a023d32db5867ce17d7cec83ca`) and matching conversation modules and version-specific tests. Preserve storage keys, original backup and existing drafts; verify Pages and historical data after rollback. Next: ERM-083 feedback/metric copy, ERM-086 glossary gaps, fresh-profile consent retest and ERM-084 topic-centered navigation, instructor feedback, applicable pilot gates, and ERM-068 Office master reconciliation.
+
+## Historical release evidence
+
+The dated sections below preserve prior release and staging decisions; statements about versions, open tests or pending promotion apply to those checkpoints only. For v1.18.1 (ERM-100) and v1.19.0 (ERM-071/081/082), see the dated deployment and acceptance sections in [scope and backlog decisions](PRD_BACKLOG_v1.20_SCOPE.md).
 
 ## December 18 — v1.14.0 deployment evidence (historical)
 - [PR #54](https://github.com/aregister-boku/ermis/pull/54) merged at 2f904936c2eb05f122d101d3e91ecb6098e0fbc7; production root blob `a326962cd94cc98af629bad9ea7d53c32dbd5bd9` matches the proposed candidate. Merge was already complete when inspected; owner subsequently reported all four requested smoke checks passed (see below).

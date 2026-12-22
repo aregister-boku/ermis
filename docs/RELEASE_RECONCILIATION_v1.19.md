@@ -1,5 +1,7 @@
 # Release reconciliation — v1.11.9 / documentation revision 1.19
 
+Historical decision record: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
+
 December 14, 2026. Release commit 6dafc9e4c8415ec8e53a05bfa6e1d7744514348d, PR #17 merged. Pre-merge CI run [35](https://github.com/aregister-boku/ermis/actions/runs/49350954637): six applicable jobs passed. Post-merge run [36](https://github.com/aregister-boku/ermis/actions/runs/49402461571): seven passed, mobile WebKit browser regression cancelled; hosted recovery tests target staging, not production. Do not report full production verification.
 
 ## GitHub disposition
@@ -20,4 +22,4 @@ December 14, 2026. Release commit 6dafc9e4c8415ec8e53a05bfa6e1d7744514348d, PR #
 PostHog dashboard: https://us.posthog.com/project/813211/dashboard/2505113. No confirmed external learner outcomes. Opt-in browser IDs are not unique people. Establish a pilot reporting start date and exclude synthetic QA before interpreting metrics. Preserve athena-class-v1 production storage. No change to curriculum or application code in this reconciliation.
 
 ## Documentation authority
-This record and the analytics addendum supersede earlier release-status statements, not the underlying requirements. The v1.18 Word/Excel library copies are newer than the repository binaries; revised binary publication must be reconciled separately. Archive files are historical evidence only, not runnable release gates.
+At this historical checkpoint, this record and the analytics addendum superseded earlier release-status statements, not the underlying requirements. The current release register now controls deployment facts. The v1.18 Word/Excel library copies are newer than the repository binaries; revised binary publication must be reconciled separately. Archive files are historical evidence only, not runnable release gates.

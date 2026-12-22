@@ -50,7 +50,8 @@ Mastery is based on repeated independent success across different dates, includi
 - Updates to the application at the same website origin normally retain progress when the same browser profile and storage identifiers are used.
 - Private browsing, clearing site data, switching devices or browsers, and opening separately downloaded HTML files can make saved progress unavailable.
 - Download a JSON backup regularly, particularly before an update or device change. Restore it using the application's backup controls.
-- Published class recaps are public. The recap export excludes private notes and learning results, but the organizer should check all public fields before uploading.
+- Published class recap loading is disabled in the independent build. Personal lesson notes remain local; do not upload identifiable student work.
+- Optional product analytics require affirmative consent and can be declined or withdrawn. See [Privacy](PRIVACY.md) for details.
 
 Do not include identifiable student work or personal information in public repository files or feedback reports.
 
@@ -84,15 +85,11 @@ Replace `index.html` in the same repository and keep the published origin stable
 
 ## Project status
 
-**Production: v1.20.0 (ERM-085 conversation and lesson polish).** Owner Staging 33 acceptance passed 5/5; automated premerge checks and live production smoke passed. Evidence is recorded in the release status. See [current release status](docs/RELEASE_STATUS.md) for staging versions, acceptance evidence, applicable gates, rollback and next release. ERM-054 is partially implemented; conversation history is not saved or included in My Progress.
+[Current production and staging releases](docs/RELEASE_STATUS.md) are maintained in the authoritative release register, including deployment evidence, acceptance decisions, open issues and rollback instructions.
 
-Ermis is an early-stage classroom learning prototype. Live-site regression testing, independent linguistic review and classroom feedback are important next steps. Features and curriculum will evolve as the class progresses.
+Ermis is an early-stage Modern Greek learning product. Production release acceptance does not constitute qualified linguistic review, rights clearance, classroom pilot authorization or demonstrated learning effectiveness. ERM-054 remains partially implemented; conversation history is not saved or included in My Progress.
 
-Feedback on incorrect answers, missing curriculum topics or usability issues is welcome. Please include the question, expected answer, observed behavior and application version, without sharing private learning records publicly.
-
-## Current release
-
-v1.18.0 — owner-approved recurring mistake patterns deployed via PR #81; live verification passed. See the [release status](docs/RELEASE_STATUS.md) for evidence and open gates.
+Feedback on incorrect answers, missing curriculum topics and usability issues is welcome. Include the application version, question, expected answer and observed behavior without sharing private learner records publicly.
 
 ## Product documentation
 

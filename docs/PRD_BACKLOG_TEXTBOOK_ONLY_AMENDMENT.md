@@ -1,5 +1,7 @@
 # PRD and backlog amendment — textbook-only educational content
 
+Historical decision record, superseded by the independent curriculum: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
+
 Effective 2026-12-12; product owner decision. Applies to ERM-016 and every future curriculum release.
 
 ## PRD requirement
