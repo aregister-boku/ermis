@@ -8,8 +8,8 @@ Start here. This index distinguishes current product requirements, acceptance de
 
 | Document | Purpose |
 |---|---|
-| [Word PRD](Ermis_PRD.docx) | Product requirements master, document revision v1.30; latest Office snapshot reflects v1.18.0. Current Markdown release and scope decisions supersede stale sections. |
-| [Excel product backlog](Ermis_Product_Backlog.xlsx) | Master requirement and acceptance register, document revision v1.30; 80 requirements and 185 acceptance tests in that snapshot (not a current-scope count). Reconciliation pending. |
+| [Word PRD](Ermis_PRD.docx) | Product requirements master, document revision v1.31; section 23 reconciles production v1.22.0 and current scope. Earlier sections retain historical evidence. |
+| [Excel product backlog](Ermis_Product_Backlog.xlsx) | Master requirement and acceptance register, document revision v1.31; 100 tracked IDs (including 10 PM work packages), 220 acceptance-test records. Owner review pending. |
 | [Current scope and backlog decisions](PRD_BACKLOG_v1.20_SCOPE.md) | Controlling Markdown decisions, including ERM-051–100. Read latest dated sections. |
 | [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) | Dated test evidence and current scoped gate dispositions; distinguish release acceptance from qualified review and pilot readiness. |
 | [ERM-054 conversation companions](ERM-054_CONVERSATION_COMPANIONS.md) | Hermes feature requirements and work-package traceability; partial production preview, not full acceptance. |
@@ -17,7 +17,7 @@ Start here. This index distinguishes current product requirements, acceptance de
 | [Independent staging preview](INDEPENDENT_STAGING_PREVIEW.md) | Earlier staging increments; see latest acceptance evidence for current disposition. |
 | [Content provenance inventory](INDEPENDENT_CONTENT_PROVENANCE.csv) | 517-ID inventory; rights and linguistic review remain open. |
 
-The authoritative application release record is [RELEASE_STATUS.md](RELEASE_STATUS.md). The latest dated Markdown scope and acceptance decisions control where the Office masters disagree. The Word PRD and Excel backlog at document revision v1.30 reflect the v1.18.0 release scope and remain pending reconciliation under ERM-068 with the current production release. Owner document review remains open. Document revisions and application release versions are separate. See [ERM-070 metric validation](ERM-070_METRIC_VALIDATION.md).
+The authoritative application release record is [RELEASE_STATUS.md](RELEASE_STATUS.md). The latest dated Markdown scope and acceptance decisions control where the Office masters disagree. The Word PRD and Excel backlog at document revision v1.31 reconcile the v1.22.0 release, ERM-081–100, scoped acceptance and follow-ups under ERM-068. Owner document review remains open. Document revisions and application release versions are separate. See [ERM-070 metric validation](ERM-070_METRIC_VALIDATION.md).
 
 ## Design and learning quality
 

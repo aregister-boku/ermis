@@ -1,4 +1,4 @@
-# Ermis release status — 2026-12-20
+# Ermis release status — 2026-12-21
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
@@ -6,6 +6,10 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.22.0 (517 question IDs, 739 listed answers); ERM-083 scoring/first-daily-answer integrity, ERM-081 hint cues/disclosure, ERM-087 keyboard anchor; required CI, Pages, postmerge regression/migration and owner-reported live production acceptance passed. Nonblocking follow-ups remain. |
 | [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 37 / v1.22.0-rc.37: scoring integrity, direct keyboard help and hint cues; premerge and postmerge regression, migration and hosted acceptance passed. Promoted to v1.22.0; public Pages deployment and owner-reported live acceptance passed. |
+
+## Office master reconciliation — December 21
+
+Word PRD and Excel backlog document revision v1.31 reconcile production v1.22.0 / Staging 37 and ERM-081–100: 100 tracked IDs (including 10 PM work packages), 220 acceptance-test records, with historical evidence retained. ERM-068 owner document review remains open. The [PR #96](https://github.com/aregister-boku/ermis/pull/96) Markdown release-consistency guard and Pages passed; [postmerge regression](https://github.com/aregister-boku/ermis/actions/runs/50943480910) passed after retry of a cancelled WebKit job. No application version, curriculum, learner history, access or telemetry change.
 
 ## Historical pre-deployment checkpoint (superseded by final v1.22.0 acceptance below)
 [PR #95](https://github.com/aregister-boku/ermis/pull/95) squash merged at `63ca7a429c2f1b3095f8f924a5bf51ffde5a1f79`; production root blob `c6400908a3c28bb737facf783e974bec7f315d36`. Initial browser regression failed only at the obsolete retention-copy assertion after the new ERM-083 scenarios passed. Corrected assertion (same 2-of-2 count, new copy); [full regression](https://github.com/aregister-boku/ermis/actions/runs/50708877654), [conversation](https://github.com/aregister-boku/ermis/actions/runs/50708877672), and [migration/rollback](https://github.com/aregister-boku/ermis/actions/runs/50708877657) subsequently passed. Postmerge [regression](https://github.com/aregister-boku/ermis/actions/runs/50709474549) and [migration](https://github.com/aregister-boku/ermis/actions/runs/50709474473) in progress when inspected. Public Pages version and owner production smoke not yet verified; do not represent as deployed. No Office master reconciliation.
@@ -23,7 +27,7 @@ Public Pages exposure is not authenticated access. Current production scope is o
 
 ## Rollback and next release
 
-If a significant regression is discovered, revert PR #95 via reviewed PR to the previous verified production v1.21.0 root blob `b5a1c671ba6474e378318afc9b6ddd9deedddc1d` (prior main commit `ccd903171d9b42a023d32db5867ce17d7cec83ca`) and matching conversation modules and version-specific tests. Preserve storage keys, original backup and existing drafts; verify Pages and historical data after rollback. Next: ERM-083 feedback/metric copy, ERM-086 glossary gaps, fresh-profile consent retest and ERM-084 topic-centered navigation, instructor feedback, applicable pilot gates, and ERM-068 Office master reconciliation.
+If a significant regression is discovered, revert PR #95 via reviewed PR to the previous verified production v1.21.0 root blob `b5a1c671ba6474e378318afc9b6ddd9deedddc1d` (prior main commit `ccd903171d9b42a023d32db5867ce17d7cec83ca`) and matching conversation modules and version-specific tests. Preserve storage keys, original backup and existing drafts; verify Pages and historical data after rollback. Next: ERM-083 feedback/metric copy, ERM-086 glossary gaps, fresh-profile consent retest and ERM-084 topic-centered navigation, instructor feedback, applicable pilot gates, and owner review of the ERM-068 v1.31 Office masters.
 
 ## Historical release evidence
 

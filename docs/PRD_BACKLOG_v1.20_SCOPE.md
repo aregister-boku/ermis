@@ -450,3 +450,10 @@ Owner requested the next Ermis release and PRD/backlog update. Treat as authoriz
 The root README and documentation index link to the authoritative release register instead of maintaining independent current application versions. Historical baseline versions and evidence remain dated. Documentation-only reconciliation does not change learner data, production or staging application files, analytics, licensing, or rollout authorization.
 
 Acceptance criteria: README has one release-status link and no separate hardcoded current version; documentation index identifies the controlling register; automated check detects production-version drift on documentation-only changes; Office master version and contents match the latest applicable dated decisions, with counts independently reconciled and owner review recorded. As of this increment, Office v1.30 remains a prior scope snapshot; do not close ERM-068 until binary reconciliation and owner review are complete.
+
+
+## December 21 — current Office masters and roadmap control (ERM-068)
+
+Current production v1.22.0 / Staging 37; see [authoritative release register](RELEASE_STATUS.md). Word PRD and Excel backlog v1.31 reconcile the release increments v1.18.1–v1.22.0, ERM-081–100 and existing parent gates. The backlog counts 100 tracked IDs (including 10 PM work packages) and 220 acceptance-test records (35 added; existing evidence retained). Technical and owner-reported scoped acceptance are recorded; no broad pilot or qualified-review clearance inferred. Owner master review remains open.
+
+Next: broader hint audit and original intermittent symptom follow-up if reproduced; fresh consent/physical keyboard retest; immediate wrong-answer and later-day qualifier copy; missing Greek glossary phrase; remaining setup/mobile usability and Skip copy; topic-centered navigation; instructor feedback and rotation follow-up. Competitive desk research complete, hands-on/owner review pending. Interview/positioning, measurement/dashboard and four teaching-week pilot remain gated; no public recruitment, monetization or case study/roadmap publication authorized.
