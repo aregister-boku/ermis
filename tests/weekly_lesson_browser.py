@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.23.0" if PRODUCTION else "v1.23.1-rc.40")
+        expect(page.locator(".release-version")).to_contain_text("v1.23.0" if PRODUCTION else "v1.23.1-rc.41")
         from greek_translation_checks import check_greek_translation
         check_greek_translation(page)
         page.reload()

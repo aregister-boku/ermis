@@ -43,7 +43,7 @@ try:
         })()""")
         page.goto(base+"conversation/index.html")
         if not production:
-            expect(page.get_by_text("v1.23.1-rc.40 · Staging 40 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.23.1-rc.41 · Staging 41 · No saved history")).to_be_visible()
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
