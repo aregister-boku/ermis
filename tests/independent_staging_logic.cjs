@@ -275,7 +275,7 @@ require('./reference_logic.cjs');
 
 // ERM-078/040: every exact core ID is reachable by topic practice, not just the
 // recently omitted ones. Production remains on the previous selector until promotion.
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function badgeCoveredIds(')){
+if(script.includes('function badgeCoveredIds(')){
  const original=structuredClone(h.S),rng=Math.random;let checks=0,completed=0,sets=0;
  const check=(c,m)=>{assert(c,'badge coverage: '+m);checks++;};
  const reset=()=>{for(const k of Object.keys(h.S))delete h.S[k];Object.assign(h.S,h.defaultState());h.setSession(null);h.setPrevious([]);};

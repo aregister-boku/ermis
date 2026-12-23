@@ -21,22 +21,19 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.23.0" if PRODUCTION else "v1.23.1-rc.41")
+        expect(page.locator(".release-version")).to_contain_text("v1.23.1" if PRODUCTION else "v1.23.1-rc.41")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
         expect(page.locator("#badgeEarnedCount")).to_have_text("0 of 8 earned")
-        if PRODUCTION:
-            expect(page.locator('.badge-intro')).to_contain_text('Unassisted answers in a separate revisit session count toward badges')
-        else:
-            expect(page.locator('.badge-intro')).to_have_text('Answer every core question in a section correctly without help to earn its badge.')
-            page.get_by_role('button', name='How progress is measured', exact=True).click()
-            expect(page.locator('#pilot').get_by_role('heading', name='Section badges', exact=True)).to_be_visible()
-            expect(page.locator('#pilot')).to_contain_text('Separate revisit sessions count, even on the same day; immediate extra review does not.')
-            expect(page.locator('#pilot')).to_contain_text('Badges show section completion, not mastery or retention.')
-            expect(page.locator('#pilot')).to_contain_text('only the first recorded non-extra-review answer')
-            page.get_by_role('button', name='← Back to My Progress', exact=True).click()
-            expect(page.get_by_role('heading', name='Section badges', exact=True)).to_be_visible()
+        expect(page.locator('.badge-intro')).to_have_text('Answer every core question in a section correctly without help to earn its badge.')
+        page.get_by_role('button', name='How progress is measured', exact=True).click()
+        expect(page.locator('#pilot').get_by_role('heading', name='Section badges', exact=True)).to_be_visible()
+        expect(page.locator('#pilot')).to_contain_text('Separate revisit sessions count, even on the same day; immediate extra review does not.')
+        expect(page.locator('#pilot')).to_contain_text('Badges show section completion, not mastery or retention.')
+        expect(page.locator('#pilot')).to_contain_text('only the first recorded non-extra-review answer')
+        page.get_by_role('button', name='← Back to My Progress', exact=True).click()
+        expect(page.get_by_role('heading', name='Section badges', exact=True)).to_be_visible()
         expect(page.locator("#sectionAchievements article")).to_have_count(8)
         expect(page.locator("#sectionAchievements .earned")).to_have_count(0)
         expect(page.locator(".badge-celebration")).to_have_count(0)
@@ -122,55 +119,54 @@ try:
         page.evaluate("show('dashboard')")
         expect(page.locator("#badgeEarnedCount")).to_have_text("2 of 8 earned")
         assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).events.length===S.events.length && !Object.keys(JSON.parse(localStorage.getItem(KEY))).some(k=>/badge|award/i.test(k))")
-        if not PRODUCTION:
-            # Exercise actual badge navigation and normal grading, not forced question IDs.
-            # People and relationships is a fresh 38-core-item topic; every set is five
-            # or fewer distinct questions until overage is exhausted.
-            page.evaluate("S.lastPracticeLimit=5;save();show('dashboard')")
-            badge=page.locator('[data-badge=people]')
-            button=badge.get_by_role('button',name='Practice remaining questions for People and relationships')
-            total=page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').total")
-            seen=set()
-            rounds=0
-            while len(seen)<total:
-                rounds+=1
-                assert rounds<=total
+        # Exercise actual badge navigation and normal grading, not forced question IDs.
+        # People and relationships is a fresh 38-core-item topic; every set is five
+        # or fewer distinct questions until overage is exhausted.
+        page.evaluate("S.lastPracticeLimit=5;save();show('dashboard')")
+        badge=page.locator('[data-badge=people]')
+        button=badge.get_by_role('button',name='Practice remaining questions for People and relationships')
+        total=page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').total")
+        seen=set()
+        rounds=0
+        while len(seen)<total:
+            rounds+=1
+            assert rounds<=total
+            page.get_by_role('button',name='My Progress',exact=True).click()
+            expect(button).to_be_visible()
+            button.click()
+            page.wait_for_function("!!session && !!current && !checked")
+            assert page.evaluate("session.mode==='topic-people' && session.target<=5")
+            assert page.evaluate("session.target")<=total-len(seen)
+            if rounds==1:
+                active=page.evaluate("session.id")
+                page.locator('#answer').fill('synthetic draft')
                 page.get_by_role('button',name='My Progress',exact=True).click()
-                expect(button).to_be_visible()
-                button.click()
-                page.wait_for_function("!!session && !!current && !checked")
-                assert page.evaluate("session.mode==='topic-people' && session.target<=5")
-                assert page.evaluate("session.target")<=total-len(seen)
-                if rounds==1:
-                    active=page.evaluate("session.id")
-                    page.locator('#answer').fill('synthetic draft')
-                    page.get_by_role('button',name='My Progress',exact=True).click()
-                    page.locator('[data-badge=body] button[data-practice-badge]').click()
-                    expect(page.locator('#badgePracticeStatus')).to_contain_text('A practice session is active')
-                    assert page.evaluate("session.id")==active
-                    page.get_by_role('button',name='Practice',exact=True).click()
-                    expect(page.locator('#answer')).to_have_value('synthetic draft')
-                while page.evaluate("!!session"):
-                    item=page.evaluate("current.q.id")
-                    assert item not in seen, ('covered item was repeated',item)
-                    seen.add(item)
-                    answer()
-                    if len(seen)==total:
-                        expect(page.locator('.badge-celebration[data-new-badge=people]')).to_contain_text('You earned Saint Anna')
-                    else:
-                        expect(page.locator('.badge-celebration')).to_have_count(0)
-                    page.locator('#feedback button[data-practice-action=next]').click()
-                    page.wait_for_function("!session || !checked")
+                page.locator('[data-badge=body] button[data-practice-badge]').click()
+                expect(page.locator('#badgePracticeStatus')).to_contain_text('A practice session is active')
+                assert page.evaluate("session.id")==active
+                page.get_by_role('button',name='Practice',exact=True).click()
+                expect(page.locator('#answer')).to_have_value('synthetic draft')
+            while page.evaluate("!!session"):
+                item=page.evaluate("current.q.id")
+                assert item not in seen, ('covered item was repeated',item)
+                seen.add(item)
+                answer()
+                if len(seen)==total:
+                    expect(page.locator('.badge-celebration[data-new-badge=people]')).to_contain_text('You earned Saint Anna')
+                else:
+                    expect(page.locator('.badge-celebration')).to_have_count(0)
+                page.locator('#feedback button[data-practice-action=next]').click()
+                page.wait_for_function("!session || !checked")
+            page.get_by_role('button',name='My Progress',exact=True).click()
+            assert page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').count")==len(seen)
+            if rounds==2:
+                page.reload()
                 page.get_by_role('button',name='My Progress',exact=True).click()
                 assert page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').count")==len(seen)
-                if rounds==2:
-                    page.reload()
-                    page.get_by_role('button',name='My Progress',exact=True).click()
-                    assert page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').count")==len(seen)
-            expect(badge).to_contain_text('Section completed')
-            expect(button).to_have_count(0)
-            expect(page.locator('#badgeEarnedCount')).to_have_text('3 of 8 earned')
-            print(f'PASS actual badge-focused practice UI: {total} distinct IDs, {rounds} sets, earned celebration, saved progress, protected active draft')
+        expect(badge).to_contain_text('Section completed')
+        expect(button).to_have_count(0)
+        expect(page.locator('#badgeEarnedCount')).to_have_text('3 of 8 earned')
+        print(f'PASS actual badge-focused practice UI: {total} distinct IDs, {rounds} sets, earned celebration, saved progress, protected active draft')
         assert not errors, errors
         browser.close()
         print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, separate revisit coverage and unchanged headline, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")
