@@ -4,7 +4,7 @@ const html=fs.readFileSync(require('node:path').join(__dirname,process.env.ERMIS
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);
 const assert=(x,m)=>assertNode.ok(x,m);
 const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),block=(from,to)=>script.slice(script.indexOf(from),script.indexOf(to,script.indexOf(from)));
-const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+line('function normalize(s)')+'\n'+block('// ERM-100:','let submissionBusy=')+'\n'+line('function isConjugation(q)')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
+const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+line('function normalize(s)')+'\n'+block('// ERM-100:','let submissionBusy=')+'\n'+line('function isConjugation(q)')+'\n'+block('function metricDate','const sectionBadgeFigures')+'\n'+(line('function badgeCoveredIds(')||'')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
 let requestedLimit='20';
 const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,canonicalStorage,topicMode,topicMatch,conceptKey,variedReinforcement,rememberReinforcement,recentSets,mergeRecentSets,mergeExposure,defaultState,today,addDays,setSession:(x)=>{session=x},setPrevious:(x)=>{previousQuestionSet=new Set(x)}};")({getElementById:()=>({value:requestedLimit}),addEventListener:()=>{}});
 const bank=h.seed;let answers=0;for(const q of bank)for(const a of q.answers){assert(h.classify(q,a)[0]==='correct',q.id+' '+a);answers++}
@@ -240,7 +240,7 @@ if(script.includes('function adjectiveFormDiagnosis(')){
   const family=item.id.slice(0,-1);
   for(const other of bank.filter(q=>q.id.startsWith(family)&&q.id!==item.id))for(const answer of other.answers)if(!item.answers.includes(answer))assert(adjective(item,{grade:'incorrect',help:'',answer}),'missing agreement diagnosis '+item.id+' '+answer);
  }
- const badges=new Function('topicNames',block('function sectionAchievements(bank,independent)','function renderSectionAchievements(m)')+';return sectionAchievements;')({daily:'Daily',body:'Body'});
+ const badges=new Function('topicNames',block(line('function badgeCoveredIds(')?'function badgeCoveredIds(':'function sectionAchievements(bank,independent)','function renderSectionAchievements(m)')+';return sectionAchievements;')({daily:'Daily',body:'Body'});
  let sample=[{id:'a',topic:'daily'},{id:'b',topic:'daily'},{id:'c',topic:'daily',preview:true},{id:'d',topic:'body'}];
  const event=(item,help='',phase='independent',grade='correct')=>({item,help,phase,grade});
  assert(badges(sample,[]).every(b=>!b.earned),'no empty badges');
@@ -272,3 +272,44 @@ if(script.includes('const storyKeyWords=')){
 }
 
 require('./reference_logic.cjs');
+
+// ERM-078/040: every exact core ID is reachable by topic practice, not just the
+// recently omitted ones. Production remains on the previous selector until promotion.
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE && script.includes('function badgeCoveredIds(')){
+ const original=structuredClone(h.S),rng=Math.random;let checks=0,completed=0,sets=0;
+ const check=(c,m)=>{assert(c,'badge coverage: '+m);checks++;};
+ const reset=()=>{for(const k of Object.keys(h.S))delete h.S[k];Object.assign(h.S,h.defaultState());h.setSession(null);h.setPrevious([]);};
+ const event=(q,i,grade='correct',help='',phase='independent',extra={})=>({id:'coverage-'+i,item:q.id,skill:q.skill,prompt:q.prompt,date:h.today(),time:h.today()+'T00:00:00Z',due:h.today(),grade,originalGrade:grade,help,phase,session:'coverage-history',...extra});
+ try{
+  let n=47;Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
+  for(const length of [5,10,20]){
+   requestedLimit=String(length);
+   for(const mode of modes){
+    reset();const pool=bank.filter(q=>h.eligibleForMode(q,mode));const covered=new Set();let attempts=0;
+    while(covered.size<pool.length&&attempts++<200){
+     const picks=h.balancedItems(pool,mode,new Set(h.recentSets().at(-1)?.ids||[]));
+     check(picks.length>0&&picks.length<=Math.min(length,pool.length-covered.size),'bounded nonempty remaining set '+mode);
+     check(picks.every(q=>!covered.has(q.id)&&h.topicMatch(q,mode)),'only remaining exact IDs '+mode);
+     check(new Set(picks.map(h.promptKey)).size===picks.length,'no duplicate prompt in set');
+     h.rememberSet(picks,mode);picks.forEach(q=>{covered.add(q.id);h.S.events.push(event(q,covered.size));});sets++;
+    }
+    check(covered.size===pool.length,'all core IDs reachable '+mode);
+    const review=h.balancedItems(pool,mode);check(review.length>0&&review.every(q=>covered.has(q.id)),'normal review resumes after completion');
+    completed++;
+   }
+  }
+  requestedLimit='5';
+  for(const mode of modes){
+   reset();const pool=bank.filter(q=>h.eligibleForMode(q,mode)),missing=pool[0];
+   h.S.events=pool.slice(1).map((q,i)=>event(q,i));
+   h.S.events.push(event(missing,900,'correct','hint'),event(missing,901,'correct','','reinforcement'),event(missing,902,'incorrect'),event(missing,903,'correct','','checkpoint',{session:'active-checkpoint'}),event(missing,904,'correct','','independent',{date:h.addDays(h.today(),1)}),event(missing,905,'correct','','unknown'));
+   h.setSession({mode:'checkpoint',id:'active-checkpoint',queue:[]});
+   h.rememberSet([missing],mode);
+   const picks=h.balancedItems(pool,mode,new Set([missing.id]));
+   check(picks.length===1&&picks[0].id===missing.id,'last uncovered item despite recent exposure, help, retry, future date or active checkpoint '+mode);
+   h.setSession(null);
+   check(h.balancedItems(pool,mode).length===5,'finished checkpoint counts as coverage '+mode);
+  }
+ }finally{requestedLimit='20';Math.random=rng;reset();Object.assign(h.S,original)}
+ console.log('PASS ERM-078 coverage-first: '+completed+' full section trajectories at 5/10/20, '+sets+' sets, '+checks+' assertions, every last missing ID reachable');
+}
