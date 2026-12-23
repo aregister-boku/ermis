@@ -32,7 +32,7 @@ try:
         if(i!==q.person){check(q,pro+' '+a,'incorrect','Subject pronoun');stats.mismatch++;continue;}
         check(q,pro+' '+a,'correct');stats.matching++;
         check(q,'  '+pro.toUpperCase()+'   '+a.toUpperCase()+'!  ','correct');stats.normalized++;
-        check(q,unaccent(pro+' '+a),'partial','Accent / diacritic');stats.accent++;
+        check(q,unaccent(pro+' '+a),typeof accentAssessment==='function'?'correct':'partial',typeof accentAssessment==='function'?'':'Accent / diacritic');stats.accent++;
         check(q,pro+' '+pro+' '+a,'incorrect');check(q,pro+' '+a+' σήμερα','incorrect');stats.extra+=2;
         check(q,pro+' γατάκι','incorrect');stats.wrongForm++;
        }
@@ -65,8 +65,8 @@ try:
    next_q();item("verb-pino-0");answer("εσύ πίνω","incorrect")
    expect(page.locator("#feedback")).to_contain_text("You used εσύ")
    expect(page.locator("#feedback")).not_to_contain_text("could not identify")
-   next_q();item("verb-eimai-0");answer("εγω είμαι","partial")
-   expect(page.locator("#feedback")).to_contain_text("Compare the accents")
+   next_q();item("verb-eimai-0");coaching=page.evaluate("typeof accentAssessment==='function'");answer("εγω είμαι","correct" if coaching else "partial")
+   expect(page.locator("#feedback")).to_contain_text("Accent tip:" if coaching else "Compare the accents")
    next_q();item("verb-eimai-0")
    page.locator("#answerHint").click()
    answer("εγώ είμαι","correct")

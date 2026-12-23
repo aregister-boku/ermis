@@ -43,6 +43,7 @@ jobs:
       - run: node tests/analytics-consent.cjs
       - run: node tests/analytics-consent.cjs --production
       - run: node tests/independent_staging_analytics.cjs
+      - run: node tests/optional_subject_pronoun.cjs
       - run: node tests/independent_staging_logic.cjs
       - name: Independent root logic
         if: ${{ hashFiles('index.html') != '' }}
@@ -78,6 +79,15 @@ jobs:
 
       - name: Section badges — production candidate
         run: ERMIS_PRODUCTION_CANDIDATE=1 python tests/section_badges_browser.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
+          ERMIS_MOBILE: ${{ matrix.mobile }}
+
+      - name: Greek accent coaching — isolated staging and production candidate
+        run: |
+          python tests/accent_grading_browser.py
+          ERMIS_PRODUCTION_CANDIDATE=1 python tests/accent_grading_browser.py
+          python tests/optional_subject_pronoun_browser.py
         env:
           ERMIS_BROWSER: ${{ matrix.browser }}
           ERMIS_MOBILE: ${{ matrix.mobile }}

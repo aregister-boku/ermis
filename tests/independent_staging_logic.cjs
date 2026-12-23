@@ -4,9 +4,9 @@ const html=fs.readFileSync(require('node:path').join(__dirname,process.env.ERMIS
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);
 const assert=(x,m)=>assertNode.ok(x,m);
 const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),block=(from,to)=>script.slice(script.indexOf(from),script.indexOf(to,script.indexOf(from)));
-const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+line('function normalize(s)')+'\n'+block('// ERM-100:','let submissionBusy=')+'\n'+line('function isConjugation(q)')+'\n'+block('function metricDate','const sectionBadgeFigures')+'\n'+(line('function badgeCoveredIds(')||'')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
+const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+block('function normalize(s)','function displayPracticeHint')+'\n'+block('// ERM-100:','let submissionBusy=')+'\n'+line('function isConjugation(q)')+'\n'+block('function metricDate','const sectionBadgeFigures')+'\n'+(line('function badgeCoveredIds(')||'')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
 let requestedLimit='20';
-const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,canonicalStorage,topicMode,topicMatch,conceptKey,variedReinforcement,rememberReinforcement,recentSets,mergeRecentSets,mergeExposure,defaultState,today,addDays,setSession:(x)=>{session=x},setPrevious:(x)=>{previousQuestionSet=new Set(x)}};")({getElementById:()=>({value:requestedLimit}),addEventListener:()=>{}});
+const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,accentAssessment:typeof accentAssessment==='function'?accentAssessment:null,greekTonosOnly:typeof greekTonosOnly==='function'?greekTonosOnly:null,canonicalStorage,topicMode,topicMatch,conceptKey,variedReinforcement,rememberReinforcement,recentSets,mergeRecentSets,mergeExposure,defaultState,today,addDays,setSession:(x)=>{session=x},setPrevious:(x)=>{previousQuestionSet=new Set(x)}};")({getElementById:()=>({value:requestedLimit}),addEventListener:()=>{}});
 const bank=h.seed;let answers=0;for(const q of bank)for(const a of q.answers){assert(h.classify(q,a)[0]==='correct',q.id+' '+a);answers++}
 assert(bank.length===517&&new Set(bank.map(q=>q.id)).size===517,'bank');assert(h.classify(bank.find(q=>q.id==='letter-18-lower'),'ς')[0]==='incorrect','sigma distinction');
 const g=bank.find(q=>q.skill==='Neuter genitive');assert(h.classify(g,g.answers[0].split(' ').slice(1).join(' '))[0]==='partial','neuter article');
@@ -171,7 +171,7 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  const sigma=bank.find(q=>q.id==='a01');assert(h.classify(sigma,'ς')[0]==='correct'&&h.classify(sigma,'σ')[0]==='incorrect'&&h.classify(sigma,'Σ')[0]==='incorrect','final sigma');
  const extra={'ind-noun-38-gr':['το αφτί'],'ind-noun-38-pl':['τα αφτιά'],'ind-noun-38-gen':['του αφτιού'],'ind-noun-46-gen':['του γονάτου','του γόνατου']};
  for(const [id,forms] of Object.entries(extra)){const q=bank.find(q=>q.id===id);for(const a of forms){assert(h.classify(q,a)[0]==='correct','alternate '+id);assert(h.classify(q,a.split(' ').slice(1).join(' '))[0]!=='correct','article '+id);}}
- for(const [id,word] of [['r02','σου'],['ind-social-hello-polite','σας']]){const q=bank.find(q=>q.id===id);assert(q.answers.length===1&&q.answers[0]==='Γεια '+word,'canonical greeting');assert(h.classify(q,'γειά '+word)[0]==='partial','accent feedback');assert(h.classify(q,'γεια '+word)[0]==='correct','unaccented greeting');}
+ for(const [id,word] of [['r02','σου'],['ind-social-hello-polite','σας']]){const q=bank.find(q=>q.id===id);assert(q.answers.length===1&&q.answers[0]==='Γεια '+word,'canonical greeting');assert(h.classify(q,'γειά '+word)[0]===(h.accentAssessment?'correct':'partial'),'accent feedback');assert(h.classify(q,'γεια '+word)[0]==='correct','unaccented greeting');}
  const ath=bank.find(q=>q.id==='ind-phrase-11');assert(ath.answers.every(a=>a.includes('Αθήνα'))&&h.classify(ath,'μένω στην αθήνα')[0]==='correct','Athens proper noun, case-insensitive grading');
  assert(bank.filter(q=>q.skill.endsWith('genitive')&&q.prompt.startsWith('Give the singular genitive form (with article):')).length===58,'genitive prompt count');
  const patternLine=line('function directNounPattern(q)');const patterns=JSON.parse(line('const nounEndingPatterns=').slice('const nounEndingPatterns='.length,-1));const direct=new Function('nounEndingPatterns',patternLine+';return directNounPattern;')(patterns);assert(bank.filter(direct).length===116,'updated feedback recognition');
@@ -312,4 +312,44 @@ if(script.includes('function badgeCoveredIds(')){
   }
  }finally{requestedLimit='20';Math.random=rng;reset();Object.assign(h.S,original)}
  console.log('PASS ERM-078 coverage-first: '+completed+' full section trajectories at 5/10/20, '+sets+' sets, '+checks+' assertions, every last missing ID reachable');
+}
+
+// Accent coaching acceptance across the current exact bank and protected distinctions.
+if(h.accentAssessment){
+ const byId=id=>bank.find(q=>q.id===id);
+ const check=(id,a,grade,expected)=>{const q=byId(id);assert(q,id);assert(h.classify(q,a)[0]===grade,id+' '+a+' expected '+grade);if(expected){const m=h.accentAssessment(q,a);assert(m?.expected===expected,id+' correct display form '+expected);assert((m.contrasts.length===0)===(grade==='correct'),id+' contrast status');}};
+ check('ind-noun-50-gr','το βιβλιο','correct','το βιβλίο');
+ check('ind-noun-50-gr','το βίβλιο','correct','το βιβλίο');
+ check('ind-noun-50-gr','το βιβλίο'.normalize('NFD'),'correct');
+ assert(h.accentAssessment(byId('ind-noun-50-gr'),'το βιβλίο')===null,'exact answer no coaching');
+ check('ind-noun-50-gr','το βιβλϊο','partial');
+ check('ind-noun-50-gr','το βιβλια','incorrect');
+ check('ind-noun-50-gr','βιβλίο','partial');
+ check('ind-noun-1-gr','η κουζινα','correct','η κουζίνα');
+ check('ind-noun-1-gr','ή κουζινα','partial','η κουζίνα');
+ check('ind-noun-47-gr','ο ωμος','partial','ο ώμος');
+ check('ind-noun-47-gr','ο ωμός','partial','ο ώμος');
+ check('ind-noun-47-pl','οι ωμοί','partial','οι ώμοι');
+ check('ind-noun-47-gen','του ωμού','partial','του ώμου');
+ check('ind-noun-37-pl','τα ματιά','partial','τα μάτια');
+ check('ind-noun-43-pl','τα χεριά','partial','τα χέρια');
+ check('ind-noun-44-pl','τα ποδιά','partial','τα πόδια');
+ check('ind-adj-good-0','κάλος','partial','καλός');
+ check('ind-adj-good-2','καλο','partial','καλό');
+ check('ind-adj-good-3','κάλοι','partial','καλοί');
+ check('ind-social-ask-informal','πως είσαι;','partial','πώς είσαι;');
+ check('ind-social-ask-informal','πώς εισαι;','correct','πώς είσαι;');
+ check('ind-social-ask-informal','τι κανεις;','correct','τι κάνεις;');
+ check('verb-eimai-0','εγω ειμαι','correct','εγώ είμαι');
+ check('verb-eimai-0','εσύ ειμαι','incorrect');
+ check('verb-eimai-0','εγω ειμαι σημερα','incorrect');
+ check('letter-1-upper','α','incorrect');
+ check('ind-noun-50-en','bóok','partial');
+ check('r02','γειά σου','correct','Γεια σου');
+ assert(h.greekTonosOnly('αΐ')==='αϊ','diaeresis preserved when tonos removed');
+ assert(h.greekTonosOnly('bóok')==='bóok','Latin accent preserved');
+ let coached=0,protectedCount=0;
+ for(const q of bank){if(q.caseSensitive)continue;for(const a of q.answers){if(!/\p{Script=Greek}/u.test(a))continue;const bare=h.greekTonosOnly(a);const match=h.accentAssessment(q,bare);if(!match)continue;const grade=h.classify(q,bare)[0];if(match.contrasts.length){assert(grade!=='correct',q.id+' ambiguous '+bare);protectedCount++;}else{assert(grade==='correct',q.id+' stress-only '+bare);coached++;}}}
+ assert(coached>300&&protectedCount>=10,'all-bank coverage');
+ console.log('PASS accent coaching: '+coached+' stress-only bank variants accepted; '+protectedCount+' meaning-sensitive variants retained; exact answers, spellings, articles, pronouns, diaeresis and letter case preserved.');
 }
