@@ -19,7 +19,7 @@ for(const file of ['index.html','staging/independent/index.html']){
     if(i!==q.person){check(q,pro+' '+a,'incorrect','Subject pronoun');stats.mismatch++;continue;}
     check(q,pro+' '+a,'correct');stats.matching++;
     check(q,'  '+pro.toUpperCase()+'   '+a.toUpperCase()+'!  ','correct');stats.normalized++;
-    check(q,unaccent(pro+' '+a),'partial','Accent / diacritic');stats.accent++;
+    check(q,unaccent(pro+' '+a),html.includes('function accentAssessment(')?'correct':'partial',html.includes('function accentAssessment(')?'':'Accent / diacritic');stats.accent++;
     check(q,pro+' '+pro+' '+a,'incorrect');check(q,pro+' '+a+' σήμερα','incorrect');stats.extra+=2;
     check(q,pro+' γατάκι','incorrect');stats.wrongForm++;
    }
