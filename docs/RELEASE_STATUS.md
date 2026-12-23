@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.23.0 (517 question IDs, 739 listed answers); ERM-078 visible Greek heritage badges and one-time live award, explicit coverage distinction, aligned root and Talk version labels. Dual-engine premerge regression/conversation/migration passed, Pages and live production smoke verified, postmerge regression, migration and hosted staging acceptance passed. Owner device acceptance and nonblocking follow-ups remain. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 40 / v1.23.1-rc.40 candidate: ERM-078/040 coverage-first topic practice and Practice remaining actions. Dual-engine premerge regression, conversation, migration, Pages, hosted staging, and live smoke passed; owner acceptance required before production promotion. Production baseline v1.23.0; Staging 39 was promoted to v1.23.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 41 / v1.23.1-rc.41 candidate: Staging 40 coverage-first topic practice plus shorter badge instructions; detailed rules under How progress is measured. Candidate publication and owner acceptance pending; see dated evidence below. Production baseline v1.23.0; Staging 39 was promoted to v1.23.0. |
+
+## December 22 — Staging 41 badge copy refinement (ERM-078)
+
+Owner feedback: badge explanation is too long. Show only “Answer every core question in a section correctly without help to earn its badge.” above the collection; move the separate-revisit and immediate-extra-review distinction, completion versus mastery/retention, and remaining-practice guidance into How progress is measured, alongside the existing first-daily headline definition. Preserve core eligibility, coverage-first rotation, storage, analytics schema, and all scoring. Scope limited to independent staging; align staging root and Talk at rc.41, keep stable v1.23.0 unchanged. Candidate publication and owner acceptance pending.
 
 ## December 22 — Staging 40 badge completion rotation candidate (ERM-078/040)
 
