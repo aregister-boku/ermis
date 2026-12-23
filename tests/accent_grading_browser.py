@@ -76,13 +76,13 @@ try:
             finish()
             # Strict uppercase/lowercase and spelling remain covered by the logic suite.
             # Checkpoint keeps coaching hidden until the assessment ends.
-            begin("ind-noun-50-pl","checkpoint")
+            begin("n01","checkpoint")
             assert page.locator("#answerHint").count()==0
             answer("τα βιβλια","correct")
             expect(page.locator("#feedback")).to_contain_text("Feedback after assessment")
             expect(page.locator("#feedback .accent-tip")).to_have_count(0)
             finish()
-            details=page.locator('.checkpoint-explanation[data-question-id="ind-noun-50-pl"]')
+            details=page.locator('.checkpoint-explanation[data-question-id="n01"]')
             details.locator("summary").click()
             expect(details.locator(".accent-tip")).to_contain_text("τα βιβλία")
             # First-daily counts exclude second shoulder answer; no new scoring contract.
