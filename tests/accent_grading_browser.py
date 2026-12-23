@@ -20,7 +20,7 @@ try:
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
         if not page.evaluate("typeof accentAssessment==='function'"):
-            assert PRODUCTION, "Missing new staging policy"
+            raise AssertionError("Missing accent coaching policy")
             browser.close()
         else:
             def begin(item, mode):
