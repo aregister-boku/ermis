@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.23.1" if PRODUCTION else "v1.24.0-rc.42")
+        expect(page.locator(".release-version")).to_contain_text("v1.24.0" if PRODUCTION else "v1.24.0-rc.42")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
