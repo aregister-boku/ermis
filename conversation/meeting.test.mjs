@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from './meeting.mjs';
+import {cafe,body,extended,scenario,evaluate,createSession,submit,advance,summary,revealHelp,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from './meeting.mjs';
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
@@ -234,4 +234,21 @@ test("feedback does not suggest asking a question already asked",()=>{
   assert.equal(responseCoachingFor(submit(asked,"Καλά")),null);
  }
 });
+
+
+test("café ordering, unsupported responses, five turns and pronunciation",()=>{
+ for(const mode of ["guided","independent"]){
+  let s=createSession(mode,"cafe");
+  assert.equal(totalTurns(s),5);
+  assert.equal(evaluate("table","άσχετο","cafe"),"unsupported");
+  for(const n of Object.values(cafe.nodes)){
+   assert(cues[n.prompt]&&cues[n.example]);
+   s=submit(s,n.example);assert.equal(s.attempts.at(-1).result,"accepted");
+   if(mode==="guided")assert(cues[acknowledgmentFor(s).text]);
+   s=advance(s);
+  }
+  assert(s.finished&&s.turns.length===5);
+ }
+});
+
 console.log(count+" tests passed");

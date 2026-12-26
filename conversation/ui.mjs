@@ -1,5 +1,5 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.7.3";
-import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.7.3";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.8.0";
+import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.8.0";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
 const avatar=(expression,size=56)=>{const i=document.createElement("img");i.src="../characters/hermes/hermes-"+expression+".webp";i.alt="";i.width=size;i.height=size;return i;};

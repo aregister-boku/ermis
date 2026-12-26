@@ -115,7 +115,7 @@ try:
         expect(page.locator("#feedback")).to_have_text("Response recorded.")
         page.get_by_role("button",name="Continue").click()
         assert page.locator("#transcript img").evaluate_all("imgs=>imgs.every(i=>i.src.endsWith('hermes-neutral.webp'))")
-        page.get_by_role("button",name="Move on" if production else "Skip this turn").click()
+        page.get_by_role("button",name="Skip this turn").click()
         answer("Αντίο")
         page.get_by_role("button",name="Continue").click()
         expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
@@ -367,21 +367,20 @@ try:
             expect(page.locator("#reviewTurns")).to_contain_text("Greeting recognized; spelling differs")
             expect(page.locator("#reviewStats")).to_contain_text("0 turns with unsupported responses")
             print("PASS transposed greeting spelling correction, progression and review")
-        if not production:
-            page.goto(base+"conversation/index.html")
-            page.locator('input[value="cafe"]').check()
-            page.locator('#start').click()
-            for response in ['Για δύο, παρακαλώ.','Ένα τσάι','Όχι, ευχαριστώ.','Τον λογαριασμό, παρακαλώ.','Με κάρτα.']:
-                answer(response)
-                page.locator('#continue').click()
-            expect(page.locator('#reviewStats')).to_contain_text('5 of 5 turns completed')
+        page.goto(base+"conversation/index.html")
+        page.locator('input[value="cafe"]').check()
+        page.locator('#start').click()
+        for response in ['Για δύο, παρακαλώ.','Ένα τσάι','Όχι, ευχαριστώ.','Τον λογαριασμό, παρακαλώ.','Με κάρτα.']:
+            answer(response)
+            page.locator('#continue').click()
+        expect(page.locator('#reviewStats')).to_contain_text('5 of 5 turns completed')
         assert not external, external
         assert not errors, errors
         print("PASS body-and-movement scenario in both modes, verb agreement, alternate forms, pronunciation")
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.24.0")
+            expect(page.locator(".release-version")).to_contain_text("v1.25.0")
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_role("button",name="Lessons",exact=True).click()
@@ -397,7 +396,7 @@ try:
             entry.press("Enter")
             expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
-            expect(page.get_by_text("Conversation preview · v1.24.0 · No saved history")).to_be_visible()
+            expect(page.get_by_text("Conversation preview · v1.25.0 · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
             page.get_by_role("button",name="Start conversation").click()
             answer("Γεια σου!")
