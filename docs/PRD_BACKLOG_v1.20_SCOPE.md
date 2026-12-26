@@ -518,3 +518,13 @@ Add one sentence per heritage figure, eight worked mini-lessons with self-checks
 - P1 · Review Greek with Eleni, expand each mini-lesson into a sequence of guided and independent exercises, and add more supported café responses based on learner feedback.
 - P1 · Continue ERM-081/086 hint quality and Greek glossary coverage, then ERM-084/088 topic navigation and practice chooser. Keep the existing user history and return path intact.
 - P2 · Test listening on physical devices, including the no-Greek-voice fallback. Explore optional speech input separately with explicit microphone permission.
+
+## December 26 — v1.25.0 owner acceptance
+
+Independent rc.43 accepted with minor issues. Owner reconciled 56 → 61 answers, 18/37 → 20/42 unaided, and Alpha 37 → 40 vs 39 unaided section credits. Include a learner-facing Home release note in production.
+
+- P1 · Explain the numeric gap between Alpha and section credit. Label unfinished-only sessions and clarify each figure’s connection to its topic.
+- P1 · Keep the accented form prominent, remove duplicate pronunciation, make accent advice usable in independent Talk and retain visible release context during a conversation.
+- P1 · Instructor review of Greek, class recaps from approved materials, remaining lesson translations and more specific hints.
+- P2 · Simplify navigation and detailed metrics, align Reference ordering, prioritize learner Help and land Manage my data at history.
+- Manual follow-up · Physical mobile devices, assistive technology, audio, backup round-trip and real seven-day retention.
