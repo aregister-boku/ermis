@@ -5,13 +5,15 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.24.0 (517 question IDs, 739 listed answers); ERM-016/100 accent coaching, meaning-sensitive exceptions and prospective grading. Dual-engine premerge/postmerge regression, Talk, migration, Pages and live root/Talk verification passed. Owner physical-device smoke and instructor contrast-list review remain open. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 43 / v1.25.0-rc.43 candidate · Alpha to Omega, streaks, lessons, stories and café conversation. Production baseline v1.24.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 43 / v1.25.0-rc.43 live · Alpha to Omega, streaks, lessons, stories and café conversation. Production baseline v1.24.0. Owner testing open. |
 
 ## December 26 — Staging 43 · Alpha to Omega and everyday Greek
 
 The owner chose one correct answer per current core exercise, including hinted answers, for a separate Alpha to Omega badge. Derive it from distinct active exercise IDs. New core IDs reopen it, preserving all earlier credit. Eight section badges retain unaided eligibility. Count consecutive correct answers across practice sets, including hints and revisits. Exclude immediate extra review and defer checkpoint outcomes until completion. Show current and best runs. Partial, wrong and revealed answers end a run. No new storage, analytics schema or changes to headline metrics.
 
 Add one sentence per heritage figure, eight worked mini-lessons with self-checks, two text dialogues with vocabulary and comprehension checks, and a five-turn café role-play with pronunciation prompts. ERM-083/086 follow-ups include friendlier immediate feedback, a visible Talk skip label and interactive greeting phrases. Story, Talk and lesson self-checks remain ungraded. Production stays at v1.24.0. Teacher review of new Greek and manual device checks remain open.
+
+**Publication and verification.** [PR #112](https://github.com/aregister-boku/ermis/pull/112) merged at `161bf981df6025d908643c93c9725c74fdd90aa1`. [Pages](https://github.com/aregister-boku/ermis/actions/runs/51979556056), [hosted staging](https://github.com/aregister-boku/ermis/actions/runs/51979557657), [migration](https://github.com/aregister-boku/ermis/actions/runs/51979557621) and [Talk](https://github.com/aregister-boku/ermis/actions/runs/51979351614) passed. The [browser tests](https://github.com/aregister-boku/ermis/actions/runs/51979351535) exercised hinted completion at 517 with zero section awards, reopening with a new ID, saved streaks, eight guides, greeting interactions and both new stories on Chromium and mobile WebKit. Live inspection confirmed aligned staging root and Talk, the café option, all three story choices, eight lesson self-checks, and existing test history with one completed exercise and zero section awards. No learner answers submitted during live inspection. [Postmerge regression](https://github.com/aregister-boku/ermis/actions/runs/51979557692) includes the full legacy and production suites. Production assets unchanged.
 
 ## December 26 — v1.24.0 verified production deployment (ERM-016/100)
 
