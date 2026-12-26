@@ -9,7 +9,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 26 — Staging 44 · More ways to reply
 
-All four Talk conversations accept additional phrases for greetings, introductions, everyday activities, body and movement, ordering and payment. Whole replies match within the current question. Practice, storage, analytics consent and the production bundle are unchanged. Independent and guided tests pair each of the 30 turns with a valid alternative and a near miss. Regression tests cover combined replies, accent feedback and the café party sizes. The matcher remains finite. Proper names, places and other open-ended answers can still fall outside its coverage. Teacher review is pending.
+All four Talk conversations accept additional phrases for greetings, introductions, everyday activities, body and movement, ordering and payment. Whole replies match within the current question. Help opens with learner guidance. Manage my data focuses Practice history, which uses learner-facing grade labels. Alpha separates unaided and hint-only credits, remaining sets are labeled, Reference follows topic order, and accent corrections appear in the main comparison. Talk shows a staging banner and includes matched reciprocal replies in accent coaching. Grading, analytics consent and the production bundle are unchanged. Independent and guided tests pair each of the 30 turns with a valid alternative and a near miss. Regression tests cover combined replies, accent feedback and the café party sizes. The matcher remains finite. Proper names, places and other open-ended answers can still fall outside its coverage. Teacher review is pending.
 
 ## December 26 — v1.25.0 · Badges and everyday Greek
 

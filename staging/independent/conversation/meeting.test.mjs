@@ -332,4 +332,9 @@ test("politeness, stress, word order and reciprocal replies stay scoped",()=>{
   assert.equal(evaluate(id,v,id==="drink"?extended.id:body.id),"accepted");
 });
 
+test("accent coaching includes the matching reciprocal response",()=>{
+ const a=submit({...createSession("guided",extended.id),node:"residence"},"Ζω στο Ντενβερ. Εσυ;").attempts[0];
+ assert.equal(a.result,"accent");
+ assert.equal(a.correction,"ζω στο ντένβερ. εσύ;");
+});
 console.log(count+" tests passed");

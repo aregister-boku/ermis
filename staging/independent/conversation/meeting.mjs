@@ -218,11 +218,13 @@ const introduction = (v, loose=false) => {
  });
 };
 export function totalTurns(s){return Object.keys(scenarioFor(s).nodes).length-(s.nameProvided?1:0);}
-function matchReciprocal(n,v){
+function matchReciprocal(n,v,correction=false){
  const suffixes=[...(n.reciprocal.allowShort===false?[]:["και εσύ","κι εσύ","εσύ","και εσείς","κι εσείς","εσείς"]),...n.reciprocal.questions];
  for(const [norm,kind] of [[normalize,"accepted"],[unaccent,"accent"]]){
   const text=norm(v);for(const suf of suffixes){const ending=" "+norm(suf);
-   if(text.endsWith(ending)&&lookup(n,norm===unaccent).has(text.slice(0,-ending.length)))return kind;
+   if(!text.endsWith(ending))continue;
+   const response=lookup(n,norm===unaccent).get(text.slice(0,-ending.length));
+   if(response)return correction?normalize(response)+". "+suf+";":kind;
   }
  }
  return null;
@@ -310,7 +312,7 @@ export function submit(s,answer){
  const result=sideReply?"reciprocal-only":evaluated;
  const n=scenarioFor(s).nodes[s.node];
  const reply=sideReply||(n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null);
- const correction=result==="accent"?lookup(n,true).get(unaccent(answer)):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const correction=result==="accent"?(lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,answer,true))):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }

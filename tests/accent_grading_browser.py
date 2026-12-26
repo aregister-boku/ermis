@@ -45,6 +45,10 @@ try:
             assert ev["help"]=="" and ev["error"]==""
             expect(page.locator("#feedback h3")).to_have_text("Correct")
             expect(page.locator("#feedback .accent-tip")).to_contain_text("το βιβλίο")
+            if not PRODUCTION:
+                expect(page.locator("#feedback .answer-comparison .accent-tip")).to_contain_text("το βιβλίο")
+                expect(page.locator("#feedback .other-answers")).to_have_count(0)
+                expect(page.locator("#feedback .accent-tip")).to_have_count(1)
             assert coverage("study")==1
             # Saved checked feedback is restored without regrading or an extra event.
             page.reload()

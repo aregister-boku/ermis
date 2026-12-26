@@ -22,6 +22,23 @@ try:
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
         expect(page.locator(".release-version")).to_contain_text("v1.25.0" if PRODUCTION else "v1.25.1-rc.44")
+        if not PRODUCTION:
+            page.get_by_role("button",name="Help",exact=True).click()
+            expect(page.locator("#help h2").first).to_have_text("Help")
+            expect(page.locator("#contentLicensing")).to_be_attached()
+            page.get_by_role("button",name="Manage my data",exact=True).click()
+            expect(page.locator("#historyHeading")).to_be_focused()
+            page.evaluate("""() => {
+              const before=S.events;
+              try {
+                S.events=['correct','partial','incorrect'].map((grade,i)=>({grade,date:today(),id:'display-'+i,phase:'independent',answer:'test',prompt:'test',error:'',help:''}));
+                renderLog();
+              } finally {S.events=before;}
+            }""")
+            expect(page.locator("#logTable td:nth-child(4)")).to_have_text(["Not yet correct","Almost correct","Correct"])
+            page.evaluate("renderLog()")
+            page.get_by_role("button",name="Reference",exact=True).click()
+            expect(page.locator("#referenceResults .ref-card").first).to_contain_text("Everyday communication")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
@@ -136,6 +153,8 @@ try:
             button.click()
             page.wait_for_function("!!session && !!current && !checked")
             assert page.evaluate("session.mode==='topic-people' && session.target<=5")
+            if not PRODUCTION:
+                expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
             assert page.evaluate("session.target")<=total-len(seen)
             if rounds==1:
                 active=page.evaluate("session.id")
@@ -208,6 +227,8 @@ try:
         page.get_by_role('button',name='My Progress',exact=True).click()
         expect(page.locator('#courseAward')).to_contain_text('516 of 517')
         page.get_by_role('button',name='Practice unfinished exercises').click()
+        if not PRODUCTION:
+            expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
         page.locator('#answerHint').click()
         answer()
         expect(page.locator('[data-new-badge=course]')).to_contain_text('Alpha to Omega')
@@ -217,6 +238,8 @@ try:
         page.get_by_role('button',name='My Progress',exact=True).click()
         expect(page.locator('#courseAward')).to_contain_text('All exercises complete')
         expect(page.locator('#badgeEarnedCount')).to_have_text('0 of 8 earned')
+        if not PRODUCTION:
+            expect(page.locator("#courseAward")).to_contain_text("0 without help + 517 with hints only = 517 total")
         expect(page.locator('#progressStreak')).to_contain_text('517 correct in a row')
         expect(page.locator('.badge-celebration')).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
