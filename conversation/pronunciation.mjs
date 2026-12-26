@@ -1,5 +1,21 @@
 // Original approximate pronunciation cues. Capital letters mark stress.
 export const cues=Object.freeze({
+
+  "Καλημέρα! Για πόσα άτομα;": "ka-lee-MEH-ra! ya PO-sa AH-to-ma?",
+  "Για δύο, παρακαλώ.": "ya THEE-o pa-ra-ka-LO.",
+  "Τι θα θέλατε να πιείτε;": "tee tha THEH-la-teh na PYEE-teh?",
+  "Θα ήθελα ένα τσάι.": "tha EE-theh-la EH-na TSAI.",
+  "Θέλετε κάτι να φάτε;": "THEH-leh-teh KA-tee na FA-teh?",
+  "Όχι, ευχαριστώ.": "O-khee ef-kha-ree-STO.",
+  "Θέλετε κάτι άλλο;": "THEH-leh-teh KA-tee AH-lo?",
+  "Τον λογαριασμό, παρακαλώ.": "ton lo-gha-ree-az-MO pa-ra-ka-LO.",
+  "Με κάρτα ή με μετρητά;": "meh KAR-ta ee meh meh-tree-TA?",
+  "Με κάρτα, παρακαλώ.": "meh KAR-ta pa-ra-ka-LO.",
+  "Από εδώ, παρακαλώ.": "a-PO eh-THO pa-ra-ka-LO.",
+  "Μάλιστα.": "MA-lee-sta.",
+  "Ορίστε.": "o-REE-steh.",
+  "Ευχαριστώ! Καλή σας μέρα!": "ef-kha-ree-STO! ka-LEE sas MEH-ra!"
+,
  "Γεια σου! Είμαι ο Ερμής.":"YA soo! EE-meh o er-MEES.",
  "Πώς σε λένε;":"POS seh LEH-neh?",
  "Χάρηκα! Τι κάνεις;":"KHA-ree-ka! tee KA-nees?",

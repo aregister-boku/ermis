@@ -46,7 +46,142 @@ export const body=Object.freeze({
  farewell:scenario.nodes.farewell
  }
 });
-export const scenarios=Object.freeze({[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
+// Whole party sizes. With an explicit noun, use the neuter form for άτομο / άτομα.
+function tableResponses(){
+ const units=["","ένα","δύο","τρία","τέσσερα","πέντε","έξι","επτά","οκτώ","εννέα","δέκα","έντεκα","δώδεκα","δεκατρία","δεκατέσσερα","δεκαπέντε","δεκαέξι","δεκαεπτά","δεκαοκτώ","δεκαεννέα"];
+ const tens=["","","είκοσι","τριάντα","σαράντα","πενήντα","εξήντα","εβδομήντα","ογδόντα","ενενήντα"];
+ const variants={2:["δυο"],7:["εφτά"],8:["οχτώ"],9:["εννιά"],17:["δεκαεφτά"],18:["δεκαοχτώ"],19:["δεκαεννιά"]};
+ const people={1:["έναν","μία","μια"],3:["τρεις"],4:["τέσσερις"],13:["δεκατρείς"],14:["δεκατέσσερις"]};
+ const replies=new Set();
+ for(let size=1;size<=99;size++){
+  const tail=size<20?size:size%10;
+  const word=end=>[tens[Math.floor(size/10)],end].filter(Boolean).join(" ");
+  const noun=size===1?" άτομο":" άτομα";
+  const forms=[String(size),word(units[tail]),...(variants[tail]||[]).map(word)];
+  const phrases=[...forms,...forms.map(f=>f+noun),...(people[tail]||[]).map(word)];
+  for(const phrase of phrases)for(const prefix of ["","για "])for(const suffix of ["",", παρακαλώ"])
+   replies.add(prefix+phrase+suffix);
+ }
+ return [...replies];
+}
+
+export const cafe=Object.freeze({
+  "id": "cafe",
+  "title": "At the café",
+  "version": "1.0.0",
+  "companion": "hermes",
+  "level": "Beginner",
+  "objectives": [
+    "Order politely",
+    "Ask for the bill"
+  ],
+  "curriculumTopics": [
+    "Food and drink"
+  ],
+  "start": "table",
+  "nodes": {
+    "table": {
+      "prompt": "Καλημέρα! Για πόσα άτομα;",
+      "translation": "Good morning! For how many people?",
+      "hint": "Try για and a number from 1 to 99 in Greek or digits. You can add παρακαλώ.",
+      "example": "Για δύο, παρακαλώ.",
+      "exampleTranslation": "For two, please.",
+      "accepted": tableResponses(),
+      "next": "order",
+      "expression": "attentive"
+    },
+    "order": {
+      "prompt": "Τι θα θέλατε να πιείτε;",
+      "translation": "What would you like to drink?",
+      "hint": "Try Θα ήθελα followed by a drink.",
+      "example": "Θα ήθελα ένα τσάι.",
+      "exampleTranslation": "I would like a tea.",
+      "accepted": [
+        "Θα ήθελα ένα τσάι.",
+        "ένα τσάι",
+        "ένα τσάι παρακαλώ",
+        "έναν καφέ",
+        "έναν καφέ παρακαλώ",
+        "θα ήθελα έναν καφέ",
+        "θα ήθελα έναν καφέ παρακαλώ",
+        "θα ήθελα ένα τσάι παρακαλώ",
+        "θέλω έναν καφέ",
+        "θέλω ένα τσάι",
+        "νερό",
+        "νερό παρακαλώ",
+        "θα ήθελα νερό",
+        "ένα νερό",
+        "θα ήθελα ένα νερό",
+        "καφέ",
+        "τσάι",
+        "καφέ παρακαλώ",
+        "τσάι παρακαλώ"
+      ],
+      "next": "snack",
+      "expression": "attentive"
+    },
+    "snack": {
+      "prompt": "Θέλετε κάτι να φάτε;",
+      "translation": "Would you like something to eat?",
+      "hint": "Ask for a sandwich or politely decline.",
+      "example": "Όχι, ευχαριστώ.",
+      "exampleTranslation": "No, thank you.",
+      "accepted": [
+        "Όχι, ευχαριστώ.",
+        "όχι",
+        "ναι ένα σάντουιτς",
+        "ένα σάντουιτς",
+        "ένα σάντουιτς παρακαλώ",
+        "θα ήθελα ένα σάντουιτς",
+        "ναι ένα σάντουιτς παρακαλώ",
+        "μια τυρόπιτα",
+        "μια τυρόπιτα παρακαλώ",
+        "θα ήθελα μια τυρόπιτα"
+      ],
+      "next": "bill",
+      "expression": "attentive"
+    },
+    "bill": {
+      "prompt": "Θέλετε κάτι άλλο;",
+      "translation": "Would you like anything else?",
+      "hint": "Ask for the bill using τον λογαριασμό.",
+      "example": "Τον λογαριασμό, παρακαλώ.",
+      "exampleTranslation": "The bill, please.",
+      "accepted": [
+        "Τον λογαριασμό, παρακαλώ.",
+        "τον λογαριασμό",
+        "θα ήθελα τον λογαριασμό",
+        "θα ήθελα τον λογαριασμό παρακαλώ",
+        "όχι τον λογαριασμό παρακαλώ",
+        "όχι ευχαριστώ τον λογαριασμό παρακαλώ",
+        "όχι ευχαριστώ",
+        "όχι"
+      ],
+      "next": "pay",
+      "expression": "attentive"
+    },
+    "pay": {
+      "prompt": "Με κάρτα ή με μετρητά;",
+      "translation": "By card or in cash?",
+      "hint": "Answer with με and your payment method.",
+      "example": "Με κάρτα, παρακαλώ.",
+      "exampleTranslation": "By card, please.",
+      "accepted": [
+        "Με κάρτα, παρακαλώ.",
+        "με κάρτα",
+        "κάρτα",
+        "μετρητά",
+        "με μετρητά",
+        "με μετρητά παρακαλώ",
+        "με κάρτα ευχαριστώ",
+        "με μετρητά ευχαριστώ"
+      ],
+      "next": null,
+      "expression": "attentive"
+    }
+  }
+});
+export const scenarios=Object.freeze({[cafe.id]:cafe,[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
 export const scenarioFor=s=>scenarios[s.scenarioId]||scenario;
 const normalize = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[;;?!.,·:…]/gu," ").replace(/\s+/gu," ").trim();
 const unaccent = s => normalize(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/gu,"σ");
@@ -117,6 +252,7 @@ function greetingSpelling(n,answer){
 export function evaluate(nodeId,answer,scenarioId=scenario.id){
  const n=scenarios[scenarioId]?.nodes[nodeId]; if(!n)throw Error("Unknown node");
  if(typeof answer!=="string" || !answer.trim() || answer.length>160)return "empty";
+ if(n===cafe.nodes.table&&/\d[.,]\d/u.test(answer))return "unsupported";
  const v=normalize(answer);
  if(n.type==="name"||nodeId==="greeting"){
   if(introduction(v))return "pattern";
@@ -150,7 +286,7 @@ export function submit(s,answer){
  const result=sideReply?"reciprocal-only":evaluated;
  const n=scenarioFor(s).nodes[s.node];
  const reply=sideReply||(n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null);
- const correction=result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const correction=result==="accent"?n.accepted.find(a=>unaccent(a)===unaccent(answer)):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }
@@ -168,6 +304,10 @@ export function acknowledgmentFor(s){
  if(a.reply&&s.node!=="feeling")return null;
  const v=unaccent(a.answer);
  switch(s.node){
+  case "table":return say("Από εδώ, παρακαλώ.","This way, please.");
+  case "order":case "snack":return say("Μάλιστα.","Certainly.");
+  case "bill":return say("Ορίστε.","Here you are.");
+  case "pay":return say("Ευχαριστώ! Καλή σας μέρα!","Thank you! Have a nice day!");
   case "greeting": return say("Χαίρομαι που είσαι εδώ!","I’m glad you’re here!");
   case "feeling":
    if(v.includes("κουρασμ")||v.includes("οχι")||v.includes("δεν ειμαι καλα"))return neutral;

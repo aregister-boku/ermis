@@ -251,4 +251,20 @@ test("café ordering, unsupported responses, five turns and pronunciation",()=>{
  }
 });
 
+test("café accepts party sizes across both modes and keeps accent feedback relevant",()=>{
+ for(const mode of ["guided","independent"]){
+  const s=submit(createSession(mode,"cafe"),"Για τρία, παρακαλώ");
+  assert.equal(s.attempts[0].result,"accepted");
+  assert.equal(advance(s).node,"order");
+ }
+ for(let i=1;i<=99;i++)assert.equal(evaluate("table","Για "+i+", παρακαλώ","cafe"),"accepted");
+ for(const phrase of ["ένα άτομο","για έναν, παρακαλώ","δύο","Για τρεις","για τρία άτομα, παρακαλώ","Τέσσερις","για τέσσερα","Πέντε, παρακαλώ!","για εφτά","Για οκτώ άτομα","Για δεκατρείς","είκοσι τέσσερα άτομα","Για 6 άτομα","ενενήντα εννέα"])
+  assert.equal(evaluate("table",phrase,"cafe"),"accepted",phrase);
+ for(const bad of ["για","παρακαλώ","Για 0","Για 2,5","για τρεις άτομα","για δύο άτομο","Για τρία καφέ","Για 100"])
+  assert.equal(evaluate("table",bad,"cafe"),"unsupported",bad);
+ const a=submit(createSession("guided","cafe"),"Για τρια, παρακαλω").attempts[0];
+ assert.equal(a.result,"accent");assert.equal(a.correction,"για τρία, παρακαλώ");
+ assert.equal(evaluate("order","Για τρία, παρακαλώ","cafe"),"unsupported");
+});
+
 console.log(count+" tests passed");
