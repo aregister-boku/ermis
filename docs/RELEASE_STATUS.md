@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.25.0 · Badges and everyday Greek · 517 core exercises. See deployment evidence below. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 43 / v1.25.0-rc.43 · production baseline v1.25.0. Owner accepted with known minors. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 44 / v1.25.1-rc.44 · More ways to reply · production baseline v1.25.0. |
+
+## December 26 — Staging 44 · More ways to reply
+
+All four Talk conversations accept additional phrases for greetings, introductions, everyday activities, body and movement, ordering and payment. Whole replies match within the current question. Practice, storage, analytics consent and the production bundle are unchanged. Independent and guided tests pair each of the 30 turns with a valid alternative and a near miss. Regression tests cover combined replies, accent feedback and the café party sizes. The matcher remains finite. Proper names, places and other open-ended answers can still fall outside its coverage. Teacher review is pending.
 
 ## December 26 — v1.25.0 · Badges and everyday Greek
 

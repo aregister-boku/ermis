@@ -43,7 +43,7 @@ try:
         })()""")
         page.goto(base+"conversation/index.html")
         if not production:
-            expect(page.get_by_text("v1.25.0-rc.43 · Staging 43 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.25.1-rc.44 · Staging 44 · No saved history")).to_be_visible()
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
@@ -383,6 +383,24 @@ try:
         assert not external, external
         assert not errors, errors
         print("PASS body-and-movement scenario in both modes, verb agreement, alternate forms, pronunciation")
+        if not production:
+            for scenario_id, replies in {
+                "meeting-hermes":["Γεια σου, Ερμή!", "Εμένα με λένε Νίκη", "Είμαι μια χαρά", "Ευχαριστώ, επίσης"],
+                "getting-to-know-you":["Καλημέρα Ερμή", "Εγώ είμαι η Νίκη", "Όλα καλά", "Κατάγομαι από την Κρήτη", "Ζω στο Ντένβερ. Εσύ;", "Ναι μιλάω λίγα ελληνικά", "Να χορεύω", "Εγώ πίνω νερό", "Τα λέμε αύριο"],
+                "body-and-movement":["Γεια σου! Βλέπω με τα μάτια μου", "Με τα αυτιά μου ακούω", "Και τα δύο", "Μέσα στο στόμα", "Τρώω γιαούρτι με μέλι", "Πίνω συνήθως χυμό", "Έχει 5", "Εγώ περπατώ με τα πόδια μου", "Κάνω και τα δύο", "Τρέχει τώρα", "Εμείς ακούμε μαζί μουσική", "Καλό βράδυ"],
+                "cafe":["Είμαστε τρεις", "Θα πάρω έναν ελληνικό καφέ", "Ναι, θα ήθελα μία τυρόπιτα", "Μπορώ να έχω τον λογαριασμό;", "Θα πληρώσω με κάρτα"]
+            }.items():
+                page.goto(base+"conversation/index.html")
+                page.locator(f'input[value="{scenario_id}"]').check()
+                page.locator("#start").click()
+                for reply in replies:
+                    answer(reply)
+                    expect(page.locator("#continue")).to_be_visible()
+                    page.locator("#continue").click()
+                expect(page.locator("#reviewStats")).to_contain_text("0 turns with unsupported responses")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            assert not errors and not external, (errors, external)
+            print("PASS alternative guided responses for all 30 turns")
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:

@@ -6,7 +6,7 @@ function test(label,fn){fn();count++;console.log("PASS",label);}
 test("graph references and finite path",()=>{let node=scenario.start;const seen=new Set();while(node){assert(scenario.nodes[node]);assert(!seen.has(node));seen.add(node);node=scenario.nodes[node].next;}assert.equal(seen.size,4);});
 test("greeting alternatives, casing and punctuation",()=>{for(const a of ["Γεια σου!","ΓΕΙΑ ΣΟΥ","Χαίρετε","Καλημέρα"])assert.equal(evaluate("greeting",a),"accepted");});
 test("accent-only distinction",()=>{assert.equal(evaluate("greeting","Καλημερα"),"accent");assert.equal(evaluate("feeling","Καλα, ευχαριστω"),"accent");});
-test("proper introduction pattern is not graded as name",()=>{for(const a of ["Με λένε Άννα","Με λένε Andrea","Το όνομά μου είναι Νίκος"])assert.equal(evaluate("name",a),"pattern");assert.equal(evaluate("name","Με λενε Αννα"),"pattern-accent");assert.equal(evaluate("name","Άννα"),"unsupported");});
+test("proper introduction pattern is not graded as name",()=>{for(const a of ["Με λένε Άννα","Με λένε Andrea","Το όνομά μου είναι Νίκος"])assert.equal(evaluate("name",a),"pattern");assert.equal(evaluate("name","Με λενε Αννα"),"pattern-accent");assert.equal(evaluate("name","Άννα"),"pattern");});
 test("unexpected alternatives stay unsupported",()=>{assert.equal(evaluate("feeling","Έχω ένα βιβλίο"),"unsupported");assert.equal(evaluate("farewell","<script>"),"unsupported");assert.equal(evaluate("greeting",""),"empty");assert.equal(evaluate("greeting","α".repeat(161)),"empty");});
 test("guided path, assistance and completion",()=>{let s=createSession();s=advance(submit(s,"Γεια σου"));s=advance(submit(s,"Με λένε Άννα"));s=revealHelp(s);s=advance(submit(s,"Καλά"));s=advance(submit(s,"Αντίο"));assert(s.finished);assert.deepEqual(summary(s),{completed:4,acceptedIndependent:2,pattern:1,assisted:1,unsupported:0,skipped:0});});
 test("unsupported guided retry remains same node",()=>{let s=submit(createSession(),"μήλο");assert.equal(advance(s),s);s=revealHelp(s);s=advance(submit(s,"Γεια σου"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
@@ -265,6 +265,71 @@ test("café accepts party sizes across both modes and keeps accent feedback rele
  const a=submit(createSession("guided","cafe"),"Για τρια, παρακαλω").attempts[0];
  assert.equal(a.result,"accent");assert.equal(a.correction,"για τρία, παρακαλώ");
  assert.equal(evaluate("order","Για τρία, παρακαλώ","cafe"),"unsupported");
+});
+
+// Exercise the actual session state machine, including shared turns, with novel replies.
+const cases={
+ greeting:["Γεια σου, Ερμή!","Πέντε"],
+ name:["Εμένα με λένε Ιωάννα.","Πίνω καφέ"],
+ feeling:["Είμαι μια χαρά, ευχαριστώ πολύ!","Έχω ένα βιβλίο"],
+ farewell:["Τα λέμε αύριο!","Νερό"],
+ origin:["Κατάγομαι από την Κρήτη.","Μένω στην Κρήτη"],
+ residence:["Ζω στο Ντένβερ.","Από το Ντένβερ"],
+ language:["Ναι, μιλάω λίγα ελληνικά.","Εγώ μιλάς ελληνικά"],
+ hobby:["Μου αρέσει να τραγουδάω στη χορωδία.","Μου αρέσει να τρέχεις"],
+ drink:["Εγώ πίνω νερό.","Πίνεις νερό"],
+ sight:["Γεια σου! Βλέπω με τα μάτια μου.","Με τα αυτιά μου"],
+ hearing:["Με τα αφτιά μου ακούω.","Με τα μάτια"],
+ breathing:["Αναπνέω και από τα δύο.","Από τα μάτια"],
+ mouth:["Μέσα στο στόμα μας.","Μέσα στο χέρι"],
+ eating:["Τρώω συνήθως γιαούρτι με μέλι.","Τρως γιαούρτι"],
+ drinking:["Πίνω συνήθως χυμό.","Τρώω χυμό"],
+ fingers:["Συνήθως έχει πέντε δάχτυλα.","Έχει έξι δάχτυλα"],
+ walking:["Εγώ περπατώ με τα πόδια μου.","Με τα χέρια"],
+ running:["Περπατάω συνήθως.","Τρέχεις"],
+ third:["Τώρα τρέχει.","Ο Ερμής τρέχω"],
+ plural:["Εμείς ακούμε μαζί μουσική.","Ακούω μουσική"],
+ table:["Ένα τραπέζι για τρία άτομα, παρακαλώ.","Για τρία καφέ"],
+ order:["Θα πάρω έναν ελληνικό καφέ, παρακαλώ.","Θα ήθελα ένα σάντουιτς"],
+ snack:["Ναι, θα ήθελα μία τυρόπιτα, παρακαλώ.","Με κάρτα"],
+ bill:["Όχι, τίποτα άλλο, ευχαριστώ.","Για τρία"],
+ pay:["Θα πληρώσω με κάρτα.","Με τσάι"]
+};
+for(const route of [scenario,extended,body,cafe]){
+ for(const mode of ["guided","independent"])test(route.id+" "+mode+" alternate answers and near misses",()=>{
+  let s=createSession(mode,route.id);
+  for(const id of Object.keys(route.nodes)){
+   assert.equal(s.node,id);
+   const [yes,no]=cases[id];
+   assert.equal(evaluate(id,no,route.id),"unsupported",no);
+   if(mode==="guided")assert.equal(advance(submit(s,no)).node,id);
+   const next=submit(s,yes);
+   assert.equal(next.attempts.at(-1).result,id==="name"?"pattern":"accepted",yes);
+   s=advance(next);
+  }
+  assert(s.finished);assert.equal(summary(s).unsupported,0);assert.equal(summary(s).assisted,0);
+ });
+}
+test("politeness, stress, word order and reciprocal replies stay scoped",()=>{
+ for(const [route,key,values] of [
+  [scenario,"name",["Εγώ είμαι η Δήμητρα","Εμένα με λένε Στέλιο"]],
+  [scenario,"greeting",["Καλημέρα, Ερμή","Γεια σου Ερμή! Με λένε Νίκη"]],
+  [scenario,"farewell",["Ευχαριστώ, επίσης","Καλό βράδυ"]],
+  [extended,"origin",["Είμαι από το Κολοράντο","Από τις ΗΠΑ"]],
+  [extended,"hobby",["Να χορεύω","Ταξιδεύω"]],
+  [body,"fingers",["Έχει 5","Κάθε χέρι έχει 5 δάκτυλα"]],
+  [cafe,"table",["Είμαστε τρεις","Είμαστε τέσσερα άτομα","Ένα τραπέζι για δύο"]],
+  [cafe,"order",["Έναν καφέ χωρίς ζάχαρη, παρακαλώ","Θα ήθελα δύο καφέδες"]],
+  [cafe,"snack",["Ναι, παρακαλώ","Όχι, δεν πεινάω"]],
+  [cafe,"bill",["Μπορώ να έχω τον λογαριασμό;","Μόνο τον λογαριασμό, παρακαλώ"]],
+  [cafe,"pay",["Κάρτα, παρακαλώ","Με την κάρτα μου","Με μετρητά, ευχαριστώ"]]
+ ])for(const v of values)assert(["pattern","accepted"].includes(evaluate(key,v,route.id)),v);
+ const a=submit({...createSession("guided",extended.id),node:"residence"},"Ζω στο Ντένβερ. Εσύ;").attempts[0];
+ assert.equal(a.reply,"Μένω στην Αθήνα.");assert.equal(a.result,"accepted");
+ const b=submit({...createSession("guided",cafe.id),node:"pay"},"Θα πληρωσω με καρτα").attempts[0];
+ assert.equal(b.result,"accent");assert.equal(b.correction,"θα πληρώσω με κάρτα");
+ for(const id of ["drink","drinking"])for(const v of ["Εγώ πίνω γάλα","Συνήθως πίνω τσάι","Πίνω χυμό συνήθως"])
+  assert.equal(evaluate(id,v,id==="drink"?extended.id:body.id),"accepted");
 });
 
 console.log(count+" tests passed");
