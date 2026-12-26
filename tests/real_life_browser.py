@@ -1,5 +1,5 @@
 """Exercise the independent supplement with a synthetic existing profile."""
-import functools, http.server, os, threading
+import functools, http.server, os, subprocess, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
@@ -20,7 +20,16 @@ try:
       getVoices:()=>[{lang:"el-GR"}],cancel(){},speak(u){speechCalls.push(u.text)}
     }});
     Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {constructor(text){this.text=text}}});''')
-    page.goto(origin+"/staging/independent/")
+    production=os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1"
+    url=origin+("/" if production else "/staging/independent/")
+    if production:
+        prior=subprocess.check_output(["git","show","16ac5401e0bea3467bd0f216321de1c32676047f:index.html"],cwd=root)
+        previous=origin+"/prior-1251.html"
+        page.route(previous,lambda route:route.fulfill(status=200,content_type="text/html; charset=utf-8",body=prior))
+        page.goto(previous)
+        expect(page.locator(".release-version")).to_contain_text("v1.25.1")
+    else:
+        page.goto(url)
     page.evaluate("""() => {
      S.events=seed.map((q,i)=>({id:'old-'+i,item:q.id,grade:'correct',date:today(),time:today(),help:'',phase:'independent',prompt:q.prompt,answer:q.answers[0],skill:q.skill,seconds:1,session:'old',expected:q.answers[0]}));
      delete S.earnedBadges;save();
@@ -34,6 +43,13 @@ try:
     el('#dashboardStart').click()
     el('#answer').fill('core draft')
     el('#tab-lessons').click()
+    snapshot="JSON.stringify([KEY,S.events,S.earnedBadges,S.activePractice.draft,answerStreak(dashboardEvidence().i)])"
+    before=page.evaluate(snapshot)
+    if production:
+        page.goto(url)
+        expect(el(".release-version")).to_contain_text("v1.26.0")
+        assert page.evaluate(snapshot)==before
+        el('#tab-lessons').click()
     el('#lessons [data-open-life]').click()
     el('[data-play-life]').click()
     assert page.evaluate("speechCalls")==["Έλα, πες μου!"]
@@ -63,6 +79,7 @@ try:
     page.reload()
     el('#tab-dashboard').click()
     expect(el('#lifeAward')).to_contain_text('Earned')
+    assert page.evaluate(snapshot)==before
     expect(el('#badgeEarnedCount')).to_have_text("8 of 8 earned")
     assert page.evaluate("""() => {
       const old=JSON.parse(localStorage.getItem(KEY));

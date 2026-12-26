@@ -2,20 +2,20 @@
 
 ## ERM-102 · Learner feedback • December 26, 2026
 
-**P1 · Independent staging 46.** Put backup, CSV and restore before practice history. Manage my data focuses the heading above those controls. Show the supported-alternatives message on both Talk entry screens. Use “Correct with help” as the heading for a hinted success. Keep hinted correct answers in the streak and exclude immediate extra review.
+**P1 · v1.26.0 from independent staging 46.** Put backup, CSV and restore before practice history. Manage my data focuses the heading above those controls. Show the supported-alternatives message on both Talk entry screens. Use “Correct with help” as the heading for a hinted success. Keep hinted correct answers in the streak and exclude immediate extra review.
 
 **P2 · Same candidate.** Label stories by relative reading difficulty and order them Lost Key, Café, Hermes. Within each topic, greetings come first and other reference entries use Greek alphabetical order. Preserve search relevance. Define repeated recall separately from one-time completion. Use tap instructions, dotted translation controls and shaded reading examples. Keep the accent policy, eight tabs and existing thresholds. Recaps still depend on approved content.
 
 ## ERM-101 · Greek in Real Life • December 26, 2026
 
-**P1 · Independent staging 45, awaiting learner and instructor review.** Adults should be able to understand a short informal remark, judge when it sounds friendly or abrupt, and reply to a friend between classes. Keep this optional collection outside the class sequence.
+**P1 · v1.26.0 from independent staging 46. Instructor review remains open.** Adults should be able to understand a short informal remark, judge when it sounds friendly or abrupt, and reply to a friend between classes. Keep this optional collection outside the class sequence.
 
 - Lessons introduces ten expressions with conversational meaning, word sense, context, tone, written pronunciation and optional device speech. Talk and My Progress link to the same short exchanges. No ninth tab.
 - Recognizing a meaning marks it as matched. Replying in Greek earns one recall credit per expression. Accept unaccented replies, punctuation variants and listed equivalents. Show the accented model. Revealing the model ends that attempt without credit. A fresh attempt is eligible. These are scripted exchanges with a finite answer set.
 - Ten distinct recalled IDs earn **Hermes · Greek in Real Life** once. Honor reduced motion. Keep this award distinct from the existing Everyday communication Hermes. Preserve ownership if completion requirements later grow.
 - Store recognized and recalled IDs and ownership in the optional realLife profile field. Keep typed replies out of analytics and history. Merge IDs and awards by union on restore. Preserve the existing nine awards, stable IDs, drafts, core streak and scoring. The core remains 517 items. Supplemental replies are outside the core and pilot measures.
 - Check on Chromium and mobile WebKit using a pre-ledger profile, all nine awards, an active draft, wrong and revealed replies, duplicate and unaccented replies, reload and two-way restore. See tests/real_life_browser.py.
-- **Open before promotion** — Review informal register, variants and pronunciation with the instructor. Check playback on a phone with a Greek voice. The owner supplied the phrase list from Greek Talk Club. Use original examples and artwork already in Ermis. Check distribution scope under ERM-055.
+- **Open review items following owner-directed promotion** — Review informal register, variants and pronunciation with the instructor. Check playback on a phone with a Greek voice. The owner supplied the phrase list from Greek Talk Club. Use original examples and artwork already in Ermis. Check distribution scope under ERM-055.
 
 ## Class companion priorities • December 26, 2026
 
