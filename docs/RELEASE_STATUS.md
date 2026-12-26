@@ -9,7 +9,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 26 — v1.25.0 · Badges and everyday Greek
 
-The owner accepted independent rc.43 with known minors and requested a release note before publication. Home now introduces Alpha to Omega, answer streaks, new stories, café practice and kinder feedback. Promote only the independent changes, retaining production storage, consent and analytics. The separate analytics candidate at /staging/ is excluded. Verify Pages, the live Home note and the versioned Talk link after merge. See the backlog for remaining review items.
+The owner accepted independent rc.43 with known minors and requested a release note before publication. Home now introduces Alpha to Omega, answer streaks, new stories, café practice and kinder feedback. Promote only the independent changes, retaining production storage, consent and analytics. The separate analytics candidate at /staging/ is excluded. The owner’s follow-up café fix extends both production and independent Talk to accept Greek or numeric party sizes 1–99, including “Για τρία, παρακαλώ”. Guided accent feedback shows a matched form when available. Verify Pages, the live Home note and the versioned Talk link after merge. See the backlog for remaining review items.
 
 ## December 26 — Staging 43 · Alpha to Omega and everyday Greek
 

@@ -46,6 +46,25 @@ export const body=Object.freeze({
  farewell:scenario.nodes.farewell
  }
 });
+// Whole party sizes. With an explicit noun, use the neuter form for άτομο / άτομα.
+function tableResponses(){
+ const units=["","ένα","δύο","τρία","τέσσερα","πέντε","έξι","επτά","οκτώ","εννέα","δέκα","έντεκα","δώδεκα","δεκατρία","δεκατέσσερα","δεκαπέντε","δεκαέξι","δεκαεπτά","δεκαοκτώ","δεκαεννέα"];
+ const tens=["","","είκοσι","τριάντα","σαράντα","πενήντα","εξήντα","εβδομήντα","ογδόντα","ενενήντα"];
+ const variants={2:["δυο"],7:["εφτά"],8:["οχτώ"],9:["εννιά"],17:["δεκαεφτά"],18:["δεκαοχτώ"],19:["δεκαεννιά"]};
+ const people={1:["έναν","μία","μια"],3:["τρεις"],4:["τέσσερις"],13:["δεκατρείς"],14:["δεκατέσσερις"]};
+ const replies=new Set();
+ for(let size=1;size<=99;size++){
+  const tail=size<20?size:size%10;
+  const word=end=>[tens[Math.floor(size/10)],end].filter(Boolean).join(" ");
+  const noun=size===1?" άτομο":" άτομα";
+  const forms=[String(size),word(units[tail]),...(variants[tail]||[]).map(word)];
+  const phrases=[...forms,...forms.map(f=>f+noun),...(people[tail]||[]).map(word)];
+  for(const phrase of phrases)for(const prefix of ["","για "])for(const suffix of ["",", παρακαλώ"])
+   replies.add(prefix+phrase+suffix);
+ }
+ return [...replies];
+}
+
 export const cafe=Object.freeze({
   "id": "cafe",
   "title": "At the café",
@@ -64,23 +83,10 @@ export const cafe=Object.freeze({
     "table": {
       "prompt": "Καλημέρα! Για πόσα άτομα;",
       "translation": "Good morning! For how many people?",
-      "hint": "Use για followed by a number.",
+      "hint": "Try για and a number from 1 to 99 in Greek or digits. You can add παρακαλώ.",
       "example": "Για δύο, παρακαλώ.",
       "exampleTranslation": "For two, please.",
-      "accepted": [
-        "Για δύο, παρακαλώ.",
-        "για έναν",
-        "για ένα άτομο",
-        "για ένα άτομο παρακαλώ",
-        "για δύο",
-        "δύο",
-        "για δύο άτομα",
-        "για δύο άτομα παρακαλώ",
-        "για τρία άτομα",
-        "για τρεις",
-        "για τέσσερις",
-        "για τέσσερα άτομα"
-      ],
+      "accepted": tableResponses(),
       "next": "order",
       "expression": "attentive"
     },
@@ -246,6 +252,7 @@ function greetingSpelling(n,answer){
 export function evaluate(nodeId,answer,scenarioId=scenario.id){
  const n=scenarios[scenarioId]?.nodes[nodeId]; if(!n)throw Error("Unknown node");
  if(typeof answer!=="string" || !answer.trim() || answer.length>160)return "empty";
+ if(n===cafe.nodes.table&&/\d[.,]\d/u.test(answer))return "unsupported";
  const v=normalize(answer);
  if(n.type==="name"||nodeId==="greeting"){
   if(introduction(v))return "pattern";
@@ -279,7 +286,7 @@ export function submit(s,answer){
  const result=sideReply?"reciprocal-only":evaluated;
  const n=scenarioFor(s).nodes[s.node];
  const reply=sideReply||(n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null);
- const correction=result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const correction=result==="accent"?n.accepted.find(a=>unaccent(a)===unaccent(answer)):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }

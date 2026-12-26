@@ -370,10 +370,16 @@ try:
         page.goto(base+"conversation/index.html")
         page.locator('input[value="cafe"]').check()
         page.locator('#start').click()
-        for response in ['Για δύο, παρακαλώ.','Ένα τσάι','Όχι, ευχαριστώ.','Τον λογαριασμό, παρακαλώ.','Με κάρτα.']:
+        for response in ['Για τρία, παρακαλώ','Ένα τσάι','Όχι, ευχαριστώ.','Τον λογαριασμό, παρακαλώ.','Με κάρτα.']:
             answer(response)
             page.locator('#continue').click()
         expect(page.locator('#reviewStats')).to_contain_text('5 of 5 turns completed')
+        page.goto(base+"conversation/index.html")
+        page.locator('input[value="cafe"]').check()
+        page.locator('#start').click()
+        answer("Για τρια, παρακαλω")
+        expect(page.locator("#feedback")).to_contain_text("για τρία, παρακαλώ")
+        expect(page.locator("#continue")).to_be_visible()
         assert not external, external
         assert not errors, errors
         print("PASS body-and-movement scenario in both modes, verb agreement, alternate forms, pronunciation")
