@@ -1,4 +1,4 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.9.0";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.9.1";
 import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.8.1";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);
@@ -88,7 +88,7 @@ $("reply").addEventListener("submit",e=>{
  if(result==="unsupported"&&session.mode==="guided"){line("Ermis","Μπορείς να το πεις αλλιώς;","thoughtful","Can you say it another way?");$("feedback").textContent=session.attempts.at(-1).correction||"This prototype cannot evaluate that response. It may still be valid Greek. Try the example below or write your own response.";session=revealHelp(session);showSuggestion(scenarioFor(session).nodes[session.node]);$("send").textContent="Try again";$("answer").focus();return;}
  clearSuggestion();
  if(session.mode==="guided"){
- const feedback={accepted:"Supported response — well done.",accent:attempt.correction?"Meaning recognized. Check the accents here — "+attempt.correction:"Meaning recognized. Check the accents in your reply.",pattern:"Introduction pattern recognized; the name itself is not graded.","pattern-accent":"Introduction pattern recognized; check the accents."};
+ const feedback={accepted:"Supported response — well done.",accent:attempt.correction?"Meaning recognized. Check the accents here — "+attempt.correction:"Meaning recognized. Check the accents in your reply.",pattern:"Introduction pattern recognized; the name itself is not graded.","pattern-accent":"Introduction recognized. Check the accents here — "+attempt.correction};
  $("feedback").textContent=result==="spelling"?session.attempts.at(-1).correction:feedback[result];
  const coach=responseCoachingFor(session);
  if(coach&&result==="accepted")$("feedback").textContent+=" "+coach.detail;

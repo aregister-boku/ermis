@@ -93,6 +93,13 @@ try:
             page.get_by_role("button",name="My Progress",exact=True).click()
             expect(page.locator("#progressSummary")).to_contain_text("3 of 5")
             assert page.evaluate("S.events.length")==6
+            if not PRODUCTION:
+                begin("ind-noun-22-gen","topic-food")
+                answer("της πατατας","correct")
+                expect(page.locator("#feedback .answer-comparison strong").first).to_have_text("της πατάτας")
+                expect(page.locator("#feedback .accent-tip")).to_have_count(1)
+                expect(page.locator("#feedback .answer-comparison .pronunciation-reading")).to_have_count(1)
+                expect(page.locator("#feedback .other-answers")).to_have_count(0)
             assert not errors,errors
             print("PASS accent coaching: missing/misplaced tonos, meaning contrast, hint, badge/headline eligibility, exact feedback, reload and checkpoint deferral")
             browser.close()

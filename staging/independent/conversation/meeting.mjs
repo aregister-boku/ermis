@@ -304,6 +304,11 @@ export function revealHelp(s){
  if(s.finished||s.mode!=="guided")return s;
  return {...s,help:true};
 }
+// Correct the known introduction words, keeping unrecognized personal names as typed.
+function introductionCorrection(answer){
+ const words=new Map("εγώ εμένα λένε ονομάζομαι όνομά είναι είμαι Ερμή καλημέρα καλησπέρα χαίρετε Άννα Μαρία Νίκος Ελένη Γιώργος Σοφία Ανδρέας Άντρεα".split(" ").map(w=>[unaccent(w),w]));
+ return answer.normalize("NFC").replace(/[\p{L}\p{M}]+/gu,w=>words.get(unaccent(w))||w);
+}
 export function submit(s,answer){
  if(s.finished)return s;
  const evaluated=evaluate(s.node,answer,s.scenarioId);
@@ -312,7 +317,7 @@ export function submit(s,answer){
  const result=sideReply?"reciprocal-only":evaluated;
  const n=scenarioFor(s).nodes[s.node];
  const reply=sideReply||(n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null);
- const correction=result==="accent"?(lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,answer,true))):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const correction=result==="pattern-accent"?introductionCorrection(answer):result==="accent"?(lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,answer,true))):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }

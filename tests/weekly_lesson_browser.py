@@ -29,6 +29,11 @@ try:
         check_greek_translation(page)
         page.reload()
         if not PRODUCTION:
+            note=page.locator("#home #releaseNotes")
+            note.locator("summary").click()
+            expect(note).to_contain_text("What’s new in v1.25.1")
+            expect(note).to_contain_text("Earned badges stay yours")
+            note.locator("summary").click()
             stable=page.get_by_role("link",name="Return to stable Ermis")
             expect(stable).to_have_attribute("href","../../")
             assert stable.evaluate("(el)=>el.href")==origin+"/"
@@ -304,6 +309,10 @@ try:
             expect(stat("Correct without help")).to_have_text("2")
             expect(stat("Not yet correct")).to_have_text("1")
             expect(stats).to_contain_text("4 of 5")
+            if not PRODUCTION:
+                assert page.evaluate("S.events.length===5 && courseAchievement(seed,dashboardEvidence().i).count===4 && sectionAchievements(seed,dashboardEvidence().i).reduce((n,b)=>n+b.count,0)===2")
+                page.get_by_role("button",name="My Progress",exact=True).click()
+                expect(page.locator("#courseAward")).to_contain_text("Alpha 4 = 2 independent + 2 with a hint")
             page.get_by_role("button",name="Home",exact=True).click()
             recall=page.locator("#homeMetrics .metric").filter(has=page.locator(".eyebrow",has_text="Correct without help")).locator("strong")
             expect(recall).to_have_text("2 of 5")
@@ -319,7 +328,9 @@ try:
             page.wait_for_function("!session")
             page.get_by_role("button",name="Home",exact=True).click()
             expect(recall).to_have_text("2 of 5")
-            expect(page.locator("#homeMetrics")).to_contain_text("first answers per question per day")
+            expect(page.locator("#homeMetrics")).to_contain_text("first answers per question per day" if PRODUCTION else "each question counts once a day")
+            if not PRODUCTION:
+                assert page.evaluate("courseAchievement(seed,dashboardEvidence().i).count===5 && sectionAchievements(seed,dashboardEvidence().i).reduce((n,b)=>n+b.count,0)===5")
             expect(page.locator("#homeReviewText")).to_contain_text("Nothing to revisit")
             assert page.evaluate("S.events.length===8 && S.events.filter(e=>e.grade==='correct').length===7")
             page.reload()

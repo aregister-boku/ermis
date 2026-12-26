@@ -337,4 +337,8 @@ test("accent coaching includes the matching reciprocal response",()=>{
  assert.equal(a.result,"accent");
  assert.equal(a.correction,"ζω στο ντένβερ. εσύ;");
 });
+test("accent coaching for introductions preserves personal names",()=>{
+ const s=submit({...createSession(),node:"name"},"Με λενε Andrea");
+ assert.equal(s.attempts[0].correction,"Με λένε Andrea");
+});
 console.log(count+" tests passed");
