@@ -1,4 +1,26 @@
-# Ermis — PRD and backlog v1.20 current scope
+# Ermis • Product requirements and backlog
+
+## Class companion priorities • December 26, 2026
+
+Ermis helps adult beginners practice Modern Greek between teacher-led classes. A learner should be able to revisit the last lesson, work through a short set, and bring a question to the next class. The teacher sets the sequence. Ermis makes no fluency claim. Pricing, public recruitment and an App Store launch are out of scope.
+
+This Markdown register controls current scope and priorities. [Release status](RELEASE_STATUS.md) controls deployed versions, validation and rollback. Earlier entries below are dated evidence. Keep the Office copies as historical references and preserve unique requirements while checking the older records for gaps.
+
+| Order | Work and priority | Acceptance evidence |
+|---|---|---|
+| 1 | P1 · Instructor review and exercise depth · ERM-016, 054, 079, 100 | Use the [one-hour review sheet](INSTRUCTOR_REVIEW.md) in a supervised demonstration. Record decisions for Talk, all three stories, lesson examples and stress contrasts. Add one guided and one independent exercise per topic using approved wording. Expand the café from observed valid alternatives. Review is pending. |
+| 2 | P1 · Class recaps, promoted from P2 · ERM-055, 069 | [Lessons 1–7](CLASS_RECAPS.md) are in scope. Wait for individual boundaries for 1–5. Check the drafts for 6 and 7 with the instructor. Each approved recap links to exact existing practice IDs and excludes private notes. Verify rights and allowed distribution first. |
+| 3 | P0 · Measurement integrity · ERM-070 | Before pilot claims, reconcile unassisted recall after at least seven calendar days against dated, matched items. Keep same-day revisits out of the headline, include intervening exposures in spacing, and report eligible counts. Test hints, skips, reveals, repeated items and missing evidence. Show Talk turns reached, skipped, answered and independently recognized separately. Ending or skipping through a conversation cannot establish successful recall. Talk-only visits must never inflate Practice counts. |
+| 4 | Gated · Four weeks, five consenting classmates and instructor · ERM-091, 093, 094 | Resolve rights and independent access (ERM-055/059) before invitations. A supervised demonstration can precede independent access. Interview participants about returning between lessons, confusing feedback and next steps. Report weekly returns and paired delayed recall with denominators and missing data. Separate test traffic and consenting browsers from participants. No causal or market claims. |
+| 5 | P1 · Reviewed recordings · ERM-054, issue #42 | Start with five high-value phrases selected during review. Confirm speaker and distribution permissions, check stress, intelligibility and playback on a phone, and label device speech separately. Extend coverage only after review. |
+
+**Preserve progress on every release.** Keep the original answer history, compatible drafts, stable exercise IDs and earned awards through upgrades and restores. A larger bank can reopen completion while ownership persists. See the preservation tests at the end of this register.
+
+**Defer** ERM-097 commercial viability, ERM-098 public roadmap and ERM-099 case study. ERM-090 desk research is sufficient for current decisions. Defer speech recognition and a navigation redesign. Limit navigation work to P2 simplification and check mobile crowding before any ninth item.
+
+## Earlier decisions and evidence
+
+### December 16 scope snapshot
 Decision date: 2026-12-16. Supersedes textbook-only governance, numbered textbook chapter requirements, the prior STRAT-01/02 identifiers and inconsistent historical release status. Historical documents remain evidence, not current release authorization.
 
 ## Product direction

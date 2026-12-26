@@ -15,6 +15,26 @@ All four Talk conversations accept additional phrases for greetings, introductio
 
 The v1.25.1 fix pack includes a Home note, matching Talk banner and footer, learner-facing history labels, one analytics action per state, a live remaining count with badge name, numeric Alpha reconciliation, prominent corrected accents, consistent topic browsing and labeled reading-only examples. Original grading and denominators remain in effect.
 
+### Staging 44 verification
+
+[PR #116](https://github.com/aregister-boku/ermis/pull/116) merged as 22daddb after [regression](https://github.com/aregister-boku/ermis/actions/runs/52018746471), [migration](https://github.com/aregister-boku/ermis/actions/runs/52018746460) and [Talk](https://github.com/aregister-boku/ermis/actions/runs/52018746465) passed. Live checks on plain and cache-busted independent staging found rc.44 and baseline v1.25.0 across all eight tabs and the conversation page. The Home release note opened. The separate analytics preview is outside this release.
+
+| Check | Result |
+|---|---|
+| 1. Missed answers | Browser history used “Not yet correct”. Searching staged output for “incorrect” found eight internal uses and zero learner-facing hits. |
+| 2. Help | Live keyboard help preceded licensing, privacy and error reporting. Isolated rendering showed Allow alone when undecided or disabled and Disable alone when enabled. |
+| 3. Alpha | A 44-item fixture changed from 42 independent and 2 hint-only to 43 and 1. No duplicate credit. |
+| 4. Accents | Browser accepted της πατατας, featured της πατάτας and gave one pronunciation and an accent tip. |
+| 5. Data | Browser focus landed on Practice history with export before restore. |
+| 6. Remaining | Demeter showed 52 left, then 51 after an unaided answer and still 51 after a hint. |
+| 7. Talk | Tested alternatives and near misses on all 30 turns in both modes. Checked corrected accents for Για τρια, παρακαλω and the live conversation banner. |
+| 8. Topics | Compared Practice, Lessons and Reference filters and checked the first Reference entry. All use Everyday first. Search keeps relevance ranking. |
+| 9. Explanations | Checked metric wording and lesson examples, including Άννα, σπίτια, Θα ήθελα έναν καφέ and διαβάζω. Dotted controls offer translations. Italics mark reading-only examples. |
+
+In isolated browser tests five answers yielded two unaided, two hinted and one not yet correct. Three unaided revisits took history to eight answers and left the headline at 2/5. Alpha moved from 4 to 5 and the section sum from 2 to 5. A simulated expansion from 517 to 518 exercises preserved all nine earned awards. The deployed bank still has 517. These checks do not establish delayed recall or Talk-only success under ERM-070.
+
+Next steps are [instructor review](INSTRUCTOR_REVIEW.md) and [recap alignment](CLASS_RECAPS.md). No recaps are in the learner app.
+
 ## December 26 — v1.25.0 · Badges and everyday Greek
 
 The owner accepted independent rc.43 with known minors and requested a release note before publication. Home now introduces Alpha to Omega, answer streaks, new stories, café practice and kinder feedback. Promote only the independent changes, retaining production storage, consent and analytics. The separate analytics candidate at /staging/ is excluded. The owner’s follow-up café fix extends both production and independent Talk to accept Greek or numeric party sizes 1–99, including “Για τρία, παρακαλώ”. Guided accent feedback shows a matched form when available. [PR #114](https://github.com/aregister-boku/ermis/pull/114) merged at `008120353f4184a3cdfd86d321881368af69deb0` after [regression](https://github.com/aregister-boku/ermis/actions/runs/51981264673), [Talk](https://github.com/aregister-boku/ermis/actions/runs/51981264678) and [migration](https://github.com/aregister-boku/ermis/actions/runs/51981264642) passed on the café fix. Live verification on the plain production URL confirmed the expanded Home release note, v1.25.0 on Home and Talk, and “Για τρία, παρακαλώ” advancing to the drink order on turn 2 of 5. See the backlog for remaining review items.
