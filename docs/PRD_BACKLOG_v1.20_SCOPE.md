@@ -514,7 +514,7 @@ Add one sentence per heritage figure, eight worked mini-lessons with self-checks
 
 ### Next backlog work
 
-- P1 · Verify award reopening with a new core ID, hinted completion with zero section awards, streak breaks, draft recovery, and both story scores on desktop and mobile.
+- Verified on Staging 43 · Chromium and mobile WebKit passed award reopening with a new core ID, hinted completion with zero section awards, streak breaks, draft recovery and both story scores. See [release evidence](RELEASE_STATUS.md).
 - P1 · Review Greek with Eleni, expand each mini-lesson into a sequence of guided and independent exercises, and add more supported café responses based on learner feedback.
 - P1 · Continue ERM-081/086 hint quality and Greek glossary coverage, then ERM-084/088 topic navigation and practice chooser. Keep the existing user history and return path intact.
 - P2 · Test listening on physical devices, including the no-Greek-voice fallback. Explore optional speech input separately with explicit microphone permission.
