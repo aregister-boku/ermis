@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.24.0" if PRODUCTION else "v1.24.0-rc.42")
+        expect(page.locator(".release-version")).to_contain_text("v1.24.0" if PRODUCTION else "v1.25.0-rc.43")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
@@ -167,6 +167,60 @@ try:
         expect(button).to_have_count(0)
         expect(page.locator('#badgeEarnedCount')).to_have_text('3 of 8 earned')
         print(f'PASS actual badge-focused practice UI: {total} distinct IDs, {rounds} sets, earned celebration, saved progress, protected active draft')
+        if not PRODUCTION:
+            expect(page.locator('#sectionAchievements .badge-bio')).to_have_count(8)
+            assert page.evaluate("""() => {
+              const c={phase:'independent',grade:'correct',help:'hint',item:'a'};
+              const events=[c,c,{...c,grade:'incorrect',phase:'reinforcement'},c];
+              const streak=answerStreak(events);
+              const bank=[{id:'a'},{id:'p',preview:true}];
+              const grown=courseAchievement([...bank,{id:'b'}],events);
+              return streak.current===3&&streak.best===3&&answerStreak([...events,{...c,grade:'partial'}]).current===0&&
+                courseAchievement(bank,events).earned&&!grown.earned&&grown.count===1&&grown.remaining.join()==='b'&&
+                !courseAchievement(bank,[{...c,phase:'reinforcement'}]).earned;
+            }""")
+            page.get_by_role('button',name='Lessons',exact=True).click()
+            expect(page.locator('.lesson-guide')).to_have_count(8)
+            page.locator('.lesson-guide summary').first.click()
+            expect(page.locator('.lesson-guide details p').first).to_be_visible()
+            page.get_by_text('Greetings and everyday expressions',exact=True).click()
+            expect(page.locator('.greeting-table .tr-phrase')).to_have_count(6)
+            page.get_by_role('button',name='Stories',exact=True).click()
+            for k,answers in [('1',[1,0,2]),('2',[0,2,1])]:
+                page.locator('#storyChoice').select_option(k)
+                expect(page.locator('#storyKeyWords dt button')).to_have_count(5)
+                page.locator('#storyNext').click()
+                for scene in range(3):
+                    expect(page.locator('#storyGreek button').first).to_be_visible()
+                    expect(page.locator('#storyImage')).to_be_hidden()
+                    page.locator('#storyNext').click()
+                for a in answers:
+                    page.locator('#storyOptions button').nth(a).click()
+                    page.locator('#storyNext').click()
+                expect(page.locator('#storyResult')).to_have_text('3 of 3 correct')
+            page.locator('#storyChoice').select_option('0')
+            expect(page.locator('#storyKeyWords dt button')).to_have_count(14)
+            page.evaluate("""() => {
+              const q=seed.find(x=>x.id==='ind-noun-50-gr');
+              S.events=seed.filter(x=>!x.preview&&x!==q).map((x,i)=>({id:'course-'+i,session:'course',date:today(),time:today()+'T00:00:00Z',item:x.id,skill:x.skill,source:x.source,prompt:x.prompt,answer:x.answers[0],expected:x.answers[0],grade:'correct',originalGrade:'correct',help:'hint',phase:'independent',due:today(),seconds:1,overridden:false}));
+              if(!save())throw Error('save failed');
+            }""")
+            page.get_by_role('button',name='My Progress',exact=True).click()
+            expect(page.locator('#courseAward')).to_contain_text('516 of 517')
+            page.get_by_role('button',name='Practice unfinished exercises').click()
+            page.locator('#answerHint').click()
+            answer()
+            expect(page.locator('[data-new-badge=course]')).to_contain_text('Alpha to Omega')
+            expect(page.locator('#feedback .streak-line')).to_contain_text('517 correct in a row')
+            page.locator('#feedback button[data-practice-action=next]').click()
+            page.reload()
+            page.get_by_role('button',name='My Progress',exact=True).click()
+            expect(page.locator('#courseAward')).to_contain_text('All exercises complete')
+            expect(page.locator('#badgeEarnedCount')).to_have_text('0 of 8 earned')
+            expect(page.locator('#progressStreak')).to_contain_text('517 correct in a row')
+            expect(page.locator('.badge-celebration')).to_have_count(0)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            print('PASS course award, streak, new content, lessons and stories')
         assert not errors, errors
         browser.close()
         print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, separate revisit coverage and unchanged headline, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")

@@ -17,7 +17,7 @@ for(let i=0;i<5;i++)a.capture('question_answered',{mode:'topic-body',phase:'inde
 a.capture('practice_completed',{mode:'topic-body',answered:5,independent:5,correct:5,seconds:50});
 a.capture('grading_overridden',{reason:'PRIVATE'});await settle();
 assert.deepEqual(sent.map(x=>x.body.event),['app_opened','practice_started',...Array(5).fill('question_answered'),'practice_completed','grading_overridden']);
-assert.ok(!JSON.stringify(sent).includes('PRIVATE'));assert.equal(sent[2].body.properties.correct,true);assert.equal(sent[2].body.properties.mode,'topic-body');assert.equal(sent[2].body.properties.app_version,'1.24.0-rc.42');
+assert.ok(!JSON.stringify(sent).includes('PRIVATE'));assert.equal(sent[2].body.properties.correct,true);assert.equal(sent[2].body.properties.mode,'topic-body');assert.equal(sent[2].body.properties.app_version,'1.25.0-rc.43');
 assert.equal(sent[2].body.properties.$geoip_disable,true);assert.equal(sent[2].body.properties.$process_person_profile,false);assert.equal(sent[2].body.properties.environment,environment);assert.equal(sent[2].opts.credentials,'omit');assert.equal(sent[2].opts.referrerPolicy,'no-referrer');
 assert.equal(a.pendingCount(),0);let n=sent.length;a.capture('unknown',{answer:'PRIVATE'});a.capture('feature_viewed',{page:'PRIVATE'});assert.equal(sent.length,n);
 fail=true;a.capture('practice_ended_early',{mode:'topic-body',answered:2});await settle();assert.equal(a.pendingCount(),1);const original=sent.at(-1).body;

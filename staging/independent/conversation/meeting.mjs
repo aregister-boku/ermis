@@ -46,7 +46,136 @@ export const body=Object.freeze({
  farewell:scenario.nodes.farewell
  }
 });
-export const scenarios=Object.freeze({[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
+export const cafe=Object.freeze({
+  "id": "cafe",
+  "title": "At the café",
+  "version": "1.0.0",
+  "companion": "hermes",
+  "level": "Beginner",
+  "objectives": [
+    "Order politely",
+    "Ask for the bill"
+  ],
+  "curriculumTopics": [
+    "Food and drink"
+  ],
+  "start": "table",
+  "nodes": {
+    "table": {
+      "prompt": "Καλημέρα! Για πόσα άτομα;",
+      "translation": "Good morning! For how many people?",
+      "hint": "Use για followed by a number.",
+      "example": "Για δύο, παρακαλώ.",
+      "exampleTranslation": "For two, please.",
+      "accepted": [
+        "Για δύο, παρακαλώ.",
+        "για έναν",
+        "για ένα άτομο",
+        "για ένα άτομο παρακαλώ",
+        "για δύο",
+        "δύο",
+        "για δύο άτομα",
+        "για δύο άτομα παρακαλώ",
+        "για τρία άτομα",
+        "για τρεις",
+        "για τέσσερις",
+        "για τέσσερα άτομα"
+      ],
+      "next": "order",
+      "expression": "attentive"
+    },
+    "order": {
+      "prompt": "Τι θα θέλατε να πιείτε;",
+      "translation": "What would you like to drink?",
+      "hint": "Try Θα ήθελα followed by a drink.",
+      "example": "Θα ήθελα ένα τσάι.",
+      "exampleTranslation": "I would like a tea.",
+      "accepted": [
+        "Θα ήθελα ένα τσάι.",
+        "ένα τσάι",
+        "ένα τσάι παρακαλώ",
+        "έναν καφέ",
+        "έναν καφέ παρακαλώ",
+        "θα ήθελα έναν καφέ",
+        "θα ήθελα έναν καφέ παρακαλώ",
+        "θα ήθελα ένα τσάι παρακαλώ",
+        "θέλω έναν καφέ",
+        "θέλω ένα τσάι",
+        "νερό",
+        "νερό παρακαλώ",
+        "θα ήθελα νερό",
+        "ένα νερό",
+        "θα ήθελα ένα νερό",
+        "καφέ",
+        "τσάι",
+        "καφέ παρακαλώ",
+        "τσάι παρακαλώ"
+      ],
+      "next": "snack",
+      "expression": "attentive"
+    },
+    "snack": {
+      "prompt": "Θέλετε κάτι να φάτε;",
+      "translation": "Would you like something to eat?",
+      "hint": "Ask for a sandwich or politely decline.",
+      "example": "Όχι, ευχαριστώ.",
+      "exampleTranslation": "No, thank you.",
+      "accepted": [
+        "Όχι, ευχαριστώ.",
+        "όχι",
+        "ναι ένα σάντουιτς",
+        "ένα σάντουιτς",
+        "ένα σάντουιτς παρακαλώ",
+        "θα ήθελα ένα σάντουιτς",
+        "ναι ένα σάντουιτς παρακαλώ",
+        "μια τυρόπιτα",
+        "μια τυρόπιτα παρακαλώ",
+        "θα ήθελα μια τυρόπιτα"
+      ],
+      "next": "bill",
+      "expression": "attentive"
+    },
+    "bill": {
+      "prompt": "Θέλετε κάτι άλλο;",
+      "translation": "Would you like anything else?",
+      "hint": "Ask for the bill using τον λογαριασμό.",
+      "example": "Τον λογαριασμό, παρακαλώ.",
+      "exampleTranslation": "The bill, please.",
+      "accepted": [
+        "Τον λογαριασμό, παρακαλώ.",
+        "τον λογαριασμό",
+        "θα ήθελα τον λογαριασμό",
+        "θα ήθελα τον λογαριασμό παρακαλώ",
+        "όχι τον λογαριασμό παρακαλώ",
+        "όχι ευχαριστώ τον λογαριασμό παρακαλώ",
+        "όχι ευχαριστώ",
+        "όχι"
+      ],
+      "next": "pay",
+      "expression": "attentive"
+    },
+    "pay": {
+      "prompt": "Με κάρτα ή με μετρητά;",
+      "translation": "By card or in cash?",
+      "hint": "Answer with με and your payment method.",
+      "example": "Με κάρτα, παρακαλώ.",
+      "exampleTranslation": "By card, please.",
+      "accepted": [
+        "Με κάρτα, παρακαλώ.",
+        "με κάρτα",
+        "κάρτα",
+        "μετρητά",
+        "με μετρητά",
+        "με μετρητά παρακαλώ",
+        "με κάρτα ευχαριστώ",
+        "με μετρητά ευχαριστώ"
+      ],
+      "next": null,
+      "expression": "attentive"
+    }
+  }
+});
+export const scenarios=Object.freeze({[cafe.id]:cafe,[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
 export const scenarioFor=s=>scenarios[s.scenarioId]||scenario;
 const normalize = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[;;?!.,·:…]/gu," ").replace(/\s+/gu," ").trim();
 const unaccent = s => normalize(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/gu,"σ");
@@ -168,6 +297,10 @@ export function acknowledgmentFor(s){
  if(a.reply&&s.node!=="feeling")return null;
  const v=unaccent(a.answer);
  switch(s.node){
+  case "table":return say("Από εδώ, παρακαλώ.","This way, please.");
+  case "order":case "snack":return say("Μάλιστα.","Certainly.");
+  case "bill":return say("Ορίστε.","Here you are.");
+  case "pay":return say("Ευχαριστώ! Καλή σας μέρα!","Thank you! Have a nice day!");
   case "greeting": return say("Χαίρομαι που είσαι εδώ!","I’m glad you’re here!");
   case "feeling":
    if(v.includes("κουρασμ")||v.includes("οχι")||v.includes("δεν ειμαι καλα"))return neutral;

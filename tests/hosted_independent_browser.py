@@ -111,7 +111,7 @@ try:
                   try{
                     feedback({id:'qa-render',item:q.id,answer,grade,help,error},q,false,node.id,true);
                     if(!node.querySelector('.answer-comparison')||!node.querySelector('h4')||!teachingFeedback(q,{answer,grade,help,error}).trim())throw Error('missing comparison/explanation');
-                    if(node.querySelector('h3')?.textContent.trim()!==({correct:'Correct',incorrect:'Incorrect',reveal:'Not recalled',partial:'Almost correct'}[path]))throw Error('heading');
+                    if(node.querySelector('h3')?.textContent.trim()!==({correct:'Correct',incorrect:document.querySelector('#courseAward')?'Not yet correct':'Incorrect',reveal:'Not recalled',partial:'Almost correct'}[path]))throw Error('heading');
                     // Explicit approved display values are independent of the canonical inflection glossary.
                     const approvedGlosses={
                       'ind-noun-10-en':'friend (masculine)',
