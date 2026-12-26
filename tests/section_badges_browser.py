@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.25.0" if PRODUCTION else "v1.25.1-rc.44")
+        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.25.1-rc.44")
         if not PRODUCTION:
             page.get_by_role("button",name="Help",exact=True).click()
             expect(page.locator("#help h2").first).to_have_text("Help")
@@ -155,10 +155,7 @@ try:
         page.evaluate("show('dashboard')")
         expect(page.locator("#badgeEarnedCount")).to_have_text("2 of 8 earned")
         assert page.evaluate("JSON.stringify(JSON.parse(localStorage.getItem(KEY)).events)===JSON.stringify(S.events)")
-        if PRODUCTION:
-            assert page.evaluate("!Object.keys(JSON.parse(localStorage.getItem(KEY))).some(k=>/badge|award/i.test(k))")
-        else:
-            assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges")==["daily","home"]
+        assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges")==["daily","home"]
         # Exercise actual badge navigation and normal grading, not forced question IDs.
         # People and relationships is a fresh 38-core-item topic; every set is five
         # or fewer distinct questions until overage is exhausted.
