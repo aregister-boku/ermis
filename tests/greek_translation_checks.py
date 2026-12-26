@@ -65,7 +65,7 @@ def check_greek_translation(page):
     page.get_by_role("button",name="Stories",exact=True).click()
     story=page.locator('button[aria-describedby="story-tip-heading-title"]')
     story.press("Enter")
-    expect(page.locator("#story-tip-heading-title")).to_have_text("Hermes and Saint Basil")
+    expect(page.locator("#story-tip-heading-title")).to_have_text("The lost key" if "/staging/independent/" in page.url else "Hermes and Saint Basil")
     expect(page.locator("#story-tip-heading-title")).to_be_visible()
     page.keyboard.press("Escape")
     expect(page.locator("#story-tip-heading-title")).to_be_hidden()

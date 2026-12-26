@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.26.0-rc.45")
+        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.26.0-rc.46")
         if PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
@@ -42,6 +42,9 @@ try:
             assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===8 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
             page.get_by_role("button",name="Stories",exact=True).click()
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
+            if not PRODUCTION:
+                expect(page.locator("#story-tip-heading-title")).to_have_text("The lost key")
+                page.locator("#storyChoice").select_option("0")
             # Greek story headings use the same accessible hover/tap translation as dialogue.
             for key,translation in [("heading-title","Hermes and Saint Basil"),("heading-vocab","Key words")]:
                 tip=page.locator("#story-tip-"+key)
@@ -363,7 +366,7 @@ try:
             return page.locator('#metrics .metric').filter(has=page.locator('.eyebrow',has_text=label))
         expect(metric_card('Remembered after 7+ days')).to_contain_text('2 of 2 delayed answers correct without help')
         expect(metric_card('Recalled items this week')).to_contain_text('1 / 1')
-        expect(metric_card('Core mastery')).to_contain_text('1 / 517')
+        expect(metric_card('Core mastery' if PRODUCTION else 'Remembered on 3+ days')).to_contain_text('1 / 517')
         expect(metric_card('Archived curriculum attempts')).to_contain_text('1')
         expect(metric_card('Excluded history')).to_contain_text('1 invalid/future date')
         expect(page.locator('#progressSummary')).to_contain_text('2 of 2 delayed answers correct without help')

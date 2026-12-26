@@ -24,7 +24,7 @@ try:
   page.get_by_role("button",name="My Progress",exact=True).click()
   card=page.locator(".mistake-card")
   expect(card).to_have_count(1);expect(card.get_by_role("heading")).to_have_text("Adjective agreement")
-  expect(card).to_contain_text("2 separate days");expect(card).to_contain_text("No eligible 7+ day check yet")
+  expect(card).to_contain_text("2 separate days");expect(card).to_contain_text("No eligible 7+ day check yet" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "No repeat check after a week away yet")
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
   assert page.evaluate("S.events.length===2")
   card.get_by_role("button",name="Practice this pattern").click()
