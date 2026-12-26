@@ -5,7 +5,15 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.25.0 · Badges and everyday Greek · 517 core exercises. See deployment evidence below. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 43 / v1.25.0-rc.43 · production baseline v1.25.0. Owner accepted with known minors. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 44 / v1.25.1-rc.44 · More ways to reply · production baseline v1.25.0. |
+
+## December 26 — Staging 44 · More ways to reply
+
+All four Talk conversations accept additional phrases for greetings, introductions, everyday activities, body and movement, ordering and payment. Whole replies match within the current question. Help opens with learner guidance. Manage my data focuses Practice history, which uses learner-facing grade labels. Alpha separates unaided and hint-only credits, remaining sets are labeled, Reference follows topic order, and accent corrections appear in the main comparison. Talk shows a staging banner and includes matched reciprocal replies in accent coaching. Grading, analytics consent and the production bundle are unchanged. Independent and guided tests pair each of the 30 turns with a valid alternative and a near miss. Regression tests cover combined replies, accent feedback and the café party sizes. The matcher remains finite. Proper names, places and other open-ended answers can still fall outside its coverage. Teacher review is pending.
+
+**Progress preservation.** Keep earned badges independently of current coverage. Recover awards from pre-upgrade history using the original 517 IDs. Local saves and JSON backups carry an optional earnedBadges list. Restores combine awards. New content reopens current completion while the visible badge remains earned. This supersedes earlier reset wording.
+
+The v1.25.1 fix pack includes a Home note, matching Talk banner and footer, learner-facing history labels, one analytics action per state, a live remaining count with badge name, numeric Alpha reconciliation, prominent corrected accents, consistent topic browsing and labeled reading-only examples. Original grading and denominators remain in effect.
 
 ## December 26 — v1.25.0 · Badges and everyday Greek
 
