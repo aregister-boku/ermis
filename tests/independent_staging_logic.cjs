@@ -353,3 +353,31 @@ if(h.accentAssessment){
  assert(coached>300&&protectedCount>=10,'all-bank coverage');
  console.log('PASS accent coaching: '+coached+' stress-only bank variants accepted; '+protectedCount+' meaning-sensitive variants retained; exact answers, spellings, articles, pronouns, diaeresis and letter case preserved.');
 }
+
+// Legacy 517-ID saves omit built-in questions. Simulate an upgrade straight
+// to 518, plus restoring two different sets of earned badges in either order.
+if(script.includes('function retainAwards(')){
+ const grow=setup.replace('const originalBadgeIds=',"seed.push({...seed[0],id:'future-item'});const originalBadgeIds=");
+ const api=new Function('document',grow+';return {preparedImport,mergedBackup,defaultState}')({});
+ const old={...api.defaultState(),bank:[],events:bank.map((q,i)=>({id:'legacy-'+i,item:q.id,session:'old',phase:'independent',date:'2026-01-01',grade:'correct',help:''}))};
+ const previous=JSON.stringify(old);
+ const migrated=api.preparedImport(old);
+ assertNode.equal(migrated.bank.length,518);
+ assertNode.equal(migrated.earnedBadges.length,9);
+ assertNode.equal(JSON.stringify(old),previous);
+ assertNode.deepEqual(migrated.events,old.events);
+ const pending=structuredClone(old);pending.events[0].phase='checkpoint';pending.activePractice={session:{mode:'checkpoint',id:'old'}};
+ assert(!api.preparedImport(pending).earnedBadges.includes('course'),'pending checkpoint is not a completed award');
+ const onlyHints=structuredClone(old);onlyHints.events.forEach(e=>e.help='hint');
+ assertNode.deepEqual(api.preparedImport(onlyHints).earnedBadges,['course']);
+ const left={...api.defaultState(),earnedBadges:['home','daily']},right={...api.defaultState(),earnedBadges:['course','body']};
+ for(const [a,b] of [[left,right],[right,left]]){
+  const merged=api.mergedBackup(a,b).result;
+  assertNode.deepEqual(merged.earnedBadges,['body','course','daily','home']);
+  assertNode.deepEqual(api.mergedBackup(merged,b).result.earnedBadges,merged.earnedBadges);
+ }
+ const fresh=api.preparedImport(api.defaultState());
+ fresh.events=old.events;
+ assert(!api.preparedImport(fresh).earnedBadges.includes('course'),'new learners finish the current bank');
+ console.log('PASS 517 to 518, all prior awards, no early awards, hint-only history, repeated two-way backup merges');
+}

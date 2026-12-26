@@ -219,6 +219,18 @@ try:
             expect(page.locator('#storyResult')).to_have_text('3 of 3 correct')
         page.locator('#storyChoice').select_option('0')
         expect(page.locator('#storyKeyWords dt button')).to_have_count(14)
+        if not PRODUCTION:
+            # Keep the three earned awards on the original profile. Use a separate
+            # browser profile for the hint-only learner below.
+            page.reload()
+            page.evaluate("show('dashboard')")
+            expect(page.locator("#badgeEarnedCount")).to_have_text("3 of 8 earned")
+            assert page.evaluate("['daily','home','people'].every(k=>S.earnedBadges.includes(k))")
+            separate=browser.new_context(viewport=context.pages[0].viewport_size, reduced_motion="reduce")
+            separate.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
+            page=separate.new_page()
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto(base)
         page.evaluate("""() => {
           const q=seed.find(x=>x.id==='ind-noun-50-gr');
           S.events=seed.filter(x=>!x.preview&&x!==q).map((x,i)=>({id:'course-'+i,session:'course',date:today(),time:today()+'T00:00:00Z',item:x.id,skill:x.skill,source:x.source,prompt:x.prompt,answer:x.answers[0],expected:x.answers[0],grade:'correct',originalGrade:'correct',help:'hint',phase:'independent',due:today(),seconds:1,overridden:false}));
@@ -243,6 +255,15 @@ try:
         expect(page.locator('#progressStreak')).to_contain_text('517 correct in a row')
         expect(page.locator('.badge-celebration')).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        if not PRODUCTION:
+            assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges.includes('course')")
+            page.evaluate("""() => {
+              seed.push({...seed[0],id:'future-item'});
+              renderDashboard();
+            }""")
+            expect(page.locator("#courseAward.earned")).to_contain_text("517 of 518")
+            expect(page.get_by_role("button",name="Practice unfinished exercises")).to_be_visible()
+            expect(page.locator(".badge-celebration")).to_have_count(0)
         print('PASS course award, streak, new content, lessons and stories')
         assert not errors, errors
         browser.close()

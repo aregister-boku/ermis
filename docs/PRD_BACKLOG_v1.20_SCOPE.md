@@ -528,3 +528,7 @@ Independent rc.43 accepted with minor issues. Owner reconciled 56 → 61 answers
 - P1 · Instructor review of Greek, class recaps from approved materials, remaining lesson translations and more specific hints.
 - P2 · Simplify navigation and detailed metrics, align Reference ordering, prioritize learner Help and land Manage my data at history.
 - Manual follow-up · Physical mobile devices, assistive technology, audio, backup round-trip and real seven-day retention.
+
+## December 26 — Progress preservation release requirement
+
+Preserve recorded answers, earned awards, prior exercise credit, lessons and compatible drafts across releases and backup merges. A change to current coverage must never revoke an earned badge, including Alpha to Omega. New exercises reopen the completion target. Keep remaining practice available. Preserve stable IDs for existing questions. Include upgrade, repeated restore, unfinished checkpoint and expanded-bank tests in release checks. For any future membership change, retain the prior published ID sets for learners who skip releases. Browser storage is local. A deliberate reset or loss of storage requires a backup for recovery.
