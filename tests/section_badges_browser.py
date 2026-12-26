@@ -21,43 +21,42 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.25.0" if PRODUCTION else "v1.25.1-rc.44")
-        if not PRODUCTION:
-            page.get_by_role("button",name="Help",exact=True).click()
-            expect(page.locator("#help h2").first).to_have_text("Help")
-            expect(page.locator("#contentLicensing")).to_be_attached()
-            assert page.evaluate("document.getElementById('keyboardGuideHeading').compareDocumentPosition(document.getElementById('contentLicensing')) & Node.DOCUMENT_POSITION_FOLLOWING")
-            expect(page.locator("#help [data-ermis-analytics-choice]:visible")).to_have_count(1)
-            expect(page.locator("#help [data-ermis-analytics-choice=yes]")).to_be_visible()
-            expect(page.locator("#help [data-ermis-analytics-choice=no]")).to_be_hidden()
-            page.get_by_role("button",name="Manage my data",exact=True).click()
-            expect(page.locator("#historyHeading")).to_be_focused()
-            assert page.evaluate("document.querySelector('#log button[onclick*=exportCSV]').compareDocumentPosition(document.getElementById('restore')) & Node.DOCUMENT_POSITION_FOLLOWING")
-            page.evaluate("""() => {
-              const before=S.events;
-              try {
-                S.events=['correct','partial','incorrect'].map((grade,i)=>({grade,date:today(),id:'display-'+i,phase:'independent',answer:'test',prompt:'test',error:'',help:''}));
-                renderLog();
-              } finally {S.events=before;}
-            }""")
-            expect(page.locator("#logTable td:nth-child(4)")).to_have_text(["Not yet correct","Almost correct","Correct"])
-            page.evaluate("renderLog()")
-            page.get_by_role("button",name="Reference",exact=True).click()
-            expect(page.locator("#referenceResults .ref-card").first).to_contain_text("Everyday communication")
-            assert page.evaluate("""() => {
-              const order=Object.values(topicNames);
-              const labels=sel=>Array.from(document.querySelectorAll(sel),e=>e.textContent.trim());
-              const same=a=>JSON.stringify(a)===JSON.stringify(order);
-              return same(labels('#mode option[value^="topic-"]'))&&same(labels('#learningTopics .chapter-card h3'))&&same(labels('#referenceTopic option').slice(1));
-            }""")
-            page.get_by_role('button',name='Lessons',exact=True).click()
-            for word in ["Άννα","σπίτια","διαβάζω","Θα ήθελα έναν καφέ"]:
-                assert page.locator('#learningTopics [role=button]').filter(has_text=word).count()>0,word
-            assert page.evaluate(r"""() => {
-              const walker=document.createTreeWalker(document.querySelector('#learningTopics'),NodeFilter.SHOW_TEXT);
-              while(walker.nextNode())if(/\p{Script=Greek}/u.test(walker.currentNode.data)&&!walker.currentNode.parentElement.closest('.tr-word,.tr-phrase,.lesson-plain'))return false;
-              return true;
-            }""")
+        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.25.1-rc.44")
+        page.get_by_role("button",name="Help",exact=True).click()
+        expect(page.locator("#help h2").first).to_have_text("Help")
+        expect(page.locator("#contentLicensing")).to_be_attached()
+        assert page.evaluate("document.getElementById('keyboardGuideHeading').compareDocumentPosition(document.getElementById('contentLicensing')) & Node.DOCUMENT_POSITION_FOLLOWING")
+        expect(page.locator("#help [data-ermis-analytics-choice]:visible")).to_have_count(1)
+        expect(page.locator("#help [data-ermis-analytics-choice=yes]")).to_be_visible()
+        expect(page.locator("#help [data-ermis-analytics-choice=no]")).to_be_hidden()
+        page.get_by_role("button",name="Manage my data",exact=True).click()
+        expect(page.locator("#historyHeading")).to_be_focused()
+        assert page.evaluate("document.querySelector('#log button[onclick*=exportCSV]').compareDocumentPosition(document.getElementById('restore')) & Node.DOCUMENT_POSITION_FOLLOWING")
+        page.evaluate("""() => {
+          const before=S.events;
+          try {
+            S.events=['correct','partial','incorrect'].map((grade,i)=>({grade,date:today(),id:'display-'+i,phase:'independent',answer:'test',prompt:'test',error:'',help:''}));
+            renderLog();
+          } finally {S.events=before;}
+        }""")
+        expect(page.locator("#logTable td:nth-child(4)")).to_have_text(["Not yet correct","Almost correct","Correct"])
+        page.evaluate("renderLog()")
+        page.get_by_role("button",name="Reference",exact=True).click()
+        expect(page.locator("#referenceResults .ref-card").first).to_contain_text("Everyday communication")
+        assert page.evaluate("""() => {
+          const order=Object.values(topicNames);
+          const labels=sel=>Array.from(document.querySelectorAll(sel),e=>e.textContent.trim());
+          const same=a=>JSON.stringify(a)===JSON.stringify(order);
+          return same(labels('#mode option[value^="topic-"]'))&&same(labels('#learningTopics .chapter-card h3'))&&same(labels('#referenceTopic option').slice(1));
+        }""")
+        page.get_by_role('button',name='Lessons',exact=True).click()
+        for word in ["Άννα","σπίτια","διαβάζω","Θα ήθελα έναν καφέ"]:
+            assert page.locator('#learningTopics [role=button]').filter(has_text=word).count()>0,word
+        assert page.evaluate(r"""() => {
+          const walker=document.createTreeWalker(document.querySelector('#learningTopics'),NodeFilter.SHOW_TEXT);
+          while(walker.nextNode())if(/\p{Script=Greek}/u.test(walker.currentNode.data)&&!walker.currentNode.parentElement.closest('.tr-word,.tr-phrase,.lesson-plain'))return false;
+          return true;
+        }""")
         # No hidden disclosure or synthetic awards on first use.
         page.get_by_role("button", name="My Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
@@ -155,10 +154,7 @@ try:
         page.evaluate("show('dashboard')")
         expect(page.locator("#badgeEarnedCount")).to_have_text("2 of 8 earned")
         assert page.evaluate("JSON.stringify(JSON.parse(localStorage.getItem(KEY)).events)===JSON.stringify(S.events)")
-        if PRODUCTION:
-            assert page.evaluate("!Object.keys(JSON.parse(localStorage.getItem(KEY))).some(k=>/badge|award/i.test(k))")
-        else:
-            assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges")==["daily","home"]
+        assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges")==["daily","home"]
         # Exercise actual badge navigation and normal grading, not forced question IDs.
         # People and relationships is a fresh 38-core-item topic; every set is five
         # or fewer distinct questions until overage is exhausted.
@@ -176,8 +172,7 @@ try:
             button.click()
             page.wait_for_function("!!session && !!current && !checked")
             assert page.evaluate("session.mode==='topic-people' && session.target<=5")
-            if not PRODUCTION:
-                expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
+            expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
             assert page.evaluate("session.target")<=total-len(seen)
             if rounds==1:
                 active=page.evaluate("session.id")
@@ -242,30 +237,29 @@ try:
             expect(page.locator('#storyResult')).to_have_text('3 of 3 correct')
         page.locator('#storyChoice').select_option('0')
         expect(page.locator('#storyKeyWords dt button')).to_have_count(14)
-        if not PRODUCTION:
-            page.get_by_role("button",name="My Progress",exact=True).click()
-            page.locator('[data-badge="food"] .badge-practice').click()
-            page.wait_for_function("!!session && !!current && !startingPractice")
-            heading=page.locator('#activeModeName')
-            expect(heading).to_have_text("Practicing remaining · Food and drink (Demeter) · 52 left")
-            answer()
-            expect(heading).to_contain_text("51 left")
-            page.locator('#feedback [data-practice-action=next]').click()
-            page.locator('#answerHint').click()
-            answer()
-            expect(heading).to_contain_text("51 left")
-            page.evaluate("finish(false)")
-            # Keep the three earned awards on the original profile. Use a separate
-            # browser profile for the hint-only learner below.
-            page.reload()
-            page.evaluate("show('dashboard')")
-            expect(page.locator("#badgeEarnedCount")).to_have_text("3 of 8 earned")
-            assert page.evaluate("['daily','home','people'].every(k=>S.earnedBadges.includes(k))")
-            separate=browser.new_context(viewport=context.pages[0].viewport_size, reduced_motion="reduce")
-            separate.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
-            page=separate.new_page()
-            page.on("pageerror",lambda e:errors.append(str(e)))
-            page.goto(base)
+        page.get_by_role("button",name="My Progress",exact=True).click()
+        page.locator('[data-badge="food"] .badge-practice').click()
+        page.wait_for_function("!!session && !!current && !startingPractice")
+        heading=page.locator('#activeModeName')
+        expect(heading).to_have_text("Practicing remaining · Food and drink (Demeter) · 52 left")
+        answer()
+        expect(heading).to_contain_text("51 left")
+        page.locator('#feedback [data-practice-action=next]').click()
+        page.locator('#answerHint').click()
+        answer()
+        expect(heading).to_contain_text("51 left")
+        page.evaluate("finish(false)")
+        # Keep the three earned awards on the original profile. Use a separate
+        # browser profile for the hint-only learner below.
+        page.reload()
+        page.evaluate("show('dashboard')")
+        expect(page.locator("#badgeEarnedCount")).to_have_text("3 of 8 earned")
+        assert page.evaluate("['daily','home','people'].every(k=>S.earnedBadges.includes(k))")
+        separate=browser.new_context(viewport=context.pages[0].viewport_size, reduced_motion="reduce")
+        separate.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
+        page=separate.new_page()
+        page.on("pageerror",lambda e:errors.append(str(e)))
+        page.goto(base)
         page.evaluate("""() => {
           const q=seed.find(x=>x.id==='ind-noun-50-gr');
           S.events=seed.filter(x=>!x.preview&&x!==q).map((x,i)=>({id:'course-'+i,session:'course',date:today(),time:today()+'T00:00:00Z',item:x.id,skill:x.skill,source:x.source,prompt:x.prompt,answer:x.answers[0],expected:x.answers[0],grade:'correct',originalGrade:'correct',help:'hint',phase:'independent',due:today(),seconds:1,overridden:false}));
@@ -274,8 +268,7 @@ try:
         page.get_by_role('button',name='My Progress',exact=True).click()
         expect(page.locator('#courseAward')).to_contain_text('516 of 517')
         page.get_by_role('button',name='Practice unfinished exercises').click()
-        if not PRODUCTION:
-            expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
+        expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
         page.locator('#answerHint').click()
         answer()
         expect(page.locator('[data-new-badge=course]')).to_contain_text('Alpha to Omega')
@@ -285,20 +278,18 @@ try:
         page.get_by_role('button',name='My Progress',exact=True).click()
         expect(page.locator('#courseAward')).to_contain_text('All exercises complete')
         expect(page.locator('#badgeEarnedCount')).to_have_text('0 of 8 earned')
-        if not PRODUCTION:
-            expect(page.locator("#courseAward")).to_contain_text("Alpha 517 = 0 independent + 517 with a hint")
+        expect(page.locator("#courseAward")).to_contain_text("Alpha 517 = 0 independent + 517 with a hint")
         expect(page.locator('#progressStreak')).to_contain_text('517 correct in a row')
         expect(page.locator('.badge-celebration')).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-        if not PRODUCTION:
-            assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges.includes('course')")
-            page.evaluate("""() => {
-              seed.push({...seed[0],id:'future-item'});
-              renderDashboard();
-            }""")
-            expect(page.locator("#courseAward.earned")).to_contain_text("517 of 518")
-            expect(page.get_by_role("button",name="Practice unfinished exercises")).to_be_visible()
-            expect(page.locator(".badge-celebration")).to_have_count(0)
+        assert page.evaluate("JSON.parse(localStorage.getItem(KEY)).earnedBadges.includes('course')")
+        page.evaluate("""() => {
+          seed.push({...seed[0],id:'future-item'});
+          renderDashboard();
+        }""")
+        expect(page.locator("#courseAward.earned")).to_contain_text("517 of 518")
+        expect(page.get_by_role("button",name="Practice unfinished exercises")).to_be_visible()
+        expect(page.locator(".badge-celebration")).to_have_count(0)
         print('PASS course award, streak, new content, lessons and stories')
         assert not errors, errors
         browser.close()

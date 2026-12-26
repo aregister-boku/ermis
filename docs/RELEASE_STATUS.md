@@ -4,8 +4,12 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.25.0 · Badges and everyday Greek · 517 core exercises. See deployment evidence below. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 44 / v1.25.1-rc.44 · More ways to reply · production baseline v1.25.0. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.25.1 · More ways to reply · 517 core exercises. See deployment evidence below. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 44 / v1.25.1-rc.44 · More ways to reply · production baseline v1.25.1. |
+
+## December 26 — Production v1.25.1 · More ways to reply
+
+Promote the reviewed independent rc.44 only. Retain production storage keys and consent settings, leave optional technical diagnostics disabled and keep all 517 IDs. New backups include earned awards. Compare the Home release note and Talk version after Pages publishes. Rollback source is 41e2ea7f6cfa6dd2bb3137baf264c2fdb8ee6d8e. Preserve learner data on rollback. Greek in Real Life is outside this promotion.
 
 ## December 26 — Staging 44 · More ways to reply
 

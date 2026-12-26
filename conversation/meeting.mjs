@@ -1,3 +1,4 @@
+import {alternatives} from './responses.mjs?v=1.9.0';
 export const scenario = Object.freeze({
   id:"meeting-hermes", title:"Meeting Ermis", version:"1.2.1", companion:"hermes", level:"Beginner",
   objectives:["Informal greetings","Introduce yourself","Respond to how-are-you questions","Say goodbye"],
@@ -59,8 +60,14 @@ function tableResponses(){
   const noun=size===1?" άτομο":" άτομα";
   const forms=[String(size),word(units[tail]),...(variants[tail]||[]).map(word)];
   const phrases=[...forms,...forms.map(f=>f+noun),...(people[tail]||[]).map(word)];
-  for(const phrase of phrases)for(const prefix of ["","για "])for(const suffix of ["",", παρακαλώ"])
-   replies.add(prefix+phrase+suffix);
+  for(const phrase of phrases){
+   for(const prefix of ["","για ","ένα τραπέζι για "])for(const suffix of ["",", παρακαλώ"])
+    replies.add(prefix+phrase+suffix);
+  }
+  if(size>1){
+   for(const form of [...forms,...(people[tail]||[]).map(word)])replies.add("είμαστε "+form);
+   for(const form of forms)replies.add("είμαστε "+form+noun);
+  }
  }
  return [...replies];
 }
@@ -185,23 +192,39 @@ export const scenarios=Object.freeze({[cafe.id]:cafe,[scenario.id]:scenario,[ext
 export const scenarioFor=s=>scenarios[s.scenarioId]||scenario;
 const normalize = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[;;?!.,·:…]/gu," ").replace(/\s+/gu," ").trim();
 const unaccent = s => normalize(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/gu,"σ");
-const named = s => /^(?:με λένε|ονομάζομαι|το όνομά μου είναι|είμαι [οη]) [\p{L}][\p{L}\p{M}'’\-]*(?: [\p{L}][\p{L}\p{M}'’\-]*){0,2}$/u.test(s);
-const namedLoose = s => /^(?:με λενε|ονομαζομαι|το ονομα μου ειναι|ειμαι [οη]) [\p{L}][\p{L}\p{M}'’\-]*(?: [\p{L}][\p{L}\p{M}'’\-]*){0,2}$/u.test(s);
+// Index complete replies, keeping the written form for stress coaching.
+const indexes=new Map();
+for(const route of Object.values(scenarios)){
+ for(const [key,node] of Object.entries(route.nodes)){
+  if(indexes.has(node))continue;
+  const exact=new Map(), loose=new Map();
+  for(const phrase of [...node.accepted,...(alternatives[key]||[])]){
+   exact.set(normalize(phrase),phrase);
+   loose.set(unaccent(phrase),phrase);
+  }
+  indexes.set(node,{exact,loose});
+ }
+}
+const lookup=(n,loose)=>indexes.get(n)[loose?"loose":"exact"];
+const named = s => /^(?:(?:εμένα )?με λένε|ονομάζομαι|το όνομά μου είναι|(?:εγώ )?είμαι [οη]) [\p{L}][\p{L}\p{M}'’\-]*(?: [\p{L}][\p{L}\p{M}'’\-]*){0,2}$/u.test(s);
+const namedLoose = s => /^(?:(?:εμενα )?με λενε|ονομαζομαι|το ονομα μου ειναι|(?:εγω )?ειμαι [οη]) [\p{L}][\p{L}\p{M}'’\-]*(?: [\p{L}][\p{L}\p{M}'’\-]*){0,2}$/u.test(s);
 // Recognize an introduction on either opening turn, optionally following a greeting.
 const introduction = (v, loose=false) => {
  const matcher=loose?namedLoose:named;
  const greeting=loose?unaccent:normalize;
- return matcher(v)||scenario.nodes.greeting.accepted.some(a=>{
+ return matcher(v)||[...scenario.nodes.greeting.accepted,"γεια σου Ερμή","καλημέρα Ερμή","καλησπέρα Ερμή"].some(a=>{
   const g=greeting(a)+" ";
   return v.startsWith(g)&&matcher(v.slice(g.length));
  });
 };
 export function totalTurns(s){return Object.keys(scenarioFor(s).nodes).length-(s.nameProvided?1:0);}
-function matchReciprocal(n,v){
+function matchReciprocal(n,v,correction=false){
  const suffixes=[...(n.reciprocal.allowShort===false?[]:["και εσύ","κι εσύ","εσύ","και εσείς","κι εσείς","εσείς"]),...n.reciprocal.questions];
  for(const [norm,kind] of [[normalize,"accepted"],[unaccent,"accent"]]){
   const text=norm(v);for(const suf of suffixes){const ending=" "+norm(suf);
-   if(text.endsWith(ending)&&n.accepted.some(a=>norm(a)===text.slice(0,-ending.length)))return kind;
+   if(!text.endsWith(ending))continue;
+   const response=lookup(n,norm===unaccent).get(text.slice(0,-ending.length));
+   if(response)return correction?normalize(response)+". "+suf+";":kind;
   }
  }
  return null;
@@ -255,13 +278,16 @@ export function evaluate(nodeId,answer,scenarioId=scenario.id){
  if(n===cafe.nodes.table&&/\d[.,]\d/u.test(answer))return "unsupported";
  const v=normalize(answer);
  if(n.type==="name"||nodeId==="greeting"){
+  // A short name alone is a personal introduction only on the name turn.
+  if(n.type==="name"&&/^(?:ο |η )?(?:άννα|μαρία|νίκος|ελένη|γιώργος|σοφία|ανδρέας|άντρεα|andrea|anna|nick|maria|eleni)$/u.test(v))return "pattern";
+  if(n.type==="name"&&/^(?:ο |η )?(?:αννα|μαρια|νικοσ|ελενη|γιωργοσ|σοφια|ανδρεασ|αντρεα)$/u.test(unaccent(v)))return "pattern-accent";
   if(introduction(v))return "pattern";
   if(introduction(unaccent(v),true))return "pattern-accent";
   if(n.type==="name")return matchesQuestion(n,answer)?"reciprocal-only":"unsupported";
  }
  if(n.reciprocal){const pair=matchReciprocal(n,v);if(pair)return pair;}
- if(n.accepted.some(a=>normalize(a)===v))return "accepted";
- if(n.accepted.some(a=>unaccent(a)===unaccent(v)))return "accent";
+ if(lookup(n,false).has(v))return "accepted";
+ if(lookup(n,true).has(unaccent(v)))return "accent";
  if(greetingSpelling(n,answer))return "spelling";
  if(matchesQuestion(n,answer))return "reciprocal-only";
  return "unsupported";
@@ -278,6 +304,11 @@ export function revealHelp(s){
  if(s.finished||s.mode!=="guided")return s;
  return {...s,help:true};
 }
+// Correct the known introduction words, keeping unrecognized personal names as typed.
+function introductionCorrection(answer){
+ const words=new Map("εγώ εμένα λένε ονομάζομαι όνομά είναι είμαι Ερμή καλημέρα καλησπέρα χαίρετε Άννα Μαρία Νίκος Ελένη Γιώργος Σοφία Ανδρέας Άντρεα".split(" ").map(w=>[unaccent(w),w]));
+ return answer.normalize("NFC").replace(/[\p{L}\p{M}]+/gu,w=>words.get(unaccent(w))||w);
+}
 export function submit(s,answer){
  if(s.finished)return s;
  const evaluated=evaluate(s.node,answer,s.scenarioId);
@@ -286,7 +317,7 @@ export function submit(s,answer){
  const result=sideReply?"reciprocal-only":evaluated;
  const n=scenarioFor(s).nodes[s.node];
  const reply=sideReply||(n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null);
- const correction=result==="accent"?n.accepted.find(a=>unaccent(a)===unaccent(answer)):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const correction=result==="pattern-accent"?introductionCorrection(answer):result==="accent"?(lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,answer,true))):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }
@@ -311,7 +342,7 @@ export function acknowledgmentFor(s){
   case "greeting": return say("Χαίρομαι που είσαι εδώ!","I’m glad you’re here!");
   case "feeling":
    if(v.includes("κουρασμ")||v.includes("οχι")||v.includes("δεν ειμαι καλα"))return neutral;
-   if(v.includes("ετσι κι ετσι"))return neutral;
+   if(/ετσι κι ετσι|αρρωστ|στενοχωρημ|μετρια|δεν ειμαι/.test(v))return neutral;
    return happy;
   case "origin": return say("Α, μάλιστα!","Ah, I see!");
   case "residence": return say("Ωραία!","Nice!");
