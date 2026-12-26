@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.26.0-rc.45")
+        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.26.0-rc.46")
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")
         expect(page.locator("#contentLicensing")).to_be_attached()
@@ -30,7 +30,11 @@ try:
         expect(page.locator("#help [data-ermis-analytics-choice=yes]")).to_be_visible()
         expect(page.locator("#help [data-ermis-analytics-choice=no]")).to_be_hidden()
         page.get_by_role("button",name="Manage my data",exact=True).click()
-        expect(page.locator("#historyHeading")).to_be_focused()
+        expect(page.locator("#historyHeading" if PRODUCTION else "#backupHeading")).to_be_focused()
+        if not PRODUCTION:
+            expect(page.get_by_role("button",name="Download backup")).to_be_in_viewport()
+            assert page.evaluate("document.querySelector('#dataPanel').compareDocumentPosition(document.getElementById('logTable')) & Node.DOCUMENT_POSITION_FOLLOWING")
+            assert page.evaluate("document.activeElement!==document.getElementById('restore')")
         assert page.evaluate("document.querySelector('#log button[onclick*=exportCSV]').compareDocumentPosition(document.getElementById('restore')) & Node.DOCUMENT_POSITION_FOLLOWING")
         page.evaluate("""() => {
           const before=S.events;
@@ -43,6 +47,10 @@ try:
         page.evaluate("renderLog()")
         page.get_by_role("button",name="Reference",exact=True).click()
         expect(page.locator("#referenceResults .ref-card").first).to_contain_text("Everyday communication")
+        if not PRODUCTION:
+            expect(page.locator("#referenceResults .ref-card h3").first).to_have_text("Γεια σου")
+            expect(page.locator("#referenceResults .ref-card h3").nth(1)).to_have_text("Γεια σας")
+            expect(page.locator("#hermes")).to_contain_text("Ermis accepts natural alternatives")
         assert page.evaluate("""() => {
           const order=Object.values(topicNames);
           const labels=sel=>Array.from(document.querySelectorAll(sel),e=>e.textContent.trim());
@@ -105,6 +113,9 @@ try:
         start(target)
         page.locator("#answerHint").click()
         answer()
+        if not PRODUCTION:
+            expect(page.locator("#feedback h3").first).to_have_text("Correct with help")
+            expect(page.locator("#feedback .streak-line")).to_contain_text("Hints count")
         expect(page.locator(".badge-celebration")).to_have_count(0)
         assert not page.evaluate("badgeEarnedSnapshot().has('daily')")
         page.evaluate("finish(true)")
@@ -223,6 +234,9 @@ try:
         page.get_by_text('Greetings and everyday expressions',exact=True).click()
         expect(page.locator('.greeting-table .tr-phrase')).to_have_count(6)
         page.get_by_role('button',name='Stories',exact=True).click()
+        if not PRODUCTION:
+            expect(page.locator('#storyChoice')).to_have_value("1")
+            expect(page.locator('#storyChoice option')).to_have_text(["The lost key · Starter","Two friends at the café · Beginner","Hermes and Saint Basil · Challenge"])
         for k,answers in [('1',[1,0,2]),('2',[0,2,1])]:
             page.locator('#storyChoice').select_option(k)
             expect(page.locator('#storyKeyWords dt button')).to_have_count(5)

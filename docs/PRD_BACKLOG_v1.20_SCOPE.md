@@ -1,5 +1,11 @@
 # Ermis • Product requirements and backlog
 
+## ERM-102 · Learner feedback • December 26, 2026
+
+**P1 · Independent staging 46.** Put backup, CSV and restore before practice history. Manage my data focuses the heading above those controls. Show the supported-alternatives message on both Talk entry screens. Use “Correct with help” as the heading for a hinted success. Keep hinted correct answers in the streak and exclude immediate extra review.
+
+**P2 · Same candidate.** Label stories by relative reading difficulty and order them Lost Key, Café, Hermes. Within each topic, greetings come first and other reference entries use Greek alphabetical order. Preserve search relevance. Define repeated recall separately from one-time completion. Use tap instructions, dotted translation controls and shaded reading examples. Keep the accent policy, eight tabs and existing thresholds. Recaps still depend on approved content.
+
 ## ERM-101 · Greek in Real Life • December 26, 2026
 
 **P1 · Independent staging 45, awaiting learner and instructor review.** Adults should be able to understand a short informal remark, judge when it sounds friendly or abrupt, and reply to a friend between classes. Keep this optional collection outside the class sequence.

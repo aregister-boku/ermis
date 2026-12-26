@@ -5,7 +5,13 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.25.1 · More ways to reply · 517 core exercises. See deployment evidence below. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 45 / v1.26.0-rc.45 · Greek in Real Life · production baseline v1.25.1. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 46 / v1.26.0-rc.46 · Greek in Real Life · production baseline v1.25.1. |
+
+## December 26 — Independent staging 46 · Learner feedback
+
+The v1.25.1 rollout from [PR #118](https://github.com/aregister-boku/ermis/pull/118) was verified on production Home and Talk. [PR #119](https://github.com/aregister-boku/ermis/pull/119) shipped Greek in Real Life to independent staging only. Its browser tests covered all ten replies, repeat suppression, reload, five backup combinations, a core draft and all nine earlier awards in Chromium and mobile WebKit.
+
+Staging 46 keeps the new Hermes collection. Check that Manage my data focuses the controls before history, Talk advertises supported alternatives, and hinted successes say “Correct with help”. Stories start with The lost key and show relative difficulty. Reference prioritizes greetings within topic order, then sorts by Greek headword. Detailed results distinguish recall across days from Alpha. Dotted Greek invites a tap and shaded examples are for reading. Scoring, award criteria, storage and production files are unchanged from the previous candidate.
 
 ## December 26 — Independent staging 45 · Greek in Real Life
 
