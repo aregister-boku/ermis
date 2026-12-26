@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.25.1-rc.44")
+        expect(page.locator(".release-version")).to_contain_text("v1.25.1" if PRODUCTION else "v1.26.0-rc.45")
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")
         expect(page.locator("#contentLicensing")).to_be_attached()
@@ -296,3 +296,8 @@ try:
         print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, separate revisit coverage and unchanged headline, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")
 finally:
     server.shutdown()
+
+# Run the supplemental badge in a fresh browser on the staging matrix.
+if not PRODUCTION:
+    import runpy
+    runpy.run_path(str(ROOT / "tests" / "real_life_browser.py"))
