@@ -43,7 +43,7 @@ try:
         })()""")
         page.goto(base+"conversation/index.html")
         if not production:
-            expect(page.get_by_text("v1.24.0-rc.42 · Staging 42 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.25.0-rc.43 · Staging 43 · No saved history")).to_be_visible()
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
@@ -115,7 +115,7 @@ try:
         expect(page.locator("#feedback")).to_have_text("Response recorded.")
         page.get_by_role("button",name="Continue").click()
         assert page.locator("#transcript img").evaluate_all("imgs=>imgs.every(i=>i.src.endsWith('hermes-neutral.webp'))")
-        page.get_by_role("button",name="Move on").click()
+        page.get_by_role("button",name="Move on" if production else "Skip this turn").click()
         answer("Αντίο")
         page.get_by_role("button",name="Continue").click()
         expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
@@ -367,6 +367,14 @@ try:
             expect(page.locator("#reviewTurns")).to_contain_text("Greeting recognized; spelling differs")
             expect(page.locator("#reviewStats")).to_contain_text("0 turns with unsupported responses")
             print("PASS transposed greeting spelling correction, progression and review")
+        if not production:
+            page.goto(base+"conversation/index.html")
+            page.locator('input[value="cafe"]').check()
+            page.locator('#start').click()
+            for response in ['Για δύο, παρακαλώ.','Ένα τσάι','Όχι, ευχαριστώ.','Τον λογαριασμό, παρακαλώ.','Με κάρτα.']:
+                answer(response)
+                page.locator('#continue').click()
+            expect(page.locator('#reviewStats')).to_contain_text('5 of 5 turns completed')
         assert not external, external
         assert not errors, errors
         print("PASS body-and-movement scenario in both modes, verb agreement, alternate forms, pronunciation")
