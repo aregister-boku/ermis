@@ -5,7 +5,13 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.25.1 · More ways to reply · 517 core exercises. See deployment evidence below. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 44 / v1.25.1-rc.44 · More ways to reply · production baseline v1.25.1. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 45 / v1.26.0-rc.45 · Greek in Real Life · production baseline v1.25.1. |
+
+## December 26 — Independent staging 45 · Greek in Real Life
+
+From Lessons choose **Explore phrases**. Talk and My Progress also open reply practice. Try choosing a meaning and revealing a reply, then type a phrase from memory. Verify that only the last action advances the new Hermes badge. Repeating the same reply must leave the count unchanged. Confirm ten distinct replies earn the badge once, then reload and check ownership. Use synthetic data only.
+
+The supplemental activity uses the existing independent staging profile. No changes to the 517 core exercises, original Hermes section badge, Alpha hint rule, core streak or production app. Device speech requires an available Greek voice. Instructor review is pending. Roll back only the staging files to the prior independent release if needed, preserving local data.
 
 ## December 26 — Production v1.25.1 · More ways to reply
 

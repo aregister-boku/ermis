@@ -84,3 +84,20 @@ Each row shows a current example. Is the structure familiar enough for learners 
 Pick five phrases where recorded pronunciation would help most. Review the stress, speed and wording before recording. Permission to record and permission to distribute audio need separate confirmation.
 
 **Close the review** — note which examples were actually checked, what should change and what remains unreviewed. A sample review covers those examples only. Keep instructor comments private until cleared for sharing.
+
+## Additional review • Greek in Real Life
+
+Open Lessons → Explore phrases on independent staging 45. Check the ten short exchanges separately from the four full conversations. For each, read the prompt and reply aloud, then try one alternative a beginner might use. Record the turn, acceptable alternatives, relationship between speakers and any safer phrasing. Avoid personal details.
+
+| Situation | Target reply | Review question |
+|---|---|---|
+| Sharing a secret | Έλα, πες μου! | When would this sound pushy? |
+| Dropping a subject | Άσ’ το! | Is the full form equally natural here? |
+| Hearing news | Για πες! | Would you accept the first reply here too? |
+| Showing a photo | Για δες! | Which object pronoun fits the prompt? |
+| Leaving soon | Κάτσε λίγο! | Is the waiting sense clear? |
+| Clearing a doorway | Κάνε στην άκρη! | What would you say politely to a stranger? |
+| Catching a bus | Κάνε γρήγορα! | What could soften the urgency? |
+| Heading out | Άντε, πάμε! | How does intonation affect meaning? |
+| Running late | Άσε τις δικαιολογίες! | Should beginners only recognize this one? |
+| Before class | Πάρ’ το χαλαρά! | Is this reassuring in context? |
