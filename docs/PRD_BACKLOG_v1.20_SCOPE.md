@@ -21,6 +21,13 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 - Explain daily first answers, repeated tries, recall after a week and three-day recall in plain language. Keep the existing calculations and the separate requirements for Alpha and the section badges.
 - Give beginners part of the word or a parallel verb form when they ask for help. Automated checks cover all 108 present-tense prompts. Keep the original bank, accepted answers, hint disclosure, saved work and earned awards intact.
 
+### ERM-104 · Independent staging 48 · Awaiting acceptance
+
+- ERM-083/086. Show verb and noun cues for all five sentence exercises and shape or spelling cues on all 73 alphabet prompts. Check the garden example with Eleni.
+- ERM-016. Keep earlier grades intact. Practice accepts 468 stress-only variants. Eleven tested variants need an accent to distinguish meanings, including μάτια / ματιά. History explains these cases. In Talk, count first unassisted supported replies with harmless stress differences. Keep meaning-sensitive retries distinct. This leaves the separate skip-only reporting issue open.
+- ERM-004. Pause conflicting tabs without alarm. Keep storage errors visible. Offer JSON backup, cancellation and explicit confirmation before a local reset. Refuse to reset a stale profile. Test restoration of all ten awards.
+- Before wider use, review the [instructor examples](INSTRUCTOR_REVIEW.md), confirm the first [recap](CLASS_RECAPS.md) and document permission, then pursue the consented pilot below. No instructor sign-off, recap publication or pilot outcomes are implied.
+
 ### What remains
 
 | Priority | Work | Completion evidence |

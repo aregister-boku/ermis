@@ -3,6 +3,20 @@ import {cafe,body,extended,scenario,evaluate,createSession,submit,advance,summar
 import {cues,voiceFor,speakGreek} from './pronunciation.mjs';
 let count=0;
 function test(label,fn){fn();count++;console.log("PASS",label);}
+test("ordinary missing stress earns credit, meaning-sensitive stress needs correction",()=>{
+ const a=advance(submit(createSession("independent"),"Καλημερα"));
+ assert.equal(summary(a).acceptedIndependent,1);
+ const b=advance(submit(revealHelp(createSession()),"Καλημερα"));
+ assert.equal(summary(b).acceptedIndependent,0);
+ const turn={...createSession("guided",body.id),node:"sight"};
+ for(const spelling of ["ματιά","ματια"]){
+  const retry=submit(turn,"Βλέπω με τα "+spelling+" μου");
+  assert.equal(retry.attempts[0].result,"unsupported");
+  assert.match(retry.attempts[0].correction,/μάτια/);
+  assert.equal(advance(retry).node,"sight");
+ }
+ assert.equal(evaluate("sight","Βλεπω με τα μάτια μου",body.id),"accent");
+});
 test("graph references and finite path",()=>{let node=scenario.start;const seen=new Set();while(node){assert(scenario.nodes[node]);assert(!seen.has(node));seen.add(node);node=scenario.nodes[node].next;}assert.equal(seen.size,4);});
 test("greeting alternatives, casing and punctuation",()=>{for(const a of ["Γεια σου!","ΓΕΙΑ ΣΟΥ","Χαίρετε","Καλημέρα"])assert.equal(evaluate("greeting",a),"accepted");});
 test("accent-only distinction",()=>{assert.equal(evaluate("greeting","Καλημερα"),"accent");assert.equal(evaluate("feeling","Καλα, ευχαριστω"),"accent");});

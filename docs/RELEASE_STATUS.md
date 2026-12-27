@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.1 · Clearer progress and hints · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 47 / v1.26.1-rc.47 · Clearer progress and hints · production baseline v1.26.1. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 48 / v1.26.2-rc.48 · Sentence hints and safer progress · production baseline v1.26.1. |
+
+## December 26 — Independent staging 48
+
+Check the garden sentence, letter shapes, meaning-sensitive accents and Talk credit. Test a second tab and reset only with disposable staging data. Download the JSON backup, cancel first, then confirm in the test profile and restore. Production stays at [v1.26.1](https://github.com/aregister-boku/ermis/pull/124).
 
 ## December 26 — Production v1.26.1 · Clearer progress and hints
 
