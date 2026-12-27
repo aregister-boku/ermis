@@ -9,7 +9,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 27 — Independent staging 50
 
-B1 candidate for independent staging only. Protect unreadable local progress from Restore, offer an original download and preview recovery for known formats. Verify with synthetic profiles before promotion. Production remains v1.26.2. Keep the rc.49 Help change.
+[PR #128](https://github.com/aregister-boku/ermis/pull/128) merged. [Hosted Chromium and WebKit](https://github.com/aregister-boku/ermis/actions/runs/52169024226) matched plain and cache-busted independent staging to the merged file and verified B1 with synthetic profiles. Recovery retained 517 distinct answers from 518 records, nine core awards, the original download and the legacy lesson. Conflicts, malformed JSON, quota, ignored writes and stale storage were checked. No pilot access or production promotion. Protect unreadable local progress from Restore, offer an original download and preview recovery for known formats. Production remains v1.26.2. Keep the rc.49 Help change.
 
 ## December 27 — Independent staging 49
 
