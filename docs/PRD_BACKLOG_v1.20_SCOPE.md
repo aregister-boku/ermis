@@ -19,7 +19,7 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 
 | Priority | Work | Completion evidence |
 |---|---|---|
-| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | Reconcile delayed recall and Talk-only visits with controlled histories. Verify eligible denominators, consent, test traffic exclusion and a signed-off baseline. The existing fixtures do not establish learner outcomes. |
+| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [All eight skip-only runs](ERM-070_METRIC_VALIDATION.md) counted skipped turns as completed. Separate progress from replies and reconcile delayed recall with controlled histories. Verify eligible denominators, consent, test traffic exclusion and a signed-off baseline. The existing fixtures do not establish learner outcomes. |
 | P0 before wider access | ERM-016, 055, 056, 059 | Record qualified Greek review, provenance and permitted distribution. Demonstrate restricted access before independent invitations. Public Pages does not enforce eligibility. |
 | P1 next content pass | ERM-069, 074, 079, 081, 086, 100, 101 | Review tone, stress pairs, hints, translations and rejected valid replies. Add guided and independent work for each topic. For recaps, obtain individual outlines for Lessons 1–5 and validate drafts 6–7 before publication. |
 | P1 device testing and audio | [ERM-054 · issue #42](https://github.com/aregister-boku/ermis/issues/42) | Exercise VoiceOver, keyboard, audio fallback and a backup round trip on a phone with a test profile. Select and clear five phrases for recorded audio. |

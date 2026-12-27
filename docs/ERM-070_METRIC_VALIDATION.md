@@ -1,5 +1,30 @@
 # ERM-070 — Learning metrics validation (P0)
 
+## v1.26.0 review · December 26, 2026
+
+[Issue #50](https://github.com/aregister-boku/ermis/issues/50) remains open. The [production release](RELEASE_STATUS.md) passed functional tests. A consented pilot baseline is still unavailable.
+
+### Talk counts skipped turns as completed
+
+Using the [released engine](https://github.com/aregister-boku/ermis/blob/eaddbbcd5e23e799de863bfdb356004ec660b01d/conversation/meeting.mjs), create a session with no nickname. Advance every turn with `skip: true` until finished and inspect `summary`. Guided and independent modes produced the same results in all four scenarios. The [review screen](../conversation/ui.mjs) uses the completed count for “turns completed”.
+
+| Scenario | Reported completed | Skipped | Independently accepted |
+|---|---:|---:|---:|
+| Meeting Ermis | 4 of 4 | 4 | 0 |
+| Getting to know you | 9 of 9 | 9 | 0 |
+| Body and movement | 12 of 12 | 12 | 0 |
+| At the café | 5 of 5 | 5 | 0 |
+
+The completed count measures progression through the script. It cannot establish successful conversation practice. The independent count correctly stayed at zero. These checks used synthetic sessions and did not inspect or modify personal data.
+
+**Retest** — Label progression separately from answers. For an all-skip run, show the skipped count and zero replies and successes. For mixed turns, check unsupported replies, a retry, help, an accent correction, a recognized introduction and early exit. Count each turn once for progression. Verify a Talk-only visit leaves Practice history, streaks and badges unchanged. Keep supplemental phrase recall separate.
+
+### Practice evidence and limits
+
+The [controlled fixture](../tests/independent_staging_logic.cjs) expects four unaided successes in seven eligible delayed checks. The eligible group includes assisted attempts, which never count in the numerator. Recheck six versus seven days, intervening exposure, missing dates and same-day repeats against matched histories before interpreting pilot outcomes. The first daily answer shown on Home is a different measure from all eligible delayed attempts. Confirm test traffic exclusion, consent, denominator rules and owner approval before publishing outcomes.
+
+## Earlier checkpoints
+
 Historical decision record: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
 2026-12-18 · Staging 12 candidate; not a production cutover.
 
