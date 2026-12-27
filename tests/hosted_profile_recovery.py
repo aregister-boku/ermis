@@ -1,5 +1,6 @@
 """Published bundle verification with isolated synthetic profiles and GET/HEAD only."""
 import hashlib
+import time
 import re
 import os
 from pathlib import Path
@@ -22,10 +23,15 @@ with sync_playwright() as pw:
             expected = (root / target / path).read_bytes()
             digest = hashlib.sha256(expected).hexdigest()
             url = base + ("" if path=="index.html" else path)
-            for address in (url, url+"?verify="+digest[:12]):
-                response = ctx.request.get(address, max_redirects=0)
-                actual = response.body()
-                print(address, response.status, hashlib.sha256(actual).hexdigest(), "expected", digest, flush=True)
+            for address in (url+"?verify="+digest[:12], url):
+                for attempt in range(12):
+                    response = ctx.request.get(address, max_redirects=0)
+                    actual = response.body()
+                    print(address, response.status, hashlib.sha256(actual).hexdigest(), "expected", digest, "age", response.headers.get("age"), flush=True)
+                    if response.status == 200 and actual == expected:
+                        break
+                    if attempt < 11:
+                        time.sleep(25)
                 assert response.status == 200 and actual == expected, "Wait for Pages deployment and rerun"
         page = ctx.new_page()
         page.goto(base)
