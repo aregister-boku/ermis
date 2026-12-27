@@ -1,5 +1,6 @@
 """Published bundle verification with isolated synthetic profiles and GET/HEAD only."""
 import hashlib
+import re
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -14,7 +15,10 @@ with sync_playwright() as pw:
         base = origin + "/ermis/" + target
         ctx = browser.new_context(service_workers="block")
         ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) and r.request.method in ("GET","HEAD") else r.abort())
-        for path in ["index.html","conversation/index.html","conversation/ui.mjs","real-life.js"]:
+        files = ["index.html","conversation/index.html","conversation/ui.mjs","real-life.js"]
+        if target:
+            files += ["manifest.webmanifest", "ermis-180.png", "ermis-192.png", "ermis-512.png"]
+        for path in files:
             expected = (root / target / path).read_bytes()
             digest = hashlib.sha256(expected).hexdigest()
             url = base + ("" if path=="index.html" else path)
@@ -26,9 +30,21 @@ with sync_playwright() as pw:
         page = ctx.new_page()
         page.goto(base)
         print(page.locator(".release-version").inner_text(),flush=True)
-        expect(page.locator(".release-version")).to_contain_text("Production baseline v1.26.3" if target else "v1.26.3 · Independent curriculum")
+        label = re.search(r'<span class="release-version">([^<]+)</span>', (root / target / "index.html").read_text()).group(1)
+        expect(page.locator(".release-version")).to_have_text(label)
         expect(page.locator("#tab-dashboard")).to_have_accessible_name("Progress")
-        expect(page.locator("#help #releaseNotes")).to_contain_text("v1.26.3")
+        expect(page.locator("#help #releaseNotes")).to_contain_text("What’s new")
+        if target:
+            expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
+            page.locator("#iphoneTip").click()
+            expect(page.locator("#iphoneGuide")).to_contain_text("Back up before switching")
+            page.locator("#iphoneGuide button").click()
+            expect(page.locator("#backupHeading")).to_be_focused()
+            assert page.evaluate("badgeBackupReminder().includes('Back up progress')")
+            print("PASS staging Home Screen tip, manifest, icons, backup controls",flush=True)
+        else:
+            expect(page.locator("#iphoneTip")).to_have_count(0)
+            expect(page.locator('link[rel="manifest"]')).to_have_count(0)
         page.goto(base+"conversation/index.html")
         page.get_by_role("button",name="Start conversation").click()
         for _ in range(4):
