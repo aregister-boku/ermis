@@ -71,6 +71,7 @@ try:
    page.reload();expect(notice).not_to_be_visible()
    page.locator("#homeContinue").click()
    expect(page.locator("#answer")).to_have_value("synthetic draft")
+   if page.locator("#moreButton").count(): page.locator("#moreButton").click()
    page.get_by_role("button",name="Help",exact=True).click()
    page.locator("#help [data-ermis-analytics-choice=yes]").click()
    page.wait_for_function("ermisAnalytics.read()==='yes'")

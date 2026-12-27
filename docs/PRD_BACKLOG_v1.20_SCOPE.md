@@ -15,6 +15,12 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 | ERM-054, 072, 074, 079 | Four scripted Talk scenarios with supported alternatives, three stories in reading order, eight worked topics and 118 Reference entries. Device speech depends on an installed Greek voice. | [Talk suite](https://github.com/aregister-boku/ermis/actions/runs/52024020567) and [browser checks](../tests/section_badges_browser.py) |
 | ERM-101, 102 | Ten supplemental expressions and a distinct award, clearer data access and feedback, levels, greetings first, recall explanations and visual translation cues. | [Production PR #121](https://github.com/aregister-boku/ermis/pull/121) and [supplemental tests](../tests/real_life_browser.py) |
 
+### ERM-103 · Independent staging 47 · Awaiting learner review
+
+- Show Home, Practice, Lessons, Progress and More in one row. Keep Talk to Ermis, Stories, Reference and Help reachable by touch and keyboard. Escape closes More and returns focus.
+- Explain daily first answers, repeated tries, recall after a week and three-day recall in plain language. Keep the existing calculations and the separate requirements for Alpha and the section badges.
+- Give beginners part of the word or a parallel verb form when they ask for help. Check all 108 present-tense prompts and review the examples with Eleni. Keep the original bank, accepted answers, hint disclosure, saved work and earned awards intact.
+
 ### What remains
 
 | Priority | Work | Completion evidence |

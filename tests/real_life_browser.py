@@ -91,6 +91,7 @@ try:
         return merged.realLife.hermes&&merged.realLife.recalled.length===10&&merged.earnedBadges.length===9&&merged.events.length===517&&merged.activePractice.draft==='core draft';
       });
     }""")
+    if page.locator("#moreButton").count(): page.locator("#moreButton").click()
     el('#tab-hermes').click()
     el('#hermes [data-open-life]').click()
     expect(el('#lifeAnswer')).to_be_visible()

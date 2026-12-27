@@ -43,6 +43,7 @@ try:
   expect(page.locator("#limit")).to_have_value("20")
   nav("Home");expect(length(20)).to_have_attribute("aria-pressed","true")
   # Exact focused practice deliberately caps at five but must not alter preference.
+  if page.locator("#moreButton").count(): page.locator("#moreButton").click()
   nav("Reference");page.locator("#referenceQuery").fill("to eat")
   page.locator("button[data-ref-index]").first.click()
   page.wait_for_function("!!session && !!current")
