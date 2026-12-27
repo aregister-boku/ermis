@@ -1,6 +1,6 @@
 # Ermis • Product requirements and backlog
 
-## Product requirements and remaining work · v1.26.0 · December 26, 2026
+## Product requirements and remaining work · v1.26.1 · December 26, 2026
 
 [Deployment evidence](RELEASE_STATUS.md) · [Instructor worksheet](INSTRUCTOR_REVIEW.md) · [Recap drafts](CLASS_RECAPS.md)
 
@@ -15,11 +15,11 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 | ERM-054, 072, 074, 079 | Four scripted Talk scenarios with supported alternatives, three stories in reading order, eight worked topics and 118 Reference entries. Device speech depends on an installed Greek voice. | [Talk suite](https://github.com/aregister-boku/ermis/actions/runs/52024020567) and [browser checks](../tests/section_badges_browser.py) |
 | ERM-101, 102 | Ten supplemental expressions and a distinct award, clearer data access and feedback, levels, greetings first, recall explanations and visual translation cues. | [Production PR #121](https://github.com/aregister-boku/ermis/pull/121) and [supplemental tests](../tests/real_life_browser.py) |
 
-### ERM-103 · Independent staging 47 · Awaiting learner review
+### ERM-103 · Shipped in v1.26.1 from independent staging 47
 
 - Show Home, Practice, Lessons, Progress and More in one row. Keep Talk to Ermis, Stories, Reference and Help reachable by touch and keyboard. Escape closes More and returns focus.
 - Explain daily first answers, repeated tries, recall after a week and three-day recall in plain language. Keep the existing calculations and the separate requirements for Alpha and the section badges.
-- Give beginners part of the word or a parallel verb form when they ask for help. Check all 108 present-tense prompts and review the examples with Eleni. Keep the original bank, accepted answers, hint disclosure, saved work and earned awards intact.
+- Give beginners part of the word or a parallel verb form when they ask for help. Automated checks cover all 108 present-tense prompts. Keep the original bank, accepted answers, hint disclosure, saved work and earned awards intact.
 
 ### What remains
 
@@ -27,7 +27,7 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 |---|---|---|
 | P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [All eight skip-only runs](ERM-070_METRIC_VALIDATION.md) counted skipped turns as completed. Separate progress from replies and reconcile delayed recall with controlled histories. Verify eligible denominators, consent, test traffic exclusion and a signed-off baseline. The existing fixtures do not establish learner outcomes. |
 | P0 before wider access | ERM-016, 055, 056, 059 | Record qualified Greek review, provenance and permitted distribution. Demonstrate restricted access before independent invitations. Public Pages does not enforce eligibility. |
-| P1 next content pass | ERM-069, 074, 079, 081, 086, 100, 101 | Review tone, stress pairs, hints, translations and rejected valid replies. Add guided and independent work for each topic. For recaps, obtain individual outlines for Lessons 1–5 and validate drafts 6–7 before publication. |
+| P1 next content pass | ERM-069, 074, 079, 081, 086, 100, 101, 103 | Review the new stems and conjugation examples with Eleni alongside tone, stress pairs, translations and rejected valid replies. Add guided and independent work for each topic. For recaps, obtain individual outlines for Lessons 1–5 and validate drafts 6–7 before publication. |
 | P1 device testing and audio | [ERM-054 · issue #42](https://github.com/aregister-boku/ermis/issues/42) | Exercise VoiceOver, keyboard, audio fallback and a backup round trip on a phone with a test profile. Select and clear five phrases for recorded audio. |
 | After gates | ERM-075, 091–095 | Predefine interview questions and a consented measurement plan. Run the proposed four-week pilot with five classmates and the instructor only after the relevant approvals. No baseline or causal claim yet. |
 | Maintenance | ERM-068 | Release reconciliation completed. Owner sign-off and any unique historical requirements still need review. Keep prior tests and acceptance history intact. |
