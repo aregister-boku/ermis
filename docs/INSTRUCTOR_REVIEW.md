@@ -8,6 +8,12 @@
 
 Check the [recap worksheet](CLASS_RECAPS.md). Confirm which class introduced each word or structure. Choose one item for learners to recall without a hint before the next class.
 
+### Examples for the class discussion
+
+- “We walk in the garden.” Does περπατ- with the ending in μιλάμε and στον + κήπ- give a beginner enough to form περπατάμε στον κήπο? Which lesson introduced this?
+- Compare το βιβλιο with το βιβλίο, then τα μάτια with μια ματιά. Which contrasts should require a retry at this level?
+- Ask a learner to distinguish σ from ς using the shape clues. Record where the explanation or phone font causes confusion.
+
 ## 10–25 minutes • Talk to Ermis
 
 Choose Guided mode and try one exchange per conversation. Try a second wording that you would accept from a student. Which valid replies does Ermis still miss? Is the reply that follows natural?

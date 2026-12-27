@@ -397,3 +397,32 @@ if(script.includes('function retainAwards(')){
  assert(clueFor('είστε').includes('είστ…'),'irregular cue');
  console.log('PASS guided practice hints across all verbs, nouns, adjectives and numbers');
 }
+
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+ const targets=bank.filter(q=>['Alphabet & spelling','Sentence construction'].includes(q.skill));
+ assert(targets.length===78,'all sentence and alphabet items');
+ for(const q of targets){
+  const clue=h.hintCopy(q);
+  assert(clue && clue!==q.hint && !q.answers.some(a=>clue.includes(a)),q.id+' '+clue);
+ }
+ assert(/περπατ-.*κήπ-/.test(h.hintCopy(bank.find(q=>q.id==='ind-phrase-7'))),'garden');
+ const protectedIds=new Set();
+ for(const q of bank.filter(q=>!q.caseSensitive)){
+  for(const a of q.answers){
+   const bare=h.greekTonosOnly(a);
+   if(h.greekTonosOnly(a)===a.toLowerCase()||!/[άέήίόύώ]/i.test(a))continue;
+   if(h.classify(q,bare)[0]!=='correct')protectedIds.add(q.id);
+  }
+ }
+ assertNode.deepEqual([...protectedIds].sort(),[
+  'ind-noun-37-pl','ind-noun-43-pl','ind-noun-44-pl','ind-noun-47-gr','ind-noun-47-pl','ind-noun-47-gen',
+  'ind-adj-good-0','ind-adj-good-2','ind-adj-good-3','ind-social-ask-informal','ind-social-ask-polite'
+ ].sort());
+ assert(coachingAudit(),'practice and Talk must protect the same meanings');
+ function coachingAudit(){
+  const talk=fs.readFileSync(require('node:path').join(__dirname,'../staging/independent/conversation/meeting.mjs'),'utf8');
+  const groups=new Function(block('const accentContrastGroups=', 'const accentContrastByBase=')+'return accentContrastGroups')();
+  return groups.map(group=>h.greekTonosOnly(group[0][0])).join(' ')===talk.match(/const contrastBases=new Set\('([^']+)'/)[1];
+ }
+ console.log('PASS 78 sentence and letter hints, all 11 stress exceptions, matching Talk contrasts');
+}

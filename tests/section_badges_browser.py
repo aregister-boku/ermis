@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.1" if PRODUCTION else "v1.26.1-rc.47")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.1" if PRODUCTION else "v1.26.2-rc.48")
         if page.locator("#moreButton").count(): page.locator("#moreButton").click()
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")
@@ -305,6 +305,57 @@ try:
         expect(page.locator(".badge-celebration")).to_have_count(0)
         print('PASS course award, streak, new content, lessons and stories')
         assert not errors, errors
+        if not PRODUCTION:
+            # Only synthetic isolated origins. Download the actual backup, reset, then restore it.
+            import tempfile
+            clean=browser.new_context(accept_downloads=True,viewport={"width":360,"height":800})
+            clean.route("**/*",lambda route:route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
+            test=clean.new_page()
+            test.on("dialog",lambda d:d.accept())
+            test.goto(base)
+            test.evaluate("""() => {
+              localStorage.setItem("unrelated","keep");
+              S.events=seed.map((q,i)=>({id:'reset-'+i,session:'trial',item:q.id,prompt:q.prompt,answer:q.answers[0],date:today(),time:today()+'T00:00:00Z',grade:'correct',help:'',phase:'independent',skill:q.skill}));
+              S.realLife={hermes:true,recalled:phraseKeys,recognized:phraseKeys};
+              save();
+            }""")
+            test.reload()
+            test.locator('#tab-dashboard').click()
+            expect(test.locator('#badgeEarnedCount')).to_have_text('8 of 8 earned')
+            test.get_by_role("button",name="Manage my data").click()
+            test.locator('#openReset').click()
+            expect(test.locator('#eraseProgress')).to_be_disabled()
+            test.locator('#freshStart').get_by_text('Cancel',exact=True).click()
+            assert test.evaluate("S.events.length===517 && S.earnedBadges.length===9 && S.realLife.hermes")
+            stale=clean.new_page()
+            stale.goto(base)
+            stale.get_by_role("button",name="Manage my data").click()
+            stale.locator('#openReset').click()
+            test.evaluate("S.weights.errors=39;save()")
+            stale.wait_for_function("storageBlocked")
+            stale.locator('#ackReset').check()
+            stale.locator('#eraseProgress').click()
+            expect(stale.locator('#resetMessage')).to_contain_text('paused')
+            expect(stale.locator('#storageState')).to_have_text('Saving paused in this tab')
+            assert test.evaluate("JSON.parse(localStorage.getItem(KEY)).events.length===517")
+            stale.close()
+            test.locator('#openReset').click()
+            with tempfile.TemporaryDirectory() as folder:
+                with test.expect_download() as dl:
+                    test.get_by_role("button",name="Download a backup first").click()
+                path=Path(folder)/'saved.json'
+                dl.value.save_as(path)
+                test.locator('#ackReset').check()
+                with test.expect_navigation():
+                    test.locator('#eraseProgress').click()
+                assert test.evaluate("S.events.length===0 && !S.earnedBadges?.length && !S.realLife?.hermes && localStorage.getItem('unrelated')==='keep'")
+                test.get_by_role("button",name="Manage my data").click()
+                test.locator('#restore').set_input_files(path)
+                expect(test.locator('#backupStatus')).to_contain_text('Backup merged and saved successfully')
+                test.reload()
+                assert test.evaluate("S.events.length===517 && S.earnedBadges.length===9 && S.realLife.hermes")
+            clean.close()
+            print('PASS reset cancellation, stale tab protection, JSON download and recovery of 517 answers and ten awards')
         browser.close()
         print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, separate revisit coverage and unchanged headline, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")
 finally:

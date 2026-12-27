@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.1" if PRODUCTION else "v1.26.1-rc.47")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.1" if PRODUCTION else "v1.26.2-rc.48")
         if PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
@@ -31,7 +31,7 @@ try:
         if not PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
-            expect(note).to_contain_text("What’s new in v1.26.1")
+            expect(note).to_contain_text("What’s new in v1.26.2")
             expect(note).to_contain_text("Earned badges stay yours")
             note.locator("summary").click()
         if page.locator('#moreButton').count():
