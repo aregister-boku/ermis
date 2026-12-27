@@ -28,6 +28,10 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 - ERM-004. Pause conflicting tabs without alarm. Keep storage errors visible. Offer JSON backup, cancellation and explicit confirmation before a local reset. Refuse to reset a stale profile. Test restoration of all ten awards.
 - Before wider use, review the [instructor examples](INSTRUCTOR_REVIEW.md), confirm the first [recap](CLASS_RECAPS.md) and document permission, then pursue the consented pilot below. No instructor sign-off, recap publication or pilot outcomes are implied.
 
+### Independent staging 50 · B1 · ERM-004 and ERM-061
+
+Pending staging verification. An unreadable profile must never become an empty restore target. Preserve missing-note lessons with a blank private note. Require a preview, original download and explicit confirmation before repairing known records. Keep all conflicting versions in the private original. Unknown formats stay read-only. Verify 518 rows → 517 distinct answers, retained awards and notes, exact original export, invalid JSON, conflicting IDs, failed writes and changed storage. Use synthetic data only. No scoring or production changes.
+
 ### Independent staging 49 · Release notes
 
 Keep one expandable **What’s new** panel under **More → Help**, after the introductory guidance. Preserve the latest published note and its link. Keep Home focused on practice.

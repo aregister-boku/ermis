@@ -12,6 +12,9 @@ base = origin + ("/" if PRODUCTION else "/staging/independent/")
 try:
     with sync_playwright() as p:
         browser = getattr(p, os.getenv("ERMIS_BROWSER", "chromium")).launch(**({"executable_path": os.environ["ERMIS_BROWSER_EXECUTABLE"]} if os.getenv("ERMIS_BROWSER_EXECUTABLE") else {}))
+        if not PRODUCTION:
+            from profile_recovery_checks import check_profile_recovery
+            check_profile_recovery(browser, origin, base)
         context = browser.new_context(
             viewport={"width":360,"height":800} if os.getenv("ERMIS_MOBILE")=="1" else {"width":1440,"height":900},
             reduced_motion="reduce")
@@ -21,7 +24,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.49")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.50")
         if page.locator("#moreButton").count(): page.locator("#moreButton").click()
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")
