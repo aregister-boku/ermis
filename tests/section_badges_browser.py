@@ -74,7 +74,7 @@ try:
         expect(page.locator('#pilot').get_by_role('heading', name='Section badges', exact=True)).to_be_visible()
         expect(page.locator('#pilot')).to_contain_text('Separate revisit sessions count, even on the same day; immediate extra review does not.')
         expect(page.locator('#pilot')).to_contain_text('Badges show section completion, not mastery or retention.')
-        expect(page.locator('#pilot')).to_contain_text('only the first recorded non-extra-review answer')
+        expect(page.locator('#pilot')).to_contain_text('only the first recorded non-extra-review answer' if PRODUCTION else 'we count your first answer to each question each day. We skip immediate extra review.')
         page.get_by_role('button', name='← Back to My Progress', exact=True).click()
         expect(page.get_by_role('heading', name='Section badges', exact=True)).to_be_visible()
         expect(page.locator("#sectionAchievements article")).to_have_count(8)

@@ -34,6 +34,18 @@ try:
             expect(note).to_contain_text("What’s new in v1.26.1")
             expect(note).to_contain_text("Earned badges stay yours")
             note.locator("summary").click()
+            size=page.viewport_size
+            page.set_viewport_size({"width":320,"height":720})
+            assert page.locator("#nav button").all_text_contents()==["Home","Practice","Lessons","Progress","More"]
+            assert page.locator("#nav").evaluate("n=>n.scrollWidth<=n.clientWidth+1 && [...n.children].every(b=>b.scrollWidth<=b.clientWidth+1 && b.offsetHeight>=44)")
+            more=page.locator("#moreButton")
+            more.press("Enter")
+            expect(more).to_have_attribute("aria-expanded","true")
+            expect(page.locator("#moreNav")).to_be_visible()
+            page.locator("#tab-hermes").press("Escape")
+            expect(more).to_be_focused()
+            expect(page.locator("#moreNav")).to_be_hidden()
+            page.set_viewport_size(size)
             stable=page.get_by_role("link",name="Return to stable Ermis")
             expect(stable).to_have_attribute("href","../../")
             assert stable.evaluate("(el)=>el.href")==origin+"/"
