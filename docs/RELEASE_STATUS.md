@@ -9,9 +9,13 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 26 — Production v1.26.0 · Greek in Real Life
 
-The owner requested promotion of independent rc.46 from [PR #120](https://github.com/aregister-boku/ermis/pull/120). The release includes ten informal expressions, a separate Hermes award and the seven learner experience updates below. The production app keeps its storage key, analytics preferences and disabled technical diagnostics. Independent staging keeps its own test profile. No transfer between profiles is required.
+[PR #121](https://github.com/aregister-boku/ermis/pull/121) promoted independent rc.46 to production at [eaddbbcd](https://github.com/aregister-boku/ermis/commit/eaddbbcd5e23e799de863bfdb356004ec660b01d). Normal and cache-busted Home showed v1.26.0. The live release note, first phrase, separate Hermes award, 517 core total, eight section badges and Talk header and footer were verified. Staging and production profiles remain separate.
 
-Verify upgrade and rollback against v1.25.1 at 16ac5401e0bea3467bd0f216321de1c32676047f. Compare history, drafts, streaks and the original nine awards across upgrade, ten replies, reload and backup merges. If rollback is needed, restore the prior app files together and preserve local data and JSON backups. Earlier versions do not display the supplemental award. Instructor review and physical-device speech verification remain open. This release does not expand classroom access or publish class recaps.
+[Regression](https://github.com/aregister-boku/ermis/actions/runs/52024020420), [migration and rollback](https://github.com/aregister-boku/ermis/actions/runs/52024020491) and [Talk](https://github.com/aregister-boku/ermis/actions/runs/52024020567) passed before merge. Chromium and mobile WebKit covered seven previous versions. A synthetic v1.25.1 profile kept 517 answers, nine prior awards, streaks and a draft through upgrade, earning Hermes and reload. Five restore combinations checked award and history preservation. No personal learner profile was inspected.
+
+**Rollback** — Restore the v1.25.1 production files together from [16ac5401](https://github.com/aregister-boku/ermis/commit/16ac5401e0bea3467bd0f216321de1c32676047f). Keep local data, keys and backups. Older versions cannot display the supplemental award. Recheck Home, Talk and a synthetic restore after deployment.
+
+**Still open** — See [remaining work](PRD_BACKLOG_v1.20_SCOPE.md#what-remains). No change to distribution permission, pilot status or class recap publication. Earlier entries below are historical.
 
 ## December 26 — Independent staging 46 · Learner feedback
 

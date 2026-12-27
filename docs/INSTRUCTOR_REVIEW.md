@@ -87,7 +87,7 @@ Pick five phrases where recorded pronunciation would help most. Review the stres
 
 ## Additional review • Greek in Real Life
 
-Open Lessons → Explore phrases on independent staging 45. Check the ten short exchanges separately from the four full conversations. For each, read the prompt and reply aloud, then try one alternative a beginner might use. Record the turn, acceptable alternatives, relationship between speakers and any safer phrasing. Avoid personal details.
+Open Lessons → Explore phrases on independent staging. Check the ten short exchanges separately from the four full conversations. For each, read the prompt and reply aloud, then try one alternative a beginner might use. Record the turn, acceptable alternatives, relationship between speakers and any safer phrasing. Avoid personal details.
 
 | Situation | Target reply | Review question |
 |---|---|---|

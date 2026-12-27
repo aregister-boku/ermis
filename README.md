@@ -1,99 +1,55 @@
 # ΕΡΜΗΣ | ERMIS
 
-**Learn. Retain. Communicate.**
+**[Open Ermis](https://aregister-boku.github.io/ermis/)** · [Production and staging status](docs/RELEASE_STATUS.md) · [Requirements and backlog](docs/PRD_BACKLOG_v1.20_SCOPE.md)
 
-Ermis is an AI-assisted, curriculum-aligned Modern Greek learning platform designed to reinforce classroom instruction between weekly lessons. Named after Ερμής (Hermes), the Greek messenger god, Ermis helps learners move from vocabulary recognition to independent recall and practical communication.
+Ermis helps adult beginners practice Modern Greek between teacher-led classes. Start a short review, type an answer from memory and use the explanation to decide what to try next. No account or subscription is required.
 
-## Purpose
+## Start here
 
-Ermis began as a personal learning project to address a familiar problem: material understood during class can be difficult to recall several days later. The platform provides short, adaptive practice sessions aligned with our Greek class, identifies recurring mistakes, and helps each learner track progress over time.
+1. Choose **Start review** on Home for a mixed set, or pick a topic in **Practice**. Set up a Greek keyboard through **Help**.
+2. Try a worked example in **Lessons**. Tap dotted Greek for a translation. Shaded examples are for reading. Personal lesson notes stay in your browser. Class recaps are still unpublished.
+3. Open **Lessons → Explore phrases** for **Greek in Real Life**. Learn ten informal expressions, match their meanings and try a short reply to Ermis. The tone notes explain when a phrase might sound abrupt.
+4. Check **My Progress** for questions to revisit, badges and streaks. **Manage my data → Download backup** saves a restorable JSON file. CSV exports answer history only.
 
-It is a supplementary study tool, not a replacement for classroom instruction.
+## What you can practice
 
-## Getting started
+| Area | What to expect |
+|---|---|
+| Practice | 517 core exercises across eight topics. Practice remaining questions from a badge to reach items you still need. Greek stress errors usually receive coaching while meaning-changing contrasts still matter. |
+| Talk to Ermis | Four scripted conversations in guided and independent modes — Meeting Ermis, Getting to know you, Body and movement, and At the café. Try natural alternatives. Some valid replies may fall outside the accepted set. Full conversation transcripts are not saved. |
+| Stories | The lost key (Starter), Two friends at the café (Beginner) and Hermes and Saint Basil (Challenge). Study vocabulary, read the dialogue and check comprehension. |
+| Reference | Search 118 entries or browse by topic, starting with greetings. |
+| Pronunciation | Written cues and device speech where available. Audio depends on a Greek voice being available on your device. |
 
-1. Open the published Ermis website. No account or ChatGPT subscription is required.
-2. Select **Start practice** to begin a mixed practice session, or choose a specific topic in the Practice tab.
-3. Enter your answers in Greek when requested. Review the corrections, grammar explanations and English meanings provided after answering.
-4. Check your dashboard to identify strengths, gaps and topics due for review.
-5. Download a progress backup regularly.
+## How progress works
 
-For the best experience, enable the standard Modern Greek keyboard on your device.
+| Measure | What counts |
+|---|---|
+| Correct without help | The first eligible answer to each question each day. Later same-day revisits keep their history without changing this figure. |
+| Eight section badges | Get every core exercise in the topic right without help at least once. A separate revisit counts, including on the same day. Immediate extra review is excluded. |
+| Alpha to Omega | Get each of the 517 core exercises right once, with or without a hint. The total equals independent credits plus questions only answered correctly with a hint. Each question counts once. |
+| Hermes · Greek in Real Life | Recall all ten different replies in Greek. Matching meanings and revealing the answer give no recall credit. This award is separate from the original Everyday communication Hermes badge. |
+| Answer streak | Correct answers with or without hints count across sessions. A wrong, partial or revealed answer breaks the streak. Immediate extra review and supplemental phrases are excluded. |
 
-## Features
+Earned badges stay yours when exercises are added. New content can change the number left to complete. Remembering a question on several days is measured separately from getting it right once. Practice results do not establish fluency or prove a learning effect.
 
-| Feature | Description |
-| --- | --- |
-| Adaptive practice | Rotates through core competencies, prioritizes learning gaps and provides targeted reinforcement. |
-| Curriculum-aligned question bank | Original exercises covering vocabulary, the alphabet, spelling, verb conjugation, articles, noun plurals, possessives, adjectives, numbers, greetings and sentence construction. |
-| Structured dialogue exercises | Predefined Greek prompts and accepted answers; optional Talk to Ermis conversation preview (ERM-054 partial): three scenarios, written pronunciation, guided alternatives and independent practice; explicit greeting spelling correction. |
-| Contextual feedback | Corrections, grammar explanations, same-family adjective-form diagnosis and English meanings where applicable. |
-| Illustrated stories | Original beginner Greek story, readable vocabulary pronunciation on hover, focus or tap, speaker-labeled dialogue with on-demand translations, and ten comprehension questions. |
-| Section badges | Completion coverage from independent unassisted successes; not a mastery certification. |
-| Individual learning dashboard | Independent accuracy, competency coverage, mastery evidence, verb proficiency and alphabet progress. |
-| Spaced repetition | Rule-based review scheduling informed by previous answers. |
-| 30-day learning calendar | Forward-looking study cycle with assessment checkpoints on days 1, 7, 14, 21 and 30. |
-| Weekly lessons | Class recaps, week-over-week topic comparisons, lesson-focused practice and private local notes. |
-| Progress portability | CSV event export and JSON progress backup and restoration. |
-| Optional preview material | Additional grammar and dialogue exercises kept separate from standard core practice. |
+## Privacy and backups
 
-## Learning approach
+Use the same browser profile and site to continue learning. There is no cloud sync. Clearing browser data, private browsing or changing devices can make progress unavailable. Use **Restore JSON backup** to merge saved work. Keep your original backup during a transfer.
 
-Ermis emphasizes free-response practice, independent recall, correction and reinforcement. Its progress metrics distinguish first or independent attempts from immediate retries. Delayed retention checks help evaluate whether material is remembered over time.
+Optional analytics require consent and can be disabled in Help. Keep learner names, answers, notes and backup files out of public reports. See [Privacy](PRIVACY.md).
 
-Mastery is based on repeated independent success across different dates, including delayed recall. Untested items are not considered mastered. Targets are project design choices, not validated educational benchmarks; question-level results do not establish overall Greek fluency or prove that Ermis caused an improvement.
+## Accuracy and review
 
-## Privacy and progress
+AI assisted development. The app runs predefined content and grading rules in the browser without live AI. Check uncertain translations and grading with your teacher. When reporting a problem, include the version, question, expected behavior and a non-identifying example.
 
-- No sign-in is required. Ermis has no connected learner database or cloud synchronization.
-- Progress and personal lesson notes are stored locally in your browser when storage is available.
-- Updates to the application at the same website origin normally retain progress when the same browser profile and storage identifiers are used.
-- Private browsing, clearing site data, switching devices or browsers, and opening separately downloaded HTML files can make saved progress unavailable.
-- Download a JSON backup regularly, particularly before an update or device change. Restore it using the application's backup controls.
-- Published class recap loading is disabled in the independent build. Personal lesson notes remain local; do not upload identifiable student work.
-- Optional product analytics require affirmative consent and can be declined or withdrawn. See [Privacy](PRIVACY.md) for details.
+## Project maintenance
 
-Do not include identifiable student work or personal information in public repository files or feedback reports.
+The static GitHub Pages site serves the repository root. Keep the HTML, `real-life.js`, conversation modules, images, badge assets and notices together. Preserve the published origin, production storage keys and exercise IDs.
 
-## AI accuracy disclaimer
+Promote only from [independent staging](https://aregister-boku.github.io/ermis/staging/independent/). The separate `/staging/` analytics preview has a different purpose. Use synthetic profiles on staging. Never import a production backup into it.
 
-**Ermis is an AI-assisted learning tool and can make mistakes, including in translations, grammar and grading.** It is not a replacement for your teacher. If you have questions or are unsure about an answer, please reach out to our Greek teacher, Eleni.
-
-The browser application uses predefined question banks, accepted answers and deterministic grading and scheduling rules. It does not call a live AI model. Some valid alternative Greek responses may not be recognized automatically. Where available, grading overrides can be used to correct a result.
-
-## Hosting and maintenance
-
-Ermis is a static HTML, CSS and JavaScript application, with separate production conversation modules and character assets. The branding is embedded in `index.html`; no build step, backend, API key or paid hosting service is required for the core application.
-
-To publish on GitHub Pages:
-
-1. Create a public repository named `ermis`.
-2. Preserve the repository structure, including `index.html`, `conversation/`, `characters/`, and supporting documentation and legal notices.
-3. Open **Settings → Pages** and choose **Deploy from a branch**.
-4. Select `main` and `/ (root)`, then save.
-5. After deployment, verify the website and test practice, grading and progress persistence.
-
-For the `aregister-boku/ermis` repository, the expected published address is [aregister-boku.github.io/ermis/](https://aregister-boku.github.io/ermis/).
-
-### Publishing weekly class recaps
-
-Personal lesson notes are available locally. Published class recap loading is intentionally disabled in the independent build; do not upload class notes or identifiable student work. Instructor-approved recap distribution and appropriate access controls require separate review.
-
-### Releasing updates
-
-Replace `index.html` in the same repository and keep the published origin stable. Preserve existing question IDs and learner storage keys. Before sharing a new release, verify that practice starts, answers submit and grade correctly, and previous progress survives reopening the site and upgrading the application.
-
-## Project status
-
-[Current production and staging releases](docs/RELEASE_STATUS.md) are maintained in the authoritative release register, including deployment evidence, acceptance decisions, open issues and rollback instructions.
-
-Ermis is an early-stage Modern Greek learning product. Production release acceptance does not constitute qualified linguistic review, rights clearance, classroom pilot authorization or demonstrated learning effectiveness. ERM-054 remains partially implemented; conversation history is not saved or included in My Progress.
-
-Feedback on incorrect answers, missing curriculum topics and usability issues is welcome. Include the application version, question, expected answer and observed behavior without sharing private learner records publicly.
-
-## Product documentation
-
-See the [documentation index](docs/README.md) for the current PRD, backlog, acceptance decisions, feature specifications, design references and release history. Superseded masters are archived rather than maintained as parallel sources of truth.
+Before merging, run the application, conversation, migration and rollback checks. After publication, verify Home and Talk on the live site and record evidence in the [release register](docs/RELEASE_STATUS.md). See the [documentation index](docs/README.md) for the PRD, backlog, instructor review and pilot prerequisites.
 
 ## License and content provenance
 Ermis is proprietary software, available free for personal noncommercial educational use during the pilot. See [LICENSE](LICENSE), [Content and licensing](CONTENT_LICENSE.md), [Third-party notices](THIRD_PARTY_NOTICES.md), [Privacy](PRIVACY.md), and [Pilot terms](TERMS_OF_USE.md). Rights and provenance review remains open; legacy material and public repository history have not been cleared. The independent curriculum is deployed, but public Pages is not authenticated classroom access; qualified review and broader distribution decisions remain open.
