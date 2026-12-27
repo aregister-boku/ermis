@@ -1,0 +1,29 @@
+name: Independent hosted recovery
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/independent-hosted-recovery.yml
+      - tests/hosted_profile_recovery.py
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/hosted_profile_recovery.py
+        env:
+          ERMIS_BROWSER: ${{ matrix.browser }}
