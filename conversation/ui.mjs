@@ -1,4 +1,4 @@
-import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.9.1";
+import {scenarioFor,createSession,revealHelp,submit,advance,summary,totalTurns,validNickname,acknowledgmentFor,coachingFor,responseCoachingFor,reciprocalTranslations} from "./meeting.mjs?v=1.9.2";
 import {cues,speakGreek,stopGreek} from "./pronunciation.mjs?v=1.8.1";
 const $=id=>document.getElementById(id);let session=null;
 const show=id=>["setup","practice","review"].forEach(k=>$(k).hidden=k!==id);

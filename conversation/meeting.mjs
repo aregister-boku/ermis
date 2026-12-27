@@ -191,7 +191,7 @@ export const cafe=Object.freeze({
 export const scenarios=Object.freeze({[cafe.id]:cafe,[scenario.id]:scenario,[extended.id]:extended,[body.id]:body});
 export const scenarioFor=s=>scenarios[s.scenarioId]||scenario;
 const normalize = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[;;?!.,·:…]/gu," ").replace(/\s+/gu," ").trim();
-const unaccent = s => normalize(s).normalize("NFD").replace(/\p{M}/gu,"").replace(/ς/gu,"σ");
+const unaccent = s => normalize(s).normalize("NFD").replace(/([αεηιουω])\u0301/gu,"$1").normalize("NFC").replace(/ς/gu,"σ");
 // Index complete replies, keeping the written form for stress coaching.
 const indexes=new Map();
 for(const route of Object.values(scenarios)){
@@ -272,7 +272,20 @@ function greetingSpelling(n,answer){
  const corrected={"γεαι":"γεια","γεαι σου":"γεια σου","γεαι σασ":"γεια σασ"}[v];
  return corrected&&n.accepted?.some(a=>unaccent(a)===corrected)?"Γεια"+(corrected.endsWith(" σου")?" σου":corrected.endsWith(" σασ")?" σας":"")+"!":null;
 }
+// Same meaning-sensitive stress pairs as Practice, including short reciprocal questions.
+const contrastBases=new Set('η που πως ποτε αλλα ωμος ωμο ωμοι ωμου ωμους ωμων ματια ποδια χερια καλος καλο καλοι καλου καλους μονος βιος χωρα γερος νομος τζαμι ορος ποσο θεα γενια'.split(' ').map(unaccent));
+function requiredStress(n,answer){
+ const expected=lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,normalize(answer),true));
+ if(!expected)return null;
+ const actual=normalize(answer).split(' ');
+ return normalize(expected).split(' ').some((word,i)=>word!==actual[i]&&contrastBases.has(unaccent(word)))?expected:null;
+}
 export function evaluate(nodeId,answer,scenarioId=scenario.id){
+ const result=matchAnswer(nodeId,answer,scenarioId);
+ if(result==="accent"&&requiredStress(scenarios[scenarioId].nodes[nodeId],answer))return "unsupported";
+ return result;
+}
+function matchAnswer(nodeId,answer,scenarioId=scenario.id){
  const n=scenarios[scenarioId]?.nodes[nodeId]; if(!n)throw Error("Unknown node");
  if(typeof answer!=="string" || !answer.trim() || answer.length>160)return "empty";
  if(n===cafe.nodes.table&&/\d[.,]\d/u.test(answer))return "unsupported";
@@ -317,7 +330,8 @@ export function submit(s,answer){
  const result=sideReply?"reciprocal-only":evaluated;
  const n=scenarioFor(s).nodes[s.node];
  const reply=sideReply||(n.reciprocal&&result!=="unsupported"&&matchReciprocal(n,normalize(answer))?n.reciprocal.reply:null);
- const correction=result==="pattern-accent"?introductionCorrection(answer):result==="accent"?(lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,answer,true))):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
+ const contrast=result==="unsupported"&&matchAnswer(s.node,answer,s.scenarioId)==="accent"&&requiredStress(n,answer);
+ const correction=contrast?"The accent distinguishes words here. Try "+contrast:result==="pattern-accent"?introductionCorrection(answer):result==="accent"?(lookup(n,true).get(unaccent(answer))||(n.reciprocal&&matchReciprocal(n,answer,true))):result==="spelling"?"Greeting recognized! Small spelling correction: "+greetingSpelling(n,answer)+" The ι comes before the α.":result==="unsupported"?Object.entries(n.knownErrors||{}).find(([a])=>unaccent(a)===unaccent(answer))?.[1]||null:null;
  const attempt={answer,result,assisted:s.help,reply,correction};
  return {...s,attempts:[...s.attempts,attempt]};
 }
@@ -406,7 +420,7 @@ export function advance(s,{skip=false}={}){
 }
 export function summary(s){
  const first=s.turns.map(t=>({turn:t,attempt:t.attempts.find(a=>a.result!=="reciprocal-only")}));
- return {completed:s.turns.length,acceptedIndependent:first.filter(({turn,attempt})=>!turn.skipped&&!turn.assisted&&attempt&&!attempt.assisted&&attempt.result==="accepted").length,
+ return {completed:s.turns.length,acceptedIndependent:first.filter(({turn,attempt})=>!turn.skipped&&!turn.assisted&&attempt&&!attempt.assisted&&["accepted","accent"].includes(attempt.result)).length,
   pattern:s.turns.filter(t=>!t.skipped&&t.attempts.some(a=>a.result.startsWith("pattern"))).length,
   assisted:s.turns.filter(t=>t.assisted).length,unsupported:s.turns.filter(t=>t.attempts.some(a=>a.result==="unsupported")).length,skipped:s.turns.filter(t=>t.skipped).length};
 }

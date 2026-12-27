@@ -1,15 +1,21 @@
-# Ermis release status — 2026-12-26
+# Ermis release status — 2026-12-27
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.1 · Clearer progress and hints · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 48 / v1.26.2-rc.48 · Sentence hints and safer progress · production baseline v1.26.1. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.2 · Sentence hints and safer progress · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 48 / v1.26.2-rc.48 · Sentence hints and safer progress · production baseline v1.26.2. |
+
+## December 27 — Production v1.26.2 · Sentence hints and safer progress
+
+Promoted [independent rc.48](https://github.com/aregister-boku/ermis/pull/125). ERM-104 adds sentence and letter clues, explains earlier accent grades, aligns Talk credit for harmless stress differences and clarifies paused saving across tabs. Reset requires acknowledgment and explicit confirmation. Download JSON first to recover progress and badges. Deployment itself keeps the existing profile and all grades.
+
+Rollback together to the [v1.26.1 production files](https://github.com/aregister-boku/ermis/commit/fe74b0ea0f630666e5c7811196b05f6e35f71fcc), including Talk scripts and matching release labels. Preserve local storage. A code rollback cannot undo a learner-confirmed reset.
 
 ## December 26 — Independent staging 48
 
-Check the garden sentence, letter shapes, meaning-sensitive accents and Talk credit. Test a second tab and reset only with disposable staging data. Download the JSON backup, cancel first, then confirm in the test profile and restore. Production stays at [v1.26.1](https://github.com/aregister-boku/ermis/pull/124).
+Check the garden sentence, letter shapes, meaning-sensitive accents and Talk credit. Test a second tab and reset only with disposable staging data. Download the JSON backup, cancel first, then confirm in the test profile and restore. Production at the time was [v1.26.1](https://github.com/aregister-boku/ermis/pull/124).
 
 ## December 26 — Production v1.26.1 · Clearer progress and hints
 

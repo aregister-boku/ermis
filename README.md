@@ -9,7 +9,7 @@ Ermis helps adult beginners practice Modern Greek between teacher-led classes. S
 1. Choose **Start review** on Home for a mixed set, or pick a topic in **Practice**. Set up a Greek keyboard through **More → Help**.
 2. Try a worked example in **Lessons**. Tap dotted Greek for a translation. Shaded examples are for reading. Personal lesson notes stay in your browser. Class recaps are still unpublished.
 3. Open **Lessons → Explore phrases** for **Greek in Real Life**. Learn ten informal expressions, match their meanings and try a short reply to Ermis. The tone notes explain when a phrase might sound abrupt.
-4. Check **Progress** for questions to revisit, badges and streaks. **Manage my data → Download backup** saves a restorable JSON file. CSV exports answer history only.
+4. Check **Progress** for questions to revisit, badges and streaks. **Manage my data → Download backup** saves a restorable JSON file. CSV exports answer history only. Before choosing **Reset local progress**, download the JSON backup. Reset clears answers, badges, streaks, drafts, notes and practice settings in this browser. Use **Restore JSON backup** to recover saved work.
 
 The **More** menu also opens Talk to Ermis, Stories and Reference. In Practice, ask for a word beginning or a verb example when you get stuck. **Progress → More about your practice** explains repeat tries and what you remembered after a week.
 
