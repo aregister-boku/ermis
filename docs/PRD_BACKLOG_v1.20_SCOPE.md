@@ -1,10 +1,36 @@
 # Ermis • Product requirements and backlog
 
+## Product requirements and remaining work · v1.26.0 · December 26, 2026
+
+[Deployment evidence](RELEASE_STATUS.md) · [Instructor worksheet](INSTRUCTOR_REVIEW.md) · [Recap drafts](CLASS_RECAPS.md)
+
+This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) are dated revision 1.32 snapshots. Earlier sections below the historical boundary preserve decisions as they were made. A shipped feature can still need content review.
+
+### Shipped and verified
+
+| Scope | Current behavior | Evidence |
+|---|---|---|
+| ERM-004, 040, 061, 078 | Preserve stable IDs, history, compatible drafts, streaks and earned awards. Eight unaided section awards and Alpha remain distinct from the supplemental Hermes. Adding questions reopens current coverage without revoking ownership. | [Production upgrade, backup and badge tests](https://github.com/aregister-boku/ermis/actions/runs/52024020420) |
+| ERM-016, 081, 083, 100 | Coach stress placement unless meaning changes. Hinted success says “Correct with help” and extends the streak. The first eligible answer per question per day sets the headline. A separate revisit can add badge credit. Immediate extra review is excluded. | [Practice and revisit assertions](../tests/weekly_lesson_browser.py) |
+| ERM-054, 072, 074, 079 | Four scripted Talk scenarios with supported alternatives, three stories in reading order, eight worked topics and 118 Reference entries. Device speech depends on an installed Greek voice. | [Talk suite](https://github.com/aregister-boku/ermis/actions/runs/52024020567) and [browser checks](../tests/section_badges_browser.py) |
+| ERM-101, 102 | Ten supplemental expressions and a distinct award, clearer data access and feedback, levels, greetings first, recall explanations and visual translation cues. | [Production PR #121](https://github.com/aregister-boku/ermis/pull/121) and [supplemental tests](../tests/real_life_browser.py) |
+
+### What remains
+
+| Priority | Work | Completion evidence |
+|---|---|---|
+| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [All eight skip-only runs](ERM-070_METRIC_VALIDATION.md) counted skipped turns as completed. Separate progress from replies and reconcile delayed recall with controlled histories. Verify eligible denominators, consent, test traffic exclusion and a signed-off baseline. The existing fixtures do not establish learner outcomes. |
+| P0 before wider access | ERM-016, 055, 056, 059 | Record qualified Greek review, provenance and permitted distribution. Demonstrate restricted access before independent invitations. Public Pages does not enforce eligibility. |
+| P1 next content pass | ERM-069, 074, 079, 081, 086, 100, 101 | Review tone, stress pairs, hints, translations and rejected valid replies. Add guided and independent work for each topic. For recaps, obtain individual outlines for Lessons 1–5 and validate drafts 6–7 before publication. |
+| P1 device testing and audio | [ERM-054 · issue #42](https://github.com/aregister-boku/ermis/issues/42) | Exercise VoiceOver, keyboard, audio fallback and a backup round trip on a phone with a test profile. Select and clear five phrases for recorded audio. |
+| After gates | ERM-075, 091–095 | Predefine interview questions and a consented measurement plan. Run the proposed four-week pilot with five classmates and the instructor only after the relevant approvals. No baseline or causal claim yet. |
+| Maintenance | ERM-068 | Release reconciliation completed. Owner sign-off and any unique historical requirements still need review. Keep prior tests and acceptance history intact. |
+
 ## ERM-102 · Learner feedback • December 26, 2026
 
 **P1 · v1.26.0 from independent staging 46.** Put backup, CSV and restore before practice history. Manage my data focuses the heading above those controls. Show the supported-alternatives message on both Talk entry screens. Use “Correct with help” as the heading for a hinted success. Keep hinted correct answers in the streak and exclude immediate extra review.
 
-**P2 · Same candidate.** Label stories by relative reading difficulty and order them Lost Key, Café, Hermes. Within each topic, greetings come first and other reference entries use Greek alphabetical order. Preserve search relevance. Define repeated recall separately from one-time completion. Use tap instructions, dotted translation controls and shaded reading examples. Keep the accent policy, eight tabs and existing thresholds. Recaps still depend on approved content.
+**P2 · Shipped in the same release.** Label stories by relative reading difficulty and order them Lost Key, Café, Hermes. Within each topic, greetings come first and other reference entries use Greek alphabetical order. Preserve search relevance. Define repeated recall separately from one-time completion. Use tap instructions, dotted translation controls and shaded reading examples. Keep the accent policy, eight tabs and existing thresholds. Recaps still depend on approved content.
 
 ## ERM-101 · Greek in Real Life • December 26, 2026
 
@@ -37,13 +63,15 @@ This Markdown register controls current scope and priorities. [Release status](R
 
 ## Earlier decisions and evidence
 
+**Historical record.** All entries below reflect earlier checkpoints. Use the current tables above to plan work, including where older entries describe shipped fixes as pending.
+
 ### December 16 scope snapshot
 Decision date: 2026-12-16. Supersedes textbook-only governance, numbered textbook chapter requirements, the prior STRAT-01/02 identifiers and inconsistent historical release status. Historical documents remain evidence, not current release authorization.
 
 ## Product direction
 An independent adaptive Modern Greek learning product, supporting classroom reinforcement and independent practice. A1 is a coverage target, not a certification. Preserve the adaptive engine, typed free response, constructive feedback, written pronunciation guidance, accessibility and opt-in privacy-preserving analytics. Owner objective: build demonstrable product leadership and portfolio evidence for interviews. Initial pilot: free, restricted to current classmates who purchased the textbook and instructor; proposed five learners, 30 days, baseline and follow-up. Textbook ownership does not authorize reproduction; access restrictions alone do not clear rights. No general recruitment/App Store release before applicable gates. Pilot targets proposed (not achieved): first practice 100%, completion >=90%, seven-day return >=60%, understand next steps >=80%, zero critical defects, positive paired learning change. Anonymous opt-in browsers are not unique people.
 
-## Release status
+## Historical release status
 - See [authoritative release status](RELEASE_STATUS.md) for current production/staging versions and deployment evidence. The latest dated scope and acceptance decisions below control product requirements; prior checkpoint statements describe their status at the time recorded.
 - Production code v1.11.9 merged via PR #17, 6dafc9e; pre-merge run 49350954637 six applicable jobs passed; post-merge run 49402461571 seven passed, mobile WebKit browser job cancelled. Hosted recovery targeted staging, not production root. Live root version/recovery, production opt-in receipts, synthetic QA exclusion and owner acceptance still open.
 - PRs #13/#15 and issues #9/#11 historically closed, issue #7 closed not planned. Owner recovery/rotation acceptance and six manual accessibility categories retained as historical evidence. No independent linguistic certification or external learner outcomes.
@@ -551,7 +579,7 @@ The owner chose one correct answer per current core exercise, including hinted a
 
 Add one sentence per heritage figure, eight worked mini-lessons with self-checks, two text dialogues with vocabulary and comprehension checks, and a five-turn café role-play with pronunciation prompts. ERM-083/086 follow-ups include friendlier immediate feedback, a visible Talk skip label and interactive greeting phrases. Story, Talk and lesson self-checks remain ungraded. Production stays at v1.24.0. Teacher review of new Greek and manual device checks remain open.
 
-### Next backlog work
+### Historical follow-ups from staging 43
 
 - Verified on Staging 43 · Chromium and mobile WebKit passed award reopening with a new core ID, hinted completion with zero section awards, streak breaks, draft recovery and both story scores. See [release evidence](RELEASE_STATUS.md).
 - P1 · Review Greek with Eleni, expand each mini-lesson into a sequence of guided and independent exercises, and add more supported café responses based on learner feedback.

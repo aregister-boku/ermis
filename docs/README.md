@@ -4,6 +4,8 @@ Start here. This index distinguishes current product requirements, acceptance de
 
 ## Current product control
 
+[Remaining work and acceptance evidence](PRD_BACKLOG_v1.20_SCOPE.md#what-remains) · [Metric validation](ERM-070_METRIC_VALIDATION.md) · [Audio](https://github.com/aregister-boku/ermis/issues/42)
+
 **Start with [authoritative release status](RELEASE_STATUS.md)** for current production/staging, release evidence, audience restrictions and rollback.
 
 | Document | Purpose |
@@ -11,7 +13,7 @@ Start here. This index distinguishes current product requirements, acceptance de
 | [Current scope and backlog decisions](PRD_BACKLOG_v1.20_SCOPE.md) | Current requirements and priorities for between-class practice. |
 | [Instructor review](INSTRUCTOR_REVIEW.md) | One-hour worksheet for evaluating Greek and beginner suitability. |
 | [Class recap drafts](CLASS_RECAPS.md) | Lessons 1–5 await individual outlines. Lessons 6 and 7 await review. |
-| [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) | Historical v1.31 snapshots for tracing requirements and acceptance tests. |
+| [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) | Revision 1.32 snapshots for tracing requirements and acceptance tests. [Prior snapshots](https://github.com/aregister-boku/ermis/tree/eaddbbcd5e23e799de863bfdb356004ec660b01d/docs) remain in Git history. |
 | [P0 acceptance evidence](P0_ACCEPTANCE_v1.20.md) | Dated test evidence and current scoped gate dispositions; distinguish release acceptance from qualified review and pilot readiness. |
 | [ERM-054 conversation companions](ERM-054_CONVERSATION_COMPANIONS.md) | Hermes feature requirements and work-package traceability; partial production preview, not full acceptance. |
 | [ERM-077–080 stories, badges and navigation](ERM-077_080_STORIES_BADGES_NAVIGATION.md) | Feature specification and historical review checklist; original v1.15.0 deployment and v1.15.1 refinements. |
@@ -45,8 +47,8 @@ The archive is public wherever the repository is public. Moving historical files
 
 ## Maintenance rules
 
-1. Maintain only one active Word PRD and Excel backlog at their stable paths in `docs/`.
-2. Record current scope and acceptance decisions in the controlling Markdown files; reconcile the binary masters before approving a documentation baseline.
+1. Keep the Word and Excel snapshots at their stable paths in `docs/`.
+2. Record current scope and acceptance decisions in the controlling Markdown files; refresh dated snapshots from Markdown before approving a documentation baseline.
 3. Add a new feature specification only when detailed requirements warrant it; retain the parent backlog ID and link from the controlling scope.
 4. Put release notes and UX changelogs under `releases/`, design references under `design/`, and supporting audits under `qa/`. Archive superseded documents without changing their content; record their disposition here.
 5. Keep historical links at their established locations where known active references require them. Use the [pre-cleanup snapshot](https://github.com/aregister-boku/ermis/tree/767889c7ea0577b7c682775d1ac651aafadae275) for other old paths.
