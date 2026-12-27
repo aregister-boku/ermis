@@ -4,8 +4,14 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.2 · Sentence hints and safer progress · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 51 / v1.26.3-rc.51 · Safer progress recovery · production baseline v1.26.2. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.3 · Safer progress recovery · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 51 / v1.26.3-rc.51 · Safer progress recovery · production baseline v1.26.3. |
+
+## December 27 — Production v1.26.3 · Safer progress recovery
+
+Promote [independent rc.51](https://github.com/aregister-boku/ermis/pull/131) after [published file and recovery checks](https://github.com/aregister-boku/ermis/actions/runs/52174020889) passed in Chromium and WebKit. Preserve the production profile key and existing telemetry defaults. Protect unreadable profiles, keep the original during repair, and offer a public reporting link with a private-file warning. Help contains the release note. Talk distinguishes answered and skipped turns. No iPhone installation changes or pilot invitations.
+
+For rollback restore the production HTML, Talk page and UI module together from [v1.26.2](https://github.com/aregister-boku/ermis/commit/adf1893583603696773dc606dda9c0df25f21579). Preserve browser storage and original files. The older version lacks recovery protection. Avoid Restore on damaged profiles.
 
 ## December 27 — Independent staging 51
 

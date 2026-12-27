@@ -90,7 +90,7 @@ try:
             details.locator("summary").click()
             expect(details.locator(".accent-tip")).to_contain_text("τα βιβλία")
             # First-daily counts exclude second shoulder answer; no new scoring contract.
-            page.get_by_role("button",name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+            page.get_by_role("button",name="Progress",exact=True).click()
             expect(page.locator("#progressSummary")).to_contain_text("3 of 5")
             assert page.evaluate("S.events.length")==6
             if not PRODUCTION:

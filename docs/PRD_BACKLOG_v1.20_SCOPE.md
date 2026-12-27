@@ -1,6 +1,6 @@
 # Ermis • Product requirements and backlog
 
-## Product requirements and remaining work · v1.26.2 · December 27, 2026
+## Product requirements and remaining work · v1.26.3 · December 27, 2026
 
 [Deployment evidence](RELEASE_STATUS.md) · [Instructor worksheet](INSTRUCTOR_REVIEW.md) · [Recap drafts](CLASS_RECAPS.md)
 
@@ -14,6 +14,10 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 | ERM-016, 081, 083, 100 | Coach stress placement unless meaning changes. Hinted success says “Correct with help” and extends the streak. The first eligible answer per question per day sets the headline. A separate revisit can add badge credit. Immediate extra review is excluded. | [Practice and revisit assertions](../tests/weekly_lesson_browser.py) |
 | ERM-054, 072, 074, 079 | Four scripted Talk scenarios with supported alternatives, three stories in reading order, eight worked topics and 118 Reference entries. Device speech depends on an installed Greek voice. | [Talk suite](https://github.com/aregister-boku/ermis/actions/runs/52024020567) and [browser checks](../tests/section_badges_browser.py) |
 | ERM-101, 102 | Ten supplemental expressions and a distinct award, clearer data access and feedback, levels, greetings first, recall explanations and visual translation cues. | [Production PR #121](https://github.com/aregister-boku/ermis/pull/121) and [supplemental tests](../tests/real_life_browser.py) |
+
+### Production v1.26.3 · ERM-004 and ERM-061
+
+[Hosted independent staging 51](https://github.com/aregister-boku/ermis/actions/runs/52174020889) verified recovery on synthetic profiles. A damaged profile blocks ordinary Restore. Offer a private original download and a preview for known formats. Preserve the original during recovery and missing-note migration. Never attach private progress to a public report. Help hosts the release note. Progress has a matching navigation label and Talk separates skipped turns. No new distribution or scoring permissions.
 
 ### ERM-103 · Shipped in v1.26.1 from independent staging 47
 
