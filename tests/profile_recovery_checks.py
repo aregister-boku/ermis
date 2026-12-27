@@ -48,12 +48,13 @@ def check_profile_recovery(browser, origin, base):
       await restoreBackup({target:{files:[{text:async()=>JSON.stringify(other)}]}});
     }""")
     assert p.evaluate("localStorage.getItem(KEY)") == damaged
-    download(damaged)
-    p.evaluate("Storage.prototype.setItem = () => {throw new DOMException('Full','QuotaExceededError')}")
-    repair.click()
-    expect(p.locator("#recoveryStatus")).to_contain_text("could not be verified")
-    assert p.evaluate("localStorage.getItem(KEY)") == damaged
-    p.reload()
+    for stub in ("() => {throw new DOMException('Full','QuotaExceededError')}", "() => {}"):
+        download(damaged)
+        p.evaluate("() => { Storage.prototype.setItem = " + stub + "; }")
+        repair.click()
+        expect(p.locator("#recoveryStatus")).to_contain_text("could not be verified")
+        assert p.evaluate("localStorage.getItem(KEY)") == damaged
+        p.reload()
     download(damaged)
     p.evaluate("localStorage.setItem(KEY,'newer')")
     repair.click()
