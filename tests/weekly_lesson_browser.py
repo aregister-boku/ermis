@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.50")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.51")
         if PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
@@ -38,8 +38,8 @@ try:
             expect(note.locator("p")).to_be_hidden()
             note.locator("summary").press("Enter")
             expect(note.locator("p")).to_be_visible()
-            expect(note).to_contain_text("What’s new in v1.26.2")
-            expect(note).to_contain_text("Earned badges stay yours")
+            expect(note).to_contain_text("What’s new in v1.26.3")
+            expect(note).to_contain_text("Download the original file and keep it private")
             note.locator("summary").click()
             expect(note.locator("p")).to_be_hidden()
             page.get_by_role("button",name="Home",exact=True).click()
@@ -48,6 +48,8 @@ try:
             page.set_viewport_size({"width":320,"height":720})
             assert page.locator("#nav button").all_text_contents()==["Home","Practice","Lessons","Progress","More"]
             assert page.locator("#nav").evaluate("n=>n.scrollWidth<=n.clientWidth+1 && [...n.children].every(b=>b.scrollWidth<=b.clientWidth+1 && b.offsetHeight>=44)")
+            if not PRODUCTION:
+                expect(page.locator("#tab-dashboard")).to_have_accessible_name("Progress")
             more=page.locator("#moreButton")
             more.press("Enter")
             expect(more).to_have_attribute("aria-expanded","true")
@@ -230,7 +232,7 @@ try:
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
             expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.26.2" if PRODUCTION else "conversation/index.html")
-            page.get_by_role("button",name="My Progress",exact=True).click()
+            page.get_by_role("button",name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
             expect(page.get_by_role("heading",name="Section badges")).to_be_visible()
             expect(page.locator("#sectionAchievements article")).to_have_count(8)
             expect(page.locator("#sectionAchievements .earned")).to_have_count(0)
@@ -338,7 +340,7 @@ try:
             expect(stats).to_contain_text("4 of 5")
             if not PRODUCTION:
                 assert page.evaluate("S.events.length===5 && courseAchievement(seed,dashboardEvidence().i).count===4 && sectionAchievements(seed,dashboardEvidence().i).reduce((n,b)=>n+b.count,0)===2")
-                page.get_by_role("button",name="My Progress",exact=True).click()
+                page.get_by_role("button",name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
                 expect(page.locator("#courseAward")).to_contain_text("Alpha 4 = 2 independent + 2 with a hint")
             page.get_by_role("button",name="Home",exact=True).click()
             recall=page.locator("#homeMetrics .metric").filter(has=page.locator(".eyebrow",has_text="Correct without help")).locator("strong")
