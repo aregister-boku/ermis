@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.2-rc.48")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.49")
         if page.locator("#moreButton").count(): page.locator("#moreButton").click()
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")

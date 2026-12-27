@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.2-rc.48")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.49")
         if PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
@@ -29,11 +29,20 @@ try:
         check_greek_translation(page)
         page.reload()
         if not PRODUCTION:
-            note=page.locator("#home #releaseNotes")
-            note.locator("summary").click()
+            expect(page.locator("#home #releaseNotes")).to_have_count(0)
+            expect(page.locator("#releaseNotes")).to_have_count(1)
+            page.get_by_role("button",name="More",exact=True).click()
+            page.get_by_role("button",name="Help",exact=True).click()
+            note=page.locator("#help #releaseNotes")
+            expect(note.locator("summary")).to_be_visible()
+            expect(note.locator("p")).to_be_hidden()
+            note.locator("summary").press("Enter")
+            expect(note.locator("p")).to_be_visible()
             expect(note).to_contain_text("What’s new in v1.26.2")
             expect(note).to_contain_text("Earned badges stay yours")
             note.locator("summary").click()
+            expect(note.locator("p")).to_be_hidden()
+            page.get_by_role("button",name="Home",exact=True).click()
         if page.locator('#moreButton').count():
             size=page.viewport_size
             page.set_viewport_size({"width":320,"height":720})

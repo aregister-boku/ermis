@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.2 · Sentence hints and safer progress · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 48 / v1.26.2-rc.48 · Sentence hints and safer progress · production baseline v1.26.2. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 49 / v1.26.3-rc.49 · What’s new in Help · production baseline v1.26.2. |
+
+## December 27 — Independent staging 49
+
+The latest published release note now lives under **More → Help**, between the introductory guidance and keyboard setup. Keep it collapsed until opened. Production v1.26.2 still shows the note on Home.
 
 ## December 27 — Production v1.26.2 · Sentence hints and safer progress
 

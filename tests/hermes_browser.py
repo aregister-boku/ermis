@@ -44,7 +44,7 @@ try:
         page.goto(base+"conversation/index.html")
         if not production:
             expect(page.locator("#setup")).to_contain_text("Ermis accepts natural alternatives")
-            expect(page.get_by_text("v1.26.2-rc.48 · Staging 48 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.26.3-rc.49 · Staging 49 · No saved history")).to_be_visible()
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()

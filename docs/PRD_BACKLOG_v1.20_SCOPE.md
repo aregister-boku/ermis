@@ -28,6 +28,10 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 - ERM-004. Pause conflicting tabs without alarm. Keep storage errors visible. Offer JSON backup, cancellation and explicit confirmation before a local reset. Refuse to reset a stale profile. Test restoration of all ten awards.
 - Before wider use, review the [instructor examples](INSTRUCTOR_REVIEW.md), confirm the first [recap](CLASS_RECAPS.md) and document permission, then pursue the consented pilot below. No instructor sign-off, recap publication or pilot outcomes are implied.
 
+### Independent staging 49 · Release notes
+
+Keep one expandable **What’s new** panel under **More → Help**, after the introductory guidance. Preserve the latest published note and its link. Keep Home focused on practice.
+
 ### What remains
 
 | Priority | Work | Completion evidence |
