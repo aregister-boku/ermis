@@ -71,6 +71,8 @@ try:
         expect(el('#lifeResult')).to_contain_text('Correct!')
         assert page.evaluate("S.realLife.recalled.length")==i+1
         assert el('.life-win').count()==int(i==9)
+        if not production:
+            assert el('#lifeResult .badge-backup').count()==int(i==9)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     el('#lifeNext').click()
     el('#lifeAnswer').fill(replies[0])

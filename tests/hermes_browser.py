@@ -44,7 +44,7 @@ try:
         page.goto(base+"conversation/index.html")
         if not production:
             expect(page.locator("#setup")).to_contain_text("Ermis accepts natural alternatives")
-            expect(page.get_by_text("v1.26.3-rc.51 · Staging 51 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.26.4-rc.52 · Staging 52 · No saved history")).to_be_visible()
         for mode in ("guided", "independent"):
             page.locator(f'input[value="{mode}"]').check()
             page.get_by_role("button", name="Start conversation").click()

@@ -1,5 +1,5 @@
 """ERM-078: visible heritage badges and a one-time live award; synthetic state only."""
-import functools, http.server, os, threading
+import functools, http.server, os, threading, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -23,7 +23,23 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.3" if PRODUCTION else "v1.26.3-rc.51")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.3" if PRODUCTION else "v1.26.4-rc.52")
+        if not PRODUCTION:
+            expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
+            manifest = context.request.get(base + "manifest.webmanifest").json()
+            assert manifest["scope"] == manifest["start_url"] == manifest["id"] == "./"
+            assert manifest["display"] == "standalone"
+            for size in (180, 192, 512):
+                file = f"ermis-{size}.png"
+                if size == 180:
+                    expect(page.locator('link[rel="apple-touch-icon"]')).to_have_attribute("href", file)
+                else:
+                    assert any(i["src"] == file for i in manifest["icons"])
+                assert page.evaluate("async file => {const i=new Image();i.src=file;await i.decode();return [i.naturalWidth,i.naturalHeight]}",file) == [size,size]
+            page.locator("#iphoneTip").click()
+            expect(page.locator("#iphoneHeading")).to_be_focused()
+            expect(page.locator("#iphoneGuide")).to_contain_text("Back up before switching")
+            page.get_by_role("button", name="Home", exact=True).click()
         if page.locator("#moreButton").count(): page.locator("#moreButton").click()
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")
@@ -129,6 +145,14 @@ try:
         # Genuine unaided success celebrates exactly once, without moving focus to a dialog.
         award=page.locator(".badge-celebration[data-new-badge=daily]")
         expect(award).to_have_count(1)
+        if not PRODUCTION:
+            with page.expect_download() as saved:
+                page.locator(".badge-backup button").click()
+            backup_data = json.loads(saved.value.path().read_bytes())
+            assert backup_data["events"] == page.evaluate("S.events")
+            assert "daily" in backup_data["earnedBadges"]
+            assert page.evaluate("checked")
+            print("PASS badge reminder exports saved answers and award")
         expect(award).to_contain_text("You earned Hermes")
         assert award.locator(".badge-portrait").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
         expect(page.locator("#feedback button[data-practice-action=next]")).to_be_visible()
@@ -147,6 +171,8 @@ try:
         answer()
         expect(page.locator(".badge-celebration")).to_have_count(0)
         page.evaluate("finish(true)")
+        if not PRODUCTION:
+            expect(page.locator(".badge-backup")).to_have_count(0)
         # Previously earned badge and synthetic pre-existing state do not replay a celebration.
         page.evaluate("show('dashboard')")
         expect(page.locator("#badgeEarnedCount")).to_have_text("1 of 8 earned")
@@ -347,6 +373,25 @@ try:
                     test.get_by_role("button",name="Download a backup first").click()
                 path=Path(folder)/'saved.json'
                 dl.value.save_as(path)
+                if not PRODUCTION:
+                    # Separate cookie/storage jar, not a simulation of Safari eviction.
+                    other=browser.new_page(viewport={"width":360,"height":800})
+                    other.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") else r.abort())
+                    other.on("dialog",lambda d:d.accept())
+                    other.goto(base)
+                    assert other.evaluate("S.events.length===0")
+                    other.locator('#iphoneTip').click()
+                    other.locator('#iphoneGuide button').click()
+                    for attempt in range(2):
+                        other.evaluate("document.getElementById('backupStatus').textContent=''")
+                        other.locator('#restore').set_input_files(path)
+                        expect(other.locator('#backupStatus')).to_contain_text('Backup merged and saved successfully')
+                        other.reload()
+                        assert other.evaluate("S.events.length===517 && S.earnedBadges.length===9 && S.realLife.hermes")
+                        assert other.evaluate("S.events.map(e=>e.id).sort()") == test.evaluate("S.events.map(e=>e.id).sort()")
+                        other.get_by_role("button",name="Manage my data").click()
+                    other.close()
+                    print("PASS isolated browser restore twice, 517 distinct answers and ten awards")
                 test.locator('#ackReset').check()
                 with test.expect_navigation():
                     test.locator('#eraseProgress').click()
