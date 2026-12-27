@@ -44,7 +44,7 @@ try:
         page.goto(base+"conversation/index.html")
         if not production:
             expect(page.locator("#setup")).to_contain_text("Ermis accepts natural alternatives")
-            expect(page.get_by_text("v1.26.0-rc.46 · Staging 46 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.26.1-rc.47 · Staging 47 · No saved history")).to_be_visible()
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
@@ -406,12 +406,14 @@ try:
         page.goto(base+"index.html")
         if production:
             expect(page.locator(".release-version")).to_contain_text("v1.26.0")
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_role("button",name="Lessons",exact=True).click()
             expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
             expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
             expect(page.locator("#journalDetails")).to_be_visible()
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
             page.wait_for_function("document.querySelector(\'.hermes-entry img\').complete && document.querySelector(\'.hermes-entry img\').naturalWidth>0")
             entry=page.get_by_role("link",name="Start a conversation with Ermis")
@@ -428,6 +430,7 @@ try:
             page.get_by_role("button",name="Continue").click()
             assert page.evaluate("JSON.stringify(localStorage)") == before
             page.get_by_role("link",name="Back to Ermis",exact=True).click()
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             print("PASS production discovery, return to root and no conversation storage writes")
         else:
@@ -436,6 +439,7 @@ try:
             expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
             expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
             expect(page.locator("#journalDetails")).to_be_visible()
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
             portrait=page.locator(".hermes-entry img")
             expect(portrait).to_be_visible()
@@ -451,6 +455,7 @@ try:
             entry.press("Enter")
             expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             page.get_by_role("link",name="Back to Ermis staging").click()
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             print("PASS ERM-085: portrait, styled keyboard-accessible entry, recap empty state, conversation action separation")
             page.goto(base+"index.html?hermes=1")

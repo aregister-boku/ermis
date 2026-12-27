@@ -147,6 +147,7 @@ def main():
                 focus=p.evaluate("document.activeElement?.outerHTML?.slice(0,300)")
                 report["keyboard"].append({"check":"Focus returned to previous-answer trigger","pass":bool(p.evaluate("document.activeElement?.matches('[data-practice-action=previous]')")),"observed":focus})
                 for state,tab in [("lessons","lessons"),("progress","dashboard"),("help","help")]:
+                    if tab=="help" and p.locator("#moreButton").count(): p.locator("#moreButton").click()
                     p.locator("#tab-"+tab).click()
                     audit(p,state,report)
                 p.evaluate("show('log')")

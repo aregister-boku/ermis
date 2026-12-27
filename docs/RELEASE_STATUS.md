@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.0 · Greek in Real Life · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 46 / v1.26.0-rc.46 · Greek in Real Life · production baseline v1.26.0. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 47 / v1.26.1-rc.47 · Clearer progress and hints · production baseline v1.26.0. |
+
+## December 26 — Independent staging 47
+
+Test the More menu at phone width and with a keyboard. Compare the first answer each day with repeat tries under Progress. In Practice, request a hint for a noun and a present-tense verb, then resume a draft. Check that hinted answers still contribute to Alpha and the streak, while section credit requires an unaided answer. Production remains v1.26.0.
 
 ## December 26 — Production v1.26.0 · Greek in Real Life
 

@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.0" if PRODUCTION else "v1.26.0-rc.46")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.0" if PRODUCTION else "v1.26.1-rc.47")
         if PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
@@ -31,7 +31,7 @@ try:
         if not PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
-            expect(note).to_contain_text("What’s new in v1.26.0")
+            expect(note).to_contain_text("What’s new in v1.26.1")
             expect(note).to_contain_text("Earned badges stay yours")
             note.locator("summary").click()
             stable=page.get_by_role("link",name="Return to stable Ermis")
@@ -39,7 +39,8 @@ try:
             assert stable.evaluate("(el)=>el.href")==origin+"/"
         if True: # Shared staging and production story/navigation acceptance.
             # The primary toolbar must remain one row even when the viewport is narrow.
-            assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===8 && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
+            assert page.evaluate("(() => {const n=document.querySelector('#nav'), b=[...n.querySelectorAll('button')];return b.length===(document.querySelector('#moreButton')?5:8) && b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1 && getComputedStyle(x).whiteSpace==='nowrap') && getComputedStyle(n).flexWrap==='nowrap' && document.documentElement.scrollWidth<=innerWidth+1})()")
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Stories",exact=True).click()
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
             expect(page.locator("#story-tip-heading-title")).to_have_text("The lost key")
@@ -203,6 +204,7 @@ try:
             expect(page.locator("#storyCount")).to_have_text("Vocabulary")
             assert page.evaluate("storyAnswers.length===0")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
             expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.26.0" if PRODUCTION else "conversation/index.html")
             page.get_by_role("button",name="My Progress",exact=True).click()
@@ -339,7 +341,7 @@ try:
             expect(recall).to_have_text("2 of 5")
             assert page.evaluate("S.events.length===8 && firstDailyRecall(dashboardEvidence().i).length===5")
             assert page.evaluate("firstDailyRecall([{item:'a',date:'2026-01-01'},{item:'a',date:'2026-01-01'},{item:'a',date:'2026-01-02'},{item:'b',date:'2026-01-01'}]).length===3")
-            assert page.evaluate("seed.filter(q=>q.hint==='Recall the meaning; include the article if requested.').every(q=>hintCopy(q)!==q.hint && hintCopy(q).startsWith('First letter:') && !q.answers.some(a=>hintCopy(q).toLowerCase().includes(a.toLowerCase())))")
+            assert page.evaluate("seed.filter(q=>q.hint==='Recall the meaning; include the article if requested.').every(q=>hintCopy(q)!==q.hint && /^(First letter:|In English, start with|Start with)/.test(hintCopy(q)) && !q.answers.some(a=>hintCopy(q).toLowerCase().includes(a.toLowerCase())))")
             print("PASS ERM-083 same-day revisit does not inflate headline; all answers kept, next day eligible, hint disclosure and vocabulary cues")
 
         page.evaluate("""() => {S.lessons.push({id:'synthetic-lesson',date:today(),title:'Sample class',topics:'Present tense',changes:'',review:'',privateNote:'',skills:['Present tense']});save();show('lessons')}""")
@@ -363,12 +365,12 @@ try:
         }""")
         def metric_card(label):
             return page.locator('#metrics .metric').filter(has=page.locator('.eyebrow',has_text=label))
-        expect(metric_card('Remembered after 7+ days')).to_contain_text('2 of 2 delayed answers correct without help')
-        expect(metric_card('Recalled items this week')).to_contain_text('1 / 1')
+        expect(metric_card('Remembered after 7+ days')).to_contain_text('2 of 2 delayed answers correct without help' if PRODUCTION else '2 of 2 right without help after a week away')
+        expect(metric_card('Recalled items this week' if PRODUCTION else 'Questions remembered this week')).to_contain_text('1 / 1')
         expect(metric_card('Remembered on 3+ days')).to_contain_text('1 / 517')
-        expect(metric_card('Archived curriculum attempts')).to_contain_text('1')
-        expect(metric_card('Excluded history')).to_contain_text('1 invalid/future date')
-        expect(page.locator('#progressSummary')).to_contain_text('2 of 2 delayed answers correct without help')
+        expect(metric_card('Archived curriculum attempts' if PRODUCTION else 'Answers from earlier lessons')).to_contain_text('1')
+        expect(metric_card('Excluded history' if PRODUCTION else 'Answers left out')).to_contain_text('1 invalid/future date' if PRODUCTION else '1 with missing, invalid or future dates')
+        expect(page.locator('#progressSummary')).to_contain_text('2 of 2 delayed answers correct without help' if PRODUCTION else '2 of 2 right without help after a week away')
         assert not errors,errors
         if PRODUCTION:
             for prior_version,prior_sha in (("v1.18.1","2a75b05489f743518ebbfb8f2037e27466e9002a"),("v1.22.0","a599beb89bbbd13c0d481663de4ba5a04266c3ed"),("v1.23.0","c13b8b8c5b5decb7fd4261f79505b1219aa8b4f3"),("v1.23.1","6d82c81a24e75990c129cf6568db94bc9caaf468"),("v1.24.0","f0bb097b8061b32d7c3aee81fc445dcc8f22faf6"),("v1.25.0","41e2ea7f6cfa6dd2bb3137baf264c2fdb8ee6d8e"),("v1.25.1","16ac5401e0bea3467bd0f216321de1c32676047f")):

@@ -62,6 +62,7 @@ def check_greek_translation(page):
     assert page.evaluate(r"""[...document.querySelectorAll('.tr-word')].every(el=>/^[\p{Script=Greek}\p{M}]+$/u.test(el.textContent))""")
     assert page.evaluate("document.documentElement.dataset.translationEnglish")=="0"
     page.evaluate("document.querySelector('#erm086-fixture').remove()")
+    if page.locator("#moreButton").count(): page.locator("#moreButton").click()
     page.get_by_role("button",name="Stories",exact=True).click()
     story=page.locator('button[aria-describedby="story-tip-heading-title"]')
     story.press("Enter")

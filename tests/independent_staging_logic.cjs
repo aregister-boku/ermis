@@ -6,7 +6,7 @@ const assert=(x,m)=>assertNode.ok(x,m);
 const line=start=>script.split('\n').find(x=>x.trimStart().startsWith(start)),block=(from,to)=>script.slice(script.indexOf(from),script.indexOf(to,script.indexOf(from)));
 const setup=block('const seed=',' let S,storageOK')+'\n'+block(' function safeRecordId',' try{const raw=localStorage.getItem(KEY)')+'\n'+line('function canonicalStorage(')+'\n'+line('const $=id')+'\n'+block('function normalize(s)','function displayPracticeHint')+'\n'+block('// ERM-100:','let submissionBusy=')+'\n'+line('function isConjugation(q)')+'\n'+block('function metricDate','const sectionBadgeFigures')+'\n'+(line('function badgeCoveredIds(')||'')+'\n'+block('function recentSets()','function start(fresh=')+'\n'+line('function validLesson(x)')+'\n';
 let requestedLimit='20';
-const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,accentAssessment:typeof accentAssessment==='function'?accentAssessment:null,greekTonosOnly:typeof greekTonosOnly==='function'?greekTonosOnly:null,canonicalStorage,topicMode,topicMatch,conceptKey,variedReinforcement,rememberReinforcement,recentSets,mergeRecentSets,mergeExposure,defaultState,today,addDays,setSession:(x)=>{session=x},setPrevious:(x)=>{previousQuestionSet=new Set(x)}};")({getElementById:()=>({value:requestedLimit}),addEventListener:()=>{}});
+const h=new Function('document',setup+"let S=defaultState(),session=null,lessonFocus=[],previousQuestionSet=new Set();const lessonFields=['id','date','title','topics','changes','review','privateNote'];return {seed,hintCopy,S,validState,mergeCurriculum,mergedBackup,preparedImport,mergeArchivedPractice,migrationReason,activeSnapshotStatus,balancedItems,rememberSet,promptKey,rotationContext,eligibleForMode,classify,accentAssessment:typeof accentAssessment==='function'?accentAssessment:null,greekTonosOnly:typeof greekTonosOnly==='function'?greekTonosOnly:null,canonicalStorage,topicMode,topicMatch,conceptKey,variedReinforcement,rememberReinforcement,recentSets,mergeRecentSets,mergeExposure,defaultState,today,addDays,setSession:(x)=>{session=x},setPrevious:(x)=>{previousQuestionSet=new Set(x)}};")({getElementById:()=>({value:requestedLimit}),addEventListener:()=>{}});
 const bank=h.seed;let answers=0;for(const q of bank)for(const a of q.answers){assert(h.classify(q,a)[0]==='correct',q.id+' '+a);answers++}
 assert(bank.length===517&&new Set(bank.map(q=>q.id)).size===517,'bank');assert(h.classify(bank.find(q=>q.id==='letter-18-lower'),'ς')[0]==='incorrect','sigma distinction');
 const g=bank.find(q=>q.skill==='Neuter genitive');assert(h.classify(g,g.answers[0].split(' ').slice(1).join(' '))[0]==='partial','neuter article');
@@ -380,4 +380,20 @@ if(script.includes('function retainAwards(')){
  fresh.events=old.events;
  assert(!api.preparedImport(fresh).earnedBadges.includes('course'),'new learners finish the current bank');
  console.log('PASS 517 to 518, all prior awards, no early awards, hint-only history, repeated two-way backup merges');
+}
+
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+ const verbs=bank.filter(q=>q.skill==='Present tense');
+ assert(verbs.length===108 && new Set(verbs.map(q=>q.lemma)).size===18,'verb coverage');
+ for(const q of bank.filter(q=>['Present tense','Vocabulary','Numbers','Adjective agreement'].includes(q.skill)||/ (genitive|plurals)$/.test(q.skill))){
+  const clue=h.hintCopy(q);
+  assert(clue&&clue!==q.hint&&!q.answers.some(a=>clue.toLowerCase().includes(a.toLowerCase())),q.id+' '+clue);
+  assert(h.hintCopy({...q,hint:''})==='','missing hint must not use help');
+  if(q.skill==='Present tense')assert(clue.includes(['εγώ','εσύ','αυτός','εμείς','εσείς','they'][q.person]),q.id);
+ }
+ const clueFor=answer=>h.hintCopy(verbs.find(q=>q.answers[0]===answer));
+ assert(/πίν-.*γράφουμε/.test(clueFor('πίνουμε')),'regular model');
+ assert(/μιλ-.*περπατάς/.test(clueFor('μιλάς')),'contracted model');
+ assert(clueFor('είστε').includes('είστ…'),'irregular cue');
+ console.log('PASS guided practice hints across all verbs, nouns, adjectives and numbers');
 }

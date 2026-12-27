@@ -13,14 +13,27 @@ try:
   page=context.new_page();errors=[]
   page.on("pageerror",lambda e:errors.append(str(e)))
   page.goto(origin+("/" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "/staging/independent/"))
+  if page.locator("#moreButton").count(): page.locator("#moreButton").click()
   page.get_by_role("button",name="Reference",exact=True).click()
   expect(page.locator("#referenceCount")).to_contain_text("entries")
   print(page.locator("#referenceCount").inner_text(),flush=True)
   assert page.evaluate("referenceEntries(S.bank).length>=110")
   assert page.evaluate("referenceEntries(S.bank).every(e=>e.ids.every(id=>S.bank.some(q=>q.id===id && !q.preview && q.topic===e.topic)))")
   assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-  assert page.evaluate("(()=>{const b=[...document.querySelectorAll('#nav button')];return b.length===8&&b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1)})()")
-  assert page.locator("#nav button").all_text_contents()==["Home","Practice","Lessons","Talk to Ermis","Stories","My Progress","Reference","Help"]
+  assert page.evaluate("(()=>{const b=[...document.querySelectorAll('#nav button')];return b.length===(document.querySelector('#moreButton')?5:8)&&b.every(x=>Math.abs(x.getBoundingClientRect().top-b[0].getBoundingClientRect().top)<1)})()")
+  if page.locator("#moreButton").count():
+    assert page.locator("#nav button").all_text_contents()==["Home","Practice","Lessons","Progress","More"]
+    assert page.locator("#moreNav button").all_text_contents()==["Talk to Ermis","Stories","Reference","Help"]
+    expect(page.locator("#moreButton")).to_have_attribute("aria-expanded","false")
+    page.locator("#moreButton").press("Enter")
+    page.keyboard.press("Tab")
+    expect(page.locator("#tab-hermes")).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(page.locator("#moreButton")).to_be_focused()
+    expect(page.locator("#moreNav")).to_be_hidden()
+    assert page.evaluate("nav.scrollWidth<=nav.clientWidth+1")
+  else:
+    assert page.locator("#nav button").all_text_contents()==["Home","Practice","Lessons","Talk to Ermis","Stories","My Progress","Reference","Help"]
   query=page.get_by_label("Search Greek or English")
   query.fill("πινω");card=page.locator(".ref-card").first
   expect(card.get_by_role("heading")).to_have_text("πίνω")
@@ -49,6 +62,7 @@ try:
   page.reload()
   page.get_by_role("button",name="Practice",exact=True).click()
   expect(page.locator("#answer")).to_have_value("test draft")
+  if page.locator("#moreButton").count(): page.locator("#moreButton").click()
   page.get_by_role("button",name="Reference",exact=True).click()
   query.fill("drink");card.get_by_role("button",name="Practice this word").click()
   expect(page.locator("#referenceStatus")).to_contain_text("existing practice session")
