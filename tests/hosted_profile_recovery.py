@@ -7,7 +7,7 @@ from profile_recovery_checks import check_profile_recovery
 
 root = Path(__file__).resolve().parents[1]
 origin = "https://aregister-boku.github.io"
-targets = ["staging/independent/"]
+targets = ["", "staging/independent/"]
 with sync_playwright() as pw:
     browser = getattr(pw, os.environ.get("ERMIS_BROWSER", "chromium")).launch()
     for target in targets:
@@ -26,6 +26,7 @@ with sync_playwright() as pw:
         page = ctx.new_page()
         page.goto(base)
         print(page.locator(".release-version").inner_text(),flush=True)
+        expect(page.locator(".release-version")).to_contain_text("Production baseline v1.26.3" if target else "v1.26.3 · Independent curriculum")
         expect(page.locator("#tab-dashboard")).to_have_accessible_name("Progress")
         expect(page.locator("#help #releaseNotes")).to_contain_text("v1.26.3")
         page.goto(base+"conversation/index.html")
