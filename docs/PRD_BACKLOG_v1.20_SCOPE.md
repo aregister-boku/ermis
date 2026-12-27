@@ -1,6 +1,6 @@
 # Ermis • Product requirements and backlog
 
-## Product requirements and remaining work · v1.26.1 · December 26, 2026
+## Product requirements and remaining work · v1.26.2 · December 27, 2026
 
 [Deployment evidence](RELEASE_STATUS.md) · [Instructor worksheet](INSTRUCTOR_REVIEW.md) · [Recap drafts](CLASS_RECAPS.md)
 
@@ -21,7 +21,7 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 - Explain daily first answers, repeated tries, recall after a week and three-day recall in plain language. Keep the existing calculations and the separate requirements for Alpha and the section badges.
 - Give beginners part of the word or a parallel verb form when they ask for help. Automated checks cover all 108 present-tense prompts. Keep the original bank, accepted answers, hint disclosure, saved work and earned awards intact.
 
-### ERM-104 · Independent staging 48 · Awaiting acceptance
+### ERM-104 · Shipped in v1.26.2 from independent staging 48
 
 - ERM-083/086. Show verb and noun cues for all five sentence exercises and shape or spelling cues on all 73 alphabet prompts. Check the garden example with Eleni.
 - ERM-016. Keep earlier grades intact. Practice accepts 468 stress-only variants. Eleven tested variants need an accent to distinguish meanings, including μάτια / ματιά. History explains these cases. In Talk, count first unassisted supported replies with harmless stress differences. Keep meaning-sensitive retries distinct. This leaves the separate skip-only reporting issue open.

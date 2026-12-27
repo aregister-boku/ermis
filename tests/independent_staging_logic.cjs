@@ -398,7 +398,7 @@ if(script.includes('function retainAwards(')){
  console.log('PASS guided practice hints across all verbs, nouns, adjectives and numbers');
 }
 
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+{
  const targets=bank.filter(q=>['Alphabet & spelling','Sentence construction'].includes(q.skill));
  assert(targets.length===78,'all sentence and alphabet items');
  for(const q of targets){
@@ -420,7 +420,7 @@ if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
  ].sort());
  assert(coachingAudit(),'practice and Talk must protect the same meanings');
  function coachingAudit(){
-  const talk=fs.readFileSync(require('node:path').join(__dirname,'../staging/independent/conversation/meeting.mjs'),'utf8');
+  const talk=fs.readFileSync(require('node:path').join(__dirname,process.env.ERMIS_PRODUCTION_CANDIDATE?'../conversation/meeting.mjs':'../staging/independent/conversation/meeting.mjs'),'utf8');
   const groups=new Function(block('const accentContrastGroups=', 'const accentContrastByBase=')+'return accentContrastGroups')();
   return groups.map(group=>h.greekTonosOnly(group[0][0])).join(' ')===talk.match(/const contrastBases=new Set\('([^']+)'/)[1];
  }

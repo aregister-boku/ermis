@@ -21,7 +21,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.1" if PRODUCTION else "v1.26.2-rc.48")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.2-rc.48")
         if page.locator("#moreButton").count(): page.locator("#moreButton").click()
         page.get_by_role("button",name="Help",exact=True).click()
         expect(page.locator("#help h2").first).to_have_text("Help")
@@ -305,7 +305,7 @@ try:
         expect(page.locator(".badge-celebration")).to_have_count(0)
         print('PASS course award, streak, new content, lessons and stories')
         assert not errors, errors
-        if not PRODUCTION:
+        def check_reset_recovery():
             # Only synthetic isolated origins. Download the actual backup, reset, then restore it.
             import tempfile
             clean=browser.new_context(accept_downloads=True,viewport={"width":360,"height":800})
@@ -356,6 +356,7 @@ try:
                 assert test.evaluate("S.events.length===517 && S.earnedBadges.length===9 && S.realLife.hermes")
             clean.close()
             print('PASS reset cancellation, stale tab protection, JSON download and recovery of 517 answers and ten awards')
+        check_reset_recovery()
         browser.close()
         print("PASS section badges: visible collection, eight portraits, reduced motion, exact unaided transition, hint exclusion, separate revisit coverage and unchanged headline, reload/repeat suppression, checkpoint deferral, responsive layout and existing storage only")
 finally:
