@@ -382,7 +382,7 @@ if(script.includes('function retainAwards(')){
  console.log('PASS 517 to 518, all prior awards, no early awards, hint-only history, repeated two-way backup merges');
 }
 
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+{
  const verbs=bank.filter(q=>q.skill==='Present tense');
  assert(verbs.length===108 && new Set(verbs.map(q=>q.lemma)).size===18,'verb coverage');
  for(const q of bank.filter(q=>['Present tense','Vocabulary','Numbers','Adjective agreement'].includes(q.skill)||/ (genitive|plurals)$/.test(q.skill))){

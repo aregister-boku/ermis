@@ -4,12 +4,18 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.0 · Greek in Real Life · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 47 / v1.26.1-rc.47 · Clearer progress and hints · production baseline v1.26.0. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.1 · Clearer progress and hints · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 47 / v1.26.1-rc.47 · Clearer progress and hints · production baseline v1.26.1. |
+
+## December 26 — Production v1.26.1 · Clearer progress and hints
+
+Promote [independent rc.47](https://github.com/aregister-boku/ermis/pull/123). Four primary destinations plus More keep all eight destinations available. Progress explains repeat attempts and delayed recall. Practice offers partial words and parallel verb examples. ERM-103 leaves grading, saved history, drafts, streaks and all ten awards unchanged. Instructor review of the new clues remains open.
+
+For rollback, restore both production HTML files from [v1.26.0](https://github.com/aregister-boku/ermis/commit/eaddbbcd5e23e799de863bfdb356004ec660b01d) together and align the release labels and tests. Preserve browser storage.
 
 ## December 26 — Independent staging 47
 
-Test the More menu at phone width and with a keyboard. Compare the first answer each day with repeat tries under Progress. In Practice, request a hint for a noun and a present-tense verb, then resume a draft. Check that hinted answers still contribute to Alpha and the streak, while section credit requires an unaided answer. Production remains v1.26.0.
+Test the More menu at phone width and with a keyboard. Compare the first answer each day with repeat tries under Progress. In Practice, request a hint for a noun and a present-tense verb, then resume a draft. Check that hinted answers still contribute to Alpha and the streak, while section credit requires an unaided answer. Production was v1.26.0 during this review.
 
 ## December 26 — Production v1.26.0 · Greek in Real Life
 
