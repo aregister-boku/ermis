@@ -101,12 +101,14 @@ $("reply").addEventListener("submit",e=>{
 });
 $("continue").addEventListener("click",()=>{if(!session||$("continue").hidden||$("practice").hidden)return;session=advance(session);nextPrompt();});
 $("skip").addEventListener("click",()=>{if(!session||$("skip").hidden||$("practice").hidden)return;session=advance(session,{skip:true});nextPrompt();});
-$("exit").addEventListener("click",()=>{if(confirm("End this conversation and review your completed turns?"))review(true);});
+$("exit").addEventListener("click",()=>{if(confirm("End this conversation and review your turns?"))review(true);});
 function review(early){
  stopGreek();
- show("review");$("reviewTitle").textContent=early?"Conversation ended":"Conversation complete";
- $("review").querySelector("img").src="../characters/hermes/hermes-"+(early?"neutral":"celebrating")+".webp";
- const stats=summary(session);$("reviewStats").textContent=stats.completed+" of "+totalTurns(session)+" turns completed · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.skipped+" moved on · "+stats.unsupported+" turns with unsupported responses.";
+ const stats=summary(session),answered=stats.completed-stats.skipped;
+ const ended=early||answered===0;
+ show("review");$("reviewTitle").textContent=ended?"Conversation ended":"Conversation complete";
+ $("review").querySelector("img").src="../characters/hermes/hermes-"+(ended?"neutral":"celebrating")+".webp";
+ $("reviewStats").textContent=answered+" of "+totalTurns(session)+" turns answered · "+stats.skipped+" skipped · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.unsupported+" turns with unsupported responses.";
  $("reviewTurns").replaceChildren();
  const turns=[...session.turns];if(early&&session.node&&session.attempts.length)turns.push({node:session.node,attempts:session.attempts,skipped:false});
  for(const turn of turns){const n=scenarioFor(session).nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading,pronunciationControls(n.prompt,true));

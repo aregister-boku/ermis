@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.2 · Sentence hints and safer progress · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 50 / v1.26.3-rc.50 · Recover saved progress · production baseline v1.26.2. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 51 / v1.26.3-rc.51 · Safer progress recovery · production baseline v1.26.2. |
+
+## December 27 — Independent staging 51
+
+Pre-production recovery checks. Link to the owner’s public issue form with a warning to keep files private. Preserve pre-migration lesson data. Test recovery with older profiles. Help previews the v1.26.3 release note. Match the Progress navigation label and distinguish skipped Talk turns. Production remains v1.26.2.
 
 ## December 27 — Independent staging 50
 
