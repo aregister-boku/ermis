@@ -12,9 +12,8 @@ base = origin + ("/" if PRODUCTION else "/staging/independent/")
 try:
     with sync_playwright() as p:
         browser = getattr(p, os.getenv("ERMIS_BROWSER", "chromium")).launch(**({"executable_path": os.environ["ERMIS_BROWSER_EXECUTABLE"]} if os.getenv("ERMIS_BROWSER_EXECUTABLE") else {}))
-        if not PRODUCTION:
-            from profile_recovery_checks import check_profile_recovery
-            check_profile_recovery(browser, origin, base)
+        from profile_recovery_checks import check_profile_recovery
+        check_profile_recovery(browser, origin, base)
         context = browser.new_context(
             viewport={"width":360,"height":800} if os.getenv("ERMIS_MOBILE")=="1" else {"width":1440,"height":900},
             reduced_motion="reduce")
@@ -24,7 +23,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.4-rc.52")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.3" if PRODUCTION else "v1.26.4-rc.52")
         if not PRODUCTION:
             expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
             manifest = context.request.get(base + "manifest.webmanifest").json()
@@ -85,7 +84,7 @@ try:
           return true;
         }""")
         # No hidden disclosure or synthetic awards on first use.
-        page.get_by_role("button", name=("My Progress" if PRODUCTION else "Progress"), exact=True).click()
+        page.get_by_role("button", name="Progress", exact=True).click()
         expect(page.get_by_role("heading", name="Section badges", exact=True)).to_be_visible()
         expect(page.locator("#badgeEarnedCount")).to_have_text("0 of 8 earned")
         expect(page.locator('.badge-intro')).to_have_text('Answer every core question in a section correctly without help to earn its badge.')
@@ -206,7 +205,7 @@ try:
         while len(seen)<total:
             rounds+=1
             assert rounds<=total
-            page.get_by_role('button',name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+            page.get_by_role('button',name="Progress",exact=True).click()
             expect(button).to_be_visible()
             button.click()
             page.wait_for_function("!!session && !!current && !checked")
@@ -216,7 +215,7 @@ try:
             if rounds==1:
                 active=page.evaluate("session.id")
                 page.locator('#answer').fill('synthetic draft')
-                page.get_by_role('button',name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+                page.get_by_role('button',name="Progress",exact=True).click()
                 page.locator('[data-badge=body] button[data-practice-badge]').click()
                 expect(page.locator('#badgePracticeStatus')).to_contain_text('A practice session is active')
                 assert page.evaluate("session.id")==active
@@ -233,11 +232,11 @@ try:
                     expect(page.locator('.badge-celebration')).to_have_count(0)
                 page.locator('#feedback button[data-practice-action=next]').click()
                 page.wait_for_function("!session || !checked")
-            page.get_by_role('button',name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+            page.get_by_role('button',name="Progress",exact=True).click()
             assert page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').count")==len(seen)
             if rounds==2:
                 page.reload()
-                page.get_by_role('button',name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+                page.get_by_role('button',name="Progress",exact=True).click()
                 assert page.evaluate("sectionAchievements(seed,dashboardEvidence().i).find(x=>x.key==='people').count")==len(seen)
         expect(badge).to_contain_text('Section completed')
         expect(button).to_have_count(0)
@@ -279,7 +278,7 @@ try:
             expect(page.locator('#storyResult')).to_have_text('3 of 3 correct')
         page.locator('#storyChoice').select_option('0')
         expect(page.locator('#storyKeyWords dt button')).to_have_count(14)
-        page.get_by_role("button",name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+        page.get_by_role("button",name="Progress",exact=True).click()
         page.locator('[data-badge="food"] .badge-practice').click()
         page.wait_for_function("!!session && !!current && !startingPractice")
         heading=page.locator('#activeModeName')
@@ -307,7 +306,7 @@ try:
           S.events=seed.filter(x=>!x.preview&&x!==q).map((x,i)=>({id:'course-'+i,session:'course',date:today(),time:today()+'T00:00:00Z',item:x.id,skill:x.skill,source:x.source,prompt:x.prompt,answer:x.answers[0],expected:x.answers[0],grade:'correct',originalGrade:'correct',help:'hint',phase:'independent',due:today(),seconds:1,overridden:false}));
           if(!save())throw Error('save failed');
         }""")
-        page.get_by_role('button',name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+        page.get_by_role('button',name="Progress",exact=True).click()
         expect(page.locator('#courseAward')).to_contain_text('516 of 517')
         page.get_by_role('button',name='Practice unfinished exercises').click()
         expect(page.locator("#quiz .pill").first).to_contain_text("Remaining only")
@@ -317,7 +316,7 @@ try:
         expect(page.locator('#feedback .streak-line')).to_contain_text('517 correct in a row')
         page.locator('#feedback button[data-practice-action=next]').click()
         page.reload()
-        page.get_by_role('button',name=("My Progress" if PRODUCTION else "Progress"),exact=True).click()
+        page.get_by_role('button',name="Progress",exact=True).click()
         expect(page.locator('#courseAward')).to_contain_text('All exercises complete')
         expect(page.locator('#badgeEarnedCount')).to_have_text('0 of 8 earned')
         expect(page.locator("#courseAward")).to_contain_text("Alpha 517 = 0 independent + 517 with a hint")

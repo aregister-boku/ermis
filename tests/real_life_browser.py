@@ -47,7 +47,7 @@ try:
     before=page.evaluate(snapshot)
     if production:
         page.goto(url)
-        expect(el(".release-version")).to_contain_text("v1.26.2")
+        expect(el(".release-version")).to_contain_text("v1.26.3")
         assert page.evaluate(snapshot)==before
         el('#tab-lessons').click()
     el('#lessons [data-open-life]').click()

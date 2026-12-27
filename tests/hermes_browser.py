@@ -45,14 +45,14 @@ try:
         if not production:
             expect(page.locator("#setup")).to_contain_text("Ermis accepts natural alternatives")
             expect(page.get_by_text("v1.26.4-rc.52 · Staging 52 · No saved history")).to_be_visible()
-            for mode in ("guided", "independent"):
-                page.locator(f'input[value="{mode}"]').check()
-                page.get_by_role("button", name="Start conversation").click()
-                for _ in range(4):
-                    page.locator("#skip").click()
-                expect(page.locator("#reviewTitle")).to_have_text("Conversation ended")
-                expect(page.locator("#reviewStats")).to_contain_text("0 of 4 turns answered · 4 skipped")
-                page.goto(base+"conversation/index.html")
+        for mode in ("guided", "independent"):
+            page.locator(f'input[value="{mode}"]').check()
+            page.get_by_role("button", name="Start conversation").click()
+            for _ in range(4):
+                page.locator("#skip").click()
+            expect(page.locator("#reviewTitle")).to_have_text("Conversation ended")
+            expect(page.locator("#reviewStats")).to_contain_text("0 of 4 turns answered · 4 skipped")
+            page.goto(base+"conversation/index.html")
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
@@ -128,7 +128,7 @@ try:
         answer("Αντίο")
         page.get_by_role("button",name="Continue").click()
         expect(page.locator("#reviewTurns")).to_contain_text("Not evaluated")
-        expect(page.locator("#reviewStats")).to_contain_text("1 moved on" if production else "3 of 4 turns answered · 1 skipped")
+        expect(page.locator("#reviewStats")).to_contain_text("3 of 4 turns answered · 1 skipped")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.evaluate("localStorage.length===0 && sessionStorage.length===0")
         page.goto(base+"conversation/index.html")
@@ -232,7 +232,7 @@ try:
         expect(page.locator("#transcript")).not_to_contain_text("Μπορείς να το πεις αλλιώς;")
         answer("Αντίο")
         page.get_by_role("button",name="Continue").click()
-        expect(page.locator("#reviewStats")).to_contain_text(("3 of 3 turns completed" if production else "3 of 3 turns answered"))
+        expect(page.locator("#reviewStats")).to_contain_text("3 of 3 turns answered")
         expect(page.locator("#reviewStats")).to_contain_text("0 introductions recognized")
         print("PASS nickname avoids redundant name prompt and plain greeting gets a spoken-capable acknowledgment")
         assert not external, external
@@ -251,7 +251,7 @@ try:
             for response in ["Καλά, ευχαριστώ","Αντίο"]:
                 answer(response)
                 page.get_by_role("button",name="Continue").click()
-            expect(page.locator("#reviewStats")).to_contain_text(("3 of 3 turns completed" if production else "3 of 3 turns answered"))
+            expect(page.locator("#reviewStats")).to_contain_text("3 of 3 turns answered")
             expect(page.locator("#reviewStats")).to_contain_text("1 introductions recognized")
             expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
         if not production:
@@ -293,7 +293,7 @@ try:
             for response in ["Μένω στο Ντένβερ","Μιλάω λίγο ελληνικά","Μου αρέσει να διαβάζω","Πίνω καφέ","Αντίο"]:
                 answer(response)
                 page.get_by_role("button",name="Continue").click()
-            expect(page.locator("#reviewStats")).to_contain_text(("8 of 8 turns completed" if production else "8 of 8 turns answered"))
+            expect(page.locator("#reviewStats")).to_contain_text("8 of 8 turns answered")
             expect(page.locator("#reviewTurns")).not_to_contain_text("Not evaluated")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         if not production:
@@ -350,7 +350,7 @@ try:
                 if response.startswith("Βλέπω"):
                     expect(page.locator("#transcript")).to_contain_text("Βλέπω με τα μάτια μου.")
                 page.get_by_role("button",name="Continue").click()
-            expect(page.locator("#reviewStats")).to_contain_text(("12 of 12 turns completed" if production else "12 of 12 turns answered"))
+            expect(page.locator("#reviewStats")).to_contain_text("12 of 12 turns answered")
             if mode=="guided":
                 expect(page.locator("#reviewTurns")).to_contain_text("Use τρέχει")
                 expect(page.locator("#reviewTurns")).to_contain_text("Use τρώω")
@@ -382,7 +382,7 @@ try:
         for response in ['Για τρία, παρακαλώ','Ένα τσάι','Όχι, ευχαριστώ.','Τον λογαριασμό, παρακαλώ.','Με κάρτα.']:
             answer(response)
             page.locator('#continue').click()
-        expect(page.locator('#reviewStats')).to_contain_text(("5 of 5 turns completed" if production else "5 of 5 turns answered"))
+        expect(page.locator('#reviewStats')).to_contain_text("5 of 5 turns answered")
         page.goto(base+"conversation/index.html")
         page.locator('input[value="cafe"]').check()
         page.locator('#start').click()
@@ -413,7 +413,7 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.26.2")
+            expect(page.locator(".release-version")).to_contain_text("v1.26.3")
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -431,7 +431,7 @@ try:
             entry.press("Enter")
             expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
-            expect(page.get_by_text("Conversation preview · v1.26.2 · No saved history")).to_be_visible()
+            expect(page.get_by_text("Conversation preview · v1.26.3 · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
             page.get_by_role("button",name="Start conversation").click()
             answer("Γεια σου!")

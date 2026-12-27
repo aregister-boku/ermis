@@ -13,7 +13,7 @@ try:
   page=context.new_page();errors=[]
   page.on("pageerror",lambda e:errors.append(str(e)))
   page.goto(origin+("/" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "/staging/independent/"))
-  page.get_by_role("button",name=("My Progress" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "Progress"),exact=True).click()
+  page.get_by_role("button",name="Progress",exact=True).click()
   expect(page.locator("#mistakePatterns")).to_contain_text("No recurring pattern yet")
   expected=page.evaluate("""()=>{
    const qs=seed.filter(q=>q.skill==='Adjective agreement').slice(0,2);
@@ -21,7 +21,7 @@ try:
    S.events=[evt(qs[0],9,1),evt(qs[1],1,2)];save();return qs.map(q=>q.id);
   }""")
   page.get_by_role("button",name="Home",exact=True).click()
-  page.get_by_role("button",name=("My Progress" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "Progress"),exact=True).click()
+  page.get_by_role("button",name="Progress",exact=True).click()
   card=page.locator(".mistake-card")
   expect(card).to_have_count(1);expect(card.get_by_role("heading")).to_have_text("Adjective agreement")
   expect(card).to_contain_text("2 separate days");expect(card).to_contain_text("No repeat check after a week away yet")
@@ -32,7 +32,7 @@ try:
   assert set(page.evaluate("[current,...session.queue].map(x=>x.q.id)"))==set(expected)
   assert page.evaluate("session.target===2 && S.events.length===2")
   page.locator("#answer").fill("pattern test draft")
-  page.get_by_role("button",name=("My Progress" if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else "Progress"),exact=True).click()
+  page.get_by_role("button",name="Progress",exact=True).click()
   card.get_by_role("button",name="Practice this pattern").click()
   expect(page.locator("#patternStatus")).to_contain_text("existing practice session")
   page.reload()

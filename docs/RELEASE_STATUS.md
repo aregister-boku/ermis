@@ -4,12 +4,18 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.2 · Sentence hints and safer progress · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 52 / v1.26.4-rc.52 · iPhone backups · production baseline v1.26.2. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.3 · Safer progress recovery · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 52 / v1.26.4-rc.52 · iPhone backups · production baseline v1.26.3. |
 
-## December 27 — Independent staging 52 proposal
+## December 27 — Independent staging 52 · iPhone backups
 
-Separate pre-classmate work after the v1.26.3 recovery gate. Test-only manifest and icons, backup guidance and a reminder on newly earned badges. [Device verification remains open](IPHONE_STORAGE.md). No rollout or offline support claimed. Check production baseline, manifest name and scope before any promotion.
+Test-only manifest and icons, backup guidance and a reminder when a new badge is earned. [Physical iPhone testing remains open](IPHONE_STORAGE.md). No change to production. No offline or automatic sync claim. Review the install identity and scope before any stable rollout.
+
+## December 27 — Production v1.26.3 · Safer progress recovery
+
+Promoted [independent rc.51](https://github.com/aregister-boku/ermis/pull/131) after [published file and recovery checks](https://github.com/aregister-boku/ermis/actions/runs/52174020889) passed in Chromium and WebKit. [Production PR #134](https://github.com/aregister-boku/ermis/pull/134) preserved the production profile key and existing telemetry defaults. [Both upgrade and rollback checks](https://github.com/aregister-boku/ermis/actions/runs/52174217918) passed. Protect unreadable profiles, keep the original during repair, and offer a public reporting link with a private-file warning. Help contains the release note. Talk distinguishes answered and skipped turns. No iPhone installation changes or pilot invitations.
+
+For rollback restore the production HTML, Talk page and UI module together from [v1.26.2](https://github.com/aregister-boku/ermis/commit/adf1893583603696773dc606dda9c0df25f21579). Preserve browser storage and original files. The older version lacks recovery protection. Avoid Restore on damaged profiles.
 
 ## December 27 — Independent staging 51
 
