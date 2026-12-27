@@ -374,6 +374,25 @@ try:
                     test.get_by_role("button",name="Download a backup first").click()
                 path=Path(folder)/'saved.json'
                 dl.value.save_as(path)
+                if not PRODUCTION:
+                    # Separate cookie/storage jar, not a simulation of Safari eviction.
+                    other=browser.new_page(viewport={"width":360,"height":800})
+                    other.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") else r.abort())
+                    other.on("dialog",lambda d:d.accept())
+                    other.goto(base)
+                    assert other.evaluate("S.events.length===0")
+                    other.locator('#iphoneTip').click()
+                    other.locator('#iphoneGuide button').click()
+                    for attempt in range(2):
+                        other.evaluate("document.getElementById('backupStatus').textContent=''")
+                        other.locator('#restore').set_input_files(path)
+                        expect(other.locator('#backupStatus')).to_contain_text('Backup merged and saved successfully')
+                        other.reload()
+                        assert other.evaluate("S.events.length===517 && S.earnedBadges.length===9 && S.realLife.hermes")
+                        assert other.evaluate("S.events.map(e=>e.id).sort()") == test.evaluate("S.events.map(e=>e.id).sort()")
+                        other.get_by_role("button",name="Manage my data").click()
+                    other.close()
+                    print("PASS isolated browser restore twice, 517 distinct answers and ten awards")
                 test.locator('#ackReset').check()
                 with test.expect_navigation():
                     test.locator('#eraseProgress').click()

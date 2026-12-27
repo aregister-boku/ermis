@@ -2,7 +2,7 @@
 
 **Open.** January 4, 2027 is the owner-confirmed school restart. Begin the device test this week. Do not shorten the interval to meet the calendar or treat successful desktop WebKit tests as phone results. Keep the v1.26.3 production decision separate.
 
-[WebKit tracking prevention](https://webkit.org/tracking-prevention/) describes a seven-day limit on script-writable storage without interaction and an exemption for the first-party domain of Home Screen web apps. [WebKit’s installation notes](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/) distinguish cookies from local storage. [Apple’s iPhone instructions](https://support.apple.com/guide/iphone/turn-a-website-into-an-app-iph42ab2f3a7/ios) cover installation. Storage can still be cleared. The manifest supplies launch information and icons. It provides neither sync nor offline practice.
+[WebKit tracking prevention](https://webkit.org/tracking-prevention/) describes a seven-day limit on script-writable storage without interaction and an exemption for the first-party domain of Home Screen web apps. [WebKit’s installation notes](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/) distinguish cookies from local storage. [Apple’s iPhone instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27) cover installation. Storage can still be cleared. The manifest supplies launch information and icons. It provides neither sync nor offline practice.
 
 ## Rehearse on a current physical iPhone
 
