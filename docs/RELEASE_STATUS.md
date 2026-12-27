@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.2 · Sentence hints and safer progress · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 51 / v1.26.3-rc.51 · Safer progress recovery · production baseline v1.26.2. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 52 / v1.26.4-rc.52 · iPhone backups · production baseline v1.26.2. |
+
+## December 27 — Independent staging 52 proposal
+
+Separate pre-classmate work after the v1.26.3 recovery gate. Test-only manifest and icons, backup guidance and a reminder on newly earned badges. [Device verification remains open](IPHONE_STORAGE.md). No rollout or offline support claimed. Check production baseline, manifest name and scope before any promotion.
 
 ## December 27 — Independent staging 51
 

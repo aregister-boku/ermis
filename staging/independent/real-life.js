@@ -33,7 +33,7 @@
   S.realLife=next;
   const persisted=save();
   summary();
-  return (!old.hermes&&next.hermes?`<div class="life-win">${medal(true)}<h3>Μπράβο! You earned Hermes · Greek in Real Life!</h3>Ten replies recalled. Find your badge in My Progress.</div>`:'')+(persisted?'':'<p>Progress is only in this tab. Check the storage warning and download a backup.</p>');
+  return (!old.hermes&&next.hermes?`<div class="life-win">${medal(true)}<h3>Μπράβο! You earned Hermes · Greek in Real Life!</h3>Ten replies recalled. Find your badge in My Progress.</div>`+badgeBackupReminder():'')+(persisted?'':'<p>Progress is only in this tab. Check the storage warning and download a backup.</p>');
  }
  function play(text){
   const out=$('lifeAudio');

@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.3-rc.51")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.2" if PRODUCTION else "v1.26.4-rc.52")
         if PRODUCTION:
             note=page.locator("#home #releaseNotes")
             note.locator("summary").click()
