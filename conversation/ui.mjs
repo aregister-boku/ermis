@@ -104,14 +104,18 @@ $("skip").addEventListener("click",()=>{if(!session||$("skip").hidden||$("practi
 $("exit").addEventListener("click",()=>{if(confirm("End this conversation and review your turns?"))review(true);});
 function review(early){
  stopGreek();
- const stats=summary(session),answered=stats.completed-stats.skipped;
+ // End can be pressed after Send but before Continue. Use the same engine
+ // rules as Continue without advancing the UI or inventing a skipped turn.
+ const reviewed=early?advance(session):session;
+ const stats=summary(reviewed),answered=stats.completed-stats.skipped;
  const ended=early||answered===0;
  show("review");$("reviewTitle").textContent=ended?"Conversation ended":"Conversation complete";
  $("review").querySelector("img").src="../characters/hermes/hermes-"+(ended?"neutral":"celebrating")+".webp";
- $("reviewStats").textContent=answered+" of "+totalTurns(session)+" turns answered · "+stats.skipped+" skipped · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.unsupported+" turns with unsupported responses.";
+ $("reviewStats").textContent=answered+" of "+totalTurns(reviewed)+" turns answered · "+stats.skipped+" skipped · "+stats.acceptedIndependent+" independently accepted fixed responses · "+stats.pattern+" introductions recognized · "+stats.assisted+" assisted · "+stats.unsupported+" turns with unsupported responses.";
  $("reviewTurns").replaceChildren();
- const turns=[...session.turns];if(early&&session.node&&session.attempts.length)turns.push({node:session.node,attempts:session.attempts,skipped:false});
- for(const turn of turns){const n=scenarioFor(session).nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading,pronunciationControls(n.prompt,true));
+ const turns=[...reviewed.turns];
+ if(early&&reviewed.node&&reviewed.attempts.length)turns.push({node:reviewed.node,attempts:reviewed.attempts,skipped:false});
+ for(const turn of turns){const n=scenarioFor(reviewed).nodes[turn.node];const row=document.createElement("div");row.className="review-row";const heading=document.createElement("strong");heading.lang="el";heading.textContent=n.prompt;row.append(heading,pronunciationControls(n.prompt,true));
  for(const a of turn.attempts){const p=document.createElement("p");p.textContent=a.answer+" — "+({accepted:"Accepted",accent:"Meaning recognized; accents differ",spelling:"Greeting recognized; spelling differs",pattern:"Introduction pattern recognized","pattern-accent":"Introduction pattern recognized; accents differ",unsupported:"Not evaluated","reciprocal-only":"Question answered (not graded)"}[a.result])+(a.correction?" · "+a.correction:"");row.append(p);}
  const example=document.createElement("p");example.textContent=(turn.skipped?"Moved on. ":"")+"Example response: ";const greek=document.createElement("span");greek.lang="el";greek.textContent=n.example;example.append(greek," — "+n.exampleTranslation+" | Ermis’s question or message: "+n.translation);row.append(example,pronunciationControls(n.example,true));$("reviewTurns").append(row);}
  $("reviewTitle").focus();

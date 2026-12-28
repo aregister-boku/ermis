@@ -9,7 +9,7 @@ for(const file of ['index.html','staging/independent/index.html']){
  const {classify,isConjugation,unaccent}=new Function('persons',normal+classifier+predicate+';return {classify,isConjugation,unaccent}')(persons);
  const rows=seed.filter(isConjugation),groups=persons.map(x=>x.split(' / '));
  const stats={bare:0,matching:0,mismatch:0,normalized:0,accent:0,extra:0,wrongForm:0,unrelated:0};
- if(file.startsWith('staging/')){
+ {
   const first=rows.filter(q=>q.person===0);
   assert.equal(first.length,18);
   for(const q of first){

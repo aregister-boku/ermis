@@ -25,6 +25,17 @@ test("unexpected alternatives stay unsupported",()=>{assert.equal(evaluate("feel
 test("guided path, assistance and completion",()=>{let s=createSession();s=advance(submit(s,"Γεια σου"));s=advance(submit(s,"Με λένε Άννα"));s=revealHelp(s);s=advance(submit(s,"Καλά"));s=advance(submit(s,"Αντίο"));assert(s.finished);assert.deepEqual(summary(s),{completed:4,acceptedIndependent:2,pattern:1,assisted:1,unsupported:0,skipped:0});});
 test("unsupported guided retry remains same node",()=>{let s=submit(createSession(),"μήλο");assert.equal(advance(s),s);s=revealHelp(s);s=advance(submit(s,"Γεια σου"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
 test("independent mode does not reveal hints and advances unsupported",()=>{let s=createSession("independent");assert.equal(revealHelp(s),s);s=advance(submit(s,"μήλο"));assert.equal(s.node,"name");assert.equal(summary(s).unsupported,1);assert.equal(summary(s).acceptedIndependent,0);});
+test("all four scenarios separate skipped turns from replies in both modes",()=>{
+ for(const [script,n] of [[scenario,4],[extended,9],[body,12],[cafe,5]]){
+  for(const mode of ["guided","independent"]){
+   let s=createSession(mode,script.id);
+   assert.equal(totalTurns(s),n);
+   for(let i=0;i<n;i++)s=advance(s,{skip:true});
+   assert(s.finished);
+   assert.deepEqual(summary(s),{completed:n,skipped:n,acceptedIndependent:0,pattern:0,assisted:0,unsupported:0});
+  }
+ }
+});
 test("skip can recover all turns",()=>{let s=createSession();for(let i=0;i<4;i++)s=advance(s,{skip:true});assert(s.finished);assert.equal(summary(s).skipped,4);});
 test("completed sessions are idempotent",()=>{let s=createSession();for(let i=0;i<4;i++)s=advance(s,{skip:true});assert.equal(submit(s,"Γεια"),s);assert.equal(advance(s),s);assert.equal(revealHelp(s),s);});
 test("reject invalid modes",()=>assert.throws(()=>createSession("bad")));

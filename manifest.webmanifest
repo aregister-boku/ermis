@@ -1,0 +1,22 @@
+{
+  "name": "Ermis · Greek class companion",
+  "short_name": "Ermis",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafaf6",
+  "theme_color": "#344831",
+  "icons": [
+    {
+      "src": "ermis-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "ermis-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
