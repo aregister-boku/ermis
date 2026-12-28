@@ -43,7 +43,7 @@ Require a public-safe support route, raw download and older-profile recovery che
 
 ### Independent staging 50 · B1 · ERM-004 and ERM-061
 
-Pending staging verification. An unreadable profile must never become an empty restore target. Preserve missing-note lessons with a blank private note. Require a preview, original download and explicit confirmation before repairing known records. Keep all conflicting versions in the private original. Unknown formats stay read-only. Verify 518 rows → 517 distinct answers, retained awards and notes, exact original export, invalid JSON, conflicting IDs, failed writes and changed storage. Use synthetic data only. No scoring or production changes.
+Verified on staging 51 and shipped in v1.26.3. An unreadable profile must never become an empty restore target. Preserve missing-note lessons with a blank private note. Require a preview, original download and explicit confirmation before repairing known records. Keep all conflicting versions in the private original. Unknown formats stay read-only. Verify 518 rows → 517 distinct answers, retained awards and notes, exact original export, invalid JSON, conflicting IDs, failed writes and changed storage. Use synthetic data only. No scoring or production changes.
 
 ### Independent staging 49 · Release notes
 
@@ -53,7 +53,7 @@ Keep one expandable **What’s new** panel under **More → Help**, after the in
 
 | Priority | Work | Completion evidence |
 |---|---|---|
-| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [All eight skip-only runs](ERM-070_METRIC_VALIDATION.md) counted skipped turns as completed. Separate progress from replies and reconcile delayed recall with controlled histories. Verify eligible denominators, consent, test traffic exclusion and a signed-off baseline. The existing fixtures do not establish learner outcomes. |
+| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [Controlled checks](ERM-070_METRIC_VALIDATION.md) separate skipped turns and confirm 4/7 delayed checks and 1/3 weekly questions. Verify End before Continue in the proposed rc.54 build. Keep consent, QA exclusions and an approved pre-practice baseline open. Exclude production prompts that reveal the answer. |
 | P0 before wider access | ERM-016, 055, 056, 059 | Record qualified Greek review, provenance and permitted distribution. Demonstrate restricted access before independent invitations. Public Pages does not enforce eligibility. |
 | P1 next content pass | ERM-069, 074, 079, 081, 086, 100, 101, 103 | Review the new stems and conjugation examples with Eleni alongside tone, stress pairs, translations and rejected valid replies. Add guided and independent work for each topic. For recaps, obtain individual outlines for Lessons 1–5 and validate drafts 6–7 before publication. |
 | P1 device testing and audio | [ERM-054 · issue #42](https://github.com/aregister-boku/ermis/issues/42) | Exercise VoiceOver, keyboard, audio fallback and a backup round trip on a phone with a test profile. Select and clear five phrases for recorded audio. |
