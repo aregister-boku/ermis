@@ -9,7 +9,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 27 — Independent staging 53 · Backups and verb practice
 
-Use dated Ermis backup names and continue to read older Athena JSON files. Explain duplicates in words and confirm verified recovery before returning to practice. All 18 first-person singular verb questions now ask for recall from English. [Physical iPhone checks and a private support route](IPHONE_STORAGE.md) are pending. Keep the candidate off production.
+Use dated Ermis backup names and continue to read older Athena JSON files. Explain duplicates in words and confirm verified recovery before returning to practice. All 18 first-person singular verb questions now ask for recall from English. Help and recovery now offer direct email support without GitHub. [Physical iPhone checks](IPHONE_STORAGE.md) are pending. Keep the candidate off production.
 
 ## December 27 — Independent staging 52 · iPhone backups
 

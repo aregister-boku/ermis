@@ -26,6 +26,11 @@ def check_profile_recovery(browser, origin, base):
     repair = p.locator("#recoverProfile")
     candidate = "/staging/independent/" in base
 
+    support = "mailto:register.andrea@gmail.com"
+    if candidate:
+        expect(p.locator("#supportHelp a")).to_have_attribute("href", support)
+        expect(p.locator("#supportHelp a")).to_contain_text(support.removeprefix("mailto:"))
+
     def finish_recovery(count):
         if candidate:
             repair.click()
@@ -130,7 +135,7 @@ def check_profile_recovery(browser, origin, base):
                 expect(repair).to_be_hidden()
                 expect(p.locator("#recoveryHelp")).to_contain_text("private notes")
                 expect(p.locator("#recoveryHelp a")).to_contain_text("Andrea Register")
-                expect(p.locator("#recoveryHelp a")).to_have_attribute("href", "https://github.com/aregister-boku/ermis/issues/new?title=Progress%20recovery%20help")
+                expect(p.locator("#recoveryHelp a")).to_have_attribute("href", support if candidate else "https://github.com/aregister-boku/ermis/issues/new?title=Progress%20recovery%20help")
                 download(raw)
                 assert p.evaluate("localStorage.getItem(KEY)") == raw
                 expect(p.locator("#backupStatus")).to_be_empty()

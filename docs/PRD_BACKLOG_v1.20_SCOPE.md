@@ -34,7 +34,7 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 
 ### Independent staging 53 · Pre-classmate checks
 
-- ERM-004/061. Export `ermis-backup-YYYY-MM-DD.json`. Preserve existing filenames on import, saved answers and badges. Confirm recovery only after reading back the saved profile. [Physical iPhone verification](IPHONE_STORAGE.md) and an owner-provided private support contact remain open.
+- ERM-004/061. Export `ermis-backup-YYYY-MM-DD.json`. Preserve existing filenames on import, saved answers and badges. Confirm recovery only after reading back the saved profile. Help and recovery offer the owner-approved email address. [Physical iPhone verification](IPHONE_STORAGE.md) remains open.
 - ERM-016/094/100. Use English recall cues for all 18 εγώ items. Keep IDs, optional pronouns and answer variants stable. Exclude answers to the old prompts from a pilot baseline. Review the revised prompts with the instructor before selecting baseline items.
 
 ### Independent staging 51 · Recovery release checks

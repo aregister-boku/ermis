@@ -16,7 +16,7 @@ Use a disposable Safari profile, normal browsing, tracking prevention at its usu
 
 ## Before promotion
 
-Keep production at v1.26.3 until the owner records actual device results and verifies a private support email or form. Use only test data. Keep recent backups while the multi-day check runs. Check that the recovery screen explains duplicate records, confirms a verified save and lets the learner continue.
+Keep production at v1.26.3 until the owner records actual device results and verifies that the email links in Help and recovery open a blank draft to Andrea Register on the phone. No message or attachment is needed. Use only test data. Keep recent backups while the multi-day check runs. Check that the recovery screen explains duplicate records, confirms a verified save and lets the learner continue.
 
 ## Private results log
 
