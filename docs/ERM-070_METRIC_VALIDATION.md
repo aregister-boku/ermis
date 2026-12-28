@@ -1,6 +1,18 @@
 # ERM-070 — Learning metrics validation (P0)
 
-## v1.26.0 review · December 26, 2026
+## December 27, 2026 · Talk and delayed recall
+
+Production v1.26.3 and independent staging rc.53 separate skips from answered turns on the review screen. The engine field `completed` counts turns advanced. Subtract `skipped` to get answered turns. Count first unaided accepted fixed replies separately. A recognized introduction can shorten the script and has its own count. An unsupported independent submission is an answer without credit. Never combine Talk turns with Practice answers.
+
+**Early exit defect in both builds.** Start Meeting Ermis, send Γεια σου and choose End conversation before Continue. The transcript includes the greeting but the summary reads 0 of 4. The proposed rc.54 review applies the same transition as Continue to a temporary session. Expect 1 of 4 answered, 0 skipped and 1 independently accepted. A guided retry still pending appears in the transcript without an answered turn. No turn is stored or advanced twice.
+
+- [Talk engine](../staging/independent/conversation/meeting.test.mjs) checks 4, 9, 12 and 5 skipped turns respectively in guided and independent mode. Each run yields zero replies and zero independent successes. [Browser tests](../tests/hermes_browser.py) cover End before Continue.
+- [Practice checks](../tests/independent_staging_logic.cjs) use synthetic dated histories. Six days, a missing prior date, an intervening review less than a week ago, or reinforcement alone give zero eligible checks. Seven days and a completed checkpoint after seven days each give 1/1. A miss or hint at day seven followed by same-day unaided success gives 0/1. The mixed history remains 4/7 across all eligible checks and 1/3 distinct questions recalled in the last seven days.
+- Use the local dated history for delayed recall. The existing analytics flag `delayed_recall` uses a one-day threshold and excludes help. It cannot supply the seven-day denominator. Never pool QA with pilot results.
+
+[Issue #50](https://github.com/aregister-boku/ermis/issues/50) stays open. Confirm the consented cohort, test exclusions, baseline before practice, and owner approval before outcome claims. Keep the 18 production first-person prompts out of baseline testing while they display their answers. No participant evidence was collected.
+
+## Historical v1.26.0 review · December 26, 2026
 
 [Issue #50](https://github.com/aregister-boku/ermis/issues/50) remains open. The [production release](RELEASE_STATUS.md) passed functional tests. A consented pilot baseline is still unavailable.
 

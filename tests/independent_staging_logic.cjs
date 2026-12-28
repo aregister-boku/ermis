@@ -222,6 +222,25 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
  assert(m.delayed.filter(e=>e.grade==='correct'&&!e.help).length===4,'correct delayed numerator');assert(m.mastered.size===1&&m.mastered.has('a'),'only a meets mastery, latest reinforcement cannot repair independent lapse');
  assert(m.transfer.length===1&&m.transfer[0].id==='e1','only unseen checkpoint by chronology');assert(m.weekRecalled.size===1&&m.weekRecalled.has('a')&&m.weekEligible.size===3,'weekly distinct eligible IDs and recalled IDs');
  assert(m.missed.size===3&&m.corrected.size===1&&m.corrected.has('g'),'later-day independent correction');assert(m.repeated.length===1&&m.repeated[0].id==='g3','post-correction repeat');
+ // Same exact question, controlled dates. Neither stored gap nor a later
+ // same-day success should turn a failed delayed check into a success.
+ const prior=ev('prior','a','2026-12-11');
+ const now=ev('now','a',today,'correct','independent','',{gap:0});
+ const repeat={...now,id:'repeat',time:today+'T13:00:00Z'};
+ const checkGap=(name,history,total,recalled)=>{
+  const result=measure(history,ids,today);
+  assert(result.delayed.length===total && result.weekEligible.size===total &&
+    result.weekRecalled.size===recalled,name);
+ };
+ checkGap('six days',[{...prior,date:'2026-12-12',time:'2026-12-12T12:00:00Z'},now],0,0);
+ checkGap('seven days',[prior,now],1,1);
+ checkGap('missing date',[{...prior,date:null},now],0,0);
+ checkGap('same-day revisit',[prior,repeat,now],1,1);
+ checkGap('hint then unaided',[prior,{...now,help:'hint'},repeat],1,0);
+ checkGap('miss then unaided',[prior,{...now,grade:'incorrect'},repeat],1,0);
+ checkGap('intervening review',[prior,ev('review','a','2026-12-15','correct','reinforcement'),now],0,0);
+ checkGap('extra review only',[prior,{...now,phase:'reinforcement'}],0,0);
+ checkGap('finished checkpoint',[prior,{...now,phase:'checkpoint'}],1,1);
  const blank=measure([],ids,today);assert(blank.i.length===0&&blank.delayed.length===0&&blank.mastered.size===0,'untested and zero denominator');
  const ambiguous=measure([ev('x','a','2026-12-01'),ev('y','a','2026-12-08','correct','independent','',{time:null}),ev('z','a','2026-12-08')],ids,today);assert(ambiguous.delayed.length===0,'ambiguous same-day chronology excluded');
  console.log('PASS ERM-070 hand-calculated metric fixture: chronological gaps, mastery, date quality, missing evidence, corrections, transfer, rolling distinct IDs, no mutation');
