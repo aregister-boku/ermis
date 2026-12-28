@@ -8,11 +8,15 @@
 
 Use a disposable Safari profile, normal browsing, tracking prevention at its usual setting, and synthetic answers only. Never clear production or import a real backup into staging. Use the independent staging URL after deployment. Record model, iOS build, Safari settings, free space, date, URL and app version. Stop if existing work appears.
 
-1. In Safari, answer five items, use one hint and leave a draft. Record answer count, streak, section progress and any earned badges. Download JSON to Files before installing. Check the file exists and is nonempty.
-2. Use Share → Add to Home Screen. Enable Open as Web App where offered. Launch via the icon. Confirm staging identity, icon, launch path and standalone behavior. Record whether any history carried over before restoring. Restore the synthetic file twice and compare counts, badges, lesson notes if present, and draft. A second restore must add no duplicates.
+1. In Safari, answer five items, use one hint and leave a draft. Record answer count, streak, section progress and any earned badges. Download JSON to Files before installing. In Files, verify the name follows `ermis-backup-YYYY-MM-DD.json` and the file is nonempty. Keep a second synthetic copy named `athena-backup-YYYY-MM-DD.json` to check older filenames.
+2. Use Share → Add to Home Screen. Enable Open as Web App where offered. Launch via the icon. Confirm staging identity, icon, launch path and standalone behavior. Record whether any history carried over before restoring. Restore the synthetic file twice, once with each filename, and compare counts, badges, lesson notes if present, and draft. A second restore must add no duplicates.
 3. Answer one more item from the icon. Export that copy separately. Reopen Safari to check isolation and restore the newer file there. Verify both directions and keep both files. Confirm Help and milestone downloads work with VoiceOver and larger text.
 4. Record last interactions. Leave Safari’s Ermis site untouched through at least eight separate days of actual Safari use. Use unrelated sites on those days. Avoid other pages under the same site and record any accidental visits. Leave the installed copy unused too. Do not change the clock. For a boundary comparison use a separate test device or repeat a fresh interval. Opening the same test midway may reset the observation.
 5. On return, record both profiles before any restore. Compare answer IDs and counts, drafts and earned awards. If storage is missing, verify the backup restores it. Record other possible causes such as low space or clearing site data. One successful return does not establish durability. Do not attribute loss to tracking prevention from timing alone.
+
+## Before promotion
+
+Keep production at v1.26.3 until the owner records actual device results and verifies that the email links in Help and recovery open a blank draft to Andrea Register on the phone. No message or attachment is needed. Use only test data. Keep recent backups while the multi-day check runs. Check that the recovery screen explains duplicate records, confirms a verified save and lets the learner continue.
 
 ## Private results log
 

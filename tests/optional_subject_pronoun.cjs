@@ -9,6 +9,15 @@ for(const file of ['index.html','staging/independent/index.html']){
  const {classify,isConjugation,unaccent}=new Function('persons',normal+classifier+predicate+';return {classify,isConjugation,unaccent}')(persons);
  const rows=seed.filter(isConjugation),groups=persons.map(x=>x.split(' / '));
  const stats={bare:0,matching:0,mismatch:0,normalized:0,accent:0,extra:0,wrongForm:0,unrelated:0};
+ if(file.startsWith('staging/')){
+  const first=rows.filter(q=>q.person===0);
+  assert.equal(first.length,18);
+  for(const q of first){
+   assert.match(q.prompt,/“I [^”]+”/);
+   assert.doesNotMatch(q.prompt,/\p{Script=Greek}/u,q.id);
+  }
+  console.log("PASS 18 first-person prompts require recall");
+ }
  assert.equal(rows.length,108);assert.equal(seed.length,517);
  function check(q,a,grade,error){const g=classify(q,a);assert.equal(g[0],grade,q.id+' '+a);if(error!==undefined)assert.equal(g[1],error,q.id+' '+a);}
  for(const q of rows){

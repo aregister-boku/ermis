@@ -56,7 +56,7 @@ def classify(path,data):
         # Catch actual serialized learner events in other text formats, not app schema or test fixtures.
         try: obj=json.loads(data.decode("utf-8-sig"));hits.update(candidates(obj))
         except (UnicodeError,ValueError):pass
-    if re.search(r"(?:^|/)(?:athena-backup[^/]*\.json|athena-events\.csv|[^/]*progress[-_ ]backup[^/]*\.json)$",path,re.I):
+    if re.search(r"(?:^|/)(?:(?:athena|ermis)-backup[^/]*\.json|athena-events\.csv|[^/]*progress[-_ ]backup[^/]*\.json)$",path,re.I):
         hits.add("suspected personal backup/export filename")
     return hits
 

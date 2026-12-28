@@ -24,6 +24,27 @@ def check_profile_recovery(browser, origin, base):
     lesson = dict(id="lesson1", title="Αθήνα", topics="Travel", changes="", review="", skills=[], date="2025-01-01")
     damaged = json.dumps(dict(profile, events=profile["events"] + profile["events"][:1], lessons=[lesson]), ensure_ascii=False)
     repair = p.locator("#recoverProfile")
+    candidate = "/staging/independent/" in base
+
+    support = "mailto:register.andrea@gmail.com"
+    if candidate:
+        expect(p.locator("#supportHelp a")).to_have_attribute("href", support)
+        expect(p.locator("#supportHelp a")).to_contain_text(support.removeprefix("mailto:"))
+
+    def finish_recovery(count):
+        if candidate:
+            repair.click()
+            expect(p.locator("#recoveryTitle")).to_have_text("Progress recovered")
+            expect(p.locator("#recoveryTitle")).to_be_focused()
+            expect(p.locator("#recoverySummary")).to_contain_text(f"Saved on this device: {count}")
+            expect(repair).to_be_hidden()
+            with p.expect_navigation():
+                p.get_by_role("button", name="Continue to Ermis").click()
+        else:
+            with p.expect_navigation():
+                repair.click()
+        expect(p.locator("#recoveryPanel")).to_be_hidden()
+
 
     def load(raw):
         p.evaluate("raw => localStorage.setItem(KEY,raw)", raw)
@@ -31,6 +52,7 @@ def check_profile_recovery(browser, origin, base):
         assert p.evaluate("localStorage.getItem(KEY)") == raw
         expect(p.locator("#restore")).to_be_disabled()
         expect(p.locator("#recoveryPanel")).to_be_visible()
+        expect(p.locator("#recoveryTitle")).not_to_have_text("Progress recovered")
 
     def download(raw):
         with p.expect_download() as pending:
@@ -42,7 +64,7 @@ def check_profile_recovery(browser, origin, base):
     download('{"events":[')
     load(damaged)
     expect(repair).to_be_disabled()
-    expect(p.locator("#recoverySummary")).to_contain_text("518 → 517")
+    expect(p.locator("#recoverySummary")).to_contain_text("We can recover 517 answers, 1 lesson." if candidate else "518 → 517")
     p.evaluate("""async () => {
       const other = {...defaultState(), bank:[], events:[{id:'other',item:'x',date:'2025-01-01',grade:'correct'}]};
       await restoreBackup({target:{files:[{text:async()=>JSON.stringify(other)}]}});
@@ -53,6 +75,7 @@ def check_profile_recovery(browser, origin, base):
         p.evaluate("() => { Storage.prototype.setItem = " + stub + "; }")
         repair.click()
         expect(p.locator("#recoveryStatus")).to_contain_text("could not be verified")
+        expect(p.locator("#recoveryTitle")).not_to_have_text("Progress recovered")
         assert p.evaluate("localStorage.getItem(KEY)") == damaged
         p.reload()
     download(damaged)
@@ -63,13 +86,11 @@ def check_profile_recovery(browser, origin, base):
 
     conflict = dict(profile["events"][0], grade="incorrect")
     load(json.dumps(dict(profile, events=[*profile["events"], conflict], lessons=[dict(lesson, privateNote=42)])))
-    expect(p.locator("#recoverySummary")).to_contain_text("518 → 516")
-    expect(p.locator("#recoverySummary")).to_contain_text("only in the original: 3")
+    expect(p.locator("#recoverySummary")).to_contain_text("We can recover 516 answers" if candidate else "518 → 516")
+    expect(p.locator("#recoverySummary")).to_contain_text("3 invalid or conflicting records stay only in the original file." if candidate else "only in the original: 3")
     load(damaged)
     download(damaged)
-    with p.expect_navigation():
-        repair.click()
-    expect(p.locator("#recoveryPanel")).to_be_hidden()
+    finish_recovery("517 answers")
     value = p.evaluate("JSON.parse(localStorage.getItem(KEY))")
     assert value["recoveryOriginals"] == [damaged]
     assert value["events"] == profile["events"]
@@ -114,14 +135,14 @@ def check_profile_recovery(browser, origin, base):
                 expect(repair).to_be_hidden()
                 expect(p.locator("#recoveryHelp")).to_contain_text("private notes")
                 expect(p.locator("#recoveryHelp a")).to_contain_text("Andrea Register")
-                expect(p.locator("#recoveryHelp a")).to_have_attribute("href", "https://github.com/aregister-boku/ermis/issues/new?title=Progress%20recovery%20help")
+                expect(p.locator("#recoveryHelp a")).to_have_attribute("href", support if candidate else "https://github.com/aregister-boku/ermis/issues/new?title=Progress%20recovery%20help")
                 download(raw)
                 assert p.evaluate("localStorage.getItem(KEY)") == raw
                 expect(p.locator("#backupStatus")).to_be_empty()
 
             raw = json.dumps(dict(legacy, events=legacy["events"] * 2, lessons=[lesson]))
             load(raw)
-            expect(p.locator("#recoverySummary")).to_contain_text("Answers 2 → 1")
+            expect(p.locator("#recoverySummary")).to_contain_text("We can recover 1 answer, 1 lesson. One exact duplicate will be counted only once." if candidate else "Answers 2 → 1")
             download(raw)
             p.evaluate("() => { Storage.prototype.setItem = () => {}; }")
             repair.click()
@@ -130,9 +151,7 @@ def check_profile_recovery(browser, origin, base):
             assert p.evaluate("localStorage.getItem(KEY)") == raw
             p.reload()
             download(raw)
-            with p.expect_navigation():
-                repair.click()
-            expect(p.locator("#recoveryPanel")).to_be_hidden()
+            finish_recovery("1 answer, 1 lesson")
             fixed = p.evaluate("JSON.parse(localStorage.getItem(KEY))")
             assert fixed["events"] == legacy["events"] and fixed["sessions"] == legacy["sessions"]
             assert fixed["lessons"] == [dict(lesson, privateNote="")]
