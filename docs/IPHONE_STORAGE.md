@@ -1,6 +1,6 @@
 # iPhone storage check before classmate invitations
 
-**Open.** January 4, 2027 is the owner-confirmed school restart. Begin the device test this week. Do not shorten the interval to meet the calendar or treat successful desktop WebKit tests as phone results. Keep the v1.26.3 production decision separate.
+**Open.** January 4, 2027 is the owner-confirmed school restart. Begin the device test this week. Do not shorten the interval to meet the calendar or treat successful desktop WebKit tests as phone results. Use the current independent staging version and record both versions if it changes during the test.
 
 [WebKit tracking prevention](https://webkit.org/tracking-prevention/) describes a seven-day limit on script-writable storage without interaction and an exemption for the first-party domain of Home Screen web apps. [WebKit’s installation notes](https://webkit.org/blog/14787/webkit-features-in-safari-17-2/) distinguish cookies from local storage. [Apple’s iPhone instructions](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27) cover installation. Storage can still be cleared. The manifest supplies launch information and icons. It provides neither sync nor offline practice.
 
@@ -14,9 +14,9 @@ Use a disposable Safari profile, normal browsing, tracking prevention at its usu
 4. Record last interactions. Leave Safari’s Ermis site untouched through at least eight separate days of actual Safari use. Use unrelated sites on those days. Avoid other pages under the same site and record any accidental visits. Leave the installed copy unused too. Do not change the clock. For a boundary comparison use a separate test device or repeat a fresh interval. Opening the same test midway may reset the observation.
 5. On return, record both profiles before any restore. Compare answer IDs and counts, drafts and earned awards. If storage is missing, verify the backup restores it. Record other possible causes such as low space or clearing site data. One successful return does not establish durability. Do not attribute loss to tracking prevention from timing alone.
 
-## Before promotion
+## Before invitations
 
-Keep production at v1.26.3 until the owner records actual device results and verifies that the email links in Help and recovery open a blank draft to Andrea Register on the phone. No message or attachment is needed. Use only test data. Keep recent backups while the multi-day check runs. Check that the recovery screen explains duplicate records, confirms a verified save and lets the learner continue.
+The owner requested production v1.26.4 on December 28 with device testing still pending. Before inviting classmates, record actual device results and verify that the email links in Help and recovery open a blank draft to Andrea Register on the phone. No message or attachment is needed. Use only test data. Keep recent backups while the multi-day check runs. Check that the recovery screen explains duplicate records, confirms a verified save and lets the learner continue.
 
 ## Private results log
 
@@ -28,4 +28,4 @@ Keep production at v1.26.3 until the owner records actual device results and ver
 | Last interaction and Safari usage days | Pending | Pending |
 | Return before restore and after recovery | Pending | Pending |
 
-Pause invitations for missing or duplicated progress, failed export or restore, unsafe file handling or an unexplained change of origin. Keep participant data and backup files out of GitHub. Rename the test manifest and reassess scope and launch path before any stable rollout. Recheck the review inventory after adding files.
+Pause invitations for missing or duplicated progress, failed export or restore, unsafe file handling or an unexplained change of origin. Keep participant data and backup files out of GitHub. The production manifest uses the name Ermis and resolves its identity, launch path and scope from the production directory. Check the launch destination on the device. Recheck the review inventory after adding files.

@@ -1,6 +1,6 @@
 # Ermis • Product requirements and backlog
 
-## Product requirements and remaining work · v1.26.3 · December 27, 2026
+## Product requirements and remaining work · v1.26.4 · December 28, 2026
 
 [Deployment evidence](RELEASE_STATUS.md) · [Instructor worksheet](INSTRUCTOR_REVIEW.md) · [Recap drafts](CLASS_RECAPS.md)
 
@@ -14,6 +14,10 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 | ERM-016, 081, 083, 100 | Coach stress placement unless meaning changes. Hinted success says “Correct with help” and extends the streak. The first eligible answer per question per day sets the headline. A separate revisit can add badge credit. Immediate extra review is excluded. | [Practice and revisit assertions](../tests/weekly_lesson_browser.py) |
 | ERM-054, 072, 074, 079 | Four scripted Talk scenarios with supported alternatives, three stories in reading order, eight worked topics and 118 Reference entries. Device speech depends on an installed Greek voice. | [Talk suite](https://github.com/aregister-boku/ermis/actions/runs/52024020567) and [browser checks](../tests/section_badges_browser.py) |
 | ERM-101, 102 | Ten supplemental expressions and a distinct award, clearer data access and feedback, levels, greetings first, recall explanations and visual translation cues. | [Production PR #121](https://github.com/aregister-boku/ermis/pull/121) and [supplemental tests](../tests/real_life_browser.py) |
+
+### Production v1.26.4 · ERM-004, 016, 061 and 070
+
+The owner requested production release while the iPhone results were pending. Ship the backup reminders, recovery confirmation, direct email support, revised verb cues and early-exit Talk totals. Preserve previous grades, earned badges, progress and consent. Keep [device verification](IPHONE_STORAGE.md), instructor review and the restricted pilot gates open.
 
 ### Production v1.26.3 · ERM-004 and ERM-061
 
@@ -53,7 +57,7 @@ Keep one expandable **What’s new** panel under **More → Help**, after the in
 
 | Priority | Work | Completion evidence |
 |---|---|---|
-| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [Controlled checks](ERM-070_METRIC_VALIDATION.md) separate skipped turns and confirm 4/7 delayed checks and 1/3 weekly questions. Verify End before Continue in the proposed rc.54 build. Keep consent, QA exclusions and an approved pre-practice baseline open. Exclude production prompts that reveal the answer. |
+| P0 before outcome claims | [ERM-070 · issue #50](https://github.com/aregister-boku/ermis/issues/50) | [Controlled checks](ERM-070_METRIC_VALIDATION.md) separate skipped turns and confirm 4/7 delayed checks and 1/3 weekly questions. End before Continue verified on independent staging 54. Keep consent, QA exclusions and an approved pre-practice baseline open. Exclude pre-v1.26.4 answers to prompts that revealed the answer. |
 | P0 before wider access | ERM-016, 055, 056, 059 | Record qualified Greek review, provenance and permitted distribution. Demonstrate restricted access before independent invitations. Public Pages does not enforce eligibility. |
 | P1 next content pass | ERM-069, 074, 079, 081, 086, 100, 101, 103 | Review the new stems and conjugation examples with Eleni alongside tone, stress pairs, translations and rejected valid replies. Add guided and independent work for each topic. For recaps, obtain individual outlines for Lessons 1–5 and validate drafts 6–7 before publication. |
 | P1 device testing and audio | [ERM-054 · issue #42](https://github.com/aregister-boku/ermis/issues/42) | Exercise VoiceOver, keyboard, audio fallback and a backup round trip on a phone with a test profile. Select and clear five phrases for recorded audio. |

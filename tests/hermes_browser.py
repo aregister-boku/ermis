@@ -53,31 +53,30 @@ try:
             expect(page.locator("#reviewTitle")).to_have_text("Conversation ended")
             expect(page.locator("#reviewStats")).to_contain_text("0 of 4 turns answered · 4 skipped")
             page.goto(base+"conversation/index.html")
-        if not production:
-            # Send, then End before Continue. Count each finalized turn exactly once.
-            for mode, reply, hint, expected, independent in [
-                ("guided", "Γεια σου", False, "1 of 4", 1),
-                ("guided", "Καλημερα", True, "1 of 4", 0),
-                ("guided", "μήλο", False, "0 of 4", 0),
-                ("independent", "μήλο", False, "1 of 4", 0),
-                ("independent", "Καλημερα", False, "1 of 4", 1),
-                ("guided", "Γεια σου! Είμαι η Μαρια", False, "1 of 3", 0),
-            ]:
-                page.locator(f'input[value="{mode}"]').check()
-                page.get_by_role("button", name="Start conversation").click()
-                if hint:
-                    page.get_by_role("button", name="Show translation and hint").click()
-                page.locator("#answer").fill(reply)
-                page.locator("#reply button[type=submit]").click()
-                page.once("dialog", lambda dialog: dialog.accept())
-                page.locator("#exit").click()
-                expect(page.locator("#reviewTitle")).to_have_text("Conversation ended")
-                expect(page.locator("#reviewStats")).to_contain_text(
-                    f"{expected} turns answered · 0 skipped · {independent} independently accepted")
-                expect(page.locator(".review-row")).to_have_count(1)
-                expect(page.locator("#reviewTurns")).to_contain_text(reply)
-                page.goto(base+"conversation/index.html")
-            print("PASS early exit after Send in both Talk modes")
+        # Send, then End before Continue. Count each finalized turn exactly once.
+        for mode, reply, hint, expected, independent in [
+            ("guided", "Γεια σου", False, "1 of 4", 1),
+            ("guided", "Καλημερα", True, "1 of 4", 0),
+            ("guided", "μήλο", False, "0 of 4", 0),
+            ("independent", "μήλο", False, "1 of 4", 0),
+            ("independent", "Καλημερα", False, "1 of 4", 1),
+            ("guided", "Γεια σου! Είμαι η Μαρια", False, "1 of 3", 0),
+        ]:
+            page.locator(f'input[value="{mode}"]').check()
+            page.get_by_role("button", name="Start conversation").click()
+            if hint:
+                page.get_by_role("button", name="Show translation and hint").click()
+            page.locator("#answer").fill(reply)
+            page.locator("#reply button[type=submit]").click()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.locator("#exit").click()
+            expect(page.locator("#reviewTitle")).to_have_text("Conversation ended")
+            expect(page.locator("#reviewStats")).to_contain_text(
+                f"{expected} turns answered · 0 skipped · {independent} independently accepted")
+            expect(page.locator(".review-row")).to_have_count(1)
+            expect(page.locator("#reviewTurns")).to_contain_text(reply)
+            page.goto(base+"conversation/index.html")
+        print("PASS early exit after Send in both Talk modes")
         expect(page.get_by_role("heading", name="Talk to Ermis")).to_be_visible()
         assert page.evaluate("[...document.images].filter(i => !i.closest(\"[hidden]\")).every(i => i.complete && i.naturalWidth > 0)")
         page.get_by_role("button",name="Start conversation").click()
@@ -438,7 +437,7 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.26.3")
+            expect(page.locator(".release-version")).to_contain_text("v1.26.4")
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -456,7 +455,7 @@ try:
             entry.press("Enter")
             expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
-            expect(page.get_by_text("Conversation preview · v1.26.3 · No saved history")).to_be_visible()
+            expect(page.get_by_text("Conversation preview · v1.26.4 · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
             page.get_by_role("button",name="Start conversation").click()
             answer("Γεια σου!")

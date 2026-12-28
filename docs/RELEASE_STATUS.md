@@ -1,15 +1,23 @@
-# Ermis release status — 2026-12-27
+# Ermis release status — 2026-12-28
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.3 · Safer progress recovery · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 54 / v1.26.4-rc.54 · Talk review · production baseline v1.26.3. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.4 · Backups and verb practice · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 54 / v1.26.4-rc.54 · Talk review · production baseline v1.26.4. |
+
+## December 28 — Production v1.26.4 · Backups and verb practice
+
+Owner requested release from [independent rc.54](https://github.com/aregister-boku/ermis/pull/137) on December 28 while [physical iPhone verification](IPHONE_STORAGE.md) was pending. Continue testing installation, backup recovery and multi-day storage before inviting classmates. No offline, sync or storage guarantee. Pilot closed.
+
+Help includes the release note and direct email support. Export Ermis JSON and accept both filenames. Recovery explains duplicates and confirms a verified save. The production manifest uses the Ermis name, root-relative app directory and dedicated icons. All 517 core IDs and accepted answers, badge rules, production storage keys and analytics choices are retained. The 18 first-person prompts use English cues. Talk counts replies when ending before Continue.
+
+For rollback revert the release together, including the root page, install assets, Real Life and conversation files. The [previous tree](https://github.com/aregister-boku/ermis/commit/2f0c08845b0a3039b02d76bf011ab56f005dc39f) serves v1.26.3. Preserve browser data and private backups.
 
 ## December 27 — Independent staging 54 · Talk review
 
-This source candidate counts a submitted reply when a learner ends Talk before tapping Continue. See [ERM-070](ERM-070_METRIC_VALIDATION.md). Keep rc.53 deployed during the physical iPhone test. A candidate label does not establish hosted deployment.
+This source candidate counts a submitted reply when a learner ends Talk before tapping Continue. See [ERM-070](ERM-070_METRIC_VALIDATION.md). The owner subsequently requested staging 54 in PR #137. A candidate label does not establish hosted deployment.
 
 ## December 27 — Independent staging 53 · Backups and verb practice
 

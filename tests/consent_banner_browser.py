@@ -82,7 +82,7 @@ try:
    assert all(json.loads(x)["properties"]["environment"]==expected_env for x in receipts)
    if expected_env=="production":
     assert page.evaluate("typeof ermisDiagnostics === 'undefined'")
-    assert all(json.loads(x)["properties"]["app_version"]=="1.26.3" for x in receipts)
+    assert all(json.loads(x)["properties"]["app_version"]=="1.26.4" for x in receipts)
    assert all("synthetic draft" not in (x or "") for x in receipts)
    page.locator("#help [data-ermis-analytics-choice=no]").click()
    expect(page.locator("#ermisAnalyticsStatus")).to_contain_text("disabled")
