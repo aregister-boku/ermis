@@ -1,6 +1,6 @@
 # Beginner Greek • instructor review
 
-[Open the independent preview](https://aregister-boku.github.io/ermis/staging/independent/). Use sample answers only. Keep personal notes and learner names off the public site. No review has been recorded yet.
+[Open the independent preview](https://aregister-boku.github.io/ermis/staging/independent/). Use sample answers only. Keep personal notes and learner names off the public site. The instructor has shared feedback on accent placement. Formal item review remains open.
 
 **Goal for one hour** — identify what learners can use independently between classes. For each example, mark **keep**, **revise** or **teach later**. For a revision, write the wording you would use with a beginner. For an unexpected response, keep the prompt and the reply together.
 
@@ -28,7 +28,11 @@ Choose Guided mode and try one exchange per conversation. Try a second wording t
 
 Check whether the café should keep polite plural throughout. Should the class practice additional orders, for example asking for a decaf or a second drink? Record the preferred phrasing before adding it.
 
+<a id="stress-review"></a>
+
 ## 25–40 minutes • Stress and meaning
+
+**Follow-up to the December 20 conversation.** After trying an answer with a missing or misplaced accent, what would you change about the way Ermis shows the correct stress? Which differences should affect credit for a beginner? Record the example, intended meaning and recommended grade below.
 
 In Practice, compare **της πατατας** with **της πατάτας**, and **ο ωμός** with **ο ώμος**. Does the first pair need a spelling tip only? For the second, should the meaning difference block full credit in this context? Flag any word where context makes the intended answer clear despite the accent.
 

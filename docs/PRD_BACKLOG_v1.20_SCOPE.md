@@ -25,6 +25,14 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 - Explain daily first answers, repeated tries, recall after a week and three-day recall in plain language. Keep the existing calculations and the separate requirements for Alpha and the section badges.
 - Give beginners part of the word or a parallel verb form when they ask for help. Automated checks cover all 108 present-tense prompts. Keep the original bank, accepted answers, hint disclosure, saved work and earned awards intact.
 
+### Accent grading · ERM-075 feedback and ERM-016 follow-up
+
+On December 20, 2026, the instructor reported difficulty placing Greek accents correctly. As the owner began working toward section badges, she drew on that feedback and her own practice to change how Ermis grades stress placement.
+
+Since v1.24.0, Practice gives full credit for an otherwise accepted answer with a missing, extra or misplaced stress mark and shows the accented form. A listed contrast that changes meaning still receives **Almost correct**. An unaided correct answer with an accent tip counts toward a section badge. A correct answer after a hint counts toward Alpha to Omega only. Earlier grades and earned awards stay intact.
+
+**Open follow-up.** Ask the instructor whether the tip makes the correct stress clear and which [meaning contrasts](INSTRUCTOR_REVIEW.md#stress-review) should affect credit in context. Record each decision separately. See the [feedback record](review/ERM-016_OWNER_DECISION_AND_TEACHER_PILOT.md#accent-feedback).
+
 ### ERM-104 · Shipped in v1.26.2 from independent staging 48
 
 - ERM-083/086. Show verb and noun cues for all five sentence exercises and shape or spelling cues on all 73 alphabet prompts. Check the garden example with Eleni.

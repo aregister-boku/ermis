@@ -17,3 +17,15 @@ Use the validated staging candidate and a clean demonstration profile without re
 ## Proposed follow-up
 
 Record feedback by stable question ID or feature, severity, reviewer, date and candidate version. Correct and retest material defects before acceptance. Obtain explicit teacher feedback on classroom pilot suitability; do not treat silence as approval. Confirm privacy, rights and restricted-access requirements before inviting learners. Reconcile this decision into the Word PRD and Excel backlog at the next documentation update.
+
+<a id="accent-feedback"></a>
+
+## December 20, 2026 · Instructor feedback on accents
+
+**Source.** Andrea Register’s December 27 account of her Sunday conversation with Eleni, paraphrased here for ERM-075.
+
+**Instructor feedback.** Eleni reported difficulty placing Greek accent marks correctly.
+
+**Owner experience and decision.** When Andrea began working toward section badges, she drew on Eleni’s feedback and her own practice to change the grading rule in Practice so a learner who recalls the right word can earn credit and see the correct stress. For example, **της πατατας** earns credit with a tip showing **της πατάτας**. A listed distinction such as **μάτια** (eyes) versus **ματιά** (glance) can change the intended word and still affects the grade. The change shipped in [v1.24.0](https://github.com/aregister-boku/ermis/pull/110) and applies to newly graded answers.
+
+**Review status.** The conversation identifies a usability problem. Eleni’s assessment of the revised feedback and individual exceptions remains open under ERM-016. Use the [stress review worksheet](../INSTRUCTOR_REVIEW.md#stress-review) to record her recommendations.
