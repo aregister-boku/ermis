@@ -23,7 +23,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.3" if PRODUCTION else "v1.26.4-rc.52")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.3" if PRODUCTION else "v1.26.4-rc.53")
         if not PRODUCTION:
             expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
             manifest = context.request.get(base + "manifest.webmanifest").json()
@@ -148,6 +148,7 @@ try:
         if not PRODUCTION:
             with page.expect_download() as saved:
                 page.locator(".badge-backup button").click()
+            assert saved.value.suggested_filename == f"ermis-backup-{page.evaluate('today()')}.json"
             backup_data = json.loads(saved.value.path().read_bytes())
             assert backup_data["events"] == page.evaluate("S.events")
             assert "daily" in backup_data["earnedBadges"]
@@ -371,7 +372,9 @@ try:
             with tempfile.TemporaryDirectory() as folder:
                 with test.expect_download() as dl:
                     test.get_by_role("button",name="Download a backup first").click()
-                path=Path(folder)/'saved.json'
+                path=Path(folder)/dl.value.suggested_filename
+                if not PRODUCTION:
+                    assert path.name == f"ermis-backup-{test.evaluate('today()')}.json"
                 dl.value.save_as(path)
                 if not PRODUCTION:
                     # Separate cookie/storage jar, not a simulation of Safari eviction.
@@ -382,16 +385,18 @@ try:
                     assert other.evaluate("S.events.length===0")
                     other.locator('#iphoneTip').click()
                     other.locator('#iphoneGuide button').click()
-                    for attempt in range(2):
+                    legacy_path=Path(folder)/"athena-backup-2026-12-27.json"
+                    legacy_path.write_bytes(path.read_bytes())
+                    for source in (legacy_path, path):
                         other.evaluate("document.getElementById('backupStatus').textContent=''")
-                        other.locator('#restore').set_input_files(path)
+                        other.locator('#restore').set_input_files(source)
                         expect(other.locator('#backupStatus')).to_contain_text('Backup merged and saved successfully')
                         other.reload()
                         assert other.evaluate("S.events.length===517 && S.earnedBadges.length===9 && S.realLife.hermes")
                         assert other.evaluate("S.events.map(e=>e.id).sort()") == test.evaluate("S.events.map(e=>e.id).sort()")
                         other.get_by_role("button",name="Manage my data").click()
                     other.close()
-                    print("PASS isolated browser restore twice, 517 distinct answers and ten awards")
+                    print("PASS Athena and Ermis filenames restored in isolated browser, 517 distinct answers and ten awards")
                 test.locator('#ackReset').check()
                 with test.expect_navigation():
                     test.locator('#eraseProgress').click()

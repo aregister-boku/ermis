@@ -32,6 +32,11 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 - ERM-004. Pause conflicting tabs without alarm. Keep storage errors visible. Offer JSON backup, cancellation and explicit confirmation before a local reset. Refuse to reset a stale profile. Test restoration of all ten awards.
 - Before wider use, review the [instructor examples](INSTRUCTOR_REVIEW.md), confirm the first [recap](CLASS_RECAPS.md) and document permission, then pursue the consented pilot below. No instructor sign-off, recap publication or pilot outcomes are implied.
 
+### Independent staging 53 · Pre-classmate checks
+
+- ERM-004/061. Export `ermis-backup-YYYY-MM-DD.json`. Preserve existing filenames on import, saved answers and badges. Confirm recovery only after reading back the saved profile. [Physical iPhone verification](IPHONE_STORAGE.md) and an owner-provided private support contact remain open.
+- ERM-016/094/100. Use English recall cues for all 18 εγώ items. Keep IDs, optional pronouns and answer variants stable. Exclude answers to the old prompts from a pilot baseline. Review the revised prompts with the instructor before selecting baseline items.
+
 ### Independent staging 51 · Recovery release checks
 
 Require a public-safe support route, raw download and older-profile recovery checks before promotion. Keep the original during private-note migration. Show answered and skipped Talk turns separately, align the Progress navigation label and preview the Help release note. No change to grades, award rules or classroom access.

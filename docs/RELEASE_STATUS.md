@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.3 · Safer progress recovery · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 52 / v1.26.4-rc.52 · iPhone backups · production baseline v1.26.3. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 53 / v1.26.4-rc.53 · Backups and verb practice · production baseline v1.26.3. |
+
+## December 27 — Independent staging 53 · Backups and verb practice
+
+Use dated Ermis backup names and continue to read older Athena JSON files. Explain duplicates in words and confirm verified recovery before returning to practice. All 18 first-person singular verb questions now ask for recall from English. [Physical iPhone checks and a private support route](IPHONE_STORAGE.md) are pending. Keep the candidate off production.
 
 ## December 27 — Independent staging 52 · iPhone backups
 
