@@ -26,6 +26,16 @@ Copy into the issue or PR before implementation. Keep effort logs private until 
 - Test links, actual results, untested paths and rollback
 - Human decision, date, deployed version if applicable and follow-up date
 
+## Using the [private working register](https://aregister-boku.github.io/ermis/delivery/register.html)
+
+The page is public. Entries stay in the current browser profile on this origin and can be read by anyone with access to that profile or scripts on this origin. Keep names, private messages, credentials and learner records out. Use the same device and browser. Save explicitly and download a private JSON backup after each decision. Restore replaces the working view after confirmation. Verify the summary before saving. Never commit backups.
+
+1. Open C1 at the start of the next learner-facing requirement. Continue through C5 in start order. Exclude dashboard setup and documentation. Keep a rejected first attempt as Revision required even if later accepted. Record abandoned work in its original slot.
+2. Record human time while working. All times are UTC to the minute. Update cumulative minutes, evidence and attributable cost at each review. Do not infer missing values from PR timestamps.
+3. Add one defect per distinct symptom. Triage reports, link the change where known and record exact version strings. Retain duplicates with a reference to the original. A merged fix stays Fixed until verified on the affected environment. Record verification evidence and time.
+4. Review after five decisions. For each release count confirmed production defects detected from publication inclusive through day 14 exclusive. Check coverage before interpreting zero. Recovery uses verified production cases only. The reviewed historical PR evidence stays separate.
+5. Run `node tests/register.cjs` and `node tests/delivery.cjs` before changing register calculations.
+
 ## Prospective delivery baseline
 
 Start with the next five consecutive product changes entering implementation. Count one independently accepted requirement per row, grouping all its commits and retries. Log abandoned work separately and disclose its effort. Keep documentation-only changes separate. Never reconstruct labor from commit timestamps.
