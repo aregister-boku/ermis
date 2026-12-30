@@ -19,6 +19,15 @@
 <input id="search" type="search" aria-label="Search pull requests" placeholder="Search title, PR or version">
 <p id="count" role="status"></p><div class="scroll"><table><thead><tr><th>PR</th><th>UTC</th><th>Purpose</th><th>Change and evidence</th><th>Open time</th></tr></thead><tbody id="body"></tbody></table></div>
 <div class="row spread"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+<section style="margin-top:20px"><div class="row spread"><h2>Recent merges to main</h2><button id="refresh">Refresh GitHub</button></div>
+<p class="muted">Since Dec 30, 2026 UTC · Latest five found among the 100 most recently updated closed PRs. Separate from the reviewed historical totals above.</p>
+<p id="fresh" role="status"></p><div id="recent"></div></section>
+<div class="grid">
+<section><h2>AI delivery economics</h2><p>Enter totals for the same set of reviewed changes. Include correction time in active minutes.</p>
+<div id="labor"></div><p id="effort" role="status"></p><small>Private calculation · No inputs saved or submitted</small></section>
+<section><h2>Classroom benefits</h2><p>Pilot pending. Use aggregate counts to explore the proposed targets. No participant results have been published.</p>
+<div id="pilot"></div><p id="outcome" role="status"></p><small>Seven-day recall includes eligible assisted checks in the denominator. Only correct unaided checks earn credit.</small></section>
+</div><button id="erase">Clear calculator inputs</button>
 <details><summary>Measurement limits and next review</summary><p>PR volume describes activity. AI contribution, labor savings, first-pass acceptance and hours spent correcting work remain unmeasured. Record active human minutes, corrections and acceptance decisions for five consecutive changes. Review linked production defects after 14 complete days.</p><p>Release work includes an unversioned promotion. Version counts cover selected versioned PRs only. The delivery mix uses one judgment-based category per PR. Educational outcomes require a separate approved pilot.</p></details>
 <footer class="row"><a href="https://github.com/aregister-boku/ermis/blob/main/docs/ERM-105_HISTORY.md">Methodology</a><a href="https://github.com/aregister-boku/ermis/blob/main/docs/ERM-105_REWORK.md">Classification</a><a href="https://github.com/aregister-boku/ermis/blob/main/docs/ERM-105_RELEASE_QUALITY.md">Release evidence</a><a href="https://github.com/aregister-boku/ermis/blob/main/docs/AI_DELIVERY.md">Governance</a></footer>
 </main>
@@ -63,4 +72,44 @@ $('search').oninput=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};
 $('clear').onclick=()=>{clearList();table()};$('reset').onclick=()=>{$('period').selectedIndex=0;$('measure').selectedIndex=0;clearList();draw()};
 $('paths').innerHTML=data.paths.map(([x,y,m])=>'<p class="row spread"><span>'+link(x)+' → '+link(y)+'</span><strong>'+duration(m*60)+'</strong></p>').join('');
 draw();
+const saved=[[144,"ERM-105 · Interactive AI Delivery Excellence dashboard","2026-12-30T16:52:51Z"],[143,"ERM-105 · Trace corrections to production and candidate evidence","2026-12-30T16:46:08Z"],[142,"ERM-070 metric contract tests and ERM-105 rework classification","2026-12-30T07:29:47Z"],[141,"ERM-105 · Reconstruct delivery history and document five corrective decisions","2026-12-30T07:23:40Z"],[140,"Start ERM-105 AI Delivery Excellence and refine PRD backlog","2026-12-30T07:18:26Z"]];
+function displayRecent(items,label){
+ $('fresh').textContent=label;
+ $('recent').innerHTML=items.slice(0,5).map(([n,t,d])=>'<p>'+link(n)+' · '+esc(d.slice(0,10))+' · '+esc(t)+'</p>').join('')||'No matching merges in this sample.';
+}
+async function refresh(){
+ $('refresh').disabled=true;
+ try{
+  const response=await fetch('https://api.github.com/repos/aregister-boku/ermis/pulls?state=closed&sort=updated&direction=desc&per_page=100',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error();
+  const result=await response.json();
+  const items=result.filter(x=>x.base.ref==='main'&&x.merged_at>='2026-12-30T00:00:00Z'&&Number.isInteger(x.number))
+   .map(x=>[x.number,x.title,x.merged_at]).sort((a,b)=>b[2].localeCompare(a[2]));
+  displayRecent(items,'GitHub checked '+new Date().toUTCString());
+ }catch{displayRecent(saved,'GitHub unavailable · Saved Dec 30 snapshot through PR #144')}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=refresh;
+displayRecent(saved,'Saved Dec 30 snapshot through PR #144');
+if(typeof location!=='undefined'&&location.protocol==='https:')refresh();
+const fields=['Reviewed changes','Accepted on first pass','Active human minutes','Correction minutes','AI spend (USD)','Pilot participants','Finished first practice','Eligible seven-day checks','Correct without help'];
+function calc(a,b,kind){
+ if(a===null||b===null)return 'Awaiting counts';
+ if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0||!Number.isInteger(b)&&kind!=='time'||kind==='count'&&!Number.isInteger(a)||kind!=='cost'&&a>b)return 'Check inputs';
+ if(!b)return 'No denominator';
+ return kind==='cost'?'$'+(a/b).toFixed(2):(100*a/b).toFixed(1)+'%';
+}
+function compute(){
+ const [n,pass,minutes,rework,cost,people,done,checks,hits]=fields.map((_,i)=>{
+ const el=$('f'+i);return el.validity?.badInput?NaN:el.value===''?null:Number(el.value)});
+ $('effort').textContent='First pass · '+calc(pass,n,'count')+' | Rework · '+calc(rework,minutes,'time')+' | AI spend per change · '+calc(cost,n,'cost');
+ $('outcome').textContent='Activation · '+calc(done,people,'count')+' (target 80%) | Recall · '+calc(hits,checks,'count')+' (target 70%)';
+}
+fields.forEach((name,i)=>{
+ const box=i<5?'labor':'pilot';
+ $(box).innerHTML+='<label class="row spread" style="margin-bottom:8px">'+name+'<input autocomplete="off" style="width:110px" type="number" min="0" step="'+(i>=2&&i<=4?'any':'1')+'" id="f'+i+'"></label>';
+});
+fields.forEach((_,i)=>$('f'+i).oninput=compute);
+$('erase').onclick=()=>{fields.forEach((_,i)=>$('f'+i).value='');compute()};
+compute();
 </script></html>
