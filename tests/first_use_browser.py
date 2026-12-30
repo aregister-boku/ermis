@@ -17,7 +17,7 @@ try:
   nav=lambda label:page.get_by_role("button",name=label,exact=True).click()
   length=lambda n:page.locator(f'[data-length="{n}"]')
   expect(page.locator("#homePracticeTitle")).to_have_text("Your first review")
-  initial=10 if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else 5
+  initial=5
   expect(length(initial)).to_have_attribute("aria-pressed","true")
   nav("Practice")
   expect(page.locator("#limit")).to_have_value(str(initial))

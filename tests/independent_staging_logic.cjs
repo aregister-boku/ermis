@@ -446,7 +446,7 @@ if(script.includes('function retainAwards(')){
  console.log('PASS 78 sentence and letter hints, all 11 stress exceptions, matching Talk contrasts');
 }
 
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+{
  const seed=[];
  const initial=new Function('seed',line('const defaultState=')+';return defaultState()')(seed);
  const lengthFor=new Function('S',line('function preferredPracticeLength()')+';return preferredPracticeLength()');

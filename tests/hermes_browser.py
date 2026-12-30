@@ -44,7 +44,7 @@ try:
         page.goto(base+"conversation/index.html")
         if not production:
             expect(page.locator("#setup")).to_contain_text("Ermis accepts natural alternatives")
-            expect(page.get_by_text("v1.26.4-rc.55 · Staging 55 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.26.5-rc.56 · Staging 56 · No saved history")).to_be_visible()
         for mode in ("guided", "independent"):
             page.locator(f'input[value="{mode}"]').check()
             page.get_by_role("button", name="Start conversation").click()
@@ -437,7 +437,7 @@ try:
         # Only test discovery after the privacy checks above: existing staging app has its own consent system.
         page.goto(base+"index.html")
         if production:
-            expect(page.locator(".release-version")).to_contain_text("v1.26.4")
+            expect(page.locator(".release-version")).to_contain_text("v1.26.5")
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             expect(page.get_by_role("button",name="Talk to Ermis",exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -455,7 +455,7 @@ try:
             entry.press("Enter")
             expect(page.get_by_role("heading",name="Talk to Ermis")).to_be_visible()
             expect(page.get_by_role("link",name="Back to Ermis",exact=True)).to_be_visible()
-            expect(page.get_by_text("Conversation preview · v1.26.4 · No saved history")).to_be_visible()
+            expect(page.get_by_text("Conversation preview · v1.26.5 · No saved history")).to_be_visible()
             before=page.evaluate("JSON.stringify(localStorage)")
             page.get_by_role("button",name="Start conversation").click()
             answer("Γεια σου!")

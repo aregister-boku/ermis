@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.4" if PRODUCTION else "v1.26.4-rc.55")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.5" if PRODUCTION else "v1.26.5-rc.56")
         if not PRODUCTION:
             # Separate ephemeral profile, no writes to the weekly fixture or live site.
             with browser.new_context() as fresh:
@@ -42,10 +42,10 @@ try:
         note.locator("summary").press("Enter")
         expect(note.locator("p").first).to_be_visible()
         if not PRODUCTION:
-            expect(note.locator("summary")).to_have_text("What’s new in v1.26.4-rc.55 · Five-question start")
+            expect(note.locator("summary")).to_have_text("What’s new in v1.26.5-rc.56 · Five-question start")
             expect(note).to_contain_text("New learners start with five questions.")
         else:
-            expect(note).to_contain_text("What’s new in v1.26.4")
+            expect(note.locator("summary")).to_have_text("What’s new in v1.26.5 · Five-question start")
         expect(note).to_contain_text("older Athena backups still work")
         note.locator("summary").click()
         expect(note.locator("p").first).to_be_hidden()
@@ -237,7 +237,7 @@ try:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
-            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.26.4" if PRODUCTION else "conversation/index.html")
+            expect(page.get_by_role("link",name="Start a conversation with Ermis")).to_have_attribute("href","conversation/index.html?release=1.26.5" if PRODUCTION else "conversation/index.html")
             page.get_by_role("button",name="Progress",exact=True).click()
             expect(page.get_by_role("heading",name="Section badges")).to_be_visible()
             expect(page.locator("#sectionAchievements article")).to_have_count(8)
@@ -404,7 +404,7 @@ try:
         expect(page.locator('#progressSummary')).to_contain_text('2 of 2 right without help after a week away')
         assert not errors,errors
         if PRODUCTION:
-            for prior_version,prior_sha in (("v1.18.1","2a75b05489f743518ebbfb8f2037e27466e9002a"),("v1.22.0","a599beb89bbbd13c0d481663de4ba5a04266c3ed"),("v1.23.0","c13b8b8c5b5decb7fd4261f79505b1219aa8b4f3"),("v1.23.1","6d82c81a24e75990c129cf6568db94bc9caaf468"),("v1.24.0","f0bb097b8061b32d7c3aee81fc445dcc8f22faf6"),("v1.25.0","41e2ea7f6cfa6dd2bb3137baf264c2fdb8ee6d8e"),("v1.25.1","16ac5401e0bea3467bd0f216321de1c32676047f"),("v1.26.0","eaddbbcd5e23e799de863bfdb356004ec660b01d"),("v1.26.1","fe74b0ea0f630666e5c7811196b05f6e35f71fcc"),("v1.26.2","adf1893583603696773dc606dda9c0df25f21579"),("v1.26.3","2f0c08845b0a3039b02d76bf011ab56f005dc39f")):
+            for prior_version,prior_sha in (("v1.18.1","2a75b05489f743518ebbfb8f2037e27466e9002a"),("v1.22.0","a599beb89bbbd13c0d481663de4ba5a04266c3ed"),("v1.23.0","c13b8b8c5b5decb7fd4261f79505b1219aa8b4f3"),("v1.23.1","6d82c81a24e75990c129cf6568db94bc9caaf468"),("v1.24.0","f0bb097b8061b32d7c3aee81fc445dcc8f22faf6"),("v1.25.0","41e2ea7f6cfa6dd2bb3137baf264c2fdb8ee6d8e"),("v1.25.1","16ac5401e0bea3467bd0f216321de1c32676047f"),("v1.26.0","eaddbbcd5e23e799de863bfdb356004ec660b01d"),("v1.26.1","fe74b0ea0f630666e5c7811196b05f6e35f71fcc"),("v1.26.2","adf1893583603696773dc606dda9c0df25f21579"),("v1.26.3","2f0c08845b0a3039b02d76bf011ab56f005dc39f"),("v1.26.4","d881b3300a656990fa4d0c7786aecffeefacc976")):
                 # Upgrade and rollback an actual preceding root on the same isolated local origin.
                 # Source is an actual accepted production commit, not a handwritten backup.
                 prior=subprocess.check_output(["git","show",prior_sha+":index.html"],cwd=ROOT)
@@ -429,7 +429,7 @@ try:
                 assert old.evaluate("ermisAnalytics.read()==='no'")
                 old.get_by_role("button",name="Practice",exact=True).click()
                 old.locator("#mode").select_option("topic-body")
-                old.locator("#limit").select_option("5")
+                old.locator("#limit").select_option("10" if prior_version=="v1.26.4" else "5")
                 old.locator("#sessionStart").click()
                 old.wait_for_function("!!session && !!current && !startingPractice")
                 old.locator("#answer").fill(old.evaluate("current.q.answers[0]"))
@@ -440,10 +440,11 @@ try:
                 old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==="+repr("retained synthetic "+prior_version+" draft"))
                 baseline=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
                 old.goto(base)
-                expect(old.locator(".release-version")).to_contain_text("v1.26.4")
+                expect(old.locator(".release-version")).to_contain_text("v1.26.5")
                 assert old.evaluate("ermisAnalytics.read()==='no'")
                 expect(old.locator("#ermisAnalyticsNotice")).to_be_hidden()
                 old.wait_for_function("!!session && !!current")
+                if prior_version=="v1.26.4": assert old.evaluate("S.lastPracticeLimit===10 && session.target===10")
                 old.get_by_role("button",name="Practice",exact=True).click()
                 expect(old.locator("#answer")).to_have_value("retained synthetic "+prior_version+" draft")
                 assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==baseline
@@ -451,19 +452,19 @@ try:
                 old.locator("#submitAnswer").click()
                 old.wait_for_function("checked")
                 old.locator('#feedback [data-practice-action="next"]').click()
-                old.locator("#answer").fill("retained synthetic v1.26.4 draft")
-                old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.26.4 draft'")
+                old.locator("#answer").fill("retained synthetic v1.26.5 draft")
+                old.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='retained synthetic v1.26.5 draft'")
                 updated=old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")
                 assert len(updated["events"])==len(baseline["events"])+1 and updated["events"][:-1]==baseline["events"]
-                assert updated["events"][-1]["applicationVersion"]=="1.26.4"
+                assert updated["events"][-1]["applicationVersion"]=="1.26.5"
                 old.goto(previous_url)
                 old.wait_for_function("!!session && !!current")
                 old.get_by_role("button",name="Practice",exact=True).click()
-                expect(old.locator("#answer")).to_have_value("retained synthetic v1.26.4 draft")
+                expect(old.locator("#answer")).to_have_value("retained synthetic v1.26.5 draft")
                 assert old.evaluate("({events:structuredClone(S.events),session:session.id,item:current.q.id,key:KEY,queue:session.queue.map(x=>x.q.id)})")==updated
                 assert not old_errors,old_errors
                 migration.close()
-                print(f"PASS same-origin {prior_version} to v1.26.4 upgrade and rollback with original/added history and typed draft")
+                print(f"PASS same-origin {prior_version} to v1.26.5 upgrade and rollback with original/added history and typed draft")
         browser.close()
         print("PASS fresh weekly topic selection, empty state, scoped practice/reinforcement, refresh recovery, saved lesson workflow")
 finally:
