@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ermis · AI Delivery Excellence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#183634;font:15px/1.5 system-ui,sans-serif}main,header>div{max-width:1160px;margin:auto;padding:28px}header{background:#123c39;color:white;border-bottom:4px solid #d8ae61}h1,h2,p{margin:0 0 10px}h1{font:normal clamp(32px,5vw,53px) Georgia}h2{font:normal 25px Georgia}header p{color:#c7ded6}small,label,th{font-size:12px;font-weight:650;letter-spacing:.04em}header small{color:#efcc88;letter-spacing:.16em}a{color:#12645e;text-underline-offset:3px}button,select,input{font:inherit;color:inherit;border:1px solid #abbeb7;border-radius:7px;background:white;padding:9px 12px;max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#dceee7}*:focus-visible{outline:3px solid #c27016;outline-offset:2px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.stats{grid-template-columns:repeat(4,1fr)}article,section{background:white;border:1px solid #dbe1db;border-radius:13px;padding:21px;min-width:0}b{display:block;font:normal 35px Georgia;margin:7px 0;font-variant-numeric:tabular-nums}.muted,article span{font-size:13px;color:#506762}.bars{display:flex;gap:3px;height:216px;align-items:end;margin:12px 0}.bars button{flex:1;padding:0;border:0;background:transparent;font-size:11px;min-width:0}.bars i{display:block;background:#22776d;margin:4px auto;width:80%;border-radius:4px 4px 0 0}.bars button:hover i,.bars button[aria-pressed=true] i{background:#bf712f}.bar{display:grid;grid-template-columns:110px 1fr 30px;gap:9px;align-items:center;text-align:left;width:100%;padding:6px;border:0;font-size:14px}.bar i{background:#257b70;height:10px;border-radius:4px}.bar strong{text-align:right}.quality .bar i{background:#b36828}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:10px 6px;border-bottom:1px solid #e2e7df}td:first-child{white-space:nowrap}.scroll{overflow:auto}summary{font-weight:650}details{margin:16px 0}#count{margin:12px 0}footer{margin:22px 0} @media(max-width:760px){main,header>div{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}article,section{padding:13px}.bars{gap:1px}.bars button{font-size:10px}b{font-size:28px}}
+</style>
+<header><div><small>ΕΡΜΗΣ　/　ENGINEERING REVIEW</small><h1>AI Delivery Excellence</h1><p>Ermis Greek class companion · Historical snapshot · 9–29 December 2026 UTC</p></div></header>
+<main>
+<div class="row spread"><label>Reporting period　<select id="period"><option value="9,29">All 21 days</option><option value="9,15">Dec 9–15</option><option value="16,22">Dec 16–22</option><option value="23,29">Dec 23–29</option></select></label><button id="reset">Reset filters</button></div>
+<div id="stats" class="grid stats" aria-live="polite"></div>
+<div class="grid">
+<section><div class="row spread"><h2>Daily activity</h2><select aria-label="Activity measure" id="measure"><option>PR merges</option><option>Commits</option></select></div><div id="chart" class="bars"></div><p class="muted">December · Select a date to inspect PRs merged that day. Commits include merges and cannot be added to PR totals.</p></section>
+<section><h2>Delivery mix</h2><div id="mix"></div><p class="muted" id="share"></p></section>
+<section class="quality"><h2>Where issues surfaced</h2><p id="qualityText" class="muted"></p><div id="quality"></div><p class="muted">Candidate evidence shows pre-release detection. Earlier exposure may be unknown. Controls cover tests and documentation. These counts cannot establish a defect escape rate.</p></section>
+<section><h2>Correction to promotion</h2><p class="muted">Three documented paths · Full snapshot, independent of period filters</p><div id="paths"></div><p class="muted">From correction PR opening to promotion merge. Actual detection and recovery times remain unknown.</p></section>
+</div>
+<section id="ledger"><div class="row spread"><h2>Pull request explorer</h2><button id="clear">Clear drill-down</button></div>
+<p class="muted">Select a chart bar to filter this table. Select the same bar to clear it. Search applies to this table only.</p>
+<input id="search" type="search" aria-label="Search pull requests" placeholder="Search title, PR or version">
+<p id="count" role="status"></p><div class="scroll"><table><thead><tr><th>PR</th><th>UTC</th><th>Purpose</th><th>Change and evidence</th><th>Open time</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="row spread"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+<details><summary>Measurement limits and next review</summary><p>PR volume describes activity. AI contribution, labor savings, first-pass acceptance and hours spent correcting work remain unmeasured. Record active human minutes, corrections and acceptance decisions for five consecutive changes. Review linked production defects after 14 complete days.</p><p>Release work includes an unversioned promotion. Version counts cover selected versioned PRs only. The delivery mix uses one judgment-based category per PR. Educational outcomes require a separate approved pilot.</p></details>
+<footer class="row"><a href="https://github.com/aregister-boku/ermis/blob/main/docs/ERM-105_HISTORY.md">Methodology</a><a href="https://github.com/aregister-boku/ermis/blob/main/docs/ERM-105_REWORK.md">Classification</a><a href="https://github.com/aregister-boku/ermis/blob/main/docs/ERM-105_RELEASE_QUALITY.md">Release evidence</a><a href="https://github.com/aregister-boku/ermis/blob/main/docs/AI_DELIVERY.md">Governance</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const link=n=>'<a href="https://github.com/aregister-boku/ermis/pull/'+n+'">#'+n+'</a>';
+const duration=s=>s>=3600?Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m':Math.floor(s/60)+'m '+s%60+'s';
+let filter='',page=0,rows=[];
+function draw(){
+ const [a,b]=$('period').value.split(',').map(Number);
+ rows=data.prs.filter(r=>r.day>=a&&r.day<=b);
+ const days=data.days.slice(a-9,b-8), times=rows.map(r=>r.seconds).sort((x,y)=>x-y),n=times.length;
+ const median=Math.round((times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2);
+ $('stats').innerHTML=[['Commits',days.reduce((x,y)=>x+y),days.filter(Boolean).length+' active dates'],['Merged PRs',n,'By merge date'],['Versioned releases',rows.filter(r=>r.version).length,'Selected promotion PRs'],['Median open time',duration(median),'PR opening to merge']].map(([k,v,t])=>'<article><small>'+k+'</small><b>'+v+'</b><span>'+t+'</span></article>').join('');
+ const values=days.map((x,i)=>$('measure').value==='Commits'?x:rows.filter(r=>r.day===a+i).length);
+ $('chart').innerHTML=values.map((v,i)=>'<button data-key="day:'+ (a+i)+'" aria-label="Dec '+(a+i)+', '+v+' '+$('measure').value+'">'+v+'<i style="height:'+Math.max(2,165*v/Math.max(1,...values))+'px"></i>'+(a+i)+'</button>').join('');
+ function bars(id,key,list){
+ const counts=list.map(k=>rows.filter(r=>r[key]===k).length);
+ $(id).innerHTML=list.map((k,i)=>'<button class="bar" data-key="'+key+':'+k+'">'+k+'<i style="width:'+100*counts[i]/Math.max(1,...counts)+'%"></i><strong>'+counts[i]+'</strong></button>').join('');
+ }
+ bars('mix','category',['Feature','Release','Documentation','Refinement','Correction','Mixed','Validation']);
+ bars('quality','status',['Released','Candidate','Control','Unknown']);
+ const c=rows.filter(r=>r.category==='Correction').length,q=rows.filter(r=>r.status).length;
+ $('share').textContent=(100*c/n).toFixed(1)+'% primarily corrective · '+(100*q/n).toFixed(1)+'% including mixed work. PR share cannot measure hours.';
+ $('qualityText').textContent=q+' corrective or mixed PRs in this period';
+ table();
+}
+function table(){
+ document.querySelectorAll('[data-key]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.key===filter)));
+ const [k,v]=filter.split(':'),term=$('search').value.trim().toLowerCase();
+ const list=rows.filter(r=>(!filter||String(r[k])===v)&&('#'+r.id+' '+r.title+' '+r.version).toLowerCase().includes(term)).reverse();
+ $('count').textContent=(filter?(k==='day'?'Dec ':'')+v+' · ':'')+list.length+' of '+rows.length+' PRs';
+ $('body').innerHTML=list.slice(page*10,page*10+10).map(r=>'<tr><td>'+link(r.id)+'</td><td>Dec '+r.day+'</td><td>'+r.category+'</td><td>'+esc(r.title)+(r.status?'<div class="muted">'+r.status+' · '+esc(r.note)+'</div>':'')+'</td><td>'+duration(r.seconds)+'</td></tr>').join('');
+ $('prev').disabled=!page;$('next').disabled=page*10+10>=list.length;
+ $('page').textContent=list.length?'Page '+(page+1)+' of '+Math.ceil(list.length/10):'No matches';
+}
+function clearList(){filter='';page=0;$('search').value='';}
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-key]');if(btn){const old=filter;clearList();filter=old===btn.dataset.key?'':btn.dataset.key;table();$('ledger').scrollIntoView();$('search').focus({preventScroll:true})}});
+$('period').onchange=()=>{clearList();draw()};$('measure').onchange=()=>{clearList();draw()};
+$('search').oninput=()=>{page=0;table()};$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};
+$('clear').onclick=()=>{clearList();table()};$('reset').onclick=()=>{$('period').selectedIndex=0;$('measure').selectedIndex=0;clearList();draw()};
+$('paths').innerHTML=data.paths.map(([x,y,m])=>'<p class="row spread"><span>'+link(x)+' → '+link(y)+'</span><strong>'+duration(m*60)+'</strong></p>').join('');
+draw();
+</script></html>
