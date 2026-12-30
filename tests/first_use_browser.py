@@ -17,9 +17,10 @@ try:
   nav=lambda label:page.get_by_role("button",name=label,exact=True).click()
   length=lambda n:page.locator(f'[data-length="{n}"]')
   expect(page.locator("#homePracticeTitle")).to_have_text("Your first review")
-  expect(length(10)).to_have_attribute("aria-pressed","true")
+  initial=10 if os.getenv("ERMIS_PRODUCTION_CANDIDATE")=="1" else 5
+  expect(length(initial)).to_have_attribute("aria-pressed","true")
   nav("Practice")
-  expect(page.locator("#limit")).to_have_value("10")
+  expect(page.locator("#limit")).to_have_value(str(initial))
   assert page.locator("#limit option").all_text_contents()==["5","10","20"]
   page.locator("#limit").select_option("20")
   nav("Home")
