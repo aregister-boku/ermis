@@ -14,6 +14,8 @@ Acceptance — verify 1 of 5 on a clean profile, finish five and inspect the sum
 
 **Owner UAT · Dec 30 · Hold production.** Answers 114 → 119 and first tries 34/31/27 → 36/33/28 reconciled. Alpha 53 independent + 19 hinted-only = 72 of 517. Same question and draft survived Home → Continue, reload → Continue and Previous → Return. Treat the reported draft defect as fixed in these paths. Talk skip-only credited no answers. Real Life isolation, stress coaching, support address, iPhone guidance and unpublished recaps checked. Physical iPhone, audio and import/restore were outside this manual pass. Independent first-use browser tests cover a clean start without resetting an existing profile. Do not promote without a separate owner decision.
 
+**Owner retest · #149 · Technical pass, release decision pending.** The rc.55 Help note and backup guidance were verified. One hinted success moved answers 119 → 120 and first tries 97 → 98 (36 / 34 / 28). Alpha reconciled to 55 independent + 21 hint-only = 76 of 517. Draft and hint resumed after reload. Four skipped Talk turns gave zero credit. Real Life remained isolated. Support, unpublished recaps and iPhone guidance were intact. No new regression reported. See [release identity](RELEASE_STATUS.md). Neither ERM-106 nor a label-only bump is required for C1. Keep the hold until separate authorization.
+
 ### ERM-106 · Progressive hints · P1 backlog
 
 Repeated requests currently repeat the same hint. Define a short first cue and a distinct second cue where available. Label the next action, announce the changed guidance and show a clear final state when no further cue exists. Preserve assisted grading, do not disclose the whole answer, and test keyboard and screen-reader behavior. Separate from C1.

@@ -9,6 +9,10 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 30 — Independent staging 55 · C1
 
+**Technical checks passed · Production hold remains.** The tested source is [#149 at dbffc399](https://github.com/aregister-boku/ermis/commit/dbffc399f14701d09caa5a2c285dd31646f5b476), staging index blob `65b1131037d33b27ccca8a0794782732a0db02f8`. The rc.55 label spans three trees. #147 remains red. #148 corrected tests only. #149 changed Help and recorded the hold. Use this exact commit for C1 review. This explicit record resolves label ambiguity without an rc.56 build. Use a new candidate number for subsequent staging app changes. ERM-106 is separate. Await explicit owner authorization for production.
+
+Final #149 runs passed · [Regression](https://github.com/aregister-boku/ermis/actions/runs/52858079567) · [Hosted acceptance](https://github.com/aregister-boku/ermis/actions/runs/52858079577) · [Migration and rollback](https://github.com/aregister-boku/ermis/actions/runs/52858079655) · [Pages](https://github.com/aregister-boku/ermis/actions/runs/52858077526).
+
 Initialize a five-question preference on a new or explicitly reset profile. Existing records retain their preferences or legacy fallback. Owner manual pass recorded in the PRD. Production held. [#147](https://github.com/aregister-boku/ermis/pull/147) exposed stale weekly browser and analytics version assertions. Fixing those exposed a separate first-use assertion for ten. [#148](https://github.com/aregister-boku/ermis/pull/148) corrects the tests while retaining production expectations. [Regression](https://github.com/aregister-boku/ermis/actions/runs/52856309654) and [hosted acceptance](https://github.com/aregister-boku/ermis/actions/runs/52857038769) passed for the test correction. Verify the note change separately. Help now labels rc.55 above the previous production note. Roll back the staging change set together if necessary. Keep production v1.26.4 and the closed pilot unchanged.
 
 ## December 28 — Production v1.26.4 · Backups and verb practice
