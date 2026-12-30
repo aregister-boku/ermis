@@ -53,7 +53,7 @@ For every ratio show numerator and denominator. Empty denominators are unavailab
 
 [ERM-070 evidence](ERM-070_METRIC_VALIDATION.md) and [release history](RELEASE_STATUS.md) document a submitted greeting omitted when the learner ended before Continue. This could undercount participation. Count submitted replies independently of navigation. Compare sending Γεια σου and ending immediately with advancing first. Both paths should count one answer. Skipping alone should count zero answers. The register records the staging 54 check and v1.26.4 release. AI causation and repair effort are unknown.
 
-Review four further candidates against historical evidence before publication — pronoun rejection, stress handling, prompts exposing answers and documentation drift. Record the observed failure, detection, impact, fix, preventive test and source. Attribute a defect to AI only with evidence.
+[Five corrective decisions and historical delivery metrics](ERM-105_HISTORY.md) are ready for owner review. AI attribution remains unknown.
 
 ## Benefits and experiments
 
