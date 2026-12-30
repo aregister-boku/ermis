@@ -13,11 +13,11 @@ Measure whether AI-assisted delivery produces reliable changes at sustainable hu
 | Item | Priority and status | Acceptance evidence |
 |---|---|---|
 | 105-A · Governance | P0 · Draft ready | Review the responsibility matrix and worked case, then apply the change record to one real requirement with a human acceptance decision |
-| 105-B · Delivery baseline | P0 · Template ready | Five consecutive decisions with effort, first pass, rework, cycle time, cost coverage and 14-day defects. Disclose missing data and abandoned effort |
+| 105-B · Delivery baseline | P0 · [History reconstructed](ERM-105_HISTORY.md), prospective log open | Five consecutive decisions with effort, first pass, rework, cycle time, cost coverage and 14-day defects. Disclose missing data and abandoned effort |
 | 105-C · Benefits and ERM-070 | P0 · Plan drafted | Approve targets and baseline. Distinguish one-day analytics from seven-day local checks. Test days 1, 6 and 7, intervening practice, hints, duplicates and missing dates. Preserve historical semantics. Report exact question coverage until reviewed concept mapping exists |
-| 105-D · Failure review | P1 · 1 case drafted | Verify five cases with evidence, corrective decisions and preventive tests. Separate confirmed AI attribution from unknown causes |
+| 105-D · Failure review | P1 · [Five cases drafted](ERM-105_HISTORY.md), owner review pending | Verify five cases with evidence, corrective decisions and preventive tests. Separate confirmed AI attribution from unknown causes |
 | 105-E · Discovery and ERM-091–095 | P1 · Blocked by pilot gates | Record onboarding observations, interviews and four-week counts for five consenting classmates. Compare matched pre/post forms and novel applications. Log decisions on session length, class alignment, selection explanations, guidance and recovery |
-| 105-F · Maintainability and ERM-068 | P1 · Planned | CI catches a seeded version mismatch. Document architecture choices. Extract metrics first with fixture parity, then assess grading, scheduling, storage and curriculum separately. Preserve grades, awards and backups |
+| 105-F · Maintainability and ERM-068 | P1 · Planned | Verify the existing #96 guard catches a seeded version mismatch. Document architecture choices. Extract metrics first with fixture parity, then assess grading, scheduling, storage and curriculum separately. Preserve grades, awards and backups |
 | 105-G · Handoff and case study | P2 · After evidence | Independent staging exercise with intervention log. Owner approves a redacted case study covering outcomes, costs, limitations and a keep, revise or stop decision before publication |
 
 Review A–D at the next planning session. Prepare interviews now. Existing instructor, device, eligibility, consent and distribution conditions govern learner participation. Close the epic only after evidence review. A negative finding is a valid outcome.
