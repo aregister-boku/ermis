@@ -6,6 +6,12 @@
 
 This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) are dated revision 1.32 snapshots. Earlier sections below the historical boundary preserve decisions as they were made. A shipped feature can still need content review.
 
+### C1 · Five-question onboarding · Independent staging rc.55
+
+Hypothesis — a shorter first review improves completion without reducing voluntary continuation. Fresh and explicitly reset profiles start with five on Home and Practice. Keep 5, 10 and 20 selectable. Existing profiles without a valid preference retain ten. Preserve active drafts, queue size, answers, awards and consent. No production change or automatic promotion.
+
+Acceptance — verify 1 of 5 on a clean profile, finish five and inspect the summary. Select 10 and 20 and reload after each. Resume a typed draft and verify historical work survives. Record the owner decision before promotion. Compare first-review completion and voluntary next sets in a future approved cohort. No learning or productivity result claimed.
+
 ### ERM-105 · [AI Delivery Excellence #139](https://github.com/aregister-boku/ermis/issues/139) · In progress
 
 Measure whether AI-assisted delivery produces reliable changes at sustainable human effort and whether learners benefit. [Workflow, measurement definitions and experiment register](AI_DELIVERY.md). Product owner accountable. Production remains v1.26.4 and the pilot remains closed. No new telemetry, runtime AI or distribution permission.
@@ -24,7 +30,7 @@ Measure whether AI-assisted delivery produces reliable changes at sustainable hu
 | 105-J · Recent GitHub activity | Implemented | On HTTPS load or manual refresh show five newest main merges since Dec 30 from up to 100 recently updated closed PRs. Label fallback through #144 on failure. Never infer classifications or rewrite the approved baseline. |
 | 105-K · Economics and benefits | Implemented · evidence pending | Local-only aggregate inputs calculate first-pass share, rework share, AI dollars per reviewed change, activation and seven-day recall. Distinguish missing counts and zero denominators. Validate ratios. No participant data, storage or upload. Targets remain hypotheses. |
 | 105-L · [Defect register](https://aregister-boku.github.io/ermis/delivery/register.html) | P0 · Implemented | Record severity, source, environment, affected version, reproduction, status, fix, verification UTC and preventive test. Exclude duplicates and unconfirmed reports. Mark incomplete 14-day windows pending. |
-| 105-M · Five consecutive changes | P0 · Ready for C1 | Capture the next five learner-product requirements after tracker publication. Keep attempts together and abandoned work visible. Log human minutes and attributable spend privately. Report coverage and review after five decisions and again after 14-day windows close. |
+| 105-M · Five consecutive changes | P0 · C1 in progress on rc.55, C2–C5 unused | Capture the next five learner-product requirements after tracker publication. Keep attempts together and abandoned work visible. Log human minutes and attributable spend privately. Report coverage and review after five decisions and again after 14-day windows close. |
 
 **105-H operating notes.** The separate static page embeds historical repository evidence. No learner data or new telemetry. Period filters affect summaries and the PR list. Chart selections narrow the list only. From the repo root run `node scripts/build-delivery.cjs` then `node tests/delivery.cjs`. Commit the regenerated page with source changes. The tests cover calculation and interaction logic using a simulated DOM. Physical device verification remains separate.
 
