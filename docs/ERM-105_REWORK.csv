@@ -1,0 +1,126 @@
+pr,category,title,url
+1,Feature,"feat: Ermis v1.9.5 — explanatory learning and textbook Lesson 7",https://github.com/aregister-boku/ermis/pull/1
+2,Feature,"Ermis v1.10.0 — Classroom readiness",https://github.com/aregister-boku/ermis/pull/2
+3,Feature,"Ermis v1.10.7 — Consolidated review and learning feedback",https://github.com/aregister-boku/ermis/pull/3
+4,Feature,"Ermis v1.11.3 — Learning effectiveness and welcoming UX",https://github.com/aregister-boku/ermis/pull/4
+5,Feature,"Ermis v1.11.4 — Constructive grammar feedback",https://github.com/aregister-boku/ermis/pull/5
+8,Feature,"Ermis v1.11.5 — Consolidated P0 gates and grammar feedback",https://github.com/aregister-boku/ermis/pull/8
+10,Correction,"Ermis v1.11.6 — Fix false storage conflicts on refresh",https://github.com/aregister-boku/ermis/pull/10
+12,Correction,"Ermis v1.11.7 — Preserve and reconcile unfinished practice on backup restore",https://github.com/aregister-boku/ermis/pull/12
+14,Feature,"Ermis v1.11.8 — QA8 lesson scope and navigation fixes",https://github.com/aregister-boku/ermis/pull/14
+16,Release,"Classroom beta: promote tested staging candidate after regression",https://github.com/aregister-boku/ermis/pull/16
+17,Release,"Release v1.11.9 — production opt-in analytics",https://github.com/aregister-boku/ermis/pull/17
+18,Correction,"P0: correct migration rehearsal baseline without weakening isolation",https://github.com/aregister-boku/ermis/pull/18
+19,Validation,"ERM-051: isolate synthetic analytics verification and cover deployed targets",https://github.com/aregister-boku/ermis/pull/19
+20,Correction,"ERM-016/056: accept standard translation and adjective variants",https://github.com/aregister-boku/ermis/pull/20
+21,Feature,"ERM-066: separately consented sanitized error tracking",https://github.com/aregister-boku/ermis/pull/21
+22,Documentation,"Reconcile Ermis Word PRD and Excel backlog to v1.21",https://github.com/aregister-boku/ermis/pull/22
+23,Correction,"Fix stale independent feedback meaning assertions",https://github.com/aregister-boku/ermis/pull/23
+24,Validation,"Expand ERM-040 independent rotation acceptance coverage",https://github.com/aregister-boku/ermis/pull/24
+25,Refinement,"ERM-016: accept additional standard Greek lexical forms",https://github.com/aregister-boku/ermis/pull/25
+26,Refinement,"ERM-016: complete alternate noun inflections",https://github.com/aregister-boku/ermis/pull/26
+27,Refinement,"ERM-016: clarify genitive teaching and validate noun patterns",https://github.com/aregister-boku/ermis/pull/27
+28,Documentation,"ERM-016/055: reconcile candidate provenance and revision evidence",https://github.com/aregister-boku/ermis/pull/28
+29,Documentation,"ERM-016: prepare complete independent linguistic review package",https://github.com/aregister-boku/ermis/pull/29
+30,Correction,"ERM-016: implement owner review P0 corrections and genitive terminology",https://github.com/aregister-boku/ermis/pull/30
+31,Refinement,"ERM-016: improve 224 noun and verb recall hints",https://github.com/aregister-boku/ermis/pull/31
+32,Refinement,"Integrate ERM-016 completed hint improvements into main",https://github.com/aregister-boku/ermis/pull/32
+33,Documentation,"ERM-016/055: reconcile linguistic review and provenance to PR32",https://github.com/aregister-boku/ermis/pull/33
+34,Refinement,"ERM-055: independently worded alphabet reference",https://github.com/aregister-boku/ermis/pull/34
+35,Refinement,"ERM-055: revise contrast glossary wording",https://github.com/aregister-boku/ermis/pull/35
+36,Documentation,"Reconcile PRD, backlog and release decisions for teacher demonstration",https://github.com/aregister-boku/ermis/pull/36
+37,Release,"Release v1.12.0 — independent curriculum production cutover",https://github.com/aregister-boku/ermis/pull/37
+38,Documentation,"Reconcile Word PRD and Excel backlog to v1.22",https://github.com/aregister-boku/ermis/pull/38
+39,Feature,"ERM-054 — Hermes character foundation and first conversation prototype",https://github.com/aregister-boku/ermis/pull/39
+40,Correction,"Fix Hermes greeting and early self-introduction recognition",https://github.com/aregister-boku/ermis/pull/40
+41,Feature,"Add Greek pronunciation and listening to Hermes preview",https://github.com/aregister-boku/ermis/pull/41
+43,Feature,"Add Getting to Know You conversation variant with reciprocal questions",https://github.com/aregister-boku/ermis/pull/43
+44,Feature,"Add Body and Movement conversation for recent Greek lesson",https://github.com/aregister-boku/ermis/pull/44
+45,Feature,"Hermes: practice eating and drinking in body conversation",https://github.com/aregister-boku/ermis/pull/45
+46,Refinement,"Hermes: translated retry feedback and suggested responses",https://github.com/aregister-boku/ermis/pull/46
+47,Refinement,"Hermes: make written pronunciation immediately visible",https://github.com/aregister-boku/ermis/pull/47
+48,Release,"Release v1.13.0 — Hermes conversation preview",https://github.com/aregister-boku/ermis/pull/48
+49,Mixed,"P0 product review: reconcile release status and fix weekly lesson first use",https://github.com/aregister-boku/ermis/pull/49
+51,Correction,"ERM-069: avoid repeat words in five-question practice",https://github.com/aregister-boku/ermis/pull/51
+52,Validation,"ERM-070: validate learning metrics in staging 12",https://github.com/aregister-boku/ermis/pull/52
+53,Documentation,"ERM-068/069/070: reconcile v1.24 masters and pilot measurement evidence",https://github.com/aregister-boku/ermis/pull/53
+54,Release,"v1.14.0 release candidate: weekly practice and learning metrics",https://github.com/aregister-boku/ermis/pull/54
+55,Documentation,"Record v1.14.0 release verification and instructor discovery",https://github.com/aregister-boku/ermis/pull/55
+56,Feature,"Staging 13: adjective feedback, badges, illustrated Saint Basil story and Hermes tab",https://github.com/aregister-boku/ermis/pull/56
+57,Refinement,"Staging 14: distinguish story speakers and keep toolbar on one line",https://github.com/aregister-boku/ermis/pull/57
+58,Feature,"Staging 15: clickable Vocabulary, Story and Questions steps",https://github.com/aregister-boku/ermis/pull/58
+59,Refinement,"Staging 16: Talk to Ermis conversation branding",https://github.com/aregister-boku/ermis/pull/59
+60,Feature,"Staging 17: hover translations for Greek story headings",https://github.com/aregister-boku/ermis/pull/60
+61,Feature,"Staging 18: highlighted story vocabulary and true/false practice",https://github.com/aregister-boku/ermis/pull/61
+62,Feature,"Staging 19: vocabulary pronunciation on hover and tap",https://github.com/aregister-boku/ermis/pull/62
+63,Release,"Release v1.15.0: promote staging 19 stories, badges and feedback",https://github.com/aregister-boku/ermis/pull/63
+64,Documentation,"Reconcile v1.26 PRD and backlog for production v1.15.0",https://github.com/aregister-boku/ermis/pull/64
+65,Correction,"Staging 20: pronunciation tooltip and greeting spelling correction",https://github.com/aregister-boku/ermis/pull/65
+66,Correction,"Staging 20: fix pronunciation tooltip dismissal",https://github.com/aregister-boku/ermis/pull/66
+67,Release,"Release v1.15.1 — approved Staging 20 hotfix",https://github.com/aregister-boku/ermis/pull/67
+68,Documentation,"Reconcile PRD and backlog v1.27 with production v1.15.1",https://github.com/aregister-boku/ermis/pull/68
+70,Refinement,"ERM-074: Staging 21 natural Ermis dialogue",https://github.com/aregister-boku/ermis/pull/70
+71,Documentation,"Record Staging 21 ERM-074 acceptance evidence",https://github.com/aregister-boku/ermis/pull/71
+72,Correction,"ERM-074 Staging 22: nickname and greeting continuity",https://github.com/aregister-boku/ermis/pull/72
+73,Documentation,"Record Staging 22 release evidence",https://github.com/aregister-boku/ermis/pull/73
+74,Refinement,"ERM-074: reply to reciprocal questions (Staging 23)",https://github.com/aregister-boku/ermis/pull/74
+75,Correction,"ERM-074: remove repetitive reciprocal-question coaching (Staging 24)",https://github.com/aregister-boku/ermis/pull/75
+76,Release,"v1.16.0 — promote approved ERM-074 conversation improvements",https://github.com/aregister-boku/ermis/pull/76
+77,Feature,"ERM-072: searchable contextual Greek reference (Staging 25)",https://github.com/aregister-boku/ermis/pull/77
+78,Refinement,"ERM-072: refine reference search and toolbar (Staging 26)",https://github.com/aregister-boku/ermis/pull/78
+79,Release,"Release v1.17.0 — ERM-072 searchable reference",https://github.com/aregister-boku/ermis/pull/79
+80,Feature,"ERM-073 — Staging 27 recurring mistake patterns",https://github.com/aregister-boku/ermis/pull/80
+81,Release,"Release v1.18.0 — ERM-073 recurring mistake patterns",https://github.com/aregister-boku/ermis/pull/81
+82,Refinement,"ERM-071 — Staging 28: first-use and practice consistency",https://github.com/aregister-boku/ermis/pull/82
+83,Refinement,"ERM-081 — Staging 29 hint trust and desktop feedback triage",https://github.com/aregister-boku/ermis/pull/83
+84,Mixed,"Staging 30: fix Home alignment, retest hints, simplify analytics consent",https://github.com/aregister-boku/ermis/pull/84
+85,Correction,"Staging 31: preserve footer access with undecided consent",https://github.com/aregister-boku/ermis/pull/85
+86,Correction,"ERM-100: optional subject pronouns in conjugation answers (v1.18.1)",https://github.com/aregister-boku/ermis/pull/86
+87,Release,"Release v1.19.0 — ERM-071 alignment, ERM-081 hints, ERM-082 consent",https://github.com/aregister-boku/ermis/pull/87
+88,Refinement,"ERM-085 — Staging 33 secondary-surface polish",https://github.com/aregister-boku/ermis/pull/88
+89,Release,"ERM-085 — promote Staging 33 to production v1.20.0",https://github.com/aregister-boku/ermis/pull/89
+90,Feature,"ERM-086 — Staging 34 Greek-only interactive translation",https://github.com/aregister-boku/ermis/pull/90
+91,Refinement,"Staging 35 — ERM-086 phrase pronunciation and hint visibility retest",https://github.com/aregister-boku/ermis/pull/91
+92,Release,"Release v1.21.0 — ERM-086 Greek-only translation and hint safeguards",https://github.com/aregister-boku/ermis/pull/92
+93,Correction,"ERM-083 — Staging 36: correct with help is still correct",https://github.com/aregister-boku/ermis/pull/93
+94,Correction,"Staging 37 — same-day revisit integrity, stable link, version and useful hints",https://github.com/aregister-boku/ermis/pull/94
+95,Release,"Release v1.22.0 — learner-friendly scoring and same-day review integrity",https://github.com/aregister-boku/ermis/pull/95
+96,Mixed,"ERM-068: reconcile v1.22.0 release documentation and prevent drift",https://github.com/aregister-boku/ermis/pull/96
+97,Documentation,"ERM-068: Reconcile v1.31 Office masters and release documentation",https://github.com/aregister-boku/ermis/pull/97
+98,Feature,"ERM-078 — Staging 38: Greek heritage badges and completion celebration",https://github.com/aregister-boku/ermis/pull/98
+99,Correction,"Staging 39: align Talk release label and clarify badge revisit coverage",https://github.com/aregister-boku/ermis/pull/99
+100,Release,"Release v1.23.0 — visible heritage section badges",https://github.com/aregister-boku/ermis/pull/100
+101,Documentation,"Reconcile verified v1.23.0 production release status",https://github.com/aregister-boku/ermis/pull/101
+102,Correction,"Staging 40 — make section badge completion reachable",https://github.com/aregister-boku/ermis/pull/102
+103,Documentation,"Record verified Staging 40 badge completion release",https://github.com/aregister-boku/ermis/pull/103
+104,Refinement,"ERM-078: simplify section badge instructions (Staging 41)",https://github.com/aregister-boku/ermis/pull/104
+105,Documentation,"Docs: record Staging 41 publication and verification",https://github.com/aregister-boku/ermis/pull/105
+106,Release,"Release v1.23.1: badge completion practice and concise instructions",https://github.com/aregister-boku/ermis/pull/106
+107,Documentation,"Docs: reconcile verified v1.23.1 production release",https://github.com/aregister-boku/ermis/pull/107
+108,Refinement,"ERM-016: accent coaching and meaning-sensitive grading (Staging 42)",https://github.com/aregister-boku/ermis/pull/108
+109,Documentation,"Record verified Staging 42 accent coaching publication",https://github.com/aregister-boku/ermis/pull/109
+110,Release,"Release v1.24.0 — accent coaching",https://github.com/aregister-boku/ermis/pull/110
+111,Documentation,"Record verified v1.24.0 production deployment",https://github.com/aregister-boku/ermis/pull/111
+112,Feature,"Staging 43 · Alpha to Omega and everyday Greek",https://github.com/aregister-boku/ermis/pull/112
+113,Documentation,"Record verified Staging 43 publication and backlog progress",https://github.com/aregister-boku/ermis/pull/113
+114,Release,"Release v1.25.0 · Badges and everyday Greek",https://github.com/aregister-boku/ermis/pull/114
+115,Documentation,"Record live v1.25.0 verification",https://github.com/aregister-boku/ermis/pull/115
+116,Mixed,"Staging 44 · Preserve earned badges, expand Talk replies and clarify progress",https://github.com/aregister-boku/ermis/pull/116
+117,Documentation,"Class companion priorities, instructor review and staging 44 evidence",https://github.com/aregister-boku/ermis/pull/117
+118,Release,"Release v1.25.1 from independent staging 44",https://github.com/aregister-boku/ermis/pull/118
+119,Feature,"Stage Greek in Real Life and a separate Hermes award (rc.45)",https://github.com/aregister-boku/ermis/pull/119
+120,Refinement,"Stage learner feedback fixes and easier data access (rc.46)",https://github.com/aregister-boku/ermis/pull/120
+121,Release,"Release v1.26.0 from independent rc.46 with progress and badge preservation",https://github.com/aregister-boku/ermis/pull/121
+122,Documentation,"Reconcile README, PRD and backlog with production v1.26.0",https://github.com/aregister-boku/ermis/pull/122
+123,Feature,"Stage v1.26.1-rc.47 with guided hints, simpler progress and compact navigation",https://github.com/aregister-boku/ermis/pull/123
+124,Release,"Release v1.26.1 from independent rc.47 and reconcile ERM-103",https://github.com/aregister-boku/ermis/pull/124
+125,Mixed,"Stage rc.48 with sentence and letter hints, consistent stress coaching and safe local reset",https://github.com/aregister-boku/ermis/pull/125
+126,Release,"Release Ermis v1.26.2 from independent rc.48 and reconcile ERM-104",https://github.com/aregister-boku/ermis/pull/126
+127,Refinement,"Stage rc.49 moving What’s new from Home to Help",https://github.com/aregister-boku/ermis/pull/127
+128,Correction,"B1 · Protect unreadable progress from Restore on independent staging (rc.50)",https://github.com/aregister-boku/ermis/pull/128
+131,Refinement,"rc.51 · Verify older-profile recovery and add private-file guidance before v1.26.3",https://github.com/aregister-boku/ermis/pull/131
+133,Feature,"Independent staging 52 · iPhone backup reminders and Home Screen setup",https://github.com/aregister-boku/ermis/pull/133
+134,Release,"Production v1.26.3 · Safer progress recovery from rc.51",https://github.com/aregister-boku/ermis/pull/134
+136,Mixed,"Independent staging rc.53 · Ermis backups, verified recovery and verb recall",https://github.com/aregister-boku/ermis/pull/136
+137,Correction,"ERM-070 · Count Talk replies on early exit and verify seven-day recall (rc.54)",https://github.com/aregister-boku/ermis/pull/137
+138,Release,"Release Ermis v1.26.4 · Backups and verb practice",https://github.com/aregister-boku/ermis/pull/138
