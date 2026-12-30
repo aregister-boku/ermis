@@ -5,11 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.5 · Five-question start · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 55 / v1.26.4-rc.55 · Five-question start · original test baseline v1.26.4. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 56 / v1.26.5-rc.56 · Five-question start · production baseline v1.26.5. |
 
 ## December 30 — Production v1.26.5 · Five-question start
 
-Owner lifted the C1 hold and approved the five-question default from #149. Only fresh and explicitly reset profiles receive the new initial preference. No migration of saved preferences, history, active drafts, badges or consent. Keep existing production storage keys and analytics settings. ERM-106 deferred. Classroom pilot remains closed. Roll back the release together to [v1.26.4](https://github.com/aregister-boku/ermis/commit/d881b3300a656990fa4d0c7786aecffeefacc976) without clearing browser data.
+Staging 56 aligns version metadata only. The tested C1 source remains #149. Owner lifted the C1 hold and approved the five-question default from #149. Only fresh and explicitly reset profiles receive the new initial preference. No migration of saved preferences, history, active drafts, badges or consent. Keep existing production storage keys and analytics settings. ERM-106 deferred. Classroom pilot remains closed. Roll back the release together to [v1.26.4](https://github.com/aregister-boku/ermis/commit/d881b3300a656990fa4d0c7786aecffeefacc976) without clearing browser data.
 
 ## Historical December 30 — Independent staging 55 · C1 (hold superseded)
 
