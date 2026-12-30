@@ -38,13 +38,17 @@ try:
         page.get_by_role("button",name="Help",exact=True).click()
         note=page.locator("#help #releaseNotes")
         expect(note.locator("summary")).to_be_visible()
-        expect(note.locator("p")).to_be_hidden()
+        expect(note.locator("p").first).to_be_hidden()
         note.locator("summary").press("Enter")
-        expect(note.locator("p")).to_be_visible()
-        expect(note).to_contain_text("What’s new in v1.26.4")
+        expect(note.locator("p").first).to_be_visible()
+        if not PRODUCTION:
+            expect(note.locator("summary")).to_have_text("What’s new in v1.26.4-rc.55 · Five-question start")
+            expect(note).to_contain_text("New learners start with five questions.")
+        else:
+            expect(note).to_contain_text("What’s new in v1.26.4")
         expect(note).to_contain_text("older Athena backups still work")
         note.locator("summary").click()
-        expect(note.locator("p")).to_be_hidden()
+        expect(note.locator("p").first).to_be_hidden()
         page.get_by_role("button",name="Home",exact=True).click()
         if page.locator('#moreButton').count():
             size=page.viewport_size
