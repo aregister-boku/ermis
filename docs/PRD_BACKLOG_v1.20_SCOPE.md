@@ -12,6 +12,12 @@ Hypothesis — a shorter first review improves completion without reducing volun
 
 Acceptance — verify 1 of 5 on a clean profile, finish five and inspect the summary. Select 10 and 20 and reload after each. Resume a typed draft and verify historical work survives. Record the owner decision before promotion. Compare first-review completion and voluntary next sets in a future approved cohort. No learning or productivity result claimed.
 
+**Owner UAT · Dec 30 · Hold production.** Answers 114 → 119 and first tries 34/31/27 → 36/33/28 reconciled. Alpha 53 independent + 19 hinted-only = 72 of 517. Same question and draft survived Home → Continue, reload → Continue and Previous → Return. Treat the reported draft defect as fixed in these paths. Talk skip-only credited no answers. Real Life isolation, stress coaching, support address, iPhone guidance and unpublished recaps checked. Physical iPhone, audio and import/restore were outside this manual pass. Independent first-use browser tests cover a clean start without resetting an existing profile. Do not promote without a separate owner decision.
+
+### ERM-106 · Progressive hints · P1 backlog
+
+Repeated requests currently repeat the same hint. Define a short first cue and a distinct second cue where available. Label the next action, announce the changed guidance and show a clear final state when no further cue exists. Preserve assisted grading, do not disclose the whole answer, and test keyboard and screen-reader behavior. Separate from C1.
+
 ### ERM-105 · [AI Delivery Excellence #139](https://github.com/aregister-boku/ermis/issues/139) · In progress
 
 Measure whether AI-assisted delivery produces reliable changes at sustainable human effort and whether learners benefit. [Workflow, measurement definitions and experiment register](AI_DELIVERY.md). Product owner accountable. Production remains v1.26.4 and the pilot remains closed. No new telemetry, runtime AI or distribution permission.

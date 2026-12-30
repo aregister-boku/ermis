@@ -9,7 +9,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 ## December 30 — Independent staging 55 · C1
 
-Initialize a five-question preference on a new or explicitly reset profile. Existing records retain their preferences or legacy fallback. Candidate logic suite passed. Hosted and owner checks remain separate. Roll back the staging change set together if necessary. Keep production v1.26.4 and the closed pilot unchanged.
+Initialize a five-question preference on a new or explicitly reset profile. Existing records retain their preferences or legacy fallback. Owner manual pass recorded in the PRD. Production held. [#147](https://github.com/aregister-boku/ermis/pull/147) exposed stale weekly browser and analytics version assertions. Fixing those exposed a separate first-use assertion for ten. [#148](https://github.com/aregister-boku/ermis/pull/148) corrects the tests while retaining production expectations. [Regression](https://github.com/aregister-boku/ermis/actions/runs/52856309654) and [hosted acceptance](https://github.com/aregister-boku/ermis/actions/runs/52857038769) passed for the test correction. Verify the note change separately. Help now labels rc.55 above the previous production note. Roll back the staging change set together if necessary. Keep production v1.26.4 and the closed pilot unchanged.
 
 ## December 28 — Production v1.26.4 · Backups and verb practice
 
