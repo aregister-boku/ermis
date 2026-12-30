@@ -1,11 +1,15 @@
-# Ermis release status — 2026-12-28
+# Ermis release status — 2026-12-30
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.4 · Backups and verb practice · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 54 / v1.26.4-rc.54 · Talk review · production baseline v1.26.4. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 55 / v1.26.4-rc.55 · Five-question start · production baseline v1.26.4. |
+
+## December 30 — Independent staging 55 · C1
+
+Initialize a five-question preference on a new or explicitly reset profile. Existing records retain their preferences or legacy fallback. Candidate logic suite passed. Hosted and owner checks remain separate. Roll back the staging change set together if necessary. Keep production v1.26.4 and the closed pilot unchanged.
 
 ## December 28 — Production v1.26.4 · Backups and verb practice
 
