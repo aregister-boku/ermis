@@ -18,7 +18,17 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.4" if PRODUCTION else "v1.26.4-rc.54")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.4" if PRODUCTION else "v1.26.4-rc.55")
+        if not PRODUCTION:
+            # Separate ephemeral profile, no writes to the weekly fixture or live site.
+            with browser.new_context() as fresh:
+                fresh.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
+                first=fresh.new_page()
+                first.goto(base)
+                expect(first.locator('[data-length="5"]')).to_have_attribute("aria-pressed","true")
+                expect(first.locator("#limit")).to_have_value("5")
+                first.locator("#dashboardStart").click()
+                expect(first.locator("#quiz")).to_contain_text("Question 1 of 5")
         from greek_translation_checks import check_greek_translation
         check_greek_translation(page)
         page.reload()
