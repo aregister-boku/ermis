@@ -1,4 +1,22 @@
 # ERM-070 — Learning metrics validation (P0)
+## December 30 · Measurement decision for issue #50
+
+Use three distinct measures. Never pool them or reconstruct seven-day outcomes from provider events.
+
+| Name for reporting | Population and calculation |
+|---|---|
+| Legacy 1+ day unaided return | Existing question_answered.delayed_recall marks a recorded gap of at least one day without help outside reinforcement. Correctness is separate. Keep the original field unchanged and label it explicitly in analysis. No question identity or exact delay can be recovered from this boolean. |
+| Seven-day question checks | Local dated history only. Count correct unaided checks over eligible independent or completed checkpoint checks after at least seven calendar days since the last recorded encounter with that exact current ID. A hint or reveal on an eligible check contributes to the denominator only. Intervening reinforcement resets the interval. |
+| Questions remembered this week | Distinct IDs with successful eligible checks over distinct IDs tested on eligible checks today and the previous six dates. Counts describe questions, not concepts or people. |
+
+A zero denominator means unavailable. Ignore future, invalid and retired records for current credit. Same-day retries cannot rescue the first eligible result. Ambiguous same-day ordering suppresses delayed credit. Three-day mastery also requires a successful delayed check and a qualifying latest result.
+
+**Reproduction.** Run `node tests/erm070_contract.cjs` at repository root. Passed on both production and independent staging sources. The offline test evaluates source expressions with synthetic histories and stubs for analytics storage and transport. A appeared 14, 7 and 0 days ago, all unaided correct. B appeared 7 and 0 days ago with a final hint. Expected and observed all-time 2/3 and weekly 1/2. Also checks missing data, gaps, retry, ambiguous ordering, mastery and consent absent, declined, accepted and withdrawn. No live events generated. This checks dashboard expressions, not a fresh browser rendering.
+
+**Provider audit.** December 9–29 inclusive UTC. Read-only question_answered totals grouped by environment and synthetic_qa, repeated with delayed_recall true. Explicit QA receipts exist in both environments. Unmarked events cannot establish non-QA provenance or individual consent. Exclude staging, synthetic and unverified traffic from pilot outcomes. Verify the approved cohort and QA exclusions independently before reporting. No telemetry changes.
+
+**Still open.** Owner-approved pre-practice baseline, cohort and consent evidence, and owner acceptance. Exclude old answer-revealing prompts. Targets remain hypotheses.
+
 
 ## December 27, 2026 · Talk and delayed recall
 
