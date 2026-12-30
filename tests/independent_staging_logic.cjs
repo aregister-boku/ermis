@@ -445,3 +445,21 @@ if(script.includes('function retainAwards(')){
  }
  console.log('PASS 78 sentence and letter hints, all 11 stress exceptions, matching Talk contrasts');
 }
+
+if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+ const seed=[];
+ const initial=new Function('seed',line('const defaultState=')+';return defaultState()')(seed);
+ const lengthFor=new Function('S',line('function preferredPracticeLength()')+';return preferredPracticeLength()');
+ assertNode.equal(lengthFor(initial),5);
+ assertNode.equal(lengthFor({}),10);
+ assertNode.equal(lengthFor({lastPracticeLimit:999}),10);
+ for(const n of [5,10,20]){
+  const prior={lastPracticeLimit:n,activePractice:{session:{target:10},draft:'test'},events:[{grade:'correct'}]};
+  const before=JSON.stringify(prior);
+  assertNode.equal(lengthFor(prior),n);
+  assertNode.equal(JSON.stringify(prior),before);
+ }
+ assert(html.includes('data-length="5" aria-pressed="true"'),'Home initial length');
+ assert(html.includes('id="limit"><option selected="">5</option><option>10</option>'),'Practice initial length');
+ console.log('PASS C1 fresh defaults, existing preferences, legacy fallback and read-only selection');
+}
