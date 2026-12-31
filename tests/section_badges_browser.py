@@ -23,7 +23,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.5" if PRODUCTION else "v1.26.5-rc.56")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.5" if PRODUCTION else "v1.26.5-rc.57")
         expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
         manifest = context.request.get(base + "manifest.webmanifest").json()
         assert manifest["scope"] == manifest["start_url"] == manifest["id"] == "./"
