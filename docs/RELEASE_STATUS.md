@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.5 · Five-question start · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 56 / v1.26.5-rc.56 · Five-question start · production baseline v1.26.5. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 57 / v1.26.5-rc.57 · Why this question? · production baseline v1.26.5. |
+
+## December 30 — Independent staging 57 · C2 · ERM-107
+
+Optional explanation on Practice questions. Retain the selection reason across draft recovery. A saved set from before C2 remains usable without recreating a past decision. No production promotion, pilot access or progressive hints. Verify fresh, resumed and targeted practice before acceptance.
 
 ## December 30 — Production v1.26.5 · Five-question start
 
