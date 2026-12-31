@@ -47,19 +47,18 @@ try:
     before=page.evaluate(snapshot)
     if production:
         page.goto(url)
-        expect(el(".release-version")).to_contain_text("v1.26.5")
+        expect(el(".release-version")).to_contain_text("v1.26.6")
         assert page.evaluate(snapshot)==before
         el('#tab-lessons').click()
     el('#lessons [data-open-life]').click()
-    if not production:
-        el('#lifePicker').select_option("1")
-        expect(el('#lifeTask p strong').last).to_have_text("Leave it.")
-        expect(el('#lifeTask')).not_to_contain_text('Word sense')
-        expect(el('#lifeTask')).to_contain_text('Tone · With a sharp tone, this can sound like “Forget it!”')
-        el('[data-life-mode=recognize]').click()
-        expect(el('[data-choice="1"]')).to_have_text('Leave it.')
-        el('[data-life-mode=study]').click()
-        el('#lifePicker').select_option("0")
+    el('#lifePicker').select_option("1")
+    expect(el('#lifeTask p strong').last).to_have_text("Leave it.")
+    expect(el('#lifeTask')).not_to_contain_text('Word sense')
+    expect(el('#lifeTask')).to_contain_text('Tone · With a sharp tone, this can sound like “Forget it!”')
+    el('[data-life-mode=recognize]').click()
+    expect(el('[data-choice="1"]')).to_have_text('Leave it.')
+    el('[data-life-mode=study]').click()
+    el('#lifePicker').select_option("0")
     el('[data-play-life]').click()
     assert page.evaluate("speechCalls")==["Έλα, πες μου!"]
     el('[data-life-mode=recognize]').click()
