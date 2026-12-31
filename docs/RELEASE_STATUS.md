@@ -4,8 +4,14 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.5 · Five-question start · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 58 / v1.26.5-rc.58 · Clearer phrase meanings · production baseline v1.26.5. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.6 · Practice explanations and clearer phrases · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 58 / v1.26.5-rc.58 · Clearer phrase meanings · production baseline v1.26.6. |
+
+## v1.26.6 · Release plan from rc.58
+
+The table describes the build in this branch. Production stays on v1.26.5 until owner approval and deployment. Verify reasons on new, resumed and targeted practice plus the meaning in Learn, Choose meaning and reply feedback on a physical phone. Owner-reported local upgrade and rollback preserved an unfinished review and draft without a recovery warning. Older sets may lack selection reasons.
+
+After publishing verify the footer, resume a synthetic saved review and open Talk. If progress or navigation regresses, revert the release as a unit to [v1.26.5](https://github.com/aregister-boku/ermis/tree/1b504914a1a36a766b89fecd6e985fe24c7af61b) and repeat those checks without clearing storage.
 
 ## December 30 — Independent staging 58 · C3 · ERM-108
 

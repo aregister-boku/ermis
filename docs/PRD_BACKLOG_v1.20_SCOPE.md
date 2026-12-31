@@ -6,6 +6,10 @@
 
 This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) are dated revision 1.32 snapshots. Earlier sections below the historical boundary preserve decisions as they were made. A shipped feature can still need content review.
 
+### v1.26.6 release candidate · C2 and C3
+
+Owner phone review and promotion decision pending. Preserve the production profile, preferences, badges, consent and drafts. No change to pilot access or ERM-106. See the [release checklist](RELEASE_STATUS.md).
+
 ### ERM-108 · C3 · One meaning per phrase · Independent staging 58
 
 A learner saw competing translations for Άσ’ το! Lead with “Leave it.” in Learn, answer feedback and meaning choices. Explain a sharper “Forget it!” under Tone. Omit the redundant literal line. Preserve accepted Greek replies, saved IDs, badges and isolation from core progress. In review, ask for the meaning and then when it might sound dismissive. Count C3 separately from C2. Human minutes and cost unknown, acceptance pending.

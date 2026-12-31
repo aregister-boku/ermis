@@ -111,7 +111,7 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
     for(let i=0;i<40;i++)h.S.events.push({...event(dueItem,9100+i,'correct',h.addDays(h.today(),1)),item:'qa-retired-'+i,prompt:'QA retired '+i});
     const why=new Map();
     const duePicks=h.balancedItems(duePool,'adaptive',new Set(),why);
-    if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+    {
       check(why.get(dueItem.id)==='due','C2 due reservation');
       check(duePicks.slice(0,3).every(q=>why.get(q.id)==='new'),'C2 unseen pool');
     }
@@ -475,7 +475,7 @@ if(script.includes('function retainAwards(')){
  console.log('PASS C1 fresh defaults, existing preferences, legacy fallback and read-only selection');
 }
 
-if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+{
  const why=new Function(block('function practiceReason(','function renderQuestion(')+';return practiceReason')();
  const sample={id:'test'}, set={mode:'adaptive',selectionReasons:{test:'hint'}};
  assertNode.match(why(sample,'independent',set),/used a hint/);
