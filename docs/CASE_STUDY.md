@@ -20,7 +20,7 @@ An AI-assisted comparison checked [v1.26.3](https://github.com/aregister-boku/er
 
 ## Two decisions I owned
 
-**What counts as recall?** Instructor discussion led me to accept misplaced or missing stress marks when the other letters match. Learners see the canonical accent as coaching. That keeps beginners practicing, at the cost of making the score less informative about spelling precision. [Grading decision](https://github.com/aregister-boku/ermis/pull/110)
+**What counts as recall?** After instructor feedback, I chose to coach most stress-mark errors when the rest of the answer matches. Ermis shows the standard spelling. When a different stress pattern changes meaning in a recognized pair, the distinction still counts. For example, Ermis marks **ο ωμός** (raw) as a partial match when the target is **ο ώμος** (the shoulder). A correct score therefore does not establish perfect accent placement. [Grading decision](https://github.com/aregister-boku/ermis/pull/110)
 
 **What could ship safely?** I authorized [v1.26.4](https://github.com/aregister-boku/ermis/pull/138) with backup and recovery improvements while physical iPhone testing remained open. I could make recovery guidance available to current users and still hold class invitations. Browser checks could not establish whether progress would survive inactivity on a phone. I kept installation, restore and multi-day retention on the [device checklist](IPHONE_STORAGE.md).
 
