@@ -1,5 +1,9 @@
 # ΕΡΜΗΣ | ERMIS
 
+**[Read the one-page case study](docs/CASE_STUDY.md)** · [AI Delivery Excellence dashboard](https://aregister-boku.github.io/ermis/delivery/)
+
+I built Ermis to help adult beginners recall Greek between weekly classes. The case study shows how I used AI, addressed 18 questions that supplied their own answers and kept a class rollout on hold while device testing continues.
+
 **[Open Ermis](https://aregister-boku.github.io/ermis/)** · [Production and staging status](docs/RELEASE_STATUS.md) · [Requirements and backlog](docs/PRD_BACKLOG_v1.20_SCOPE.md)
 
 Ermis helps adult beginners practice Modern Greek between teacher-led classes. Start a short review, type an answer from memory and use the explanation to decide what to try next. No account or subscription is required.

@@ -1,7 +1,7 @@
 // The only saved values are stable phrase IDs and badge ownership.
 (()=>{
  const phrases=[["tell", "Έλα, πες μου!", "Come on, tell me!", "EH-la, pes moo", "Come, tell me.", "Friendly encouragement. Give someone space if they hesitate.", "Έχω ένα μυστικό.", "I have a secret.", "Encourage me to share it. Start with “Come on”.", "Πες μου!"],
-  ["drop", "Άσ’ το!", "Forget it!", "AHS to", "Leave it.", "Can sound dismissive. Use gently to drop a subject.", "Να το ψάξω πάλι;", "Should I look for it again?", "Tell me to leave it.", "Άσε το"],
+  ["drop", "Άσ’ το!", "Leave it.", "AHS to", "", "With a sharp tone, this can sound like “Forget it!” Say it gently to drop the subject.", "Να το ψάξω πάλι;", "Should I look for it again?", "Tell me to leave it.", "Άσε το"],
   ["goon", "Για πες!", "Go on, tell me!", "ya PES", "An invitation to speak.", "Sounds interested among friends. Tone can also suggest doubt.", "Έχω νέα!", "I have news!", "Invite me to go on using για.", "Για πες μου"],
   ["look", "Για δες!", "Have a look!", "ya THES (th as in this)", "A prompt to look.", "An informal way to draw attention to something.", "Βρήκα μια φωτογραφία.", "I found a photo.", "Ask me to take a look using για.", "Για δες το"],
   ["wait", "Κάτσε λίγο!", "Wait a moment!", "KAH-tse LEE-gho", "Sit for a little while.", "With a friend who is leaving, it can mean “Hang on.”", "Φεύγω τώρα.", "I’m leaving now.", "Ask me to wait a moment using the verb for “sit”.", "Κάθισε λίγο"],
@@ -51,7 +51,7 @@
   const [id,greek,en,sound,literal,tone,prompt,translation,cue,variant]=phrases[index];
   const chat=`<div class="life-chat"><strong>Ermis</strong><br><span lang="el">${prompt}</span><br>${translation}</div>`;
   const phrase=`<div lang="el">${greek}</div><p>Approx. ${sound}</p><button class="secondary" data-play-life>Listen · device voice</button><div role="status" id="lifeAudio"></div>`;
-  const model=phrase+`<p><strong>${en}</strong></p><p>Word sense · ${literal}</p><p>Tone · ${tone}</p>`;
+  const model=phrase+`<p><strong>${en}</strong></p>${literal?`<p>Word sense · ${literal}</p>`:''}<p>Tone · ${tone}</p>`;
   let body='';
   if(mode==='study')body=chat+'<p><strong>You</strong></p>'+model+'<button data-to-reply>Try from memory</button>';
   else if(mode==='recognize'){

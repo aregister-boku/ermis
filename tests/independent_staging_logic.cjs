@@ -409,6 +409,12 @@ if(script.includes('function retainAwards(')){
 {
  const verbs=bank.filter(q=>q.skill==='Present tense');
  assert(verbs.length===108 && new Set(verbs.map(q=>q.lemma)).size===18,'verb coverage');
+ const firstPerson=verbs.filter(q=>q.id.endsWith('-0'));
+ assert(firstPerson.length===18,'first-person coverage');
+ for(const q of firstPerson){
+   assert(!/\p{Script=Greek}/u.test(q.prompt),'Greek cue in English recall prompt '+q.id);
+   assert(q.answers.every(a=>!q.prompt.includes(a)),'answer shown in prompt '+q.id);
+ }
  for(const q of bank.filter(q=>['Present tense','Vocabulary','Numbers','Adjective agreement'].includes(q.skill)||/ (genitive|plurals)$/.test(q.skill))){
   const clue=h.hintCopy(q);
   assert(clue&&clue!==q.hint&&!q.answers.some(a=>clue.toLowerCase().includes(a.toLowerCase())),q.id+' '+clue);

@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.5 · Five-question start · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 57 / v1.26.5-rc.57 · Why this question? · production baseline v1.26.5. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 58 / v1.26.5-rc.58 · Clearer phrase meanings · production baseline v1.26.5. |
+
+## December 30 — Independent staging 58 · C3 · ERM-108
+
+Greek in Real Life leads with “Leave it.” for Άσ’ το! and reserves “Forget it!” for tone. Retains C2 from staging 57. Check Learn, Choose meaning and reply feedback. Production v1.26.5, storage, grading and access remain unchanged. Owner review pending for both changes.
 
 ## December 30 — Independent staging 57 · C2 · ERM-107
 
