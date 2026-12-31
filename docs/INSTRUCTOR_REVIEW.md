@@ -2,6 +2,12 @@
 
 [Open the independent preview](https://aregister-boku.github.io/ermis/staging/independent/). Use sample answers only. Keep personal notes and learner names off the public site. No review has been recorded yet.
 
+## First review · Lesson 6
+
+Start with the [family recap](CLASS_RECAPS.md). Did this class cover both nouns, their articles and the plural forms? Which example should change or wait? Does the mapped practice match the class? Record the decision, date, allowed audience and permission separately. Keep the recap unpublished until alignment, rights and access are cleared.
+
+## Full review
+
 **Goal for one hour** — identify what learners can use independently between classes. For each example, mark **keep**, **revise** or **teach later**. For a revision, write the wording you would use with a beginner. For an unexpected response, keep the prompt and the reply together.
 
 ## 0–10 minutes • Class sequence
