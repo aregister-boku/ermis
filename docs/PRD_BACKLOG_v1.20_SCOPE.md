@@ -6,7 +6,7 @@
 
 This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) are dated revision 1.32 snapshots. Earlier sections below the historical boundary preserve decisions as they were made. A shipped feature can still need content review.
 
-### ERM-108 · C3 · One meaning per phrase · Independent staging 58
+### ERM-108 · C3 · One meaning per phrase · Independent staging 59
 
 A learner saw competing translations for Άσ’ το! Lead with “Leave it.” in Learn, answer feedback and meaning choices. Explain a sharper “Forget it!” under Tone. Omit the redundant literal line. Preserve accepted Greek replies, saved IDs, badges and isolation from core progress. In review, ask for the meaning and then when it might sound dismissive. Count C3 separately from C2. Human minutes and cost unknown, acceptance pending.
 
@@ -18,11 +18,9 @@ A learner saw competing translations for Άσ’ το! Lead with “Leave it.”
 
 [Case study](CASE_STUDY.md) · [Delivery dashboard](https://aregister-boku.github.io/ermis/delivery/)
 
-### ERM-107 · C2 · Why this question? · Introduced in staging 57, retained in 58
+### ERM-107 · C2 · Closed without release · Owner rejected design
 
-Goal — learners can explain why an exercise appeared without needing an answer hint. Under the prompt, open a keyboard-accessible disclosure. Use selection-time evidence for due slots, unshown material, mixed practice, lesson and topic scope, remaining badge coverage, selected groups, targeted revisits, checkpoints and extra practice. Describe a contributing rule without claiming a single cause. Older sessions without a reason get neutral saved-set copy.
-
-Acceptance — opening or closing the disclosure must preserve the draft, question, hint state and history. Verify stable wording through reload, no answer disclosure, no change to selection order or grading, no new analytics and unchanged production. Store only a reason code per question in the active session. Review with synthetic profiles. Ask learners to explain the choice in their own words during the approved pilot. Keep ERM-106 deferred and C2 pending owner review.
+The owner found the disclosure too cluttered in practice. First review required revision. Count removal and retesting as C2 rework, with no new change slot. No production exposure. Retain adaptive selection without a label, icon or new reason metadata. Resume existing reviews with their drafts even if a previous build saved reasons. Preserve hints, progress, badges and settings. See [delivery record](AI_DELIVERY.md).
 
 ### C1 · Five-question onboarding · Production v1.26.5
 
@@ -56,9 +54,9 @@ Measure whether AI-assisted delivery produces reliable changes at sustainable hu
 | 105-J · Recent GitHub activity | Implemented | On HTTPS load or manual refresh show five newest main merges since Dec 30 from up to 100 recently updated closed PRs. Label fallback through #144 on failure. Never infer classifications or rewrite the approved baseline. |
 | 105-K · Economics and benefits | Implemented · evidence pending | Offline editor aggregate inputs calculate first-pass share, rework share, AI dollars per reviewed change, activation and seven-day recall. Distinguish missing counts and zero denominators. Validate ratios. No participant data, storage or upload. Targets remain hypotheses. |
 | 105-L · [Read-only evidence and legacy export](https://aregister-boku.github.io/ermis/delivery/register.html) | P0 · Implemented | The private offline register displays “Not recorded” for an empty log. Record severity, source, environment, affected version, reproduction, status, fix, verification UTC and preventive test. Exclude duplicates and unconfirmed reports. Mark incomplete 14-day windows pending. |
-| 105-M · Five consecutive changes | P0 · C1 approved after revision for v1.26.5, C2 and C3 in review on rc.58, C4–C5 unused | Capture the next five learner-product requirements after tracker publication. Keep attempts together and abandoned work visible. Log human minutes and attributable spend privately. Report coverage and review after five decisions and again after 14-day windows close. |
+| 105-M · Five consecutive changes | P0 · C1 approved after revision for v1.26.5, C2 rejected and removed, C3 in review on rc.59, C4–C5 unused | Capture the next five learner-product requirements after tracker publication. Keep attempts together and abandoned work visible. Log human minutes and attributable spend privately. Report coverage and review after five decisions and again after 14-day windows close. |
 
-**105-H operating notes.** The separate static page embeds historical repository evidence. No learner data or new telemetry. Lead with the three fixes and 12 unknowns among 26 corrective or mixed PRs. Show the interval from fix PR opening to release PR merge. Keep the C1 and C2 summary independent of local storage. Period filters affect historical charts, activity and the PR list only. Chart selections narrow the list only. From the repo root run `node scripts/build-delivery.cjs` then `node tests/delivery.cjs`. Commit the regenerated page with source changes. The tests cover calculation and interaction logic using a simulated DOM. Physical device verification remains separate.
+**105-H operating notes.** The separate static page embeds historical repository evidence. No learner data or new telemetry. Lead with the three fixes and 12 unknowns among 26 corrective or mixed PRs. Show the interval from fix PR opening to release PR merge. Keep the C1–C3 summary independent of local storage. Period filters affect historical charts, activity and the PR list only. Chart selections narrow the list only. From the repo root run `node scripts/build-delivery.cjs` then `node tests/delivery.cjs`. Commit the regenerated page with source changes. The tests cover calculation and interaction logic using a simulated DOM. Physical device verification remains separate.
 
 Review A–D at the next planning session. Prepare interviews now. Existing instructor, device, eligibility, consent and distribution conditions govern learner participation. Close the epic only after evidence review. A negative finding is a valid outcome.
 

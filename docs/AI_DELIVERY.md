@@ -26,9 +26,13 @@ Copy into the issue or PR before implementation. Keep effort logs private until 
 - Test links, actual results, untested paths and rollback
 - Human decision, date, deployed version if applicable and follow-up date
 
+## C2 rework · ERM-107 · Closed without release
+
+The owner rejected the practice disclosure in rc.58 because it cluttered the question card. Record the first decision as Revision required and final disposition as Abandoned. The removal, draft compatibility tests and release candidate revision belong to C2. Keep human minutes and cost unknown. This was a usability decision before release, excluded from production defect counts. C3 remains separate. For future changes to the practice card, show a compact mockup before building.
+
 ## Using the offline editor and [public summary](https://aregister-boku.github.io/ermis/delivery/register.html)
 
-The public summary contains reviewed C1 and C2 milestones only. Export older entries from the original browser using the disclosure at the bottom of the summary. Restore that JSON in the private offline editor. Local file storage varies by browser. An empty log displays “Not recorded”. Keep names, private messages, credentials and learner records out. Use the same device and browser. Save explicitly and download a private JSON backup after each decision. Restore replaces the working view after confirmation. Verify the summary before saving. Never commit backups.
+The public summary contains reviewed C1–C3 milestones only. Export older entries from the original browser using the disclosure at the bottom of the summary. Restore that JSON in the private offline editor. Local file storage varies by browser. An empty log displays “Not recorded”. Keep names, private messages, credentials and learner records out. Use the same device and browser. Save explicitly and download a private JSON backup after each decision. Restore replaces the working view after confirmation. Verify the summary before saving. Never commit backups.
 
 1. C1 covers the five-question default and C2 covers question explanations. Continue through C5 in start order. Exclude dashboard setup and documentation. Keep a rejected first attempt as Revision required even if later accepted. Record abandoned work in its original slot.
 2. Record human time while working. All times are UTC to the minute. Update cumulative minutes, evidence and attributable cost at each review. Do not infer missing values from PR timestamps.

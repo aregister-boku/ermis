@@ -5,7 +5,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.5 · Five-question start · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 58 / v1.26.5-rc.58 · Clearer phrase meanings · production baseline v1.26.5. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 59 / v1.26.5-rc.59 · Clearer phrase meanings · production baseline v1.26.5. |
+
+## Independent staging 59 · C3 only
+
+Removed C2 after owner review. Adaptive selection remains active. Test fresh and resumed reviews, targeted practice and Άσ’ το! in Learn, Choose meaning and reply feedback. Hold production at v1.26.5 pending separate approval.
 
 ## December 30 — Independent staging 58 · C3 · ERM-108
 
