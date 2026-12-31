@@ -1,117 +1,28 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Ermis · Delivery register</title>
+<title>Ermis · Delivery evidence</title>
 <style>body{font:16px/1.5 system-ui;background:#f5f5ee;color:#173e39;max-width:1080px;margin:auto;padding:18px}h1,h2{font-family:Georgia;font-weight:400}a{color:#12645e}details,.card,nav{background:white;border-radius:10px;padding:14px;margin:8px 0;border:1px solid #dbe1db}summary,button{cursor:pointer;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:10px}input,select,button{padding:10px;border:1px solid #849a91;border-radius:6px;font:inherit;box-sizing:border-box;max-width:100%}input,select{width:100%;display:block}label,.card{font-size:14px;min-width:0}button{background:#164c44;color:white;margin:3px}b{display:block;font:21px Georgia;margin-top:6px}summary{padding:6px;overflow-wrap:anywhere}.card{overflow-wrap:anywhere}nav{position:sticky;top:0;z-index:1}#msg{display:block;color:#84451c}small{display:block;margin:8px} @media(max-width:620px){nav{position:static}}</style>
-<a href="./">← Delivery dashboard</a><h1>Defects &amp; delivery effort</h1>
-<p>Record the next five product requirements in start order. Group retries under the same change. Exclude documentation and dashboard maintenance. Use UTC throughout. Enter zero only for observed zero. Leave unknown amounts blank.</p>
-<p>Saved only in this browser on this site. Anyone with access to this browser profile may see entries. Use non-identifying summaries. Keep JSON backups private.</p>
-<nav><button id="save">Save locally</button><button id="export">Download JSON</button><button id="restore">Restore JSON</button><input id="file" type="file" hidden style="display:none" accept=".json"><span id="msg" role="status"></span></nav>
-<div id="stats" class="grid"></div>
-<h2>Five-change baseline</h2><p>Enter active minutes once. After a failed review, record corrections and retesting under rework only. Medians and rework use complete accepted records. First pass uses known first reviews.</p>
-<div id="changes"></div>
-<h2>Defect register</h2><p>S1 covers data loss or blocked use. S2 covers incorrect core behavior. S3 has a workaround. S4 covers minor presentation issues. Mark duplicates separately. Recovery runs from detection to verified fix.</p>
-<button id="add">Add defect</button><div id="defects"></div>
-<small>Fourteen-day counts use confirmed, fixed or verified production defects linked by exact version. A zero means no matching entries in this register. Confirm coverage before reporting.</small>
+<a href="./">← Delivery dashboard</a><h1>Delivery evidence</h1>
+<h2>Defects and corrections</h2>
+<p>From 9–29 December 2026, 3 of 26 corrective or mixed pull requests addressed issues in released versions. For 12 of 26 we could not establish where the issue surfaced. <a href="./#fixes">See the three fixes</a>.</p>
+<p>Confirmed production defects in the published register · <strong>Not recorded</strong></p>
+<p>No reviewed defect total has been published. A single issue may involve several pull requests. The private log is separate.</p>
+<section><h2>What changed after the review</h2>
+<h3>C1 · Five-question start · Released in v1.26.5</h3>
+<p>New learners start with five questions. Saved choices of 5, 10 or 20 stay in place. The first checks failed on outdated expectations. We corrected them and tested a fresh start before release. <a href="https://github.com/aregister-boku/ermis/pull/148">Test changes</a> · <a href="https://github.com/aregister-boku/ermis/pull/151">Release</a></p>
+<h3>C2 · Why this question? · Staging rc.57</h3>
+<p>Learners can open an explanation of why a question appeared. Next, check whether they can explain the selection and continue without losing a draft or changing their score. <a href="https://github.com/aregister-boku/ermis/pull/152">Staging change</a></p>
+<p>Human effort, savings and learning outcomes have yet to be established. These updates fall outside the historical counts.</p></section>
+<details><summary>Export an older browser log</summary><p>Use the original browser profile. Download the private JSON and restore it in the offline editor. This leaves the original intact.</p><button id="backup">Download private backup</button><p id="status" role="status"></p></details>
 <script>
-const phases=['planning','implementation','review','rework'];
-const C={name:'Requirement and scope',start:'Started UTC',decision:['In progress','Accepted','Abandoned'],end:'Decision UTC',first:['Unknown','Accepted first pass','Revision required'],planning:'Planning min',implementation:'Implementation min',review:'Review min',rework:'Correction and retest min',cost:'AI cost USD',release:'Released version',published:'Published UTC',evidence:'PR and acceptance evidence'};
-const D={name:'Symptom and impact',change:['Unlinked','C1','C2','C3','C4','C5'],severity:['Untriaged','S1 Critical','S2 Major','S3 Moderate','S4 Minor'],env:['Unknown','Production','Staging','Local'],source:['Unknown','Automated','Owner','Instructor','Learner','Audit'],release:'Affected version',detected:'Detected UTC',state:['Reported','Confirmed','Fixed','Verified','Duplicate','Dismissed'],evidence:'Reproduction and evidence',fix:'Fix PR or commit',verified:'Verified UTC',guard:'Preventive test or duplicate ID'};
-const dates=['start','end','published','detected','verified'],nums=[...phases,'cost'];
-function blank(schema){return Object.fromEntries(Object.entries(schema).map(([k,v])=>[k,Array.isArray(v)?v[0]:'']))}
-function fresh(){return {version:1,changes:Array.from({length:5},()=>blank(C)),defects:[]}}
-function validate(s){
- if(Object.keys(s).length!==3||s.version!==1||!Array.isArray(s.changes)||s.changes.length!==5||!Array.isArray(s.defects)||s.defects.length>1000)throw Error('Invalid register format');
- for(const [rows,schema] of [[s.changes,C],[s.defects,D]])rows.forEach((r,i)=>{
- const fail=x=>{throw Error((schema===C?'C':'D')+(i+1)+' · '+x)};
- if(Object.keys(r).length!==Object.keys(schema).length)fail('Unexpected fields');
- for(const [k,v] of Object.entries(schema)){
- const x=r[k];
- if(typeof x!=='string'||x.length>2000||(Array.isArray(v)&&!v.includes(x)))fail('Invalid '+k);
- if(x&&nums.includes(k)&&(!/^\d+(\.\d+)?$/.test(x)||!Number.isFinite(+x)))fail('Invalid '+k);
- if(x&&dates.includes(k)&&(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(x)||!Number.isFinite(Date.parse(x+'Z'))||new Date(x+'Z').toISOString().slice(0,16)!==x))fail('Invalid UTC date');
- }
- if(schema===C){
- if(!r.name.trim()&&JSON.stringify({...blank(C),...r})!==JSON.stringify(blank(C)))fail('Add requirement');
- if(r.name.trim()&&!r.start)fail('Add start time');
- if(r.start&&i&&(!rows[i-1].start||rows[i-1].start>r.start))fail('Use consecutive start order');
- if((r.decision==='In progress')!==!r.end||r.end&&r.end<r.start)fail('Check decision and start times');
- if(r.published&&(!r.release.trim()||r.published<r.start))fail('Check release version and time');
- }else{
- if(!r.name.trim()||!r.detected)fail('Add symptom and detection time');
- if((r.state==='Verified')!==!!r.verified||r.verified&&r.verified<r.detected)fail('Check verification time and status');
- if(r.state==='Verified'&&(!r.fix.trim()||!r.evidence.trim()))fail('Add fix and verification evidence');
- }
- });
- return s;
-}
-const median=a=>{a.sort((x,y)=>x-y);return a.length?((a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2).toFixed(1):'Pending'};
-const sum=a=>a.reduce((x,y)=>x+y,0);
-const ratio=(a,b)=>b?a+' / '+b+' · '+(100*a/b).toFixed(1)+'%':'Pending';
-const stamp=x=>Date.parse(x+'Z');
-function metrics(s,now=Date.now()){
- const active=s.changes.filter(r=>r.start),accepted=active.filter(r=>r.decision==='Accepted'),complete=r=>phases.every(k=>r[k]!==''),minutes=r=>sum(phases.map(k=>+r[k]));
- const full=accepted.filter(complete),known=active.filter(r=>r.first!=='Unknown'),cost=active.filter(r=>r.cost!==''),abandoned=active.filter(r=>r.decision==='Abandoned');
- const prod=s.defects.filter(d=>d.env==='Production'&&['Confirmed','Fixed','Verified'].includes(d.state));
- const releases=new Map();
- for(const r of active)if(r.published){
- const t=stamp(r.published),end=t+14*86400000;
- if(releases.has(r.release)&&releases.get(r.release).t!==t)throw Error('Conflicting publication times for one version');
- releases.set(r.release,{t,count:now<end?'Pending':prod.filter(d=>d.release===r.release&&stamp(d.detected)>=t&&stamp(d.detected)<end).length});
- }
- return [['Requirements started',active.length+' / 5'],['Accepted',accepted.length+' / 5'],['First pass',ratio(known.filter(r=>r.first==='Accepted first pass').length,known.length)],['Median active minutes',median(full.map(minutes))+' · '+full.length+' complete'],['Rework minutes',ratio(sum(full.map(r=>+r.rework)),sum(full.map(minutes)))],['Median cycle hours',median(accepted.map(r=>(stamp(r.end)-stamp(r.start))/3600000))],['AI spend · all started',cost.length?'$'+sum(cost.map(r=>+r.cost)).toFixed(2)+' · '+cost.length+'/'+active.length+' known':'Pending'],['Abandoned minutes',abandoned.some(r=>!complete(r))?'Incomplete':sum(abandoned.map(minutes))],['Confirmed production defects',prod.length],['Median recovery hours',median(prod.filter(d=>d.verified).map(d=>(stamp(d.verified)-stamp(d.detected))/3600000))],...Array.from(releases,([v,r])=>[v+' · 14-day defects',r.count])];
-}
-const $=id=>document.getElementById(id),key='ermis.delivery.private.v1';
-let state=fresh(),saved=null,dirty=false,blocked=false;
-function message(t){$('msg').textContent=t}
-function review(){
- $('stats').replaceChildren();
- try{for(const [name,value] of metrics(validate(state))){
- const box=document.createElement('div'),b=document.createElement('b');box.className='card';box.textContent=name;b.textContent=value;box.append(b);$('stats').append(box)
- }message(dirty?'Unsaved changes':saved?'Saved in this browser':'Ready for the first change')}
- catch(e){message(e.message)}
-}
-function draw(){
- for(const [type,schema] of [['changes',C],['defects',D]]){
- $(type).replaceChildren();
- state[type].forEach((r,i)=>{
- const box=document.createElement('details'),head=document.createElement('summary'),grid=document.createElement('div');
- const title=()=>head.textContent=(type==='changes'?'C':'D')+(i+1)+' · '+(r.name||'New entry')+' · '+(r.state||r.decision);
- title();grid.className='grid';box.append(head,grid);$(type).append(box);
- for(const [k,v] of Object.entries(schema)){
- const label=document.createElement('label'),list=Array.isArray(v),input=document.createElement(list?'select':'input');
- label.textContent=list?({first:'First review',env:'Environment',change:'Related change',source:'Detected by'}[k]||k):v;
- if(list)v.forEach(x=>input.add(new Option(x,x)));
- else if(dates.includes(k))input.type='datetime-local';
- else if(nums.includes(k))input.inputMode='decimal';
- input.value=r[k];input.autocomplete='off';if(!list&&input.type==='text')input.maxLength=2000;
- input.oninput=()=>{r[k]=input.value;dirty=true;title();review()};
- label.append(input);grid.append(label);
- }
- if(type==='defects'&&i===state.defects.length-1&&!r.name){
- const cancel=document.createElement('button');cancel.textContent='Discard new defect';cancel.onclick=()=>{if(confirm('Discard this new row?')){state.defects.pop();draw()}};box.append(cancel)
- }
- })
- }review()
-}
-function attempt(fn){try{fn()}catch(e){message(e.message+' · Check entries or download a backup.')}}
-function serialize(){metrics(validate(state));return JSON.stringify(state)}
-$('save').onclick=()=>attempt(()=>{
- const value=serialize();
- if(blocked||localStorage.getItem(key)!==saved)throw Error('Storage changed or unreadable. Back up before reloading');
- localStorage.setItem(key,value);if(localStorage.getItem(key)!==value)throw Error('Could not verify save');
- saved=value;dirty=false;review();
-});
-$('export').onclick=()=>attempt(()=>{
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}));a.download='ermis-delivery-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-});
-$('restore').onclick=()=>$('file').click();
-$('file').onchange=async()=>{
- const f=$('file').files[0];if(!f)return;
- $('file').value='';
- try{const next=validate(JSON.parse(await f.text()));metrics(next);
- if(confirm('Replace the working view with '+next.changes.filter(r=>r.start).length+' changes and '+next.defects.length+' defects? Unsaved edits will be lost. Save locally to commit.')){state=next;dirty=true;draw()}}
- catch(e){message('Restore rejected · '+e.message)}
+document.getElementById('backup').onclick=()=>{
+ const status=document.getElementById('status');
+ try{
+  const raw=localStorage.getItem('ermis.delivery.private.v1');
+  if(!raw){status.textContent='Not recorded in this browser.';return}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  a.download='ermis-delivery-private.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  status.textContent='Download requested. Keep the file private.';
+ }catch{status.textContent='Could not access the browser backup.'}
 };
-$('add').onclick=()=>{if(state.defects.length>=1000)return;state.defects.push({...blank(D),detected:new Date().toISOString().slice(0,16)});dirty=true;draw();const box=$('defects').lastElementChild;box.open=true;box.querySelector('input').focus()};
-addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
-try{saved=localStorage.getItem(key);if(saved!==null){const next=validate(JSON.parse(saved));metrics(next);state=next}draw()}catch(e){blocked=true;draw();message('Local data unavailable. Saving blocked. Use JSON backups.')}
 </script></html>

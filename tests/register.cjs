@@ -1,8 +1,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const script=require('node:fs').readFileSync('delivery/register.html','utf8').split('<script>')[1].split('</script>')[0];
-new vm.Script(script);
-const {fresh,metrics,validate,defect}=vm.runInNewContext(script.split('const $=')[0]+';({fresh,metrics,validate,defect:blank(D)})');
+const {fresh,metrics,validate,defect}=require('../scripts/register-metrics.cjs');
 const s=fresh(),date='2027-01-01T00:00',result=(days=14)=>Object.fromEntries(metrics(validate(s),Date.parse(date+'Z')+days*86400000));
+assert.equal(result()['Confirmed production defects'],'Not recorded');
 assert.equal(result()['First pass'],'Pending');
 Object.assign(s.changes[0],{name:'one',start:date,end:date,decision:'Accepted',first:'Accepted first pass',planning:'10',implementation:'20',review:'10',rework:'0',release:'v2',published:date});
 Object.assign(s.changes[1],{...s.changes[0],name:'two',rework:'20',first:'Revision required'});

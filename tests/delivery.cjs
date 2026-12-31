@@ -23,17 +23,14 @@ assert.match(nodes.chart.innerHTML,/Dec 17, 105 Commits/);
 console.log('PASS totals, periods, daily counts, evidence, search and paging');
 
 assert.match(nodes.fresh.textContent,/144/);
-nodes.f0.value='5';nodes.f1.value='4';nodes.f2.value='100';nodes.f3.value='20';nodes.f4.value='12.50';
-nodes.f5.value='5';nodes.f6.value='4';nodes.f7.value='10';nodes.f8.value='7';nodes.f8.oninput();
-assert.match(nodes.effort.textContent,/80.0%.*20.0%.*\$2.50/);
-assert.match(nodes.outcome.textContent,/80.0%.*70.0%/);
-nodes.f8.value='11';nodes.f8.oninput();assert.match(nodes.outcome.textContent,/Check inputs/);
-nodes.erase.onclick();assert.match(nodes.outcome.textContent,/Awaiting counts/);
+for(const interval of ['3h 40m','1h 31m','4h 33m'])assert(nodes.paths.innerHTML.includes(interval));
+const log=fs.readFileSync('delivery/register.html','utf8');
+assert.match(log,/Not recorded/);assert.doesNotMatch(log,/<input|<textarea|localStorage.setItem/);
 (async()=>{
  const row={number:150,title:'<test>',merged_at:'2026-12-31T01:00:00Z',base:{ref:'main'}};
  ctx.fetch=async()=>({ok:true,json:async()=>[row,{...row,number:151,merged_at:null},{...row,number:152,base:{ref:'other'}}]});
  await nodes.refresh.onclick();
  assert.match(nodes.recent.innerHTML,/&lt;test&gt;/);assert.doesNotMatch(nodes.recent.innerHTML,/#151|#152/);
  ctx.fetch=async()=>({ok:false});await nodes.refresh.onclick();assert.match(nodes.fresh.textContent,/unavailable/);
- console.log('PASS API filters, escaping, fallback, economics and benefits');
+ console.log('PASS API filters, escaping, fallback, release times and public log');
 })().catch(e=>{console.error(e);process.exitCode=1});
