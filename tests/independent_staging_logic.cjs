@@ -109,12 +109,7 @@ console.log('PASS: expanded meaning display and canonical gloss consistency');
     h.S.questionExposure={[dueItem.id]:1};
     // Make the due item older than the recent-event rotation window.
     for(let i=0;i<40;i++)h.S.events.push({...event(dueItem,9100+i,'correct',h.addDays(h.today(),1)),item:'qa-retired-'+i,prompt:'QA retired '+i});
-    const why=new Map();
-    const duePicks=h.balancedItems(duePool,'adaptive',new Set(),why);
-    {
-      check(why.get(dueItem.id)==='due','C2 due reservation');
-      check(duePicks.slice(0,3).every(q=>why.get(q.id)==='new'),'C2 unseen pool');
-    }
+    const duePicks=h.balancedItems(duePool,'adaptive',new Set());
     check(duePicks[3]?.id===dueItem.id,'older due item receives reserved fourth slot');
     check(duePicks.slice(0,3).every(q=>q.id!==dueItem.id),'unseen items precede due reservation');
     reset();
@@ -475,13 +470,4 @@ if(script.includes('function retainAwards(')){
  console.log('PASS C1 fresh defaults, existing preferences, legacy fallback and read-only selection');
 }
 
-{
- const why=new Function(block('function practiceReason(','function renderQuestion(')+';return practiceReason')();
- const sample={id:'test'}, set={mode:'adaptive',selectionReasons:{test:'hint'}};
- assertNode.match(why(sample,'independent',set),/used a hint/);
- assertNode.match(why(sample,'reinforcement',set),/extra question/);
- assertNode.match(why(sample,'independent',{mode:'checkpoint'}),/knowledge check/);
- assertNode.match(why(sample,'independent',{mode:'adaptive'}),/saved set/);
- assertNode.match(why(sample,'independent',{selectionReasons:{test:'<script>'}}),/saved set/);
- console.log('PASS C2 reason selection, overrides and legacy fallback');
-}
+assert(!html.includes('selectionReason')&&!html.includes('Why this question?'),'No selection explanation or reason metadata');

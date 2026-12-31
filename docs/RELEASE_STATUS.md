@@ -4,14 +4,16 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 
 | Environment | Current version and scope |
 |---|---|
-| [Production](https://aregister-boku.github.io/ermis/) | v1.26.6 · Practice explanations and clearer phrases · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 58 / v1.26.5-rc.58 · Clearer phrase meanings · production baseline v1.26.6. |
+| [Production](https://aregister-boku.github.io/ermis/) | v1.26.6 · Clearer phrase meanings · 517 core exercises and 10 supplemental replies. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 59 / v1.26.5-rc.59 · Clearer phrase meanings · production baseline v1.26.6. |
 
-## v1.26.6 · Release plan from rc.58
+## v1.26.6 · Release plan from rc.59
 
-The table describes the build in this branch. Production stays on v1.26.5 until owner approval and deployment. Verify reasons on new, resumed and targeted practice plus the meaning in Learn, Choose meaning and reply feedback on a physical phone. Owner-reported local upgrade and rollback preserved an unfinished review and draft without a recovery warning. Older sets may lack selection reasons.
+The table describes the draft build. Production remains v1.26.5 until owner approval and deployment. Check fresh and resumed adaptive practice without C2, then review C3 in Learn, Choose meaning and reply feedback. After deployment verify the footer, resume a synthetic saved review and open Talk. Revert the release as a unit if needed to return to v1.26.5 without clearing storage.
 
-After publishing verify the footer, resume a synthetic saved review and open Talk. If progress or navigation regresses, revert the release as a unit to [v1.26.5](https://github.com/aregister-boku/ermis/tree/1b504914a1a36a766b89fecd6e985fe24c7af61b) and repeat those checks without clearing storage.
+## Independent staging 59 · C3 only
+
+Removed C2 after owner review. Adaptive selection remains active. Test fresh and resumed reviews, targeted practice and Άσ’ το! in Learn, Choose meaning and reply feedback. Hold production at v1.26.5 pending separate approval.
 
 ## December 30 — Independent staging 58 · C3 · ERM-108
 
