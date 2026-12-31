@@ -1,4 +1,4 @@
-# Ermis release status — 2026-12-30
+# Ermis release status — 2026-12-31
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
@@ -7,9 +7,11 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.6 · Clearer phrase meanings · 517 core exercises and 10 supplemental replies. |
 | [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 59 / v1.26.5-rc.59 · Clearer phrase meanings · production baseline v1.26.6. |
 
-## v1.26.6 · Release plan from rc.59
+## December 31 · Production v1.26.6 · Clearer phrase meanings
 
-The table describes the draft build. Production remains v1.26.5 until owner approval and deployment. Check fresh and resumed adaptive practice without C2, then review C3 in Learn, Choose meaning and reply feedback. After deployment verify the footer, resume a synthetic saved review and open Talk. Revert the release as a unit if needed to return to v1.26.5 without clearing storage.
+Owner reported rc.59 tests passed after [run #435](https://github.com/aregister-boku/ermis/actions/runs/52906476901) passed on retry. [Release #156](https://github.com/aregister-boku/ermis/pull/156) keeps C3 and excludes C2. Profile storage, grading, analytics settings and adaptive selection remain unchanged. Physical iPhone installation, backup recovery and retention remain separate open checks. Pilot closed.
+
+After deployment verify the footer, resume a synthetic draft and open Talk. Roll back by reverting the release as a unit to [v1.26.5](https://github.com/aregister-boku/ermis/tree/87531d8d70558f54482f7e20f6babfcbb3f1892d) without clearing storage.
 
 ## Independent staging 59 · C3 only
 
