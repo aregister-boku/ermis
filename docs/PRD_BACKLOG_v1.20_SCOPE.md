@@ -16,6 +16,12 @@ A learner saw competing translations for Άσ’ το! Lead with “Leave it.”
 
 Queue separately after physical iPhone installation and backup recovery. Verify the full “Excuse me” prompt, answer field and Check answer together above the keyboard. Keep Options under learner control.
 
+### ERM-110 · Lessons 6–8 · Explanation-only guides · Draft
+
+Students returning from a missed review answer should be able to identify the relevant rule and understand the difference between their form and the expected one. Open each [guide](CLASS_RECAPS.md) with a common confusion, a complete translated example and the reason the form changes. Include reference tables. Keep exercises, prompts requiring answers and scoring in Review. Preserve the current draft and all progress when consulting a lesson.
+
+Before publishing, reconcile vocabulary, grammar and examples with the textbook teaching pages for each lesson. Confirm class alignment and distribution scope. The existing topic mappings are provisional. No expansion of pilot access.
+
 ### Evidence before expansion
 
 1. Complete the [physical iPhone checks](IPHONE_STORAGE.md), including the elapsed retention interval and verified restore. Keep invitations closed.
