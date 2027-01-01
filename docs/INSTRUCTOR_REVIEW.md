@@ -8,7 +8,11 @@ Start with the [family recap](CLASS_RECAPS.md). Did the class cover all five mas
 
 ## Lesson 7 · The classroom
 
-Check the desk vocabulary, feminine forms including τάξεις and της οδού, and both present-tense verb models. Which greetings and polite forms did the class cover beyond Καλημέρα? Confirm whether to keep the supplemental examples. Record corrections and distribution permission separately.
+Check the desk vocabulary, feminine forms including τάξεις and της οδού, and both present-tense verb models. Confirm polite and familiar greetings and when to use αντίο versus στο καλό. Record corrections and distribution permission separately.
+
+## Lesson 8 · The body
+
+Check finger versus toe, tongue versus language, hair agreement, and the everyday and longer forms of τρώω, ακούω and μιλώ. Confirm the four neuter plural patterns, special forms and adjective agreement. Compare the provisional genitive and πολύς sections with the remaining teaching pages. Record any differences between forms taught and forms accepted in Review.
 
 ## Full review
 
