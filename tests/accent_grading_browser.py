@@ -100,6 +100,20 @@ try:
                 expect(page.locator("#feedback .accent-tip")).to_have_count(1)
                 expect(page.locator("#feedback .answer-comparison .pronunciation-reading")).to_have_count(1)
                 expect(page.locator("#feedback .other-answers")).to_have_count(0)
+                finish()
+                for item,mode,typed,target in [
+                    ("ind-social-ask-informal","topic-daily","τι κανείς","τι κάνεις"),
+                    ("ind-noun-36-pl","topic-body","τα κεφαλιά","τα κεφάλια"),
+                    ("verb-milao-2","topic-people","μίλα","μιλά"),
+                    ("ind-noun-47-gr","topic-body","ο ωμός","ο ώμος")]:
+                    begin(item,mode)
+                    answer(typed,"partial")
+                    expect(page.locator("#feedback h3")).to_have_text("Almost correct")
+                    expect(page.locator("#feedback .accent-contrast strong[lang=el]")).to_have_text(target+";" if typed=="τι κανείς" else target)
+                    finish()
+                begin("ind-noun-9-gr","topic-home")
+                answer("το σπιτι","correct")
+                expect(page.locator("#feedback .accent-tip")).to_contain_text("το σπίτι")
             assert not errors,errors
             print("PASS accent coaching: missing/misplaced tonos, meaning contrast, hint, badge/headline eligibility, exact feedback, reload and checkpoint deferral")
             browser.close()
