@@ -4,7 +4,7 @@
 
 ## First review · Lesson 6
 
-Start with the [family recap](CLASS_RECAPS.md). Did this class cover both nouns, their articles and the plural forms? Which example should change or wait? Does the mapped practice match the class? Record the decision, date, allowed audience and permission separately. Keep the recap unpublished until alignment, rights and access are cleared.
+Start with the [family recap](CLASS_RECAPS.md). Did the class cover all five masculine noun patterns, singular possession, question words and counting through 30? Check the family terms, the double use of ποια and the number variants against class usage. Which example should change or wait? Does the mapped practice match the class? Record the decision, date, allowed audience and permission separately. Keep the recap unpublished until alignment, rights and access are cleared.
 
 ## Full review
 
