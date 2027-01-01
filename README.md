@@ -1,6 +1,6 @@
 # ΕΡΜΗΣ | ERMIS
 
-**[Read the one-page case study](docs/CASE_STUDY.md)** · [AI Delivery Excellence dashboard](https://aregister-boku.github.io/ermis/delivery/)
+**[Read the one-page case study](docs/CASE_STUDY.md)** · [Delivery evidence and limits](https://aregister-boku.github.io/ermis/delivery/)
 
 I built Ermis to help adult beginners recall Greek between weekly classes. The case study shows how I used AI, addressed 18 questions that supplied their own answers and kept a class rollout on hold while device testing continues.
 
