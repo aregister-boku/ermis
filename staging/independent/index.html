@@ -322,12 +322,13 @@ html:has(#home.active #ermisAnalyticsNotice:not([hidden])){scroll-padding-bottom
 #studyGuides details{border-top:1px solid var(--line);overflow-wrap:anywhere}
 #studyGuides details details summary{font-size:1rem}
 #studyGuides>details>summary{font-size:1.16rem}
-#studyGuides .guide-scroll{overflow-x:auto;margin:12px 0 18px}
-#studyGuides table{width:100%;border-collapse:collapse}
-#studyGuides :is(td,th){text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid var(--line);overflow-wrap:normal;min-width:6em}
+#studyGuides h4{margin:20px 0 6px;color:var(--navy);font-size:1rem}
+#studyGuides table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:16px}
+#studyGuides :is(td,th){text-align:left;vertical-align:top;padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.4}
 #studyGuides th{background:#eef0e7}
-#studyGuides p{line-height:1.6}
-</style></head><body><div role="note" style="background:#795522;color:#fff;padding:9px 14px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;">STAGING · v1.26.6 release candidate 60 · Lesson guides · Test data only · Do not import your production backup · <a style="color:inherit;text-decoration:underline" href="../../">Return to stable Ermis</a></div><header class="editorial-header"><div class="editorial-brand"><svg class="brand-symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none"><path d="M5 18c7-1 13 1 19 6v17C18 36 12 34 5 35V18Zm38 0c-7-1-13 1-19 6v17c6-5 12-7 19-6V18Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 24C27 13 35 8 44 5c-2 8-9 15-20 19Z" fill="#788263"/><path d="M24 24c6-5 12-7 19-6" stroke="#f8f6ef" stroke-width="2"/></svg><div class="brand-copy"><span class="brand-name">Ermis<span class="brand-dot">.</span></span><span class="brand-descriptor">Your Greek class companion</span></div></div></header><div class="panel" id="recoveryPanel" hidden aria-labelledby="recoveryTitle">
+#studyGuides td:first-child{font-weight:600}
+@media(max-width:480px){#studyGuides{padding:12px}#studyGuides :is(td,th){font-size:.94rem;padding:8px 3px}}
+</style></head><body><div role="note" style="background:#795522;color:#fff;padding:9px 14px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;">STAGING · v1.26.6 release candidate 61 · Lesson reference · Test data only · Do not import your production backup · <a style="color:inherit;text-decoration:underline" href="../../">Return to stable Ermis</a></div><header class="editorial-header"><div class="editorial-brand"><svg class="brand-symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none"><path d="M5 18c7-1 13 1 19 6v17C18 36 12 34 5 35V18Zm38 0c-7-1-13 1-19 6v17c6-5 12-7 19-6V18Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M24 24C27 13 35 8 44 5c-2 8-9 15-20 19Z" fill="#788263"/><path d="M24 24c6-5 12-7 19-6" stroke="#f8f6ef" stroke-width="2"/></svg><div class="brand-copy"><span class="brand-name">Ermis<span class="brand-dot">.</span></span><span class="brand-descriptor">Your Greek class companion</span></div></div></header><div class="panel" id="recoveryPanel" hidden aria-labelledby="recoveryTitle">
 <h2 id="recoveryTitle" tabindex="-1">Your saved progress needs attention</h2>
 <p id="recoverySummary"></p>
 <p id="recoveryGuide">Practice, reset and restore are paused. Download the original first and check that the file is on your device. It may include private notes. Keep it somewhere safe.</p>
@@ -353,799 +354,19 @@ html:has(#home.active #ermisAnalyticsNotice:not([hidden])){scroll-padding-bottom
 <div id="lifeModes" role="group" aria-label="Practice type"><button data-life-mode="study">Learn</button><button data-life-mode="recognize">Choose meaning</button><button data-life-mode="reply">Reply to Ermis</button></div>
 <article class="panel" id="lifeTask"></article>
 </section>
-<section id="lessons"><article id="studyGuides" class="panel"><h2>Lesson guides</h2><p>Find the rule behind a missed answer. Exercises stay in Review.</p><details><summary>Lesson 6 • Family</summary><p><strong><span lang="el">Ο αδελφός</span>, <span lang="el">οι αδελφοί</span>, <span lang="el">του αδελφού</span></strong> all refer to a brother or brothers. The right form depends on two things. How many people are there? What job does the word do in the sentence?</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 6 • Family reference table"><table>
-<thead>
-<tr class="header">
-<th>If you missed…</th>
-<th>Look for…</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>A family word</td>
-<td>The relationship and its article</td>
-</tr>
-<tr class="even">
-<td>A plural</td>
-<td>A change to both the article and the noun ending</td>
-</tr>
-<tr class="odd">
-<td>A phrase like “my brother’s name”</td>
-<td>The owner, even when the owner comes last in Greek</td>
-</tr>
-<tr class="even">
-<td>“Who?” or “Which?”</td>
-<td>The gender and number of the person or thing being identified</td>
-</tr>
-<tr class="odd">
-<td>A number</td>
-<td>Whether you are counting aloud or describing a noun</td>
-</tr>
-</tbody>
-</table></div>
-<details><summary>Family words in context</summary><p><strong><span lang="el">Η Άννα και ο Νίκος είναι αδέλφια</span>. <span lang="el">Η Άννα έχει ένα παιδί</span>. <span lang="el">Ο Νίκος είναι ο θείος του παιδιού</span>.</strong><br />
-Anna and Nikos are siblings. Anna has one child. Nikos is the child’s uncle.</p>
-<p>The same person can be <strong><span lang="el">ο αδελφός</span></strong> from Anna’s point of view and <strong><span lang="el">ο θείος</span></strong> from her child’s. The relationship depends on whose family connection the sentence describes.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 6 • Family reference table"><table>
-<thead>
-<tr class="header">
-<th>Group</th>
-<th>Words to recognize</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Family</td>
-<td><span lang="el">η οικογένεια</span> — family · <span lang="el">οι γονείς</span> — parents</td>
-</tr>
-<tr class="even">
-<td>Parents</td>
-<td><span lang="el">ο πατέρας</span> — father · <span lang="el">η μητέρα</span> — mother</td>
-</tr>
-<tr class="odd">
-<td>Children</td>
-<td><span lang="el">το παιδί</span> — child · <span lang="el">το αγόρι</span> — boy · <span lang="el">το κορίτσι</span> — girl</td>
-</tr>
-<tr class="even">
-<td>Siblings</td>
-<td><span lang="el">ο αδελφός</span> — brother · <span lang="el">η αδελφή</span> — sister</td>
-</tr>
-<tr class="odd">
-<td>Parents’ siblings</td>
-<td><span lang="el">ο θείος</span> — uncle · <span lang="el">η θεία</span> — aunt</td>
-</tr>
-<tr class="even">
-<td>Grandparents</td>
-<td><span lang="el">ο παππούς</span> — grandfather · <span lang="el">η γιαγιά</span> — grandmother</td>
-</tr>
-<tr class="odd">
-<td>Adults</td>
-<td><span lang="el">ο άντρας</span> — man or husband · <span lang="el">η γυναίκα</span> — woman or wife</td>
-</tr>
-<tr class="even">
-<td>Titles</td>
-<td><span lang="el">ο κύριος</span> — Mr. · <span lang="el">η κυρία</span> — Ms. or Mrs. · <span lang="el">δεσποινίς</span> or <span lang="el">δεσποινίδα</span> — Miss</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Context changes the translation.</strong> <span lang="el">Ένας άντρας</span> means “a man.” <span lang="el">Ο άντρας μου</span> usually means “my husband.” Likewise, <span lang="el">μια γυναίκα</span> means “a woman” and <span lang="el">η γυναίκα μου</span> usually means “my wife.” <strong><span lang="el">Μου</span></strong> follows the noun it belongs to.</p>
-<p><strong>Another or the other?</strong> <span lang="el">Άλλος</span>, <span lang="el">άλλη</span> and <span lang="el">άλλο</span> agree with the noun. Compare <strong><span lang="el">άλλος θείος</span></strong> (another uncle), <strong><span lang="el">άλλη θεία</span></strong> (another aunt) and <strong><span lang="el">άλλο παιδί</span></strong> (another child). Adding the article points to a particular alternative. <strong><span lang="el">Το ένα παιδί διαβάζει</span>. <span lang="el">Το άλλο παιδί γράφει</span>.</strong> One child is reading. The other child is writing.</p>
-</details><details><summary>One person, several people or somebody’s belongings?</summary><p><strong><span lang="el">Ο αδελφός μου διαβάζει</span>.</strong> My brother is reading.<br />
-<strong><span lang="el">Οι αδελφοί μου διαβάζουν</span>.</strong> My brothers are reading.<br />
-<strong><span lang="el">Το βιβλίο του αδελφού μου είναι εδώ</span>.</strong> My brother’s book is here.</p>
-<p>In the first two sentences, the brother or brothers do the reading. That subject form is the <strong>nominative</strong>. In the third, the book is here. <strong><span lang="el">Του αδελφού μου</span></strong> tells us whose book it is. This ownership form is the <strong>genitive</strong>.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 6 • Family reference table"><table>
-<thead>
-<tr class="header">
-<th>Ending</th>
-<th>One subject</th>
-<th>Several subjects</th>
-<th>One owner</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>-<span lang="el">ος</span></td>
-<td><span lang="el">ο αδελφός</span> · brother</td>
-<td><span lang="el">οι αδελφοί</span></td>
-<td><span lang="el">του αδελφού</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">ας</span></td>
-<td><span lang="el">ο άντρας</span> · man</td>
-<td><span lang="el">οι άντρες</span></td>
-<td><span lang="el">του άντρα</span></td>
-</tr>
-<tr class="odd">
-<td>-<span lang="el">ης</span></td>
-<td><span lang="el">ο μαθητής</span> · student</td>
-<td><span lang="el">οι μαθητές</span></td>
-<td><span lang="el">του μαθητή</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">ους</span></td>
-<td><span lang="el">ο παππούς</span> · grandfather</td>
-<td><span lang="el">οι παππούδες</span></td>
-<td><span lang="el">του παππού</span></td>
-</tr>
-<tr class="odd">
-<td>-<span lang="el">ες</span></td>
-<td><span lang="el">ο καναπές</span> · sofa</td>
-<td><span lang="el">οι καναπέδες</span></td>
-<td><span lang="el">του καναπέ</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Plural.</strong> In these examples <strong><span lang="el">ο</span></strong> becomes <strong><span lang="el">οι</span></strong>. The noun changes too. The first row ends in <strong>-<span lang="el">οι</span></strong>, the next two in <strong>-<span lang="el">ες</span></strong>, and the last two gain a <strong><span lang="el">δ</span></strong>. That is why <em><span lang="el">οι παππούς</span></em> is incomplete even though the article is right.</p>
-<p><strong>One owner.</strong> Use <strong><span lang="el">του</span></strong>. In the first row, <strong>-<span lang="el">ος</span></strong> becomes <strong>-<span lang="el">ου</span></strong>. In the other four rows, drop the final <strong><span lang="el">ς</span></strong>. The same pattern gives <strong><span lang="el">ο πατέρας</span> → <span lang="el">του πατέρα</span></strong> and <strong><span lang="el">ο Νίκος</span> → <span lang="el">του Νίκου</span></strong>.</p>
-<p><strong><span lang="el">Τα βιβλία του πατέρα μου</span></strong> means “my father’s books.” There are several books but only one father, so <strong><span lang="el">του πατέρα</span></strong> stays singular. A form like <strong><span lang="el">της Άννας</span></strong> means “Anna’s.” Feminine possessive endings come later.</p>
-</details><details><summary>Who or which?</summary><p>The question word matches the person or thing being identified. Greek uses <strong>;</strong> as its question mark.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 6 • Family reference table"><table>
-<thead>
-<tr class="header">
-<th>Gender</th>
-<th>Singular</th>
-<th>Plural</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Masculine</td>
-<td><span lang="el">ποιος</span></td>
-<td><span lang="el">ποιοι</span></td>
-</tr>
-<tr class="even">
-<td>Feminine</td>
-<td><span lang="el">ποια</span></td>
-<td><span lang="el">ποιες</span></td>
-</tr>
-<tr class="odd">
-<td>Neuter</td>
-<td><span lang="el">ποιο</span></td>
-<td><span lang="el">ποια</span></td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li><strong><span lang="el">Ποιος είναι ο παππούς σου</span>;</strong> Who is your grandfather?</li>
-<li><strong><span lang="el">Ποια είναι η θεία σου</span>;</strong> Who is your aunt?</li>
-<li><strong><span lang="el">Ποιο κορίτσι γράφει</span>;</strong> Which girl is writing?</li>
-<li><strong><span lang="el">Ποια παιδιά διαβάζουν</span>;</strong> Which children are reading?</li>
-<li><strong><span lang="el">Ποιο είναι το όνομά σου</span>;</strong> What is your name?</li>
-</ul>
-<p><strong>Why <span lang="el">ποιο</span> for a girl?</strong> The noun <strong><span lang="el">το κορίτσι</span></strong> is grammatically neuter. The question word follows the noun’s gender. <strong><span lang="el">Ποια</span></strong> can also do two jobs. In <strong><span lang="el">ποια θεία</span></strong> it refers to one aunt. In <strong><span lang="el">ποια παιδιά</span></strong> it refers to several children.</p>
-</details><details><summary>Counting from 0 to 30</summary><p>When counting aloud, use <strong><span lang="el">ένα</span>, <span lang="el">δύο</span>, <span lang="el">τρία</span>, <span lang="el">τέσσερα</span></strong>. With a noun, the forms for one, three and four depend on gender.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 6 • Family reference table"><table>
-<thead>
-<tr class="header">
-<th>Number</th>
-<th>Masculine</th>
-<th>Feminine</th>
-<th>Neuter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td><span lang="el">ένας θείος</span></td>
-<td><span lang="el">μία θεία</span></td>
-<td><span lang="el">ένα παιδί</span></td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td><span lang="el">δύο θείοι</span></td>
-<td><span lang="el">δύο θείες</span></td>
-<td><span lang="el">δύο παιδιά</span></td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td><span lang="el">τρεις θείοι</span></td>
-<td><span lang="el">τρεις θείες</span></td>
-<td><span lang="el">τρία παιδιά</span></td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td><span lang="el">τέσσερις θείοι</span></td>
-<td><span lang="el">τέσσερις θείες</span></td>
-<td><span lang="el">τέσσερα παιδιά</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong><span lang="el">Τρεις</span></strong> and <strong><span lang="el">τρία</span></strong> both mean three. <strong><span lang="el">Τρία κορίτσια</span></strong> follows the neuter pattern for the same reason as <strong><span lang="el">ποιο κορίτσι</span></strong>. The distinction carries through to <strong><span lang="el">δεκατρείς μαθητές</span></strong> (thirteen students) and <strong><span lang="el">δεκατρία παιδιά</span></strong> (thirteen children), and to <strong><span lang="el">δεκατέσσερις</span></strong> and <strong><span lang="el">δεκατέσσερα</span></strong>.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 6 • Family reference table"><table>
-<thead>
-<tr class="header">
-<th>0–9</th>
-<th>10–19</th>
-<th>20–29</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0 <span lang="el">μηδέν</span></td>
-<td>10 <span lang="el">δέκα</span></td>
-<td>20 <span lang="el">είκοσι</span></td>
-</tr>
-<tr class="even">
-<td>1 <span lang="el">ένα</span></td>
-<td>11 <span lang="el">έντεκα</span></td>
-<td>21 <span lang="el">είκοσι ένα</span></td>
-</tr>
-<tr class="odd">
-<td>2 <span lang="el">δύο</span></td>
-<td>12 <span lang="el">δώδεκα</span></td>
-<td>22 <span lang="el">είκοσι δύο</span></td>
-</tr>
-<tr class="even">
-<td>3 <span lang="el">τρία</span></td>
-<td>13 <span lang="el">δεκατρία</span></td>
-<td>23 <span lang="el">είκοσι τρία</span></td>
-</tr>
-<tr class="odd">
-<td>4 <span lang="el">τέσσερα</span></td>
-<td>14 <span lang="el">δεκατέσσερα</span></td>
-<td>24 <span lang="el">είκοσι τέσσερα</span></td>
-</tr>
-<tr class="even">
-<td>5 <span lang="el">πέντε</span></td>
-<td>15 <span lang="el">δεκαπέντε</span></td>
-<td>25 <span lang="el">είκοσι πέντε</span></td>
-</tr>
-<tr class="odd">
-<td>6 <span lang="el">έξι</span></td>
-<td>16 <span lang="el">δεκαέξι</span></td>
-<td>26 <span lang="el">είκοσι έξι</span></td>
-</tr>
-<tr class="even">
-<td>7 <span lang="el">εφτά</span></td>
-<td>17 <span lang="el">δεκαεφτά</span></td>
-<td>27 <span lang="el">είκοσι εφτά</span></td>
-</tr>
-<tr class="odd">
-<td>8 <span lang="el">οχτώ</span></td>
-<td>18 <span lang="el">δεκαοχτώ</span></td>
-<td>28 <span lang="el">είκοσι οχτώ</span></td>
-</tr>
-<tr class="even">
-<td>9 <span lang="el">εννιά</span></td>
-<td>19 <span lang="el">δεκαεννιά</span></td>
-<td>29 <span lang="el">είκοσι εννιά</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>30 — <span lang="el">τριάντα</span>.</strong> From 21 to 29, write <strong><span lang="el">είκοσι</span></strong> and the next number as separate words. The last word still agrees with the noun, as in <strong><span lang="el">είκοσι τέσσερις μαθητές</span></strong> and <strong><span lang="el">είκοσι τέσσερα παιδιά</span></strong>.</p>
-<p>Other forms you may see include <strong><span lang="el">μια</span></strong> for <strong><span lang="el">μία</span></strong>, <strong><span lang="el">δυο</span></strong> for <strong><span lang="el">δύο</span></strong>, <strong><span lang="el">εννέα</span></strong> for <strong><span lang="el">εννιά</span></strong> and <strong><span lang="el">δεκαεννέα</span></strong> for <strong><span lang="el">δεκαεννιά</span></strong>.</p>
-</details></details><details><summary>Lesson 7 • The classroom</summary><p><strong><span lang="el">Η δασκάλα γράφει</span>. <span lang="el">Οι δασκάλες γράφουν</span>. <span lang="el">Το βιβλίο της δασκάλας είναι εδώ</span>.</strong><br />
-The teacher is writing. The teachers are writing. The teacher’s book is here.</p>
-<p>The same word appears in three forms. In the first two sentences the teacher or teachers do the writing. In the third, the book is here and <strong><span lang="el">της δασκάλας</span></strong> tells us whose book it is.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>If a review answer surprised you…</th>
-<th>Compare</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>I knew the word for “desk.”</td>
-<td><strong><span lang="el">το θρανίο</span></strong> for a pupil and <strong><span lang="el">το γραφείο</span></strong> for a teacher</td>
-</tr>
-<tr class="even">
-<td>I changed the noun to plural.</td>
-<td><strong><span lang="el">η πόρτα</span> → <span lang="el">οι πόρτες</span></strong>. The article changes too.</td>
-</tr>
-<tr class="odd">
-<td>I used <strong><span lang="el">του</span></strong> because the word ends in <strong>-<span lang="el">ος</span></strong>.</td>
-<td><strong><span lang="el">η οδός</span> → <span lang="el">της οδού</span></strong>. The noun is feminine.</td>
-</tr>
-<tr class="even">
-<td>I meant “you” both times.</td>
-<td><strong><span lang="el">διδάσκεις</span></strong> and <strong><span lang="el">χαιρετάς</span></strong> follow different verb patterns.</td>
-</tr>
-<tr class="odd">
-<td>I knew how to say hello.</td>
-<td><strong><span lang="el">Γεια σου</span></strong> addresses one familiar person. <strong><span lang="el">Γεια σας</span></strong> also works for a group or a polite greeting.</td>
-</tr>
-</tbody>
-</table></div>
-<details><summary>A walk around the classroom</summary><p><strong><span lang="el">Στην τάξη υπάρχει ένας πίνακας</span>. <span lang="el">Στον τοίχο υπάρχουν δύο χάρτες</span>.</strong><br />
-There is one board in the classroom. There are two maps on the wall.</p>
-<p><strong><span lang="el">Υπάρχω</span></strong> means “I exist.” Here <strong><span lang="el">υπάρχει</span></strong> means “there is” and <strong><span lang="el">υπάρχουν</span></strong> means “there are.” The number of things in the room determines the verb, even when the things come after it.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>Where to look</th>
-<th>Words with their articles</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>People and places</td>
-<td><span lang="el">η τάξη</span> — class or classroom · <span lang="el">ο δάσκαλος</span> / <span lang="el">η δασκάλα</span> — teacher · <span lang="el">ο μαθητής</span> / <span lang="el">η μαθήτρια</span> — pupil · <span lang="el">το όνομα</span> — name</td>
-</tr>
-<tr class="even">
-<td>Around the room</td>
-<td><span lang="el">η πόρτα</span> — door · <span lang="el">το παράθυρο</span> — window · <span lang="el">ο τοίχος</span> — wall · <span lang="el">το πάτωμα</span> — floor</td>
-</tr>
-<tr class="odd">
-<td>Furniture</td>
-<td><span lang="el">το θρανίο</span> — pupil’s desk · <span lang="el">το γραφείο</span> — desk or office · <span lang="el">η βιβλιοθήκη</span> — bookcase or library</td>
-</tr>
-<tr class="even">
-<td>At the board</td>
-<td><span lang="el">ο πίνακας</span> — board · <span lang="el">η κιμωλία</span> — chalk · <span lang="el">ο σπόγγος</span> — sponge for wiping the board</td>
-</tr>
-<tr class="odd">
-<td>On a desk</td>
-<td><span lang="el">το βιβλίο</span> — book · <span lang="el">το τετράδιο</span> — notebook · <span lang="el">το μολύβι</span> — pencil · <span lang="el">η γόμα</span> — eraser</td>
-</tr>
-<tr class="even">
-<td>On a map</td>
-<td><span lang="el">ο χάρτης</span> — map · <span lang="el">η Ελλάδα</span> — Greece · <span lang="el">η Αμερική</span> — America, here the United States · <span lang="el">ο κόσμος</span> — world</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Context helps with double meanings.</strong> In <strong><span lang="el">Η τάξη διαβάζει</span></strong> (the class is reading), the word <span lang="el">τάξη</span> means the students. In <strong><span lang="el">Η τάξη έχει δύο παράθυρα</span></strong> (the classroom has two windows), it means the room. A <strong><span lang="el">βιβλιοθήκη</span></strong> beside a desk is likely a bookcase. A <strong><span lang="el">βιβλιοθήκη</span></strong> where students borrow books is a library.</p>
-<p><strong>Colors match the noun.</strong> <span lang="el">Το χρώμα</span> means “color.” The same color takes different endings in <strong><span lang="el">ο πράσινος πίνακας</span></strong> (the green board), <strong><span lang="el">η πράσινη πόρτα</span></strong> (the green door) and <strong><span lang="el">το πράσινο μολύβι</span></strong> (the green pencil).</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>Color</th>
-<th>Masculine</th>
-<th>Feminine</th>
-<th>Neuter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>White</td>
-<td><span lang="el">άσπρος</span></td>
-<td><span lang="el">άσπρη</span></td>
-<td><span lang="el">άσπρο</span></td>
-</tr>
-<tr class="even">
-<td>Black</td>
-<td><span lang="el">μαύρος</span></td>
-<td><span lang="el">μαύρη</span></td>
-<td><span lang="el">μαύρο</span></td>
-</tr>
-<tr class="odd">
-<td>Green</td>
-<td><span lang="el">πράσινος</span></td>
-<td><span lang="el">πράσινη</span></td>
-<td><span lang="el">πράσινο</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Languages and books.</strong> In <strong><span lang="el">αγγλικά βιβλία</span></strong> (English books), <span lang="el">αγγλικά</span> describes the books. In <strong><span lang="el">τα αγγλικά</span></strong> (the English language), the neuter plural adjective stands on its own with the article. The same pattern gives <strong><span lang="el">τα ελληνικά</span></strong> (Greek). <strong><span lang="el">Μαθαίνω ελληνικά</span></strong> means “I’m learning Greek.” In <strong><span lang="el">ελληνικά κι αγγλικά</span></strong> (Greek and English), <strong><span lang="el">κι</span></strong> is a shorter form of <strong><span lang="el">και</span></strong> before a vowel. It takes no apostrophe.</p>
-</details><details><summary>Feminine nouns • One, several and “of”</summary><p>The <strong>nominative</strong> is the subject form. In the plural, <strong><span lang="el">η</span></strong> becomes <strong><span lang="el">οι</span></strong>, just as masculine <strong><span lang="el">ο</span></strong> became <strong><span lang="el">οι</span></strong> in Lesson 6. The <strong>singular genitive</strong> uses <strong><span lang="el">της</span></strong> for one feminine owner or a connection such as a map of a country.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>Ending</th>
-<th>One subject</th>
-<th>Several subjects</th>
-<th>Singular genitive</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>-<span lang="el">α</span></td>
-<td><span lang="el">η μητέρα</span> · mother</td>
-<td><span lang="el">οι μητέρες</span></td>
-<td><span lang="el">της μητέρας</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">η</span></td>
-<td><span lang="el">η αδελφή</span> · sister</td>
-<td><span lang="el">οι αδελφές</span></td>
-<td><span lang="el">της αδελφής</span></td>
-</tr>
-<tr class="odd">
-<td>-<span lang="el">ος</span></td>
-<td><span lang="el">η οδός</span> · street</td>
-<td><span lang="el">οι οδοί</span></td>
-<td><span lang="el">της οδού</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">ού</span></td>
-<td><span lang="el">η αλεπού</span> · fox</td>
-<td><span lang="el">οι αλεπούδες</span></td>
-<td><span lang="el">της αλεπούς</span></td>
-</tr>
-<tr class="odd">
-<td>-<span lang="el">ω</span></td>
-<td><span lang="el">η Φρόσω</span> · a name</td>
-<td>Singular name here</td>
-<td><span lang="el">της Φρόσως</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Why does the ending change differently?</strong> In the first two rows, replace <strong>-<span lang="el">α</span></strong> or <strong>-<span lang="el">η</span></strong> with <strong>-<span lang="el">ες</span></strong> for the plural. With <strong>-<span lang="el">ού</span></strong>, add <strong>-<span lang="el">δες</span></strong>. For the singular genitive, all three of these patterns and the name <span lang="el">Φρόσω</span> add a final <strong><span lang="el">ς</span></strong>. For example, <strong><span lang="el">η μαϊμού</span> → <span lang="el">της μαϊμούς</span></strong> means “the monkey → the monkey’s.”</p>
-<p><strong>The -<span lang="el">ος</span> trap.</strong> The article in <strong><span lang="el">η μέθοδος</span></strong> (the method) tells us it is feminine. The plural is <strong><span lang="el">οι μέθοδοι</span></strong> and the genitive is <strong><span lang="el">της μεθόδου</span></strong>. The ending follows the familiar <strong>-<span lang="el">ος</span> → -<span lang="el">οι</span> / -<span lang="el">ου</span></strong> pattern, but using <strong><span lang="el">του</span></strong> would give the wrong gender.</p>
-<p><strong>A classroom exception worth remembering.</strong> The common pattern <strong><span lang="el">η αδελφή</span> → <span lang="el">οι αδελφές</span></strong> does not cover every noun ending in <strong>-<span lang="el">η</span></strong>. The word for the classroom itself is <strong><span lang="el">η τάξη</span> → <span lang="el">οι τάξεις</span></strong>. Its singular genitive is <strong><span lang="el">της τάξης</span></strong>.</p>
-<p><strong>What controls <span lang="el">της</span>?</strong> Compare <strong><span lang="el">ο χάρτης της Ελλάδας</span></strong> (the map of Greece) and <strong><span lang="el">οι χάρτες της Ελλάδας</span></strong> (the maps of Greece). The number of maps changes. Greece is still one country, <strong><span lang="el">η Ελλάδα</span></strong>, so <strong><span lang="el">της Ελλάδας</span></strong> stays the same. Compare <strong><span lang="el">της Αμερικής</span></strong> (of America) with masculine <strong><span lang="el">του κόσμου</span></strong> (of the world).</p>
-</details><details><summary>Present tense • Teaching and greeting</summary><p><strong><span lang="el">Διδάσκω</span></strong> can mean “I teach,” “I’m teaching” or an emphatic “I do teach.” Greek uses the same present form for all three. The part that changes with the speaker is the ending.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>Person</th>
-<th>Group 1 · teach</th>
-<th>Group 2 · greet</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span lang="el">εγώ</span> · I</td>
-<td><span lang="el">διδάσκω</span></td>
-<td><span lang="el">χαιρετώ</span> / <span lang="el">χαιρετάω</span></td>
-</tr>
-<tr class="even">
-<td><span lang="el">εσύ</span> · you, one familiar person</td>
-<td><span lang="el">διδάσκεις</span></td>
-<td><span lang="el">χαιρετάς</span></td>
-</tr>
-<tr class="odd">
-<td><span lang="el">αυτός</span> / <span lang="el">αυτή</span> / <span lang="el">αυτό</span> · he / she / it</td>
-<td><span lang="el">διδάσκει</span></td>
-<td><span lang="el">χαιρετά</span> / <span lang="el">χαιρετάει</span></td>
-</tr>
-<tr class="even">
-<td><span lang="el">εμείς</span> · we</td>
-<td><span lang="el">διδάσκουμε</span></td>
-<td><span lang="el">χαιρετούμε</span> / <span lang="el">χαιρετάμε</span></td>
-</tr>
-<tr class="odd">
-<td><span lang="el">εσείς</span> · you, plural or polite</td>
-<td><span lang="el">διδάσκετε</span></td>
-<td><span lang="el">χαιρετάτε</span></td>
-</tr>
-<tr class="even">
-<td><span lang="el">αυτοί</span> / <span lang="el">αυτές</span> / <span lang="el">αυτά</span> · they</td>
-<td><span lang="el">διδάσκουν</span></td>
-<td><span lang="el">χαιρετούν</span> / <span lang="el">χαιρετάνε</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>The accent is a clue.</strong> In <strong><span lang="el">διδάσκω</span></strong>, the last <strong><span lang="el">ω</span></strong> is unstressed. The stem <strong><span lang="el">διδάσκ</span>-</strong> takes <strong>-<span lang="el">ω</span>, -<span lang="el">εις</span>, -<span lang="el">ει</span>, -<span lang="el">ουμε</span>, -<span lang="el">ετε</span>, -<span lang="el">ουν</span></strong>. The same endings appear in <strong><span lang="el">γράφω</span></strong> (I write) and <strong><span lang="el">διαβάζω</span></strong> (I read). In <strong><span lang="el">χαιρετώ</span></strong>, the final <strong><span lang="el">ώ</span></strong> is stressed. The longer form <strong><span lang="el">χαιρετάω</span></strong> belongs to the same Group 2 pattern. Both <strong><span lang="el">χαιρετούμε</span></strong> and <strong><span lang="el">χαιρετάμε</span></strong> mean “we greet.”</p>
-<p><strong>I used the right verb but got the person wrong.</strong> In <em><span lang="el">εσύ διαβάζω</span></em>, the pronoun says “you” and the ending says “I.” <strong><span lang="el">Εσύ διαβάζεις</span></strong> or simply <strong><span lang="el">διαβάζεις</span></strong> means “you read.” With the other pattern, “you greet” is <strong><span lang="el">χαιρετάς</span></strong>.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>Meaning</th>
-<th>Greek</th>
-<th>English</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Statement</td>
-<td><span lang="el">Διδάσκεις αγγλικά</span>.</td>
-<td>You teach English.</td>
-</tr>
-<tr class="even">
-<td>Question</td>
-<td><span lang="el">Διδάσκεις αγγλικά</span>;</td>
-<td>Do you teach English?</td>
-</tr>
-<tr class="odd">
-<td>Negative</td>
-<td><span lang="el">Δε διδάσκεις αγγλικά</span>.</td>
-<td>You don’t teach English.</td>
-</tr>
-<tr class="even">
-<td>Negative question</td>
-<td><span lang="el">Δε διδάσκεις αγγλικά</span>;</td>
-<td>Don’t you teach English?</td>
-</tr>
-</tbody>
-</table></div>
-<p>The Greek question mark looks like an English semicolon. There is no extra verb for English “do.” <strong><span lang="el">Δε</span></strong> is a form of <strong><span lang="el">δεν</span></strong> and goes before the verb. Compare <strong><span lang="el">Δε χαιρετάω</span></strong> (I don’t greet) and <strong><span lang="el">Δεν είμαι δάσκαλος</span></strong> (I’m not a teacher).</p>
-</details><details><summary>Greetings and goodbyes • Χαιρετισμοί</summary><p><strong><span lang="el">Καλησπέρα</span></strong> and <strong><span lang="el">καληνύχτα</span></strong> can both fit the same evening. At the door on the way <strong>in</strong> to class, Anna says <strong><span lang="el">Καλησπέρα</span>!</strong> (Good evening!). On the way <strong>out</strong> late that night, she says <strong><span lang="el">Καληνύχτα</span>!</strong> (Good night!). The direction of the conversation matters as much as the clock.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 7 • The classroom reference table"><table>
-<thead>
-<tr class="header">
-<th>Situation</th>
-<th>Expression</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Arriving in the morning</td>
-<td><span lang="el">Καλημέρα</span>!</td>
-<td>Good morning!</td>
-</tr>
-<tr class="even">
-<td>Arriving in the evening</td>
-<td><span lang="el">Καλησπέρα</span>!</td>
-<td>Good evening!</td>
-</tr>
-<tr class="odd">
-<td>Parting at night</td>
-<td><span lang="el">Καληνύχτα</span>!</td>
-<td>Good night!</td>
-</tr>
-<tr class="even">
-<td>A formal greeting at any hour, including noon</td>
-<td><span lang="el">Χαίρετε</span>!</td>
-<td>Hello! Also used to say goodbye.</td>
-</tr>
-<tr class="odd">
-<td>One familiar person</td>
-<td><span lang="el">Γεια σου</span>, <span lang="el">Άννα</span>!</td>
-<td>Hi, Anna!</td>
-</tr>
-<tr class="even">
-<td>Several people or one person addressed politely</td>
-<td><span lang="el">Γεια σας</span>!</td>
-<td>Hello!</td>
-</tr>
-<tr class="odd">
-<td>Saying goodbye</td>
-<td><span lang="el">Αντίο</span>!</td>
-<td>Goodbye!</td>
-</tr>
-<tr class="even">
-<td>Wishing someone well as they leave</td>
-<td><span lang="el">Στο καλό</span>!</td>
-<td>Take care!</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Why <span lang="el">σας</span> for one teacher?</strong> Greek can use a plural form to show respect to one person. A student can say <strong><span lang="el">Γεια σας</span>!</strong> to the teacher, and the teacher can say <strong><span lang="el">Γεια σας</span>!</strong> to the whole class.</p>
-<p><strong><span lang="el">Χαιρετώ</span></strong> means “I greet.” <strong><span lang="el">Χαίρετε</span>!</strong> is something you actually say to greet someone. Two more Group 2 verbs express feelings in a single word. <strong><span lang="el">Πεινώ</span></strong> means “I’m hungry” and <strong><span lang="el">διψώ</span></strong> means “I’m thirsty.” The verb ending already tells us who feels that way.</p>
-</details></details><details><summary>Lesson 8 • The body</summary><p><strong><span lang="el">Το μάτι μου</span> → <span lang="el">τα μάτια μου</span> → <span lang="el">τα καστανά μάτια μου</span></strong><br />
-My eye → my eyes → my brown eyes.</p>
-<p>The article and the noun change when there is more than one eye. The color also takes a plural form. <strong><span lang="el">Μου</span></strong> stays the same because the eyes still belong to me.</p>
-<details><summary>Body words that change meaning in context</summary><div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Area</th>
-<th>Words to recognize</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Head and face</td>
-<td><span lang="el">το κεφάλι</span> — head · <span lang="el">το πρόσωπο</span> — face · <span lang="el">τα μαλλιά</span> — hair</td>
-</tr>
-<tr class="even">
-<td>Senses</td>
-<td><span lang="el">το μάτι</span> — eye · <span lang="el">το αυτί</span> — ear · <span lang="el">η μύτη</span> — nose</td>
-</tr>
-<tr class="odd">
-<td>Mouth</td>
-<td><span lang="el">το στόμα</span> — mouth · <span lang="el">το δόντι</span> — tooth · <span lang="el">η γλώσσα</span> — tongue</td>
-</tr>
-<tr class="even">
-<td>Upper body</td>
-<td><span lang="el">ο λαιμός</span> — neck or throat · <span lang="el">ο ώμος</span> — shoulder · <span lang="el">το στήθος</span> — chest · <span lang="el">το στομάχι</span> — stomach</td>
-</tr>
-<tr class="odd">
-<td>Hands and feet</td>
-<td><span lang="el">το χέρι</span> — hand or arm · <span lang="el">το πόδι</span> — foot or leg · <span lang="el">το γόνατο</span> — knee · <span lang="el">το δάχτυλο</span> — finger or toe</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>One word, two translations.</strong> A <strong><span lang="el">δάχτυλο</span></strong> on a hand is a finger. On a foot it is a toe. <strong><span lang="el">Η γλώσσα</span></strong> can be the tongue in your mouth or a language you speak. In <strong><span lang="el">Μιλώ δύο γλώσσες</span></strong> (I speak two languages), the verb makes the meaning clear.</p>
-<p><strong>Why is “hair” plural?</strong> Greek normally uses <strong><span lang="el">τα μαλλιά</span></strong> for the hair on someone’s head. <strong><span lang="el">Το μαλλί</span></strong> can mean wool. In <strong><span lang="el">Τα μαλλιά της είναι μαύρα</span></strong> (Her hair is black), the plural <strong><span lang="el">μαύρα</span></strong> agrees with <strong><span lang="el">τα μαλλιά</span></strong>.</p>
-<p><strong>Right and left.</strong> Compare <strong><span lang="el">το δεξί χέρι</span></strong> (the right hand) and <strong><span lang="el">το αριστερό πόδι</span></strong> (the left foot). You may also see <strong><span lang="el">δεξιό</span></strong>. The forms change with gender, as in <strong><span lang="el">ο δεξιός ώμος</span></strong> and <strong><span lang="el">η αριστερή πλευρά</span></strong> (the left side).</p>
-<p><strong>Why did the accent affect my answer?</strong> <strong><span lang="el">Ο ώμος</span></strong> means “the shoulder.” <strong><span lang="el">Ωμός</span></strong> means “raw.” Ermis gives a partial match for <strong><span lang="el">ο ωμός</span></strong> when the target is <strong><span lang="el">ο ώμος</span></strong> because the stress changes the meaning.</p>
-</details><details><summary>Eating, hearing and speaking</summary><p><strong><span lang="el">Τρώμε μαζί</span>.</strong> We eat together. <strong><span lang="el">Ακούω τη φίλη μου</span>.</strong> I hear my friend. <strong><span lang="el">Μιλάμε ελληνικά</span>.</strong> We speak Greek.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Person</th>
-<th>Eat</th>
-<th>Hear or listen</th>
-<th>Speak or talk</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>I</td>
-<td><span lang="el">τρώω</span></td>
-<td><span lang="el">ακούω</span></td>
-<td><span lang="el">μιλώ</span> / <span lang="el">μιλάω</span></td>
-</tr>
-<tr class="even">
-<td>You, singular</td>
-<td><span lang="el">τρως</span></td>
-<td><span lang="el">ακούς</span></td>
-<td><span lang="el">μιλάς</span></td>
-</tr>
-<tr class="odd">
-<td>He, she or it</td>
-<td><span lang="el">τρώει</span></td>
-<td><span lang="el">ακούει</span></td>
-<td><span lang="el">μιλά</span> / <span lang="el">μιλάει</span></td>
-</tr>
-<tr class="even">
-<td>We</td>
-<td><span lang="el">τρώμε</span></td>
-<td><span lang="el">ακούμε</span></td>
-<td><span lang="el">μιλούμε</span> / <span lang="el">μιλάμε</span></td>
-</tr>
-<tr class="odd">
-<td>You, plural or polite</td>
-<td><span lang="el">τρώτε</span></td>
-<td><span lang="el">ακούτε</span></td>
-<td><span lang="el">μιλάτε</span></td>
-</tr>
-<tr class="even">
-<td>They</td>
-<td><span lang="el">τρώνε</span></td>
-<td><span lang="el">ακούν</span> / <span lang="el">ακούνε</span></td>
-<td><span lang="el">μιλούν</span> / <span lang="el">μιλάνε</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Why does “you eat” look so short?</strong> The first two verbs have irregular Group 1 forms. Compare <strong><span lang="el">γράφεις</span></strong> (you write) with <strong><span lang="el">τρως</span></strong> (you eat) and <strong><span lang="el">ακούς</span></strong> (you hear). Adding <strong>-<span lang="el">εις</span></strong> mechanically to every verb can lead you astray. <strong><span lang="el">Μιλώ</span></strong> follows the Group 2 pattern of <strong><span lang="el">χαιρετώ</span></strong> in Lesson 7.</p>
-<p><strong>Other forms you may recognize.</strong> The longer series for eating is <strong><span lang="el">τρώγω</span>, <span lang="el">τρώγεις</span>, <span lang="el">τρώγει</span>, <span lang="el">τρώγουμε</span>, <span lang="el">τρώγετε</span>, <span lang="el">τρώγουν</span></strong>. For hearing, <strong><span lang="el">ακούεις</span>, <span lang="el">ακούομε</span>, <span lang="el">ακούετε</span></strong> and <strong><span lang="el">ακούουν</span></strong> correspond to <strong><span lang="el">ακούς</span>, <span lang="el">ακούμε</span>, <span lang="el">ακούτε</span></strong> and <strong><span lang="el">ακούν</span></strong>. The table gives useful everyday forms.</p>
-<p><strong>Each, together and with.</strong> <strong><span lang="el">Κάθε παιδί βλέπει τον πίνακα</span></strong> means “Each child sees the board.” <strong><span lang="el">Κάθε</span></strong> stays the same across genders and takes a singular noun here. <strong><span lang="el">Τα παιδιά περπατούν μαζί</span></strong> means “The children walk together.” <strong><span lang="el">Με</span></strong> introduces what you use, as in <strong><span lang="el">Γράφω με το αριστερό μου χέρι</span></strong> (I write with my left hand). Other useful verbs are <strong><span lang="el">αναπνέω</span></strong> (I breathe), <strong><span lang="el">τρέχω</span></strong> (I run) and <strong><span lang="el">περπατώ</span></strong> (I walk).</p>
-</details><details><summary>Neuter nouns • Why the plural endings differ</summary><p>The subject form is called the nominative. Every row changes <strong><span lang="el">το</span></strong> to <strong><span lang="el">τα</span></strong>, but the noun ending depends on the pattern.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Pattern</th>
-<th>Singular → plural</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>-<span lang="el">ι</span> → -<span lang="el">ια</span></td>
-<td><span lang="el">το χέρι</span> → <span lang="el">τα χέρια</span> · <span lang="el">το πόδι</span> → <span lang="el">τα πόδια</span> · <span lang="el">το αυτί</span> → <span lang="el">τα αυτιά</span> · <span lang="el">το δόντι</span> → <span lang="el">τα δόντια</span> · <span lang="el">το κεφάλι</span> → <span lang="el">τα κεφάλια</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">ο</span> → -<span lang="el">α</span></td>
-<td><span lang="el">το πρόσωπο</span> → <span lang="el">τα πρόσωπα</span> · <span lang="el">το δάχτυλο</span> → <span lang="el">τα δάχτυλα</span></td>
-</tr>
-<tr class="odd">
-<td>-<span lang="el">μα</span> → -<span lang="el">ματα</span></td>
-<td><span lang="el">το στόμα</span> → <span lang="el">τα στόματα</span> · <span lang="el">το όνομα</span> → <span lang="el">τα ονόματα</span> · <span lang="el">το μάθημα</span> → <span lang="el">τα μαθήματα</span></td>
-</tr>
-<tr class="even">
-<td>Neuter -<span lang="el">ος</span> → -<span lang="el">η</span></td>
-<td><span lang="el">το δάσος</span> → <span lang="el">τα δάση</span> (forests) · <span lang="el">το όρος</span> → <span lang="el">τα όρη</span> (mountains) · <span lang="el">το στήθος</span> → <span lang="el">τα στήθη</span> (chests)</td>
-</tr>
-<tr class="odd">
-<td>Special forms</td>
-<td><span lang="el">το φως</span> → <span lang="el">τα φώτα</span> (lights) · <span lang="el">το κρέας</span> → <span lang="el">τα κρέατα</span> (meats)</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Why does -<span lang="el">ος</span> sometimes become -<span lang="el">οι</span>?</strong> Compare <strong><span lang="el">ο ώμος</span> → <span lang="el">οι ώμοι</span></strong> with <strong><span lang="el">το δάσος</span> → <span lang="el">τα δάση</span></strong>. The first noun is masculine and the second neuter. The article gives you information the last two letters alone cannot supply.</p>
-</details><details><summary>Matching the adjective to the noun</summary><div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Gender</th>
-<th>Good</th>
-<th>Beautiful</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Masculine</td>
-<td><span lang="el">καλός</span> → <span lang="el">καλοί</span></td>
-<td><span lang="el">ωραίος</span> → <span lang="el">ωραίοι</span></td>
-</tr>
-<tr class="even">
-<td>Feminine</td>
-<td><span lang="el">καλή</span> → <span lang="el">καλές</span></td>
-<td><span lang="el">ωραία</span> → <span lang="el">ωραίες</span></td>
-</tr>
-<tr class="odd">
-<td>Neuter</td>
-<td><span lang="el">καλό</span> → <span lang="el">καλά</span></td>
-<td><span lang="el">ωραίο</span> → <span lang="el">ωραία</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong><span lang="el">Το καστανό μάτι</span> → <span lang="el">τα καστανά μάτια</span></strong> (the brown eye → the brown eyes). Both words become plural, but their endings look different. The adjective follows <strong>-<span lang="el">ο</span> → -<span lang="el">α</span></strong> and the noun follows <strong>-<span lang="el">ι</span> → -<span lang="el">ια</span></strong>. Agreement means matching gender and number, even when the letters differ.</p>
-</details><details><summary>Showing possession • One neuter owner</summary><p><strong><span lang="el">Το χέρι του παιδιού</span></strong> means “the child’s hand.” <strong><span lang="el">Τα χέρια του παιδιού</span></strong> means “the child’s hands.” The genitive answers “whose?” or “of what?” The number of hands changes. The child is still one person, so <strong><span lang="el">του παιδιού</span></strong> stays singular.</p>
-<p>Change <strong><span lang="el">το</span></strong> to <strong><span lang="el">του</span></strong>, then use the ending of the original noun to choose the pattern.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Ending</th>
-<th>Singular</th>
-<th>Singular genitive</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>-<span lang="el">ι</span> → -<span lang="el">ιού</span></td>
-<td><span lang="el">το παιδί</span></td>
-<td><span lang="el">του παιδιού</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">ο</span> → -<span lang="el">ου</span></td>
-<td><span lang="el">το βουνό</span></td>
-<td><span lang="el">του βουνού</span></td>
-</tr>
-<tr class="odd">
-<td>-<span lang="el">μα</span> → -<span lang="el">ματος</span></td>
-<td><span lang="el">το μάθημα</span></td>
-<td><span lang="el">του μαθήματος</span></td>
-</tr>
-<tr class="even">
-<td>-<span lang="el">ος</span> → -<span lang="el">ους</span></td>
-<td><span lang="el">το δάσος</span></td>
-<td><span lang="el">του δάσους</span></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Why does -<span lang="el">ος</span> give two different answers?</strong> Look back at the article. The masculine <strong><span lang="el">ο ώμος</span></strong> (shoulder) becomes <strong><span lang="el">του ώμου</span></strong>. The neuter <strong><span lang="el">το δάσος</span></strong> (forest) becomes <strong><span lang="el">του δάσους</span></strong>. Both use <strong><span lang="el">του</span></strong>, so the starting article is the clue.</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Singular</th>
-<th>Singular genitive</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span lang="el">το παιδί</span></td>
-<td><span lang="el">του παιδιού</span></td>
-<td>the child’s</td>
-</tr>
-<tr class="even">
-<td><span lang="el">το χέρι</span></td>
-<td><span lang="el">του χεριού</span></td>
-<td>of the hand</td>
-</tr>
-<tr class="odd">
-<td><span lang="el">το πρόσωπο</span></td>
-<td><span lang="el">του προσώπου</span></td>
-<td>of the face</td>
-</tr>
-<tr class="even">
-<td><span lang="el">το στόμα</span></td>
-<td><span lang="el">του στόματος</span></td>
-<td>of the mouth</td>
-</tr>
-<tr class="odd">
-<td><span lang="el">το δάσος</span></td>
-<td><span lang="el">του δάσους</span></td>
-<td>of the forest</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>What changes besides <span lang="el">το</span> → <span lang="el">του</span>?</strong> Compare <strong><span lang="el">χέρι</span> → <span lang="el">χεριού</span></strong> and <strong><span lang="el">πρόσωπο</span> → <span lang="el">προσώπου</span></strong>. The stress moves. In <strong><span lang="el">στόματος</span></strong>, the <strong><span lang="el">τ</span></strong> also appears in the plural <strong><span lang="el">στόματα</span></strong>.</p>
-</details><details><summary>Much, many or very?</summary><p>When “a lot of” describes a noun, check its Greek number first, then its gender. An amount usually takes the singular. Countable items take the plural. English can mislead you here. <strong><span lang="el">Ο κόσμος</span></strong> is grammatically singular even when it means “people,” so <strong><span lang="el">πολύς κόσμος</span></strong> takes the singular. <strong><span lang="el">Οι φίλοι</span></strong> is plural, so “many friends” takes <strong><span lang="el">πολλοί</span></strong>.</p>
-<p>These are the subject forms (nominative).</p>
-<div class="guide-scroll" tabindex="0" role="region" aria-label="Lesson 8 • The body reference table"><table>
-<thead>
-<tr class="header">
-<th>Gender</th>
-<th>Singular</th>
-<th>Plural</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Masculine</td>
-<td><span lang="el">πολύς κόσμος</span> — a lot of people</td>
-<td><span lang="el">πολλοί φίλοι</span> — many friends</td>
-</tr>
-<tr class="even">
-<td>Feminine</td>
-<td><span lang="el">πολλή ζέστη</span> — a lot of heat</td>
-<td><span lang="el">πολλές γλώσσες</span> — many languages</td>
-</tr>
-<tr class="odd">
-<td>Neuter</td>
-<td><span lang="el">πολύ νερό</span> — a lot of water</td>
-<td><span lang="el">πολλά δόντια</span> — many teeth</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Spelling clue.</strong> Only <strong><span lang="el">πολύς</span></strong> and <strong><span lang="el">πολύ</span></strong> have one <span lang="el">λ</span> in this table. <strong><span lang="el">Πολλή</span></strong> and all three plurals have two. You hear the same final sound in <strong><span lang="el">πολλή</span></strong>, <strong><span lang="el">πολύ</span></strong> and <strong><span lang="el">πολλοί</span></strong>, so use the noun to choose the spelling.</p>
-<p><strong>Why <span lang="el">πολλά</span> but <span lang="el">πολύ</span>?</strong> In <strong><span lang="el">Έχει πολλά βιβλία</span></strong> (She has many books), <strong><span lang="el">πολλά</span></strong> describes the neuter plural noun <strong><span lang="el">βιβλία</span></strong>. In <strong><span lang="el">Μιλάει πολύ</span></strong> (She talks a lot), <strong><span lang="el">πολύ</span></strong> describes how much she talks. As an adverb it stays unchanged, even in <strong><span lang="el">πολύ ωραία μάτια</span></strong> (very beautiful eyes). Only <strong><span lang="el">ωραία</span></strong> agrees with <strong><span lang="el">μάτια</span></strong> there.</p>
-</details></details></article><article class="panel life-banner"><img class="life-medal" width="82" height="82" alt="" src="characters/hermes/hermes-neutral.webp"><div><h2>Greek in Real Life</h2><p>From “Have a look!” to “Take it easy!” Try ten expressions with Ermis and earn the Hermes · Greek in Real Life badge.</p></div><button data-open-life="study">Explore phrases</button></article><div class="panel" id="learningTopics"><h2>Greek learning topics</h2><p>Tap Greek with a dotted underline to translate it. Shaded words are reading examples only.</p><article class="chapter-card"><h3>Everyday communication</h3><p class="muted">92 practice questions</p><div class="lesson-guide"><strong>Choose the right greeting</strong><p>Use σου with one friend. Use σας with a group or to be polite.</p><p><b lang="el">Γεια σου, Άννα!</b> · Hello, Anna!</p><p><b>Try it</b> · Greet two friends together.</p><details><summary>Show answer</summary><p lang="el"><b>Γεια σας!</b></p><p>The plural form works for both friends.</p></details></div><button onclick="practiceTopic('topic-daily')">Practice everyday communication</button><details class="chapter-topic disclosure"><summary>Greetings and everyday expressions</summary><div class="chapter-body greeting-table"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="el">Γεια σου!</td><td>Hello! (informal)</td></tr><tr><td lang="el">Γεια σας!</td><td>Hello! (polite or plural)</td></tr><tr><td lang="el">Τι κάνεις; / Πώς είσαι;</td><td>How are you? (informal)</td></tr><tr><td lang="el">Τι κάνετε; / Πώς είστε;</td><td>How are you? (polite or plural)</td></tr><tr><td lang="el">Καλά, ευχαριστώ.</td><td>I'm fine, thank you.</td></tr><tr><td lang="el">Κι εσύ; / Κι εσείς;</td><td>And you? (informal / polite or plural)</td></tr></tbody></table></div></div></details><details id="everydayRequests" class="chapter-topic disclosure"><summary>Everyday requests and reactions</summary><div class="chapter-body"><p>These are practical conversational expressions. Several use informal commands; use them with familiar people, and consider tone in polite situations.</p><div class="table"><table class="topic-table"><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="el">Περίμενε λίγο</td><td>Wait a little.</td></tr><tr><td lang="el">Ένα λεπτό.</td><td>One moment.</td></tr><tr><td lang="el">Συγγνώμη.</td><td>Excuse me.</td></tr><tr><td lang="el">Πες μου!</td><td>Tell me!</td></tr><tr><td lang="el">Για δες!</td><td>Have a look!</td></tr><tr><td lang="el">Πάμε!</td><td>Let's go!</td></tr><tr><td lang="el">Μην ανησυχείς.</td><td>Don't worry.</td></tr><tr><td lang="el">Σιγά σιγά.</td><td>Slowly / little by little.</td></tr><tr><td lang="el">Άσ’ το!</td><td>Forget it / leave it.</td></tr><tr><td lang="el">Κάνε γρήγορα!</td><td>Hurry up!</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Home and surroundings</h3><p class="muted">40 practice questions</p><div class="lesson-guide"><strong>Talk about more than one thing</strong><p>For many neuter nouns ending in -ι, change το to τα and add -α.</p><p><b lang="el">το σπίτι → τα σπίτια</b> · the house → the houses</p><p><b>Try it</b> · Make το κλειδί plural.</p><details><summary>Show answer</summary><p lang="el"><b>τα κλειδιά</b></p><p>The stress moves to the last syllable.</p></details></div><button onclick="practiceTopic('topic-home')">Practice home and surroundings</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>garden</td><td lang="el">ο κήπος</td><td lang="el">οι κήποι</td><td lang="el">του κήπου</td></tr><tr><td>kitchen</td><td lang="el">η κουζίνα</td><td lang="el">οι κουζίνες</td><td lang="el">της κουζίνας</td></tr><tr><td>room</td><td lang="el">το δωμάτιο</td><td lang="el">τα δωμάτια</td><td lang="el">του δωματίου</td></tr><tr><td>bed</td><td lang="el">το κρεβάτι</td><td lang="el">τα κρεβάτια</td><td lang="el">του κρεβατιού</td></tr><tr><td>chair</td><td lang="el">η καρέκλα</td><td lang="el">οι καρέκλες</td><td lang="el">της καρέκλας</td></tr><tr><td>table</td><td lang="el">το τραπέζι</td><td lang="el">τα τραπέζια</td><td lang="el">του τραπεζιού</td></tr><tr><td>door</td><td lang="el">η πόρτα</td><td lang="el">οι πόρτες</td><td lang="el">της πόρτας</td></tr><tr><td>window</td><td lang="el">το παράθυρο</td><td lang="el">τα παράθυρα</td><td lang="el">του παραθύρου</td></tr><tr><td>key</td><td lang="el">το κλειδί</td><td lang="el">τα κλειδιά</td><td lang="el">του κλειδιού</td></tr><tr><td>house</td><td lang="el">το σπίτι</td><td lang="el">τα σπίτια</td><td lang="el">του σπιτιού</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>People and relationships</h3><p class="muted">38 practice questions</p><div class="lesson-guide"><strong>Introduce someone</strong><p>Put μου after the noun to say “my.” Keep the article before the noun.</p><p><b lang="el">Αυτή είναι η φίλη μου.</b> · This is my friend (female).</p><p><b>Try it</b> · Say “This is my brother.”</p><details><summary>Show answer</summary><p lang="el"><b>Αυτός είναι ο αδελφός μου.</b></p><p>Αυτός refers to a male person. You can also say αδερφός.</p></details></div><button onclick="practiceTopic('topic-people')">Practice people and relationships</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>male friend</td><td lang="el">ο φίλος</td><td lang="el">οι φίλοι</td><td lang="el">του φίλου</td></tr><tr><td>female friend</td><td lang="el">η φίλη</td><td lang="el">οι φίλες</td><td lang="el">της φίλης</td></tr><tr><td>child</td><td lang="el">το παιδί</td><td lang="el">τα παιδιά</td><td lang="el">του παιδιού</td></tr><tr><td>woman</td><td lang="el">η γυναίκα</td><td lang="el">οι γυναίκες</td><td lang="el">της γυναίκας</td></tr><tr><td>man</td><td lang="el">ο άντρας</td><td lang="el">οι άντρες</td><td lang="el">του άντρα</td></tr><tr><td>sister</td><td lang="el">η αδελφή</td><td lang="el">οι αδελφές</td><td lang="el">της αδελφής</td></tr><tr><td>brother</td><td lang="el">ο αδελφός</td><td lang="el">οι αδελφοί</td><td lang="el">του αδελφού</td></tr><tr><td>family</td><td lang="el">η οικογένεια</td><td lang="el">οι οικογένειες</td><td lang="el">της οικογένειας</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Food and drink</h3><p class="muted">52 practice questions</p><div class="lesson-guide"><strong>Order politely</strong><p>Start with Θα ήθελα (“I would like”) and finish with παρακαλώ (“please”).</p><p><b lang="el" data-meaning="I would like a coffee, please.">Θα ήθελα έναν καφέ, παρακαλώ.</b> · I would like a coffee, please.</p><p><b>Try it</b> · Order a tea instead.</p><details><summary>Show answer</summary><p lang="el"><b>Θα ήθελα ένα τσάι, παρακαλώ.</b></p><p>Use ένα with the neuter noun τσάι.</p></details></div><button onclick="practiceTopic('topic-food')">Practice food and drink</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>apple</td><td lang="el">το μήλο</td><td lang="el">τα μήλα</td><td lang="el">του μήλου</td></tr><tr><td>drinking glass</td><td lang="el">το ποτήρι</td><td lang="el">τα ποτήρια</td><td lang="el">του ποτηριού</td></tr><tr><td>plate</td><td lang="el">το πιάτο</td><td lang="el">τα πιάτα</td><td lang="el">του πιάτου</td></tr><tr><td>tomato</td><td lang="el">η ντομάτα</td><td lang="el">οι ντομάτες</td><td lang="el">της ντομάτας</td></tr><tr><td>potato</td><td lang="el">η πατάτα</td><td lang="el">οι πατάτες</td><td lang="el">της πατάτας</td></tr><tr><td>lemon</td><td lang="el">το λεμόνι</td><td lang="el">τα λεμόνια</td><td lang="el">του λεμονιού</td></tr><tr><td>egg</td><td lang="el">το αυγό</td><td lang="el">τα αυγά</td><td lang="el">του αυγού</td></tr><tr><td>coffee</td><td lang="el">ο καφές</td><td lang="el">οι καφέδες</td><td lang="el">του καφέ</td></tr><tr><td>bread</td><td lang="el">το ψωμί</td><td lang="el">τα ψωμιά</td><td lang="el">του ψωμιού</td></tr><tr><td>meat</td><td lang="el">το κρέας</td><td lang="el">τα κρέατα</td><td lang="el">του κρέατος</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Travel and places</h3><p class="muted">44 practice questions</p><div class="lesson-guide"><strong>Ask for directions</strong><p>Start a location question with Πού είναι and keep the article with the place.</p><p><b lang="el">Πού είναι η στάση;</b> · Where is the stop?</p><p><b>Try it</b> · Ask where the station is.</p><details><summary>Show answer</summary><p lang="el"><b>Πού είναι ο σταθμός;</b></p><p>The masculine noun σταθμός takes ο here.</p></details></div><button onclick="practiceTopic('topic-travel')">Practice travel and places</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>road</td><td lang="el">ο δρόμος</td><td lang="el">οι δρόμοι</td><td lang="el">του δρόμου</td></tr><tr><td>stop</td><td lang="el">η στάση</td><td lang="el">οι στάσεις</td><td lang="el">της στάσης</td></tr><tr><td>ticket</td><td lang="el">το εισιτήριο</td><td lang="el">τα εισιτήρια</td><td lang="el">του εισιτηρίου</td></tr><tr><td>bus</td><td lang="el">το λεωφορείο</td><td lang="el">τα λεωφορεία</td><td lang="el">του λεωφορείου</td></tr><tr><td>city</td><td lang="el">η πόλη</td><td lang="el">οι πόλεις</td><td lang="el">της πόλης</td></tr><tr><td>island</td><td lang="el">το νησί</td><td lang="el">τα νησιά</td><td lang="el">του νησιού</td></tr><tr><td>mountain</td><td lang="el">το βουνό</td><td lang="el">τα βουνά</td><td lang="el">του βουνού</td></tr><tr><td>forest</td><td lang="el">το δάσος</td><td lang="el">τα δάση</td><td lang="el">του δάσους</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Body and movement</h3><p class="muted">86 practice questions</p><div class="lesson-guide"><strong>Describe what you use</strong><p>Use με to explain which body part you use. Put μου after the body part.</p><p><b lang="el">Βλέπω με τα μάτια μου.</b> · I see with my eyes.</p><p><b>Try it</b> · Say “I hear with my ears.”</p><details><summary>Show answer</summary><p lang="el"><b>Ακούω με τα αυτιά μου.</b></p><p>Τα αυτιά is plural. The word μου stays the same.</p></details></div><button onclick="practiceTopic('topic-body')">Practice body and movement</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>head</td><td lang="el">το κεφάλι</td><td lang="el">τα κεφάλια</td><td lang="el">του κεφαλιού</td></tr><tr><td>eye</td><td lang="el">το μάτι</td><td lang="el">τα μάτια</td><td lang="el">του ματιού</td></tr><tr><td>ear</td><td lang="el">το αυτί</td><td lang="el">τα αυτιά</td><td lang="el">του αυτιού</td></tr><tr><td>nose</td><td lang="el">η μύτη</td><td lang="el">οι μύτες</td><td lang="el">της μύτης</td></tr><tr><td>mouth</td><td lang="el">το στόμα</td><td lang="el">τα στόματα</td><td lang="el">του στόματος</td></tr><tr><td>tooth</td><td lang="el">το δόντι</td><td lang="el">τα δόντια</td><td lang="el">του δοντιού</td></tr><tr><td>tongue</td><td lang="el">η γλώσσα</td><td lang="el">οι γλώσσες</td><td lang="el">της γλώσσας</td></tr><tr><td>hand or arm</td><td lang="el">το χέρι</td><td lang="el">τα χέρια</td><td lang="el">του χεριού</td></tr><tr><td>foot or leg</td><td lang="el">το πόδι</td><td lang="el">τα πόδια</td><td lang="el">του ποδιού</td></tr><tr><td>finger</td><td lang="el">το δάχτυλο</td><td lang="el">τα δάχτυλα</td><td lang="el">του δαχτύλου</td></tr><tr><td>knee</td><td lang="el">το γόνατο</td><td lang="el">τα γόνατα</td><td lang="el">του γόνατος</td></tr><tr><td>shoulder</td><td lang="el">ο ώμος</td><td lang="el">οι ώμοι</td><td lang="el">του ώμου</td></tr><tr><td>neck</td><td lang="el">ο λαιμός</td><td lang="el">οι λαιμοί</td><td lang="el">του λαιμού</td></tr><tr><td>heart</td><td lang="el">η καρδιά</td><td lang="el">οι καρδιές</td><td lang="el">της καρδιάς</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Study and work</h3><p class="muted">50 practice questions</p><div class="lesson-guide"><strong>Ask a classmate a question</strong><p>For διαβάζω, change -ω to -εις when asking one friend what they read.</p><p><b lang="el">Διαβάζω ένα βιβλίο.</b> · I am reading a book.</p><p><b>Try it</b> · Ask “Are you reading a book?”</p><details><summary>Show answer</summary><p lang="el"><b>Διαβάζεις ένα βιβλίο;</b></p><p>The Greek question mark looks like an English semicolon.</p></details></div><button onclick="practiceTopic('topic-study')">Practice study and work</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>book</td><td lang="el">το βιβλίο</td><td lang="el">τα βιβλία</td><td lang="el">του βιβλίου</td></tr><tr><td>pencil</td><td lang="el">το μολύβι</td><td lang="el">τα μολύβια</td><td lang="el">του μολυβιού</td></tr><tr><td>notebook</td><td lang="el">το τετράδιο</td><td lang="el">τα τετράδια</td><td lang="el">του τετραδίου</td></tr><tr><td>question</td><td lang="el">η ερώτηση</td><td lang="el">οι ερωτήσεις</td><td lang="el">της ερώτησης</td></tr><tr><td>answer</td><td lang="el">η απάντηση</td><td lang="el">οι απαντήσεις</td><td lang="el">της απάντησης</td></tr><tr><td>lesson</td><td lang="el">το μάθημα</td><td lang="el">τα μαθήματα</td><td lang="el">του μαθήματος</td></tr><tr><td>word</td><td lang="el">η λέξη</td><td lang="el">οι λέξεις</td><td lang="el">της λέξης</td></tr><tr><td>male pupil</td><td lang="el">ο μαθητής</td><td lang="el">οι μαθητές</td><td lang="el">του μαθητή</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Alphabet and numbers</h3><p class="muted">115 practice questions</p><div class="lesson-guide"><strong>Spot the two lowercase sigmas</strong><p>Write σ at the beginning or inside a word and ς at the end.</p><p><b lang="el">Σ → σ, ς</b> · Uppercase sigma and its two lowercase forms</p><p><b>Try it</b> · Write ΣΑΣ in lowercase.</p><details><summary>Show answer</summary><p lang="el"><b>σας</b></p><p>The same letter appears at both ends, with a different shape each time.</p></details></div><button onclick="practiceTopic('topic-foundations')">Practice alphabet and numbers</button></article></div><div class="panel"><div class="row spread"><div><h2>Weekly lessons</h2></div></div><p>Class recaps and your personal notes. Notes are saved in this browser.</p><div id="sharedLessons"></div></div><details class="panel disclosure" id="journalDetails"><summary>Add or edit my personal lesson notes</summary><div class=""><h3>My lesson journal</h3><p class="muted">Add a dated personal note for any class. Choose topics if you want to practice them later.</p><form id="lessonForm" onsubmit="event.preventDefault();saveLesson()"><input id="lessonId" type="hidden"/><div class="row"><div><label for="lessonDate">Class date</label><input id="lessonDate" required="" type="date"/></div></div><label for="lessonTitle">Lesson title</label><input id="lessonTitle" maxlength="160" placeholder="e.g. Present tense and family vocabulary" required="" type="text"/><label for="lessonTopics">What we learned in class</label><textarea id="lessonTopics" maxlength="4000" placeholder="Vocabulary, rules, examples and personal reference notes" required=""></textarea><label for="lessonChanges">What changed since last class?</label><textarea id="lessonChanges" maxlength="4000" placeholder="New grammar, vocabulary, corrections, or extensions"></textarea><label for="lessonReview">What to revisit next</label><textarea id="lessonReview" maxlength="4000" placeholder="Review topics or questions for your instructor"></textarea><label>Practice competencies (choose any)</label><div class="row" id="lessonSkills" style="gap:6px 18px"></div><label for="lessonPrivate">Private notes</label><textarea id="lessonPrivate" maxlength="4000" placeholder="Personal difficulties or notes"></textarea><div class="row"><button type="submit">Save lesson</button><button class="secondary" onclick="newLesson()" type="button">Clear form</button></div><p class="muted" id="lessonStatus" role="status"></p></form></div></details><details class="panel disclosure"><summary>My personal lesson history</summary><div class=""><h3>My lesson history</h3><div id="lessonHistory"></div></div></details><div class="panel first-help"><div><h3>Explore topics</h3><p class="muted">See the Greek skills covered by Ermis.</p></div><button class="secondary" onclick="show('curriculum')">View curriculum</button></div></section><section id="curriculum"><div class="panel"><button class="text-action" onclick="show('lessons')">← Back to lessons</button><h2>My Greek skills</h2><div class="topic-grid" id="skillTopics"></div><p>Practice general Modern Greek vocabulary, alphabet, numbers, noun forms, adjective agreement, verbs and everyday communication. Topics are organized by practical use and language competencies.</p><details class="panel disclosure"><summary>Curriculum details and prerequisites</summary><div class="" id="graph"></div></details></div><details class="panel disclosure"><summary>Advanced practice settings</summary><div class=""><h3>Adaptive prioritization settings</h3><p class="muted">Weights are normalized to sum to 100%. The due-date component is a scheduling heuristic, not a calibrated retention prediction.</p><div id="weightControls"></div><button class="secondary" onclick="resetWeights()">Reset weights</button></div></details></section>
+<section id="lessons"><article id="studyGuides" class="panel"><h2>Lesson guides</h2><details><summary>Lesson 6 · Family</summary><details><summary>Vocabulary</summary><h4>Family</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">η οικογένεια</span></td><td>family</td></tr><tr><td><span lang="el">οι γονείς</span></td><td>parents</td></tr><tr><td><span lang="el">ο πατέρας</span></td><td>father</td></tr><tr><td><span lang="el">η μητέρα</span></td><td>mother</td></tr><tr><td><span lang="el">το παιδί</span></td><td>child</td></tr><tr><td><span lang="el">το αγόρι</span></td><td>boy</td></tr><tr><td><span lang="el">το κορίτσι</span></td><td>girl</td></tr><tr><td><span lang="el">ο αδελφός</span></td><td>brother</td></tr><tr><td><span lang="el">η αδελφή</span></td><td>sister</td></tr><tr><td><span lang="el">ο θείος</span></td><td>uncle</td></tr><tr><td><span lang="el">η θεία</span></td><td>aunt</td></tr><tr><td><span lang="el">ο παππούς</span></td><td>grandfather</td></tr><tr><td><span lang="el">η γιαγιά</span></td><td>grandmother</td></tr><tr><td><span lang="el">ο άντρας</span></td><td>man, husband</td></tr><tr><td><span lang="el">η γυναίκα</span></td><td>woman, wife</td></tr><tr><td><span lang="el">ο κύριος</span></td><td>Mr.</td></tr><tr><td><span lang="el">η κυρία</span></td><td>Ms., Mrs.</td></tr><tr><td><span lang="el">η δεσποινίς</span> / <span lang="el">η δεσποινίδα</span></td><td>Miss (traditional)</td></tr><tr><td><span lang="el">άλλος</span> / <span lang="el">άλλη</span> / <span lang="el">άλλο</span></td><td>another</td></tr><tr><td><span lang="el">ο άλλος</span> / <span lang="el">η άλλη</span> / <span lang="el">το άλλο</span></td><td>the other</td></tr></tbody></table><h4>Other nouns</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">ο μαθητής</span></td><td>student</td></tr><tr><td><span lang="el">ο καναπές</span></td><td>sofa</td></tr><tr><td><span lang="el">το παλτό</span></td><td>coat</td></tr><tr><td><span lang="el">ο καφές</span></td><td>coffee</td></tr></tbody></table><h4>Numbers · 0–30</h4><table><thead><tr><th scope="col">Number</th><th scope="col">Counting aloud</th></tr></thead><tbody><tr><td>0</td><td><span lang="el">μηδέν</span></td></tr><tr><td>1</td><td><span lang="el">ένα</span></td></tr><tr><td>2</td><td><span lang="el">δύο</span> / <span lang="el">δυο</span></td></tr><tr><td>3</td><td><span lang="el">τρία</span></td></tr><tr><td>4</td><td><span lang="el">τέσσερα</span></td></tr><tr><td>5</td><td><span lang="el">πέντε</span></td></tr><tr><td>6</td><td><span lang="el">έξι</span></td></tr><tr><td>7</td><td><span lang="el">εφτά</span></td></tr><tr><td>8</td><td><span lang="el">οχτώ</span></td></tr><tr><td>9</td><td><span lang="el">εννιά</span> / <span lang="el">εννέα</span></td></tr><tr><td>10</td><td><span lang="el">δέκα</span></td></tr><tr><td>11</td><td><span lang="el">έντεκα</span></td></tr><tr><td>12</td><td><span lang="el">δώδεκα</span></td></tr><tr><td>13</td><td><span lang="el">δεκατρία</span></td></tr><tr><td>14</td><td><span lang="el">δεκατέσσερα</span></td></tr><tr><td>15</td><td><span lang="el">δεκαπέντε</span></td></tr><tr><td>16</td><td><span lang="el">δεκαέξι</span></td></tr><tr><td>17</td><td><span lang="el">δεκαεφτά</span></td></tr><tr><td>18</td><td><span lang="el">δεκαοχτώ</span></td></tr><tr><td>19</td><td><span lang="el">δεκαεννιά</span> / <span lang="el">δεκαεννέα</span></td></tr><tr><td>20</td><td><span lang="el">είκοσι</span></td></tr><tr><td>21</td><td><span lang="el">είκοσι ένα</span></td></tr><tr><td>22</td><td><span lang="el">είκοσι δύο</span></td></tr><tr><td>23</td><td><span lang="el">είκοσι τρία</span></td></tr><tr><td>24</td><td><span lang="el">είκοσι τέσσερα</span></td></tr><tr><td>25</td><td><span lang="el">είκοσι πέντε</span></td></tr><tr><td>26</td><td><span lang="el">είκοσι έξι</span></td></tr><tr><td>27</td><td><span lang="el">είκοσι εφτά</span></td></tr><tr><td>28</td><td><span lang="el">είκοσι οχτώ</span></td></tr><tr><td>29</td><td><span lang="el">είκοσι εννιά</span></td></tr><tr><td>30</td><td><span lang="el">τριάντα</span></td></tr></tbody></table></details>
+<details><summary>Grammar</summary><h4>Masculine nouns · ο → οι / του</h4><table><thead><tr><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td><span lang="el">ο αδελφός</span></td><td><span lang="el">οι αδελφοί</span></td><td><span lang="el">του αδελφού</span></td></tr><tr><td><span lang="el">ο άντρας</span></td><td><span lang="el">οι άντρες</span></td><td><span lang="el">του άντρα</span></td></tr><tr><td><span lang="el">ο πατέρας</span></td><td><span lang="el">οι πατέρες</span></td><td><span lang="el">του πατέρα</span></td></tr><tr><td><span lang="el">ο μαθητής</span></td><td><span lang="el">οι μαθητές</span></td><td><span lang="el">του μαθητή</span></td></tr><tr><td><span lang="el">ο παππούς</span></td><td><span lang="el">οι παππούδες</span></td><td><span lang="el">του παππού</span></td></tr><tr><td><span lang="el">ο καναπές</span></td><td><span lang="el">οι καναπέδες</span></td><td><span lang="el">του καναπέ</span></td></tr></tbody></table><h4>Possession · whose?</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">ο αδελφός μου</span></td><td>my brother</td></tr><tr><td><span lang="el">το βιβλίο του Γιάννη</span></td><td>Giannis’s book</td></tr><tr><td><span lang="el">η θεία της Μαρίας</span></td><td>Maria’s aunt</td></tr><tr><td><span lang="el">η οικογένεια του κυρίου Παπαδάκη</span></td><td>Mr. Papadakis’s family</td></tr></tbody></table><h4>Who / which / what · subject forms</h4><table><thead><tr><th scope="col">Gender</th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead><tbody><tr><td>Masculine</td><td><span lang="el">ποιος</span></td><td><span lang="el">ποιοι</span></td></tr><tr><td>Feminine</td><td><span lang="el">ποια</span></td><td><span lang="el">ποιες</span></td></tr><tr><td>Neuter</td><td><span lang="el">ποιο</span></td><td><span lang="el">ποια</span></td></tr></tbody></table><h4>Numbers with nouns</h4><table><thead><tr><th scope="col">Number</th><th scope="col">Masculine / feminine</th><th scope="col">Neuter</th></tr></thead><tbody><tr><td>1</td><td><span lang="el">ένας</span> / <span lang="el">μία</span> (<span lang="el">μια</span>)</td><td><span lang="el">ένα</span></td></tr><tr><td>2</td><td><span lang="el">δύο</span></td><td><span lang="el">δύο</span></td></tr><tr><td>3</td><td><span lang="el">τρεις</span></td><td><span lang="el">τρία</span></td></tr><tr><td>4</td><td><span lang="el">τέσσερις</span></td><td><span lang="el">τέσσερα</span></td></tr><tr><td>13</td><td><span lang="el">δεκατρείς</span></td><td><span lang="el">δεκατρία</span></td></tr><tr><td>14</td><td><span lang="el">δεκατέσσερις</span></td><td><span lang="el">δεκατέσσερα</span></td></tr><tr><td>21</td><td><span lang="el">είκοσι ένας</span> / <span lang="el">είκοσι μία</span></td><td><span lang="el">είκοσι ένα</span></td></tr><tr><td>23</td><td><span lang="el">είκοσι τρεις</span></td><td><span lang="el">είκοσι τρία</span></td></tr><tr><td>24</td><td><span lang="el">είκοσι τέσσερις</span></td><td><span lang="el">είκοσι τέσσερα</span></td></tr></tbody></table></details>
+<details><summary>Verb conjugation</summary><h4>Present · family descriptions</h4><table><thead><tr><th scope="col">Person</th><th scope="col">Be</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">είμαι</span></td></tr><tr><td>You · singular</td><td><span lang="el">είσαι</span></td></tr><tr><td>He / she / it</td><td><span lang="el">είναι</span></td></tr><tr><td>We</td><td><span lang="el">είμαστε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">είστε</span></td></tr><tr><td>They</td><td><span lang="el">είναι</span></td></tr></tbody></table><table><thead><tr><th scope="col">Person</th><th scope="col">Have</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">έχω</span></td></tr><tr><td>You · singular</td><td><span lang="el">έχεις</span></td></tr><tr><td>He / she / it</td><td><span lang="el">έχει</span></td></tr><tr><td>We</td><td><span lang="el">έχουμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">έχετε</span></td></tr><tr><td>They</td><td><span lang="el">έχουν</span></td></tr></tbody></table></details>
+</details>
+<details><summary>Lesson 7 · The classroom</summary><details><summary>Vocabulary</summary><h4>People and places</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">η τάξη</span></td><td>class, classroom</td></tr><tr><td><span lang="el">ο δάσκαλος</span> / <span lang="el">η δασκάλα</span></td><td>teacher</td></tr><tr><td><span lang="el">το όνομα</span></td><td>name</td></tr><tr><td><span lang="el">η Ελλάδα</span></td><td>Greece</td></tr><tr><td><span lang="el">η Αμερική</span></td><td>America, here the US</td></tr><tr><td><span lang="el">ο κόσμος</span></td><td>world, cosmos</td></tr><tr><td><span lang="el">τα ελληνικά</span></td><td>Greek language</td></tr><tr><td><span lang="el">τα αγγλικά</span></td><td>English language</td></tr><tr><td><span lang="el">τα μαθηματικά</span></td><td>mathematics</td></tr></tbody></table><h4>In the classroom</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">το θρανίο</span></td><td>student’s desk</td></tr><tr><td><span lang="el">το γραφείο</span></td><td>desk, office</td></tr><tr><td><span lang="el">η βιβλιοθήκη</span></td><td>bookcase, library</td></tr><tr><td><span lang="el">ο πίνακας</span></td><td>board</td></tr><tr><td><span lang="el">ο σπόγγος</span></td><td>sponge</td></tr><tr><td><span lang="el">η κιμωλία</span></td><td>chalk</td></tr><tr><td><span lang="el">το μολύβι</span></td><td>pencil</td></tr><tr><td><span lang="el">η γόμα</span></td><td>eraser</td></tr><tr><td><span lang="el">το βιβλίο</span></td><td>book</td></tr><tr><td><span lang="el">το τετράδιο</span></td><td>notebook</td></tr><tr><td><span lang="el">η πόρτα</span></td><td>door</td></tr><tr><td><span lang="el">το παράθυρο</span></td><td>window</td></tr><tr><td><span lang="el">ο τοίχος</span></td><td>wall</td></tr><tr><td><span lang="el">το πάτωμα</span></td><td>floor</td></tr><tr><td><span lang="el">ο χάρτης</span></td><td>map</td></tr><tr><td><span lang="el">το χρώμα</span></td><td>color</td></tr></tbody></table><h4>Other nouns</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">η μέθοδος</span></td><td>method</td></tr><tr><td><span lang="el">η οδός</span></td><td>street</td></tr><tr><td><span lang="el">η αλεπού</span></td><td>fox</td></tr><tr><td><span lang="el">η μαϊμού</span></td><td>monkey</td></tr></tbody></table><h4>Additional words</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">η νίκη</span></td><td>victory</td></tr><tr><td><span lang="el">η βροχή</span></td><td>rain</td></tr><tr><td><span lang="el">η είσοδος</span></td><td>entrance</td></tr><tr><td><span lang="el">η μέρα</span></td><td>day</td></tr><tr><td><span lang="el">η χώρα</span></td><td>country</td></tr><tr><td><span lang="el">η θάλασσα</span></td><td>sea</td></tr><tr><td><span lang="el">η λίμνη</span></td><td>lake</td></tr><tr><td><span lang="el">η αυλή</span></td><td>yard</td></tr><tr><td><span lang="el">η τύχη</span></td><td>luck</td></tr><tr><td><span lang="el">ο δρόμος</span></td><td>road</td></tr><tr><td><span lang="el">ο νέος</span> / <span lang="el">η νέα</span></td><td>young man / young woman</td></tr><tr><td><span lang="el">η ιστορία</span></td><td>history</td></tr><tr><td><span lang="el">η ανάγνωση</span></td><td>reading</td></tr></tbody></table><h4>Greetings and farewells</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">Καλημέρα</span>!</td><td>Good morning</td></tr><tr><td><span lang="el">Καλησπέρα</span>!</td><td>Good evening</td></tr><tr><td><span lang="el">Καληνύχτα</span>!</td><td>Good night, leaving</td></tr><tr><td><span lang="el">Χαίρετε</span>!</td><td>Hello or goodbye, formal</td></tr><tr><td><span lang="el">Γεια σου</span>!</td><td>Hello, one friend</td></tr><tr><td><span lang="el">Γεια σας</span>!</td><td>Hello, group or polite</td></tr><tr><td><span lang="el">Αντίο</span>!</td><td>Goodbye</td></tr><tr><td><span lang="el">Στο καλό</span>!</td><td>Take care, to someone leaving</td></tr><tr><td><span lang="el">το πρωί</span></td><td>morning</td></tr><tr><td><span lang="el">το μεσημέρι</span></td><td>noon</td></tr><tr><td><span lang="el">το βράδυ</span></td><td>evening</td></tr></tbody></table></details>
+<details><summary>Grammar</summary><h4>Feminine nouns · η → οι / της</h4><table><thead><tr><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td><span lang="el">η μητέρα</span></td><td><span lang="el">οι μητέρες</span></td><td><span lang="el">της μητέρας</span></td></tr><tr><td><span lang="el">η αδελφή</span></td><td><span lang="el">οι αδελφές</span></td><td><span lang="el">της αδελφής</span></td></tr><tr><td><span lang="el">η τάξη</span></td><td><span lang="el">οι τάξεις</span></td><td><span lang="el">της τάξης</span></td></tr><tr><td><span lang="el">η οδός</span></td><td><span lang="el">οι οδοί</span></td><td><span lang="el">της οδού</span></td></tr><tr><td><span lang="el">η μέθοδος</span></td><td><span lang="el">οι μέθοδοι</span></td><td><span lang="el">της μεθόδου</span></td></tr><tr><td><span lang="el">η αλεπού</span></td><td><span lang="el">οι αλεπούδες</span></td><td><span lang="el">της αλεπούς</span></td></tr><tr><td><span lang="el">η μαϊμού</span></td><td><span lang="el">οι μαϊμούδες</span></td><td><span lang="el">της μαϊμούς</span></td></tr><tr><td><span lang="el">η Φρόσω</span></td><td>—</td><td><span lang="el">της Φρόσως</span></td></tr></tbody></table><h4>Maps · of</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">ο χάρτης της Ελλάδας</span></td><td>map of Greece</td></tr><tr><td><span lang="el">ο χάρτης της Αμερικής</span></td><td>map of America</td></tr><tr><td><span lang="el">ο χάρτης του κόσμου</span></td><td>world map</td></tr></tbody></table><h4>Colors · masculine / feminine / neuter</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">άσπρος</span> / <span lang="el">άσπρη</span> / <span lang="el">άσπρο</span></td><td>white</td></tr><tr><td><span lang="el">μαύρος</span> / <span lang="el">μαύρη</span> / <span lang="el">μαύρο</span></td><td>black</td></tr><tr><td><span lang="el">πράσινος</span> / <span lang="el">πράσινη</span> / <span lang="el">πράσινο</span></td><td>green</td></tr><tr><td><span lang="el">καφέ</span></td><td>brown, unchanged</td></tr></tbody></table><h4>Short forms and nouns</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">και</span> → <span lang="el">κι άλλος</span></td><td>and another, before a vowel</td></tr><tr><td><span lang="el">το καλό</span> / <span lang="el">τα καλά</span></td><td>the good / good things</td></tr><tr><td><span lang="el">αγγλικός</span> / <span lang="el">αγγλική</span> / <span lang="el">αγγλικό</span> → <span lang="el">τα αγγλικά</span></td><td>English → the language</td></tr></tbody></table></details>
+<details><summary>Verb conjugation</summary><h4>Group 1 · present</h4><table><thead><tr><th scope="col">Person</th><th scope="col">Teach</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">διδάσκω</span></td></tr><tr><td>You · singular</td><td><span lang="el">διδάσκεις</span></td></tr><tr><td>He / she / it</td><td><span lang="el">διδάσκει</span></td></tr><tr><td>We</td><td><span lang="el">διδάσκουμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">διδάσκετε</span></td></tr><tr><td>They</td><td><span lang="el">διδάσκουν</span></td></tr></tbody></table><table><thead><tr><th scope="col">Person</th><th scope="col">Exist</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">υπάρχω</span></td></tr><tr><td>You · singular</td><td><span lang="el">υπάρχεις</span></td></tr><tr><td>He / she / it</td><td><span lang="el">υπάρχει</span></td></tr><tr><td>We</td><td><span lang="el">υπάρχουμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">υπάρχετε</span></td></tr><tr><td>They</td><td><span lang="el">υπάρχουν</span></td></tr></tbody></table><h4>Group 2 · present</h4><table><thead><tr><th scope="col">Person</th><th scope="col">Greet</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">χαιρετώ</span> / <span lang="el">χαιρετάω</span></td></tr><tr><td>You · singular</td><td><span lang="el">χαιρετάς</span></td></tr><tr><td>He / she / it</td><td><span lang="el">χαιρετά</span> / <span lang="el">χαιρετάει</span></td></tr><tr><td>We</td><td><span lang="el">χαιρετούμε</span> / <span lang="el">χαιρετάμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">χαιρετάτε</span></td></tr><tr><td>They</td><td><span lang="el">χαιρετούν</span> / <span lang="el">χαιρετάνε</span></td></tr></tbody></table><table><thead><tr><th scope="col">Person</th><th scope="col">Be hungry</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">πεινώ</span> / <span lang="el">πεινάω</span></td></tr><tr><td>You · singular</td><td><span lang="el">πεινάς</span></td></tr><tr><td>He / she / it</td><td><span lang="el">πεινά</span> / <span lang="el">πεινάει</span></td></tr><tr><td>We</td><td><span lang="el">πεινούμε</span> / <span lang="el">πεινάμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">πεινάτε</span></td></tr><tr><td>They</td><td><span lang="el">πεινούν</span> / <span lang="el">πεινάνε</span></td></tr></tbody></table><table><thead><tr><th scope="col">Person</th><th scope="col">Be thirsty</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">διψώ</span> / <span lang="el">διψάω</span></td></tr><tr><td>You · singular</td><td><span lang="el">διψάς</span></td></tr><tr><td>He / she / it</td><td><span lang="el">διψά</span> / <span lang="el">διψάει</span></td></tr><tr><td>We</td><td><span lang="el">διψούμε</span> / <span lang="el">διψάμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">διψάτε</span></td></tr><tr><td>They</td><td><span lang="el">διψούν</span> / <span lang="el">διψάνε</span></td></tr></tbody></table><h4>Statements and questions</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">Υπάρχει</span> / <span lang="el">Υπάρχουν</span></td><td>There is / There are</td></tr><tr><td><span lang="el">Διδάσκω</span>.</td><td>I teach, I am teaching.</td></tr><tr><td><span lang="el">Διδάσκω;</span></td><td>Do I teach?</td></tr><tr><td><span lang="el">Δε διδάσκω</span>.</td><td>I don’t teach.</td></tr><tr><td><span lang="el">Δε χαιρετάς;</span></td><td>Don’t you greet people?</td></tr></tbody></table><h4>Other Group 1 verbs</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">θέλω</span></td><td>I want</td></tr><tr><td><span lang="el">γράφω</span></td><td>I write</td></tr><tr><td><span lang="el">διαβάζω</span></td><td>I read</td></tr><tr><td><span lang="el">παίζω</span></td><td>I play</td></tr><tr><td><span lang="el">τρώω</span></td><td>I eat</td></tr><tr><td><span lang="el">πίνω</span></td><td>I drink</td></tr><tr><td><span lang="el">μαθαίνω</span></td><td>I learn</td></tr></tbody></table></details>
+</details>
+<details><summary>Lesson 8 · The body</summary><details><summary>Vocabulary</summary><h4>Head and face</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">το κεφάλι</span></td><td>head</td></tr><tr><td><span lang="el">το πρόσωπο</span></td><td>face</td></tr><tr><td><span lang="el">τα μαλλιά</span></td><td>hair</td></tr><tr><td><span lang="el">το μαλλί</span></td><td>wool, also hair</td></tr><tr><td><span lang="el">το μάτι</span></td><td>eye</td></tr><tr><td><span lang="el">το αυτί</span></td><td>ear</td></tr><tr><td><span lang="el">η μύτη</span></td><td>nose</td></tr><tr><td><span lang="el">το στόμα</span></td><td>mouth</td></tr><tr><td><span lang="el">η γλώσσα</span></td><td>tongue, language</td></tr><tr><td><span lang="el">το δόντι</span></td><td>tooth</td></tr><tr><td><span lang="el">ο λαιμός</span></td><td>neck, throat</td></tr></tbody></table><h4>Body and limbs</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">το σώμα</span></td><td>body</td></tr><tr><td><span lang="el">ο ώμος</span></td><td>shoulder</td></tr><tr><td><span lang="el">το στήθος</span></td><td>chest</td></tr><tr><td><span lang="el">το στομάχι</span></td><td>stomach</td></tr><tr><td><span lang="el">το χέρι</span></td><td>hand, arm</td></tr><tr><td><span lang="el">το δάχτυλο</span></td><td>finger, toe</td></tr><tr><td><span lang="el">το πόδι</span></td><td>foot, leg</td></tr><tr><td><span lang="el">το γόνατο</span></td><td>knee</td></tr><tr><td><span lang="el">ο φίλος</span></td><td>friend</td></tr></tbody></table><h4>Descriptions</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">αριστερός</span> / <span lang="el">αριστερή</span> / <span lang="el">αριστερό</span></td><td>left</td></tr><tr><td><span lang="el">δεξιός</span> / <span lang="el">δεξιά</span> / <span lang="el">δεξιό</span></td><td>right</td></tr><tr><td><span lang="el">δεξής</span> / <span lang="el">δεξιά</span> / <span lang="el">δεξί</span></td><td>right, alternate</td></tr><tr><td><span lang="el">το δεξί χέρι</span></td><td>right hand</td></tr><tr><td><span lang="el">το αριστερό πόδι</span></td><td>left foot</td></tr><tr><td><span lang="el">καστανός</span> / <span lang="el">καστανή</span> / <span lang="el">καστανό</span></td><td>brown</td></tr><tr><td><span lang="el">καστανά μαλλιά</span></td><td>brown hair</td></tr><tr><td><span lang="el">μαύρα μαλλιά</span></td><td>black hair</td></tr><tr><td><span lang="el">κάθε</span></td><td>each, every</td></tr><tr><td><span lang="el">καθένας</span> / <span lang="el">καθεμιά</span> / <span lang="el">καθένα</span></td><td>each one</td></tr><tr><td><span lang="el">μαζί</span></td><td>together</td></tr><tr><td><span lang="el">με</span></td><td>with, using</td></tr></tbody></table><h4>Other nouns</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">το βουνό</span> / <span lang="el">το όρος</span></td><td>mountain</td></tr><tr><td><span lang="el">το δάσος</span></td><td>forest</td></tr><tr><td><span lang="el">το μάθημα</span></td><td>lesson</td></tr><tr><td><span lang="el">ο θόρυβος</span></td><td>noise</td></tr><tr><td><span lang="el">η βροχή</span></td><td>rain</td></tr><tr><td><span lang="el">το νερό</span></td><td>water</td></tr><tr><td><span lang="el">το πιρούνι</span></td><td>fork</td></tr><tr><td><span lang="el">το ποτήρι</span></td><td>glass</td></tr><tr><td><span lang="el">το σχολείο</span></td><td>school</td></tr><tr><td><span lang="el">το πανεπιστήμιο</span></td><td>university</td></tr><tr><td><span lang="el">το λάθος</span></td><td>mistake</td></tr><tr><td><span lang="el">το χαρτί</span></td><td>paper</td></tr><tr><td><span lang="el">το μέλος</span></td><td>member</td></tr><tr><td><span lang="el">το μήλο</span></td><td>apple</td></tr><tr><td><span lang="el">το πράσινο</span></td><td>green</td></tr><tr><td><span lang="el">το κόκκινο</span></td><td>red</td></tr><tr><td><span lang="el">ο καπνός</span></td><td>smoke</td></tr><tr><td><span lang="el">το χρήμα</span> / <span lang="el">τα χρήματα</span></td><td>money</td></tr><tr><td><span lang="el">οι άνθρωποι</span></td><td>people</td></tr></tbody></table><h4>Actions</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">βλέπω</span></td><td>I see</td></tr><tr><td><span lang="el">αναπνέω</span></td><td>I breathe</td></tr><tr><td><span lang="el">περπατώ</span></td><td>I walk</td></tr><tr><td><span lang="el">τρέχω</span></td><td>I run</td></tr><tr><td><span lang="el">ακούω</span></td><td>I hear, listen</td></tr><tr><td><span lang="el">μιλώ</span></td><td>I speak, talk</td></tr><tr><td><span lang="el">τρώω</span></td><td>I eat</td></tr></tbody></table></details>
+<details><summary>Grammar</summary><h4>Neuter nouns · το → τα / του</h4><table><thead><tr><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>-<span lang="el">ι</span></td><td>-<span lang="el">ια</span></td><td>-<span lang="el">ιού</span></td></tr><tr><td><span lang="el">το χέρι</span></td><td><span lang="el">τα χέρια</span></td><td><span lang="el">του χεριού</span></td></tr><tr><td><span lang="el">το πόδι</span></td><td><span lang="el">τα πόδια</span></td><td><span lang="el">του ποδιού</span></td></tr><tr><td><span lang="el">το αυτί</span></td><td><span lang="el">τα αυτιά</span></td><td><span lang="el">του αυτιού</span></td></tr><tr><td><span lang="el">το μάτι</span></td><td><span lang="el">τα μάτια</span></td><td><span lang="el">του ματιού</span></td></tr><tr><td><span lang="el">το κεφάλι</span></td><td><span lang="el">τα κεφάλια</span></td><td><span lang="el">του κεφαλιού</span></td></tr><tr><td><span lang="el">το δόντι</span></td><td><span lang="el">τα δόντια</span></td><td><span lang="el">του δοντιού</span></td></tr><tr><td><span lang="el">το παιδί</span></td><td><span lang="el">τα παιδιά</span></td><td><span lang="el">του παιδιού</span></td></tr><tr><td>-<span lang="el">ο</span></td><td>-<span lang="el">α</span></td><td>-<span lang="el">ου</span></td></tr><tr><td><span lang="el">το δάχτυλο</span></td><td><span lang="el">τα δάχτυλα</span></td><td><span lang="el">του δαχτύλου</span></td></tr><tr><td><span lang="el">το πρόσωπο</span></td><td><span lang="el">τα πρόσωπα</span></td><td><span lang="el">του προσώπου</span></td></tr><tr><td><span lang="el">το βουνό</span></td><td><span lang="el">τα βουνά</span></td><td><span lang="el">του βουνού</span></td></tr><tr><td>-<span lang="el">μα</span></td><td>-<span lang="el">ματα</span></td><td>-<span lang="el">ματος</span></td></tr><tr><td><span lang="el">το μάθημα</span></td><td><span lang="el">τα μαθήματα</span></td><td><span lang="el">του μαθήματος</span></td></tr><tr><td><span lang="el">το όνομα</span></td><td><span lang="el">τα ονόματα</span></td><td><span lang="el">του ονόματος</span></td></tr><tr><td><span lang="el">το στόμα</span></td><td><span lang="el">τα στόματα</span></td><td><span lang="el">του στόματος</span></td></tr><tr><td><span lang="el">το σώμα</span></td><td><span lang="el">τα σώματα</span></td><td><span lang="el">του σώματος</span></td></tr><tr><td>-<span lang="el">ος</span></td><td>-<span lang="el">η</span></td><td>-<span lang="el">ους</span></td></tr><tr><td><span lang="el">το δάσος</span></td><td><span lang="el">τα δάση</span></td><td><span lang="el">του δάσους</span></td></tr><tr><td><span lang="el">το όρος</span></td><td><span lang="el">τα όρη</span></td><td><span lang="el">του όρους</span></td></tr><tr><td><span lang="el">το στήθος</span></td><td><span lang="el">τα στήθη</span></td><td><span lang="el">του στήθους</span></td></tr></tbody></table><h4>Special forms</h4><table><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td><span lang="el">το φως</span> → <span lang="el">τα φώτα</span></td><td>light → lights</td></tr><tr><td><span lang="el">το κρέας</span> → <span lang="el">τα κρέατα</span></td><td>meat → meats</td></tr></tbody></table><h4>Adjectives · singular → plural</h4><table><thead><tr><th scope="col">Gender</th><th scope="col">Good</th><th scope="col">Beautiful</th></tr></thead><tbody><tr><td>Masculine</td><td><span lang="el">καλός</span> → <span lang="el">καλοί</span></td><td><span lang="el">ωραίος</span> → <span lang="el">ωραίοι</span></td></tr><tr><td>Feminine</td><td><span lang="el">καλή</span> → <span lang="el">καλές</span></td><td><span lang="el">ωραία</span> → <span lang="el">ωραίες</span></td></tr><tr><td>Neuter</td><td><span lang="el">καλό</span> → <span lang="el">καλά</span></td><td><span lang="el">ωραίο</span> → <span lang="el">ωραία</span></td></tr></tbody></table><h4>Quantity · subject forms</h4><table><thead><tr><th scope="col">Gender</th><th scope="col">Much</th><th scope="col">Many</th></tr></thead><tbody><tr><td>Masculine</td><td><span lang="el">πολύς θόρυβος</span></td><td><span lang="el">πολλοί άντρες</span></td></tr><tr><td>Feminine</td><td><span lang="el">πολλή βροχή</span></td><td><span lang="el">πολλές γυναίκες</span></td></tr><tr><td>Neuter</td><td><span lang="el">πολύ νερό</span></td><td><span lang="el">πολλά παιδιά</span></td></tr></tbody></table></details>
+<details><summary>Verb conjugation</summary><h4>Present · common and alternate forms</h4><table><thead><tr><th scope="col">Person</th><th scope="col">Eat</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">τρώω</span> / <span lang="el">τρώγω</span></td></tr><tr><td>You · singular</td><td><span lang="el">τρως</span> / <span lang="el">τρώγεις</span></td></tr><tr><td>He / she / it</td><td><span lang="el">τρώει</span> / <span lang="el">τρώγει</span></td></tr><tr><td>We</td><td><span lang="el">τρώμε</span> / <span lang="el">τρώγουμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">τρώτε</span> / <span lang="el">τρώγετε</span></td></tr><tr><td>They</td><td><span lang="el">τρώνε</span> / <span lang="el">τρώγουν</span></td></tr></tbody></table><table><thead><tr><th scope="col">Person</th><th scope="col">Hear or listen</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">ακούω</span></td></tr><tr><td>You · singular</td><td><span lang="el">ακούς</span> / <span lang="el">ακούεις</span></td></tr><tr><td>He / she / it</td><td><span lang="el">ακούει</span></td></tr><tr><td>We</td><td><span lang="el">ακούμε</span> / <span lang="el">ακούομε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">ακούτε</span> / <span lang="el">ακούετε</span></td></tr><tr><td>They</td><td><span lang="el">ακούν</span> / <span lang="el">ακούνε</span> / <span lang="el">ακούουν</span></td></tr></tbody></table><table><thead><tr><th scope="col">Person</th><th scope="col">Speak or talk</th></tr></thead><tbody><tr><td>I</td><td><span lang="el">μιλώ</span> / <span lang="el">μιλάω</span></td></tr><tr><td>You · singular</td><td><span lang="el">μιλάς</span></td></tr><tr><td>He / she / it</td><td><span lang="el">μιλά</span> / <span lang="el">μιλάει</span></td></tr><tr><td>We</td><td><span lang="el">μιλούμε</span> / <span lang="el">μιλάμε</span></td></tr><tr><td>You · plural or polite</td><td><span lang="el">μιλάτε</span></td></tr><tr><td>They</td><td><span lang="el">μιλούν</span> / <span lang="el">μιλάνε</span></td></tr></tbody></table></details>
+</details>
+</article><article class="panel life-banner"><img class="life-medal" width="82" height="82" alt="" src="characters/hermes/hermes-neutral.webp"><div><h2>Greek in Real Life</h2><p>From “Have a look!” to “Take it easy!” Try ten expressions with Ermis and earn the Hermes · Greek in Real Life badge.</p></div><button data-open-life="study">Explore phrases</button></article><div class="panel" id="learningTopics"><h2>Greek learning topics</h2><p>Tap Greek with a dotted underline to translate it. Shaded words are reading examples only.</p><article class="chapter-card"><h3>Everyday communication</h3><p class="muted">92 practice questions</p><div class="lesson-guide"><strong>Choose the right greeting</strong><p>Use σου with one friend. Use σας with a group or to be polite.</p><p><b lang="el">Γεια σου, Άννα!</b> · Hello, Anna!</p><p><b>Try it</b> · Greet two friends together.</p><details><summary>Show answer</summary><p lang="el"><b>Γεια σας!</b></p><p>The plural form works for both friends.</p></details></div><button onclick="practiceTopic('topic-daily')">Practice everyday communication</button><details class="chapter-topic disclosure"><summary>Greetings and everyday expressions</summary><div class="chapter-body greeting-table"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="el">Γεια σου!</td><td>Hello! (informal)</td></tr><tr><td lang="el">Γεια σας!</td><td>Hello! (polite or plural)</td></tr><tr><td lang="el">Τι κάνεις; / Πώς είσαι;</td><td>How are you? (informal)</td></tr><tr><td lang="el">Τι κάνετε; / Πώς είστε;</td><td>How are you? (polite or plural)</td></tr><tr><td lang="el">Καλά, ευχαριστώ.</td><td>I'm fine, thank you.</td></tr><tr><td lang="el">Κι εσύ; / Κι εσείς;</td><td>And you? (informal / polite or plural)</td></tr></tbody></table></div></div></details><details id="everydayRequests" class="chapter-topic disclosure"><summary>Everyday requests and reactions</summary><div class="chapter-body"><p>These are practical conversational expressions. Several use informal commands; use them with familiar people, and consider tone in polite situations.</p><div class="table"><table class="topic-table"><thead><tr><th scope="col">Greek</th><th scope="col">English</th></tr></thead><tbody><tr><td lang="el">Περίμενε λίγο</td><td>Wait a little.</td></tr><tr><td lang="el">Ένα λεπτό.</td><td>One moment.</td></tr><tr><td lang="el">Συγγνώμη.</td><td>Excuse me.</td></tr><tr><td lang="el">Πες μου!</td><td>Tell me!</td></tr><tr><td lang="el">Για δες!</td><td>Have a look!</td></tr><tr><td lang="el">Πάμε!</td><td>Let's go!</td></tr><tr><td lang="el">Μην ανησυχείς.</td><td>Don't worry.</td></tr><tr><td lang="el">Σιγά σιγά.</td><td>Slowly / little by little.</td></tr><tr><td lang="el">Άσ’ το!</td><td>Forget it / leave it.</td></tr><tr><td lang="el">Κάνε γρήγορα!</td><td>Hurry up!</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Home and surroundings</h3><p class="muted">40 practice questions</p><div class="lesson-guide"><strong>Talk about more than one thing</strong><p>For many neuter nouns ending in -ι, change το to τα and add -α.</p><p><b lang="el">το σπίτι → τα σπίτια</b> · the house → the houses</p><p><b>Try it</b> · Make το κλειδί plural.</p><details><summary>Show answer</summary><p lang="el"><b>τα κλειδιά</b></p><p>The stress moves to the last syllable.</p></details></div><button onclick="practiceTopic('topic-home')">Practice home and surroundings</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>garden</td><td lang="el">ο κήπος</td><td lang="el">οι κήποι</td><td lang="el">του κήπου</td></tr><tr><td>kitchen</td><td lang="el">η κουζίνα</td><td lang="el">οι κουζίνες</td><td lang="el">της κουζίνας</td></tr><tr><td>room</td><td lang="el">το δωμάτιο</td><td lang="el">τα δωμάτια</td><td lang="el">του δωματίου</td></tr><tr><td>bed</td><td lang="el">το κρεβάτι</td><td lang="el">τα κρεβάτια</td><td lang="el">του κρεβατιού</td></tr><tr><td>chair</td><td lang="el">η καρέκλα</td><td lang="el">οι καρέκλες</td><td lang="el">της καρέκλας</td></tr><tr><td>table</td><td lang="el">το τραπέζι</td><td lang="el">τα τραπέζια</td><td lang="el">του τραπεζιού</td></tr><tr><td>door</td><td lang="el">η πόρτα</td><td lang="el">οι πόρτες</td><td lang="el">της πόρτας</td></tr><tr><td>window</td><td lang="el">το παράθυρο</td><td lang="el">τα παράθυρα</td><td lang="el">του παραθύρου</td></tr><tr><td>key</td><td lang="el">το κλειδί</td><td lang="el">τα κλειδιά</td><td lang="el">του κλειδιού</td></tr><tr><td>house</td><td lang="el">το σπίτι</td><td lang="el">τα σπίτια</td><td lang="el">του σπιτιού</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>People and relationships</h3><p class="muted">38 practice questions</p><div class="lesson-guide"><strong>Introduce someone</strong><p>Put μου after the noun to say “my.” Keep the article before the noun.</p><p><b lang="el">Αυτή είναι η φίλη μου.</b> · This is my friend (female).</p><p><b>Try it</b> · Say “This is my brother.”</p><details><summary>Show answer</summary><p lang="el"><b>Αυτός είναι ο αδελφός μου.</b></p><p>Αυτός refers to a male person. You can also say αδερφός.</p></details></div><button onclick="practiceTopic('topic-people')">Practice people and relationships</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>male friend</td><td lang="el">ο φίλος</td><td lang="el">οι φίλοι</td><td lang="el">του φίλου</td></tr><tr><td>female friend</td><td lang="el">η φίλη</td><td lang="el">οι φίλες</td><td lang="el">της φίλης</td></tr><tr><td>child</td><td lang="el">το παιδί</td><td lang="el">τα παιδιά</td><td lang="el">του παιδιού</td></tr><tr><td>woman</td><td lang="el">η γυναίκα</td><td lang="el">οι γυναίκες</td><td lang="el">της γυναίκας</td></tr><tr><td>man</td><td lang="el">ο άντρας</td><td lang="el">οι άντρες</td><td lang="el">του άντρα</td></tr><tr><td>sister</td><td lang="el">η αδελφή</td><td lang="el">οι αδελφές</td><td lang="el">της αδελφής</td></tr><tr><td>brother</td><td lang="el">ο αδελφός</td><td lang="el">οι αδελφοί</td><td lang="el">του αδελφού</td></tr><tr><td>family</td><td lang="el">η οικογένεια</td><td lang="el">οι οικογένειες</td><td lang="el">της οικογένειας</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Food and drink</h3><p class="muted">52 practice questions</p><div class="lesson-guide"><strong>Order politely</strong><p>Start with Θα ήθελα (“I would like”) and finish with παρακαλώ (“please”).</p><p><b lang="el" data-meaning="I would like a coffee, please.">Θα ήθελα έναν καφέ, παρακαλώ.</b> · I would like a coffee, please.</p><p><b>Try it</b> · Order a tea instead.</p><details><summary>Show answer</summary><p lang="el"><b>Θα ήθελα ένα τσάι, παρακαλώ.</b></p><p>Use ένα with the neuter noun τσάι.</p></details></div><button onclick="practiceTopic('topic-food')">Practice food and drink</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>apple</td><td lang="el">το μήλο</td><td lang="el">τα μήλα</td><td lang="el">του μήλου</td></tr><tr><td>drinking glass</td><td lang="el">το ποτήρι</td><td lang="el">τα ποτήρια</td><td lang="el">του ποτηριού</td></tr><tr><td>plate</td><td lang="el">το πιάτο</td><td lang="el">τα πιάτα</td><td lang="el">του πιάτου</td></tr><tr><td>tomato</td><td lang="el">η ντομάτα</td><td lang="el">οι ντομάτες</td><td lang="el">της ντομάτας</td></tr><tr><td>potato</td><td lang="el">η πατάτα</td><td lang="el">οι πατάτες</td><td lang="el">της πατάτας</td></tr><tr><td>lemon</td><td lang="el">το λεμόνι</td><td lang="el">τα λεμόνια</td><td lang="el">του λεμονιού</td></tr><tr><td>egg</td><td lang="el">το αυγό</td><td lang="el">τα αυγά</td><td lang="el">του αυγού</td></tr><tr><td>coffee</td><td lang="el">ο καφές</td><td lang="el">οι καφέδες</td><td lang="el">του καφέ</td></tr><tr><td>bread</td><td lang="el">το ψωμί</td><td lang="el">τα ψωμιά</td><td lang="el">του ψωμιού</td></tr><tr><td>meat</td><td lang="el">το κρέας</td><td lang="el">τα κρέατα</td><td lang="el">του κρέατος</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Travel and places</h3><p class="muted">44 practice questions</p><div class="lesson-guide"><strong>Ask for directions</strong><p>Start a location question with Πού είναι and keep the article with the place.</p><p><b lang="el">Πού είναι η στάση;</b> · Where is the stop?</p><p><b>Try it</b> · Ask where the station is.</p><details><summary>Show answer</summary><p lang="el"><b>Πού είναι ο σταθμός;</b></p><p>The masculine noun σταθμός takes ο here.</p></details></div><button onclick="practiceTopic('topic-travel')">Practice travel and places</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>road</td><td lang="el">ο δρόμος</td><td lang="el">οι δρόμοι</td><td lang="el">του δρόμου</td></tr><tr><td>stop</td><td lang="el">η στάση</td><td lang="el">οι στάσεις</td><td lang="el">της στάσης</td></tr><tr><td>ticket</td><td lang="el">το εισιτήριο</td><td lang="el">τα εισιτήρια</td><td lang="el">του εισιτηρίου</td></tr><tr><td>bus</td><td lang="el">το λεωφορείο</td><td lang="el">τα λεωφορεία</td><td lang="el">του λεωφορείου</td></tr><tr><td>city</td><td lang="el">η πόλη</td><td lang="el">οι πόλεις</td><td lang="el">της πόλης</td></tr><tr><td>island</td><td lang="el">το νησί</td><td lang="el">τα νησιά</td><td lang="el">του νησιού</td></tr><tr><td>mountain</td><td lang="el">το βουνό</td><td lang="el">τα βουνά</td><td lang="el">του βουνού</td></tr><tr><td>forest</td><td lang="el">το δάσος</td><td lang="el">τα δάση</td><td lang="el">του δάσους</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Body and movement</h3><p class="muted">86 practice questions</p><div class="lesson-guide"><strong>Describe what you use</strong><p>Use με to explain which body part you use. Put μου after the body part.</p><p><b lang="el">Βλέπω με τα μάτια μου.</b> · I see with my eyes.</p><p><b>Try it</b> · Say “I hear with my ears.”</p><details><summary>Show answer</summary><p lang="el"><b>Ακούω με τα αυτιά μου.</b></p><p>Τα αυτιά is plural. The word μου stays the same.</p></details></div><button onclick="practiceTopic('topic-body')">Practice body and movement</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>head</td><td lang="el">το κεφάλι</td><td lang="el">τα κεφάλια</td><td lang="el">του κεφαλιού</td></tr><tr><td>eye</td><td lang="el">το μάτι</td><td lang="el">τα μάτια</td><td lang="el">του ματιού</td></tr><tr><td>ear</td><td lang="el">το αυτί</td><td lang="el">τα αυτιά</td><td lang="el">του αυτιού</td></tr><tr><td>nose</td><td lang="el">η μύτη</td><td lang="el">οι μύτες</td><td lang="el">της μύτης</td></tr><tr><td>mouth</td><td lang="el">το στόμα</td><td lang="el">τα στόματα</td><td lang="el">του στόματος</td></tr><tr><td>tooth</td><td lang="el">το δόντι</td><td lang="el">τα δόντια</td><td lang="el">του δοντιού</td></tr><tr><td>tongue</td><td lang="el">η γλώσσα</td><td lang="el">οι γλώσσες</td><td lang="el">της γλώσσας</td></tr><tr><td>hand or arm</td><td lang="el">το χέρι</td><td lang="el">τα χέρια</td><td lang="el">του χεριού</td></tr><tr><td>foot or leg</td><td lang="el">το πόδι</td><td lang="el">τα πόδια</td><td lang="el">του ποδιού</td></tr><tr><td>finger</td><td lang="el">το δάχτυλο</td><td lang="el">τα δάχτυλα</td><td lang="el">του δαχτύλου</td></tr><tr><td>knee</td><td lang="el">το γόνατο</td><td lang="el">τα γόνατα</td><td lang="el">του γόνατος</td></tr><tr><td>shoulder</td><td lang="el">ο ώμος</td><td lang="el">οι ώμοι</td><td lang="el">του ώμου</td></tr><tr><td>neck</td><td lang="el">ο λαιμός</td><td lang="el">οι λαιμοί</td><td lang="el">του λαιμού</td></tr><tr><td>heart</td><td lang="el">η καρδιά</td><td lang="el">οι καρδιές</td><td lang="el">της καρδιάς</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Study and work</h3><p class="muted">50 practice questions</p><div class="lesson-guide"><strong>Ask a classmate a question</strong><p>For διαβάζω, change -ω to -εις when asking one friend what they read.</p><p><b lang="el">Διαβάζω ένα βιβλίο.</b> · I am reading a book.</p><p><b>Try it</b> · Ask “Are you reading a book?”</p><details><summary>Show answer</summary><p lang="el"><b>Διαβάζεις ένα βιβλίο;</b></p><p>The Greek question mark looks like an English semicolon.</p></details></div><button onclick="practiceTopic('topic-study')">Practice study and work</button><details class="chapter-topic disclosure"><summary>Vocabulary and noun forms</summary><div class="chapter-body"><div class="table"><table class="topic-table"><thead><tr><th scope="col">Meaning</th><th scope="col">Singular</th><th scope="col">Plural</th><th scope="col">Genitive</th></tr></thead><tbody><tr><td>book</td><td lang="el">το βιβλίο</td><td lang="el">τα βιβλία</td><td lang="el">του βιβλίου</td></tr><tr><td>pencil</td><td lang="el">το μολύβι</td><td lang="el">τα μολύβια</td><td lang="el">του μολυβιού</td></tr><tr><td>notebook</td><td lang="el">το τετράδιο</td><td lang="el">τα τετράδια</td><td lang="el">του τετραδίου</td></tr><tr><td>question</td><td lang="el">η ερώτηση</td><td lang="el">οι ερωτήσεις</td><td lang="el">της ερώτησης</td></tr><tr><td>answer</td><td lang="el">η απάντηση</td><td lang="el">οι απαντήσεις</td><td lang="el">της απάντησης</td></tr><tr><td>lesson</td><td lang="el">το μάθημα</td><td lang="el">τα μαθήματα</td><td lang="el">του μαθήματος</td></tr><tr><td>word</td><td lang="el">η λέξη</td><td lang="el">οι λέξεις</td><td lang="el">της λέξης</td></tr><tr><td>male pupil</td><td lang="el">ο μαθητής</td><td lang="el">οι μαθητές</td><td lang="el">του μαθητή</td></tr></tbody></table></div></div></details></article><article class="chapter-card"><h3>Alphabet and numbers</h3><p class="muted">115 practice questions</p><div class="lesson-guide"><strong>Spot the two lowercase sigmas</strong><p>Write σ at the beginning or inside a word and ς at the end.</p><p><b lang="el">Σ → σ, ς</b> · Uppercase sigma and its two lowercase forms</p><p><b>Try it</b> · Write ΣΑΣ in lowercase.</p><details><summary>Show answer</summary><p lang="el"><b>σας</b></p><p>The same letter appears at both ends, with a different shape each time.</p></details></div><button onclick="practiceTopic('topic-foundations')">Practice alphabet and numbers</button></article></div><div class="panel"><div class="row spread"><div><h2>Weekly lessons</h2></div></div><p>Class recaps and your personal notes. Notes are saved in this browser.</p><div id="sharedLessons"></div></div><details class="panel disclosure" id="journalDetails"><summary>Add or edit my personal lesson notes</summary><div class=""><h3>My lesson journal</h3><p class="muted">Add a dated personal note for any class. Choose topics if you want to practice them later.</p><form id="lessonForm" onsubmit="event.preventDefault();saveLesson()"><input id="lessonId" type="hidden"/><div class="row"><div><label for="lessonDate">Class date</label><input id="lessonDate" required="" type="date"/></div></div><label for="lessonTitle">Lesson title</label><input id="lessonTitle" maxlength="160" placeholder="e.g. Present tense and family vocabulary" required="" type="text"/><label for="lessonTopics">What we learned in class</label><textarea id="lessonTopics" maxlength="4000" placeholder="Vocabulary, rules, examples and personal reference notes" required=""></textarea><label for="lessonChanges">What changed since last class?</label><textarea id="lessonChanges" maxlength="4000" placeholder="New grammar, vocabulary, corrections, or extensions"></textarea><label for="lessonReview">What to revisit next</label><textarea id="lessonReview" maxlength="4000" placeholder="Review topics or questions for your instructor"></textarea><label>Practice competencies (choose any)</label><div class="row" id="lessonSkills" style="gap:6px 18px"></div><label for="lessonPrivate">Private notes</label><textarea id="lessonPrivate" maxlength="4000" placeholder="Personal difficulties or notes"></textarea><div class="row"><button type="submit">Save lesson</button><button class="secondary" onclick="newLesson()" type="button">Clear form</button></div><p class="muted" id="lessonStatus" role="status"></p></form></div></details><details class="panel disclosure"><summary>My personal lesson history</summary><div class=""><h3>My lesson history</h3><div id="lessonHistory"></div></div></details><div class="panel first-help"><div><h3>Explore topics</h3><p class="muted">See the Greek skills covered by Ermis.</p></div><button class="secondary" onclick="show('curriculum')">View curriculum</button></div></section><section id="curriculum"><div class="panel"><button class="text-action" onclick="show('lessons')">← Back to lessons</button><h2>My Greek skills</h2><div class="topic-grid" id="skillTopics"></div><p>Practice general Modern Greek vocabulary, alphabet, numbers, noun forms, adjective agreement, verbs and everyday communication. Topics are organized by practical use and language competencies.</p><details class="panel disclosure"><summary>Curriculum details and prerequisites</summary><div class="" id="graph"></div></details></div><details class="panel disclosure"><summary>Advanced practice settings</summary><div class=""><h3>Adaptive prioritization settings</h3><p class="muted">Weights are normalized to sum to 100%. The due-date component is a scheduling heuristic, not a calibrated retention prediction.</p><div id="weightControls"></div><button class="secondary" onclick="resetWeights()">Reset weights</button></div></details></section>
 <section id="log"><button class="text-action" onclick="show('dashboard')">← Back to My Progress</button><div class="panel" id="dataPanel"><h2 id="backupHeading" tabindex="-1" style="scroll-margin-top:100px">Manage my data</h2><p>Download a backup to keep your progress and badges. CSV exports your answer history only. Restoring a backup merges it with this browser’s progress.</p><div class="row"><button onclick="backup()">Download backup</button><button class="secondary" onclick="exportCSV()">Export CSV</button><label class="btn restore-label" for="restore">Restore JSON backup</label><input accept=".json" aria-label="Restore JSON backup" class="visually-hidden" id="restore" onchange="restoreBackup(event)" type="file"/></div><div id="originalCopies" hidden><p>Your backups include the original data from recovery, including any records set aside and private notes.</p><div id="originalButtons"></div></div><p class="notice" id="migrationNotice" role="status" hidden></p><p class="muted" id="backupStatus"></p>
 <button class="text-action" id="openReset" onclick="openResetDialog()">Reset local progress…</button>
 <dialog id="freshStart" aria-labelledby="freshTitle" aria-describedby="freshCopy">
@@ -1172,7 +393,7 @@ My eye → my eyes → my brown eyes.</p>
 <button type="button" class="secondary" onclick="openData()">Go to backup and restore</button>
 <p class="muted">Keep a fresh backup between classes. The Home Screen icon still needs an internet connection.</p></div>
 <div class="panel" id="supportHelp"><h3>Need help with Ermis?</h3><p><a style="overflow-wrap:anywhere" href="mailto:register.andrea@gmail.com">Email Andrea Register at register.andrea@gmail.com</a>. Describe what happened and which browser you used. Leave out names, answers, screenshots and files. Keep your backups and recovery files private.</p></div>
-<details class="panel" id="releaseNotes"><summary style="cursor:pointer;font-weight:700;padding:10px 0">What’s new in v1.26.6-rc.60 · Lesson guides</summary><p>Open Lessons to explore family, classroom and body vocabulary with grammar examples for Lessons 6–8. Exercises stay in Review.</p><p>In Greek in Real Life, Άσ’ το! now leads with “Leave it.” The tone note explains when it can sound dismissive.</p><p>New learners start with five questions. Choose 5, 10 or 20 on Home or in Practice. Your saved choice and any review in progress stay the same.</p><p><strong>v1.26.4 · Backups and verb practice</strong><br>Back up before adding Ermis to your iPhone Home Screen. The icon may open a separate copy. New badges come with a backup reminder, and older Athena backups still work. Recovery explains duplicates and confirms a verified save. First-person verb questions now give you an English cue. Talk counts your reply even if you end the conversation before tapping Continue.</p><button data-open-life="study">Explore Greek in Real Life</button></details>
+<details class="panel" id="releaseNotes"><summary style="cursor:pointer;font-weight:700;padding:10px 0">What’s new in v1.26.6-rc.61 · Lesson reference</summary><p>Lessons 6–8 now have vocabulary, grammar and verb tables. Exercises stay in Review.</p><p>In Greek in Real Life, Άσ’ το! now leads with “Leave it.” The tone note explains when it can sound dismissive.</p><p>New learners start with five questions. Choose 5, 10 or 20 on Home or in Practice. Your saved choice and any review in progress stay the same.</p><p><strong>v1.26.4 · Backups and verb practice</strong><br>Back up before adding Ermis to your iPhone Home Screen. The icon may open a separate copy. New badges come with a backup reminder, and older Athena backups still work. Recovery explains duplicates and confirms a verified save. First-person verb questions now give you an English cue. Talk counts your reply even if you end the conversation before tapping Continue.</p><button data-open-life="study">Explore Greek in Real Life</button></details>
 <div class="panel"><h2 id="keyboardGuideHeading" tabindex="-1" style="scroll-margin-top:90px">Set up your Greek keyboard</h2><p>Add the standard Greek keyboard (not Polytonic). Keep your device language unchanged.</p><button class="secondary guide-back" onclick="returnToPractice()" type="button">Return to practice</button><p class="muted">Choose your device. Menu names may vary.</p><div class="guide-grid">
 <details class="guide-device"><summary>iPhone &amp; iPad</summary><ol><li>Open Settings → General → Keyboard → Keyboards.</li><li>Tap Add New Keyboard, then choose Greek.</li><li>In Ermis, tap an answer field and hold the globe or keyboard-switch key. Select Greek.</li></ol><p><b>Accents:</b> Touch and hold a Greek vowel and select its accented form, e.g. ά. Use the ς key for final sigma if shown; some keyboards insert it automatically.</p><a href="https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios" rel="noopener noreferrer" target="_blank">Apple keyboard instructions ↗</a></details>
 <details class="guide-device"><summary>Mac (macOS)</summary><ol><li>Open Apple menu → System Settings → Keyboard.</li><li>Under Text Input, choose Edit beside Input Sources.</li><li>Click +, choose Greek (standard), and add it. Select Done if shown.</li><li>Switch using the input menu at the top of the screen or Control + Space (default shortcut).</li></ol><p><b>Accents:</b> In the standard Greek layout, press the physical semicolon key, then the vowel. Select Show Keyboard Viewer from the input menu to check your layout.</p><a href="https://support.apple.com/en-gb/guide/mac-help/mchlp1406/mac" rel="noopener noreferrer" target="_blank">Apple Mac instructions ↗</a></details>
@@ -1182,13 +403,13 @@ My eye → my eyes → my brown eyes.</p>
 <details class="guide-device"><summary>Chromebook (ChromeOS)</summary><ol><li>Select the time in the shelf, then Settings.</li><li>Open Device → Keyboard and inputs → Input settings.</li><li>Under input methods, choose Add input methods, select Greek, and add it.</li><li>Enable Show input options in the shelf. Choose Greek from the language indicator, or use Ctrl + Shift + Space to cycle inputs; Ctrl + Space switches back.</li></ol><p><b>Accents:</b> Try semicolon followed by the vowel on the standard layout. If that differs, check the selected keyboard or enable the on-screen keyboard.</p><a href="https://support.google.com/chromebook/answer/1059492" rel="noopener noreferrer" target="_blank">Google Chromebook instructions ↗</a></details>
 </div></div><div class="panel" id="pronunciationGuide"><h3>Pronunciation guide</h3><p>Capital letters mark the stressed syllable in multisyllabic words. ah as in father, eh as in bet, ee as in see, oh as in go (without the glide), oo as in food. dh is the voiced th in this; th as in thin. kh and gh represent Greek throat or palate sounds, not English k and g. Written cues are approximate; listen to the Greek voice if available.</p><button class="text-action" type="button" onclick="returnToPractice()">Return to practice</button></div><div class="panel"><h3>Useful Greek typing rules</h3><p><b>Accent (τόνος):</b> On a standard desktop Greek layout, the semicolon key is usually a dead key: press it, release, then press the vowel. On touch keyboards, try holding the vowel or the accent key. The seven accented vowels are <span lang="el">ά έ ή ί ό ύ ώ</span>.</p><p><b>Final sigma:</b> Use <span lang="el">σ</span> in the middle of a word and <span lang="el">ς</span> at the end, as in <span lang="el">κόσμος</span>. On standard desktop layouts, S gives σ and W gives ς.</p><p><b>Greek question mark:</b> It looks like a semicolon (<span lang="el">;</span>), commonly on the physical Q key in standard desktop Greek layouts.</p><details class="guide-device"><summary>Desktop keyboard reference (standard layout)</summary><div class="table"><table class="guide-table"><tr><th>English key</th><td>Q</td><td>W</td><td>U</td><td>H</td><td>J</td><td>C</td><td>V</td><td>S</td></tr><tr><th>Greek output</th><td>;</td><td>ς</td><td>θ</td><td>η</td><td>ξ</td><td>ψ</td><td>ω</td><td>σ</td></tr></table></div><p>Layouts may differ; your device's keyboard viewer is the best reference.</p><a href="https://speakgreek.co.uk/preview/1/greek-keyboard" rel="noopener noreferrer" target="_blank">Additional Greek layout reference ↗</a></details></div>
 <div class="panel"><h3>Test your keyboard</h3><p>Copy the phrase, including capitalization, accents and final sigma. Not graded.</p><p class="greek-example" lang="el">Καλημέρα σας</p><label for="keyboardTest">Your Greek text</label><input autocomplete="off" autocorrect="off" class="guide-test" id="keyboardTest" lang="el" spellcheck="false" type="text"/><p aria-live="polite" class="guide-test-status muted" id="keyboardTestStatus" role="status"></p><button class="secondary" id="clearKeyboardTest" type="button">Clear test</button></div>
-<div class="panel"><h3>Troubleshooting</h3><p><b>Still typing English?</b> Check the active keyboard indicator and switch to Greek while the answer field is focused.</p><p><b>Accents not appearing?</b> Make sure you selected standard Greek and use the correct accent key or touch option. Check the keyboard viewer for your device.</p><p><b>Letters look right but are rejected?</b> Some Latin and Greek characters look alike. Type with the Greek keyboard, not English lookalikes. Ermis checks spelling. Missing or misplaced Greek stress marks usually receive a tip rather than a penalty; accents that change meaning and other spelling differences still matter.</p><p><b>Can't add a keyboard?</b> A managed school or work device may restrict settings. Ask your device administrator or use a device where Greek input is enabled.</p><p class="muted">Setup references reviewed December 9, 2026. Device menus and keyboard behavior can vary. For Greek language questions, ask a qualified Greek instructor.</p></div><aside class="panel accuracy-notice" role="note"><strong>AI accuracy disclaimer:</strong> Ermis is an AI-assisted learning tool and can make mistakes, including in translations, grammar and grading. It is not a replacement for your teacher. If you have questions or are unsure about an answer, please reach out to a qualified Modern Greek instructor.</aside><div class="panel" id="contentLicensing"><h2 id="contentLicensingTitle" tabindex="-1">Content &amp; licensing</h2><p>Ermis is an independently developed Modern Greek learning application. Its curriculum teaches general Greek vocabulary, grammar, alphabet recognition and everyday communication through AI-assisted practice materials and explanations, with ongoing review.</p><p>Earlier prototypes used classroom teaching materials. The independent curriculum and historical content remain subject to provenance and rights review. Ermis is not affiliated with or endorsed by a textbook publisher or language certification organization.</p><p>Free for personal, noncommercial educational use during the pilot. Original copyrightable material owned by Andrea Register is protected; no additional redistribution or commercial reuse permission is granted. General linguistic knowledge and third-party rights are not claimed as proprietary.</p><p class="muted">Answers and explanations may contain errors. Consult a qualified Modern Greek instructor when unsure.</p><div class="row legal-links"><a href="https://github.com/aregister-boku/ermis/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Software license</a><a href="https://github.com/aregister-boku/ermis/blob/main/CONTENT_LICENSE.md" target="_blank" rel="noopener noreferrer">Content sources &amp; rights</a><a href="https://github.com/aregister-boku/ermis/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices</a><a href="https://github.com/aregister-boku/ermis/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener noreferrer">Pilot terms</a><a href="https://github.com/aregister-boku/ermis/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice</a></div></div><div class="panel"><h2 id="analyticsPrivacyHeading" tabindex="-1">Privacy &amp; analytics</h2><p id="ermisAnalyticsStatus" role="status"></p><p>Your learning progress remains in this browser. Optional analytics sends limited usage and practice statistics to PostHog (US). It uses a random browser identifier, not an account. The service receives ordinary network connection information; location enrichment is disabled. If delivery is unavailable, limited analytics may wait in this browser for up to seven days (maximum 200 events) and retry when connectivity returns. Declining or disabling analytics stops future collection, clears unsent events and removes its analytics identifier; it does not erase events already sent. No typed answers, notes, session recordings or automated click capture are collected.</p><div class="row"><button type="button" data-ermis-analytics-choice="yes">Allow analytics</button><button type="button" class="secondary" data-ermis-analytics-choice="no">Disable analytics</button></div><p><a href="https://posthog.com/privacy" rel="noopener noreferrer" target="_blank">PostHog privacy policy</a></p></div><div class="panel"><h2>Technical error reporting</h2><p id="ermisDiagnosticsStatus" role="status">Technical error reporting off.</p><p>Optional: share predefined technical failure categories, version, environment, timestamps and a separate random browser identifier with PostHog (US). No original error messages, stack traces, answers, notes or backups are sent. At most one report per category per UTC day on this browser; no offline retries. Turning off reporting stops future reports, not reports already sent. Practice works without this permission.</p><div class="row"><button type="button" data-ermis-diagnostics-choice="yes">Allow error reporting</button><button type="button" class="secondary" data-ermis-diagnostics-choice="no">Disable error reporting</button></div></div></section><footer><div>Ermis · Free for personal educational use. Progress is saved in this browser.</div><div>© 2026 Andrea Register. All rights reserved in original copyrightable material owned by her.</div><div class="footer-legal"><button type="button" class="text-action" onclick="show('help');document.getElementById('contentLicensingTitle').focus();document.getElementById('contentLicensing').scrollIntoView({block:'start'})">Content &amp; licensing</button><button type="button" class="text-action" onclick="show('help');document.getElementById('ermisAnalyticsStatus').scrollIntoView({block:'center'})">Privacy</button><span class="release-version">v1.26.6-rc.60 · Independent curriculum · Staging 60 · Production baseline v1.26.6</span></div></footer><dialog id="reportDialog" aria-labelledby="reportHeading"><h2 id="reportHeading">Report a question</h2><p>Review this report and add what seems wrong. It is not sent automatically and does not change your grade. Share it with the class organizer if you choose.</p><label for="reportDetails">Question report (editable)</label><textarea id="reportDetails"></textarea><div class="row"><button type="button" onclick="downloadReport()">Download report</button><button class="secondary" type="button" onclick="$('reportDialog').close()">Close</button></div><p id="reportStatus" role="status" class="muted"></p></dialog><dialog id="previousAnswerDialog" class="previous-answer-dialog" aria-labelledby="previousAnswerHeading"><div class="row spread"><h2 id="previousAnswerHeading" tabindex="-1">Previous answers</h2><button class="text-action" type="button" data-practice-action="review-close">Return to practice</button></div><p id="previousAnswerPosition" class="muted" aria-live="polite"></p><div id="previousAnswerQuestion"></div><div id="previousAnswerFeedback"></div><p id="reviewNavigationStatus" role="alert" hidden></p><div class="row previous-answer-nav"><button class="secondary" id="olderAnswer" type="button" data-practice-action="review-older">← Previous answer</button><button class="secondary" id="newerAnswer" type="button" data-practice-action="review-newer">Next answer →</button><button type="button" data-practice-action="review-close">Return to practice</button></div></dialog></main>
+<div class="panel"><h3>Troubleshooting</h3><p><b>Still typing English?</b> Check the active keyboard indicator and switch to Greek while the answer field is focused.</p><p><b>Accents not appearing?</b> Make sure you selected standard Greek and use the correct accent key or touch option. Check the keyboard viewer for your device.</p><p><b>Letters look right but are rejected?</b> Some Latin and Greek characters look alike. Type with the Greek keyboard, not English lookalikes. Ermis checks spelling. Missing or misplaced Greek stress marks usually receive a tip rather than a penalty; accents that change meaning and other spelling differences still matter.</p><p><b>Can't add a keyboard?</b> A managed school or work device may restrict settings. Ask your device administrator or use a device where Greek input is enabled.</p><p class="muted">Setup references reviewed December 9, 2026. Device menus and keyboard behavior can vary. For Greek language questions, ask a qualified Greek instructor.</p></div><aside class="panel accuracy-notice" role="note"><strong>AI accuracy disclaimer:</strong> Ermis is an AI-assisted learning tool and can make mistakes, including in translations, grammar and grading. It is not a replacement for your teacher. If you have questions or are unsure about an answer, please reach out to a qualified Modern Greek instructor.</aside><div class="panel" id="contentLicensing"><h2 id="contentLicensingTitle" tabindex="-1">Content &amp; licensing</h2><p>Ermis is an independently developed Modern Greek learning application. Its curriculum teaches general Greek vocabulary, grammar, alphabet recognition and everyday communication through AI-assisted practice materials and explanations, with ongoing review.</p><p>Earlier prototypes used classroom teaching materials. The independent curriculum and historical content remain subject to provenance and rights review. Ermis is not affiliated with or endorsed by a textbook publisher or language certification organization.</p><p>Free for personal, noncommercial educational use during the pilot. Original copyrightable material owned by Andrea Register is protected; no additional redistribution or commercial reuse permission is granted. General linguistic knowledge and third-party rights are not claimed as proprietary.</p><p class="muted">Answers and explanations may contain errors. Consult a qualified Modern Greek instructor when unsure.</p><div class="row legal-links"><a href="https://github.com/aregister-boku/ermis/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Software license</a><a href="https://github.com/aregister-boku/ermis/blob/main/CONTENT_LICENSE.md" target="_blank" rel="noopener noreferrer">Content sources &amp; rights</a><a href="https://github.com/aregister-boku/ermis/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices</a><a href="https://github.com/aregister-boku/ermis/blob/main/TERMS_OF_USE.md" target="_blank" rel="noopener noreferrer">Pilot terms</a><a href="https://github.com/aregister-boku/ermis/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy notice</a></div></div><div class="panel"><h2 id="analyticsPrivacyHeading" tabindex="-1">Privacy &amp; analytics</h2><p id="ermisAnalyticsStatus" role="status"></p><p>Your learning progress remains in this browser. Optional analytics sends limited usage and practice statistics to PostHog (US). It uses a random browser identifier, not an account. The service receives ordinary network connection information; location enrichment is disabled. If delivery is unavailable, limited analytics may wait in this browser for up to seven days (maximum 200 events) and retry when connectivity returns. Declining or disabling analytics stops future collection, clears unsent events and removes its analytics identifier; it does not erase events already sent. No typed answers, notes, session recordings or automated click capture are collected.</p><div class="row"><button type="button" data-ermis-analytics-choice="yes">Allow analytics</button><button type="button" class="secondary" data-ermis-analytics-choice="no">Disable analytics</button></div><p><a href="https://posthog.com/privacy" rel="noopener noreferrer" target="_blank">PostHog privacy policy</a></p></div><div class="panel"><h2>Technical error reporting</h2><p id="ermisDiagnosticsStatus" role="status">Technical error reporting off.</p><p>Optional: share predefined technical failure categories, version, environment, timestamps and a separate random browser identifier with PostHog (US). No original error messages, stack traces, answers, notes or backups are sent. At most one report per category per UTC day on this browser; no offline retries. Turning off reporting stops future reports, not reports already sent. Practice works without this permission.</p><div class="row"><button type="button" data-ermis-diagnostics-choice="yes">Allow error reporting</button><button type="button" class="secondary" data-ermis-diagnostics-choice="no">Disable error reporting</button></div></div></section><footer><div>Ermis · Free for personal educational use. Progress is saved in this browser.</div><div>© 2026 Andrea Register. All rights reserved in original copyrightable material owned by her.</div><div class="footer-legal"><button type="button" class="text-action" onclick="show('help');document.getElementById('contentLicensingTitle').focus();document.getElementById('contentLicensing').scrollIntoView({block:'start'})">Content &amp; licensing</button><button type="button" class="text-action" onclick="show('help');document.getElementById('ermisAnalyticsStatus').scrollIntoView({block:'center'})">Privacy</button><span class="release-version">v1.26.6-rc.61 · Independent curriculum · Staging 61 · Production baseline v1.26.6</span></div></footer><dialog id="reportDialog" aria-labelledby="reportHeading"><h2 id="reportHeading">Report a question</h2><p>Review this report and add what seems wrong. It is not sent automatically and does not change your grade. Share it with the class organizer if you choose.</p><label for="reportDetails">Question report (editable)</label><textarea id="reportDetails"></textarea><div class="row"><button type="button" onclick="downloadReport()">Download report</button><button class="secondary" type="button" onclick="$('reportDialog').close()">Close</button></div><p id="reportStatus" role="status" class="muted"></p></dialog><dialog id="previousAnswerDialog" class="previous-answer-dialog" aria-labelledby="previousAnswerHeading"><div class="row spread"><h2 id="previousAnswerHeading" tabindex="-1">Previous answers</h2><button class="text-action" type="button" data-practice-action="review-close">Return to practice</button></div><p id="previousAnswerPosition" class="muted" aria-live="polite"></p><div id="previousAnswerQuestion"></div><div id="previousAnswerFeedback"></div><p id="reviewNavigationStatus" role="alert" hidden></p><div class="row previous-answer-nav"><button class="secondary" id="olderAnswer" type="button" data-practice-action="review-older">← Previous answer</button><button class="secondary" id="newerAnswer" type="button" data-practice-action="review-newer">Next answer →</button><button type="button" data-practice-action="review-close">Return to practice</button></div></dialog></main>
 <script>
 'use strict';
 
 // ERM-analytics: explicit consent and strict event payload, no third-party SDK.
 const ermisAnalytics=(()=>{
- const env='staging', version='1.26.6-rc.60';
+ const env='staging', version='1.26.6-rc.61';
  const consentKey='ermis-analytics-independent-staging-consent-v1', idKey='ermis-analytics-independent-staging-id-v1';
  const endpoint='https://us.i.posthog.com/i/v0/e/';
  const token='phc_vWPFhborvrhD5MuscpyijUUGRg5cYq5uLQ9LdFJ9p58Z';
@@ -1302,7 +523,7 @@ const ermisAnalytics=(()=>{
     if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||'')){id=crypto.randomUUID();localStorage.setItem(identity,id);}
     b.seen.push(category);localStorage.setItem(budget,JSON.stringify(b));
     if(!read())return false;
-    const props={environment:'staging',app_version:'1.26.6-rc.60',diagnostic_category:category,$geoip_disable:true,$process_person_profile:false,$exception_list:[{type:'ErmisTechnicalError',value:categories[category],mechanism:{handled:true,synthetic:true}}],$exception_fingerprint:'ermis-staging-'+category,$issue_name:'Ermis staging: '+categories[category]};
+    const props={environment:'staging',app_version:'1.26.6-rc.61',diagnostic_category:category,$geoip_disable:true,$process_person_profile:false,$exception_list:[{type:'ErmisTechnicalError',value:categories[category],mechanism:{handled:true,synthetic:true}}],$exception_fingerprint:'ermis-staging-'+category,$issue_name:'Ermis staging: '+categories[category]};
     void Promise.resolve(fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:token,event:'$exception',uuid:crypto.randomUUID(),timestamp:new Date().toISOString(),distinct_id:id,properties:props}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})).catch(()=>{});
     return true;
    }catch(_){return false}
@@ -1904,7 +1125,7 @@ document.addEventListener('click',event=>{
   else if(action==='finish')finish();
  }catch(error){if(typeof ermisDiagnostics!=='undefined')ermisDiagnostics.report('navigation_failed');console.error('Ermis practice navigation:',error);practiceNavigationError('Could not navigate: '+(error?.message||String(error))+'. Download a backup before reloading.');}
 },true);
-function renderQuestion(focus=true){const q=current.q;$('quiz').innerHTML=`<div class="row spread"><span class="pill">${esc(q.skill)}${current.phase==='reinforcement'?' · Extra review':session.remainingOnly===true?' · Remaining only':''}</span><small>Question ${session.n+(checked?0:1)} of ${session.max}</small></div><div class="bar question-progress" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${session.max}" aria-valuenow="${session.n}"><div style="width:${100*session.n/session.max}%"></div></div><p class="question" dir="auto">${esc(q.prompt)}</p><small>${esc(q.source)}</small><form id="answerForm" novalidate><div class="row spread"><label for="answer">Your answer</label><button type="button" class="help-link" onclick="showKeyboardGuide()">Keyboard help</button></div><input type="text" id="answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required><div id="hintText" role="status" aria-live="polite" aria-atomic="true" hidden></div><div class="row" style="margin-top:10px"><button type="button" id="submitAnswer">Check answer</button>${session.mode!=='checkpoint'?(hintCopy(q)?'<button type="button" class="secondary" id="answerHint" aria-controls="hintText" aria-describedby="hintScoringNote" aria-expanded="false">Hint</button>':'')+'<button type="button" class="secondary" id="answerReveal">I don’t know</button>':''}<button type="button" class="secondary" id="answerEnd">End session</button></div>${session.mode!=='checkpoint'&&hintCopy(q)?'<p id="hintScoringNote" class="muted" style="font-size:13px;margin:4px 0">Hints help you learn. A correct answer still counts as correct, but not as correct without help.</p>':''}<div class="row" style="margin-top:6px">${previousAnswerButton(false)}</div></form><p id="keyboardNudge" class="muted" role="status" hidden></p><p id="answerStatus" role="status" aria-live="polite" class="muted"></p><details hidden><summary>Submission diagnostics</summary><pre id="answerDiagnostics" style="white-space:pre-wrap;overflow-wrap:anywhere">v1.26.6-rc.60 · waiting for submission</pre></details><div id="feedback" aria-live="polite"></div>`;const form=$('answerForm'), input=$('answer');const submitButton=$('submitAnswer');submitButton.addEventListener('click',ev=>{ev.preventDefault();submitCurrentAnswer()});input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();submitCurrentAnswer()}});form.addEventListener('submit',ev=>{ev.preventDefault();if(!ev.isComposing)submitCurrentAnswer()});$('answerHint')?.addEventListener('click',hint);$('answerReveal')?.addEventListener('click',reveal);$('answerEnd').addEventListener('click',()=>finish());input.addEventListener('input',()=>{if(!checked){$('answerStatus').textContent='';const expectsGreek=q.answers.every(a=>/[\p{Script=Greek}]/u.test(a)&&!/[A-Za-z]/.test(a));const n=$('keyboardNudge');n.hidden=session.mode==='checkpoint'||!expectsGreek||!/[A-Za-z]/.test(input.value);n.textContent=n.hidden?'':'Your answer contains Latin letters. Check that your Greek keyboard is selected.';persistPractice();}});syncPracticeUI();if(focus){input.focus({preventScroll:true});$('quiz').scrollIntoView({block:'nearest'});}}
+function renderQuestion(focus=true){const q=current.q;$('quiz').innerHTML=`<div class="row spread"><span class="pill">${esc(q.skill)}${current.phase==='reinforcement'?' · Extra review':session.remainingOnly===true?' · Remaining only':''}</span><small>Question ${session.n+(checked?0:1)} of ${session.max}</small></div><div class="bar question-progress" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${session.max}" aria-valuenow="${session.n}"><div style="width:${100*session.n/session.max}%"></div></div><p class="question" dir="auto">${esc(q.prompt)}</p><small>${esc(q.source)}</small><form id="answerForm" novalidate><div class="row spread"><label for="answer">Your answer</label><button type="button" class="help-link" onclick="showKeyboardGuide()">Keyboard help</button></div><input type="text" id="answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" required><div id="hintText" role="status" aria-live="polite" aria-atomic="true" hidden></div><div class="row" style="margin-top:10px"><button type="button" id="submitAnswer">Check answer</button>${session.mode!=='checkpoint'?(hintCopy(q)?'<button type="button" class="secondary" id="answerHint" aria-controls="hintText" aria-describedby="hintScoringNote" aria-expanded="false">Hint</button>':'')+'<button type="button" class="secondary" id="answerReveal">I don’t know</button>':''}<button type="button" class="secondary" id="answerEnd">End session</button></div>${session.mode!=='checkpoint'&&hintCopy(q)?'<p id="hintScoringNote" class="muted" style="font-size:13px;margin:4px 0">Hints help you learn. A correct answer still counts as correct, but not as correct without help.</p>':''}<div class="row" style="margin-top:6px">${previousAnswerButton(false)}</div></form><p id="keyboardNudge" class="muted" role="status" hidden></p><p id="answerStatus" role="status" aria-live="polite" class="muted"></p><details hidden><summary>Submission diagnostics</summary><pre id="answerDiagnostics" style="white-space:pre-wrap;overflow-wrap:anywhere">v1.26.6-rc.61 · waiting for submission</pre></details><div id="feedback" aria-live="polite"></div>`;const form=$('answerForm'), input=$('answer');const submitButton=$('submitAnswer');submitButton.addEventListener('click',ev=>{ev.preventDefault();submitCurrentAnswer()});input.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();submitCurrentAnswer()}});form.addEventListener('submit',ev=>{ev.preventDefault();if(!ev.isComposing)submitCurrentAnswer()});$('answerHint')?.addEventListener('click',hint);$('answerReveal')?.addEventListener('click',reveal);$('answerEnd').addEventListener('click',()=>finish());input.addEventListener('input',()=>{if(!checked){$('answerStatus').textContent='';const expectsGreek=q.answers.every(a=>/[\p{Script=Greek}]/u.test(a)&&!/[A-Za-z]/.test(a));const n=$('keyboardNudge');n.hidden=session.mode==='checkpoint'||!expectsGreek||!/[A-Za-z]/.test(input.value);n.textContent=n.hidden?'':'Your answer contains Latin letters. Check that your Greek keyboard is selected.';persistPractice();}});syncPracticeUI();if(focus){input.focus({preventScroll:true});$('quiz').scrollIntoView({block:'nearest'});}}
 function normalize(s){return s.normalize('NFC').trim().toLocaleLowerCase().replace(/[.!?;·]+$/g,'').replace(/\s+/g,' ')}function unaccent(s){return normalize(s).normalize('NFD').replace(/\p{M}/gu,'').normalize('NFC')}function constructionClue(q,answer){
  const sentences={
   'ind-phrase-6':'Use δουλεύ- with the εγώ ending in γράφω. For “at home”, put στο before σπίτ-.',
@@ -2090,7 +1311,7 @@ function classify(q,a){if(q.caseSensitive){let exact=a.normalize('NFC').trim();r
  }
  if(acceptable.includes(n))return ['correct',''];const accent=accentAssessment(q,a);if(accent&&!accent.contrasts.length)return ['correct',''];if(q.answers.some(x=>unaccent(x)===unaccent(a)))return ['partial','Accent / diacritic'];let tokens=n.split(' '),target=acceptable[0].split(' ');if(['Vocabulary','Articles & gender','Neuter plurals','Masculine plurals','Feminine plurals','Masculine genitive','Feminine genitive','Neuter genitive'].includes(q.skill)&&tokens.length>1&&target.length===tokens.length&&tokens.slice(1).join(' ')===target.slice(1).join(' '))return ['partial','Article'];if(['Vocabulary','Neuter plurals','Masculine plurals','Feminine plurals','Masculine genitive','Feminine genitive','Neuter genitive'].includes(q.skill)&&target.length>1&&n===target.slice(1).join(' '))return ['partial','Missing article'];return ['incorrect',q.error||'Unclassified']}
 let submissionBusy=false;
-function submissionDiagnostic(message){const el=$('answerDiagnostics');if(el)el.textContent='v1.26.6-rc.60 · '+message;}
+function submissionDiagnostic(message){const el=$('answerDiagnostics');if(el)el.textContent='v1.26.6-rc.61 · '+message;}
 function submitCurrentAnswer(){
   const status=$('answerStatus'), input=$('answer');
   if(!status||!input)return;
@@ -2108,7 +1329,7 @@ function grade(){
   let a=$('answer').value.trim();if(!a)return;
   let q=current.q,h=history(q.id),prev=h.at(-1),d=today(),gap=prev&&typeof prev.date==='string'&&Number.isFinite(Date.parse(prev.date))?days(d,prev.date):null,[g,err]=help==='reveal'?['incorrect',q.error]:classify(q,a);
   let good=g==='correct'&&!help,streak=good?Math.min(5,1+h.filter(e=>independent(e)&&full(e)).length):0,interval=good?[1,3,7,14,30][streak-1]:1;
-  let e={id:id(),origin:'local',applicationVersion:'1.26.6-rc.60',curriculumVersion:'2.0.0',scopeAtAttempt:q.preview?'preview':'core',session:session.id,time:new Date().toISOString(),date:d,item:q.id,skill:q.skill,source:q.source,prompt:q.prompt,answer:a,expected:q.answers.join(' | '),phase:current.phase,grade:g,originalGrade:g,help,error:err,intervention:good?'none':'explanation',gap,unseen:h.length===0,due:addDays(d,interval),seconds:Math.round(questionSeconds+(begin?Math.max(0,(Date.now()-begin)/1000):0)),overridden:false};
+  let e={id:id(),origin:'local',applicationVersion:'1.26.6-rc.61',curriculumVersion:'2.0.0',scopeAtAttempt:q.preview?'preview':'core',session:session.id,time:new Date().toISOString(),date:d,item:q.id,skill:q.skill,source:q.source,prompt:q.prompt,answer:a,expected:q.answers.join(' | '),phase:current.phase,grade:g,originalGrade:g,help,error:err,intervention:good?'none':'explanation',gap,unseen:h.length===0,due:addDays(d,interval),seconds:Math.round(questionSeconds+(begin?Math.max(0,(Date.now()-begin)/1000):0)),overridden:false};
   // Choose remediation before committing; an optional recommendation failure must not block grading.
   let other=null;
   if((session.requestedLimit??session.target)!==5&&session.mode!=='checkpoint'&&!good&&current.phase!=='reinforcement'&&session.reinforcements<3&&session.queue.length>0){try{other=variedReinforcement(q)}catch(err){if(typeof ermisDiagnostics!=='undefined')ermisDiagnostics.report('reinforcement_failed');console.warn('Ermis reinforcement selection:',err)}}
@@ -2376,7 +1597,7 @@ function feedback(e,q,focus=true,targetId='feedback',readOnly=false){
  const actions=readOnly?`<div class="row secondary-review-actions">${hear}${report}</div>`:`<div class="review-actions">${nextButton}<div class="row secondary-review-actions">${previousAnswerButton(true)}${hear}${report}${key}<button class="text-action" type="button" data-practice-action="finish">End session</button></div></div><p id="navigationStatus" role="alert" hidden></p>`;
  $(targetId).innerHTML=`<div class="feedback learner-feedback${good?' success-feedback':''}"><h3 class="${good?'ok success-heading':'bad'}">${good?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':''}${title}</h3>${readOnly||session?.mode==='checkpoint'||q.preview?'':'<div class="streak-line">'+streakMarkup(dashboardEvidence().i)+'</div>'}${e.help&&e.help!=='reveal'?'<p class="assistance-note">'+(good&&e.phase!=='reinforcement'&&!q.preview?'Hint used · Counts toward your streak and Alpha, but not a section badge.':'Hint used')+'</p>':''}${verbSubjectFeedback(q)}${comparison}${englishFeedback(q)}<h4>Explanation</h4>${teachingFeedback(q,e,!!corrected)}${fullVerbReference(q,e)}${nounPatternReference(q,e)}${actions}</div>`;if(focus){const heading=$(targetId).querySelector('h3');heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
 }
-function reportAnswer(eid){const e=S.events.find(x=>x.id===eid);if(!e)return;const d=$('reportDialog');$('reportDetails').value=`Ermis v1.26.6-rc.60 — question feedback\nQuestion ID: ${e.item}\nQuestion: ${e.prompt}\nExpected: ${e.expected}\nMy answer: ${e.answer}\nRecorded grade: ${gradeLabel(e.grade)}\n\nWhat seems wrong? `;$('reportStatus').textContent='';if(!d.open)d.showModal();$('reportDetails').focus()}
+function reportAnswer(eid){const e=S.events.find(x=>x.id===eid);if(!e)return;const d=$('reportDialog');$('reportDetails').value=`Ermis v1.26.6-rc.61 — question feedback\nQuestion ID: ${e.item}\nQuestion: ${e.prompt}\nExpected: ${e.expected}\nMy answer: ${e.answer}\nRecorded grade: ${gradeLabel(e.grade)}\n\nWhat seems wrong? `;$('reportStatus').textContent='';if(!d.open)d.showModal();$('reportDetails').focus()}
 function downloadReport(){download('ermis-question-feedback.txt',$('reportDetails').value,'text/plain;charset=utf-8');$('reportStatus').textContent='Report prepared. Share the file with the class organizer if you choose.';}
 function focusNext(){let b=$('feedback').querySelector('button[data-practice-action="next"]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});}}
 function override(eid){let e=S.events.find(x=>x.id===eid);if(!e||session?.mode==='checkpoint'&&e.session===session.id)return;const grades=['correct','partial','incorrect'];const choice=prompt('Choose a grade by number. 1 = Correct, 2 = Almost correct, 3 = Not yet correct',String(grades.indexOf(e.grade)+1));if(!/^[123]$/.test(choice||''))return;const g=grades[Number(choice)-1];let why=prompt('Reason for grading correction or confirmation');if(!why?.trim())return;e.grade=g;e.overridden=true;e.overrideReason=why;ermisAnalytics.capture("grading_overridden");e.error=g==='correct'?'':e.error||'Unclassified';e.due=addDays(e.date,1);retainAwards(S,session);save();if(current&&checked&&session&&session.events.at(-1)===e.id&&session.mode!=='checkpoint')feedback(e,current.q);renderLog();renderQA()}
