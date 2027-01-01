@@ -1,5 +1,11 @@
 # Beginner Greek • instructor review
 
+[Download the full review sheet](review/ERM-016_LINGUISTIC_REVIEW.csv) · Production v1.26.2 · December 27, 2026
+
+Start with the first practice set you would assign after January 4. Filter by topic and mark only those rows **use**, **revise** or **later** in `assignment_decision`. Check the exact question, hint, accepted forms and pronunciation. The answer column lists stored forms. The app also accepts some spelling and pronoun variants. Record any missing natural alternatives. Flagged first-person prompts expose the answer and stay outside baseline measurement.
+
+The sheet has 517 core exercises. All reviews are pending. Keep your completed copy private. Return only reviewed IDs, corrections and decisions through an agreed private channel. No classmate information is needed. Review of a selection does not approve other items or grant distribution rights.
+
 [Open the independent preview](https://aregister-boku.github.io/ermis/staging/independent/). Use sample answers only. Keep personal notes and learner names off the public site. No review has been recorded yet.
 
 ## First review · Lesson 6
