@@ -1,6 +1,6 @@
 # Class recaps • Lessons 1–8
 
-**Instructor review draft.** Lesson 6 follows the five objectives in the supplied pages using original examples. Lesson 7 follows the supplied classroom and grammar pages. Its additional greeting examples await confirmation. Lesson 8 still uses provisional Ermis topic mappings. Class alignment and distribution permission remain open. Keep these drafts out of the learner app pending review.
+**Instructor review draft.** Lesson 6 follows the five objectives in the supplied pages using original examples. Lesson 7 includes the supplied greetings page. Lesson 8 covers all six listed objectives. Its final two sections are provisional pending the remaining grammar pages. Class alignment and distribution permission remain open. Keep these drafts out of the learner app pending review.
 
 ## Lessons 1–5
 
@@ -207,66 +207,123 @@ The **nominative** is the subject form. In the plural, **η** becomes **οι**, 
 
 The Greek question mark looks like an English semicolon. There is no extra verb for English “do.” **Δε** is a form of **δεν** and goes before the verb. Compare **Δε χαιρετάω** (I don’t greet) and **Δεν είμαι δάσκαλος** (I’m not a teacher).
 
-### Greeting someone in class
+### Greetings and goodbyes • Χαιρετισμοί
 
-**Χαιρετάω** describes the action of greeting. **Καλημέρα!** is what someone might actually say when arriving in the morning.
+**Καλησπέρα** and **καληνύχτα** can both fit the same evening. At the door on the way **in** to class, Anna says **Καλησπέρα!** (Good evening!). On the way **out** late that night, she says **Καληνύχτα!** (Good night!). The direction of the conversation matters as much as the clock.
 
-| Situation | Example | Meaning |
+| Situation | Expression | Meaning |
 |---|---|---|
-| Meeting a friend | Γεια σου, Άννα! Τι κάνεις; | Hi, Anna! How are you? |
-| Greeting the teacher politely | Καλημέρα σας! Τι κάνετε; | Good morning! How are you? |
-| Arriving for evening class | Καλησπέρα σας! | Good evening, everyone! |
-| Leaving at night | Καληνύχτα! | Good night! |
+| Arriving in the morning | Καλημέρα! | Good morning! |
+| Arriving in the evening | Καλησπέρα! | Good evening! |
+| Parting at night | Καληνύχτα! | Good night! |
+| A formal greeting at any hour, including noon | Χαίρετε! | Hello! Also used to say goodbye. |
+| One familiar person | Γεια σου, Άννα! | Hi, Anna! |
+| Several people or one person addressed politely | Γεια σας! | Hello! |
+| Saying goodbye | Αντίο! | Goodbye! |
+| Wishing someone well as they leave | Στο καλό! | Take care! |
 
-**Why σας for one teacher?** Greek can use the plural form to show respect to one person. That is why **σας** and **κάνετε** can go together even when only one person is listening.
+**Why σας for one teacher?** Greek can use a plural form to show respect to one person. A student can say **Γεια σας!** to the teacher, and the teacher can say **Γεια σας!** to the whole class.
 
-## Lesson 8 • Body and movement
+**Χαιρετώ** means “I greet.” **Χαίρετε!** is something you actually say to greet someone. Two more Group 2 verbs express feelings in a single word. **Πεινώ** means “I’m hungry” and **διψώ** means “I’m thirsty.” The verb ending already tells us who feels that way.
 
-### Why did the accent affect my answer?
+## Lesson 8 • The body
 
-**Ο ώμος** means “the shoulder.” **Ωμός** means “raw.” The letters are identical, but the stress changes the meaning. Ermis gives a partial match for **ο ωμός** when the target is **ο ώμος**. Many other stress slips receive full credit with a spelling tip.
+**Το μάτι μου → τα μάτια μου → τα καστανά μάτια μου**  
+My eye → my eyes → my brown eyes.
 
-### One body part or several?
+The article and the noun change when there is more than one eye. The color also takes a plural form. **Μου** stays the same because the eyes still belong to me.
 
-**Το μάτι μου** means “my eye.” **Τα μάτια μου** means “my eyes.” Both the article and the noun change. **Μου** stays the same because the eyes still belong to the same person.
+### Body words that change meaning in context
 
-| Meaning | Singular | Plural | Singular genitive |
+| Area | Words to recognize |
+|---|---|
+| Head and face | το κεφάλι — head · το πρόσωπο — face · τα μαλλιά — hair |
+| Senses | το μάτι — eye · το αυτί — ear · η μύτη — nose |
+| Mouth | το στόμα — mouth · το δόντι — tooth · η γλώσσα — tongue |
+| Upper body | ο λαιμός — neck or throat · ο ώμος — shoulder · το στήθος — chest · το στομάχι — stomach |
+| Hands and feet | το χέρι — hand or arm · το πόδι — foot or leg · το γόνατο — knee · το δάχτυλο — finger or toe |
+
+**One word, two translations.** A **δάχτυλο** on a hand is a finger. On a foot it is a toe. **Η γλώσσα** can be the tongue in your mouth or a language you speak. In **Μιλώ δύο γλώσσες** (I speak two languages), the verb makes the meaning clear.
+
+**Why is “hair” plural?** Greek normally uses **τα μαλλιά** for the hair on someone’s head. **Το μαλλί** can mean wool. In **Τα μαλλιά της είναι μαύρα** (Her hair is black), the plural **μαύρα** agrees with **τα μαλλιά**.
+
+**Right and left.** Compare **το δεξί χέρι** (the right hand) and **το αριστερό πόδι** (the left foot). You may also see **δεξιό**. The forms change with gender, as in **ο δεξιός ώμος** and **η αριστερή πλευρά** (the left side).
+
+**Why did the accent affect my answer?** **Ο ώμος** means “the shoulder.” **Ωμός** means “raw.” Ermis gives a partial match for **ο ωμός** when the target is **ο ώμος** because the stress changes the meaning.
+
+### Eating, hearing and speaking
+
+**Τρώμε μαζί.** We eat together. **Ακούω τη φίλη μου.** I hear my friend. **Μιλάμε ελληνικά.** We speak Greek.
+
+| Person | Eat | Hear or listen | Speak or talk |
 |---|---|---|---|
-| head | το κεφάλι | τα κεφάλια | του κεφαλιού |
-| eye | το μάτι | τα μάτια | του ματιού |
-| ear | το αυτί | τα αυτιά | του αυτιού |
-| nose | η μύτη | οι μύτες | της μύτης |
-| mouth | το στόμα | τα στόματα | του στόματος |
-| tooth | το δόντι | τα δόντια | του δοντιού |
-| tongue | η γλώσσα | οι γλώσσες | της γλώσσας |
-| hand | το χέρι | τα χέρια | του χεριού |
-| foot | το πόδι | τα πόδια | του ποδιού |
-| finger | το δάχτυλο | τα δάχτυλα | του δαχτύλου |
-| knee | το γόνατο | τα γόνατα | του γόνατος |
-| shoulder | ο ώμος | οι ώμοι | του ώμου |
-| neck | ο λαιμός | οι λαιμοί | του λαιμού |
-| heart | η καρδιά | οι καρδιές | της καρδιάς |
+| I | τρώω | ακούω | μιλώ / μιλάω |
+| You, singular | τρως | ακούς | μιλάς |
+| He, she or it | τρώει | ακούει | μιλά / μιλάει |
+| We | τρώμε | ακούμε | μιλούμε / μιλάμε |
+| You, plural or polite | τρώτε | ακούτε | μιλάτε |
+| They | τρώνε | ακούν / ακούνε | μιλούν / μιλάνε |
 
-### Who is moving?
+**Why does “you eat” look so short?** The first two verbs have irregular Group 1 forms. Compare **γράφεις** (you write) with **τρως** (you eat) and **ακούς** (you hear). Adding **-εις** mechanically to every verb can lead you astray. **Μιλώ** follows the Group 2 pattern of **χαιρετώ** in Lesson 7.
 
-**Περπατάμε στον κήπο.** We walk in the garden. **Περπατάω** describes what I do. **Περπατάμε** describes what we do. The place stays the same. **Στον** combines **σε** and **τον**.
+**Other forms you may recognize.** The longer series for eating is **τρώγω, τρώγεις, τρώγει, τρώγουμε, τρώγετε, τρώγουν**. For hearing, **ακούεις, ακούομε, ακούετε** and **ακούουν** correspond to **ακούς, ακούμε, ακούτε** and **ακούν**. The table gives useful everyday forms.
 
-The forms **τρέχεις** and **ακούς** both refer to one person addressed as “you.” The difference is in the verb pattern. Copying the ending of **τρέχεις** onto every verb can lead to mistakes.
+**Each, together and with.** **Κάθε παιδί βλέπει τον πίνακα** means “Each child sees the board.” **Κάθε** stays the same across genders and takes a singular noun here. **Τα παιδιά περπατούν μαζί** means “The children walk together.” **Με** introduces what you use, as in **Γράφω με το αριστερό μου χέρι** (I write with my left hand). Other useful verbs are **αναπνέω** (I breathe), **τρέχω** (I run) and **περπατώ** (I walk).
 
-| Meaning | I | You (one) | He / she / it | We | You (plural or polite) | They |
-|---|---|---|---|---|---|---|
-| walk | περπατάω | περπατάς | περπατάει | περπατάμε | περπατάτε | περπατάνε |
-| run | τρέχω | τρέχεις | τρέχει | τρέχουμε | τρέχετε | τρέχουν |
-| see | βλέπω | βλέπεις | βλέπει | βλέπουμε | βλέπετε | βλέπουν |
-| hear | ακούω | ακούς | ακούει | ακούμε | ακούτε | ακούν |
-| breathe | αναπνέω | αναπνέεις | αναπνέει | αναπνέουμε | αναπνέετε | αναπνέουν |
+### Neuter nouns • Why the plural endings differ
+
+The subject form is called the nominative. Every row changes **το** to **τα**, but the noun ending depends on the pattern.
+
+| Pattern | Singular → plural |
+|---|---|
+| -ι → -ια | το χέρι → τα χέρια · το πόδι → τα πόδια · το αυτί → τα αυτιά · το δόντι → τα δόντια · το κεφάλι → τα κεφάλια |
+| -ο → -α | το πρόσωπο → τα πρόσωπα · το δάχτυλο → τα δάχτυλα |
+| -μα → -ματα | το στόμα → τα στόματα · το όνομα → τα ονόματα · το μάθημα → τα μαθήματα |
+| Neuter -ος → -η | το δάσος → τα δάση (forests) · το όρος → τα όρη (mountains) · το στήθος → τα στήθη (chests) |
+| Special forms | το φως → τα φώτα (lights) · το κρέας → τα κρέατα (meats) |
+
+**Why does -ος sometimes become -οι?** Compare **ο ώμος → οι ώμοι** with **το δάσος → τα δάση**. The first noun is masculine and the second neuter. The article gives you information the last two letters alone cannot supply.
+
+### Matching the adjective to the noun
+
+| Gender | Good | Beautiful |
+|---|---|---|
+| Masculine | καλός → καλοί | ωραίος → ωραίοι |
+| Feminine | καλή → καλές | ωραία → ωραίες |
+| Neuter | καλό → καλά | ωραίο → ωραία |
+
+**Το καστανό μάτι → τα καστανά μάτια** (the brown eye → the brown eyes). Both words become plural, but their endings look different. The adjective follows **-ο → -α** and the noun follows **-ι → -ια**. Agreement means matching gender and number, even when the letters differ.
+
+### Showing possession • One neuter owner
+
+**Το χέρι του παιδιού** means “the child’s hand.” **Τα χέρια του παιδιού** means “the child’s hands.” The number of hands changes. The child is still one person, so **του παιδιού** stays singular.
+
+| Singular | Singular genitive | Meaning |
+|---|---|---|
+| το παιδί | του παιδιού | the child’s |
+| το χέρι | του χεριού | of the hand |
+| το πρόσωπο | του προσώπου | of the face |
+| το στόμα | του στόματος | of the mouth |
+| το δάσος | του δάσους | of the forest |
+
+**What changes besides το → του?** Compare **χέρι → χεριού** and **πρόσωπο → προσώπου**. The stress moves. In **στόματος**, the **τ** also appears in the plural **στόματα**.
+
+### Much, many or very?
+
+| Gender | Singular | Plural |
+|---|---|---|
+| Masculine | πολύς κόσμος — a lot of people | πολλοί φίλοι — many friends |
+| Feminine | πολλή ζέστη — a lot of heat | πολλές γλώσσες — many languages |
+| Neuter | πολύ νερό — a lot of water | πολλά δόντια — many teeth |
+
+**Why πολλά but πολύ?** In **Έχει πολλά βιβλία** (She has many books), **πολλά** describes the neuter plural noun **βιβλία**. In **Μιλάει πολύ** (She talks a lot), **πολύ** describes how much she talks. As an adverb it stays unchanged, even in **πολύ ωραία μάτια** (very beautiful eyes). Only **ωραία** agrees with **μάτια** there.
 
 ---
 
 ## Instructor review notes
 
-Lesson 7 introduces Καλημέρα in the supplied reading. Confirm the scope of the additional greeting examples against the remaining teaching pages. The plural τάξεις is a supplemental clarification.
+Lesson 7 includes the eight greetings and farewells from the supplied page. Lesson 8 sections on neuter possession and πολύς are original provisional explanations based on the overview. Check them against sections 4 and 5. Confirm which longer verb variants are taught and accepted in Review.
 
-Confirm each lesson’s scope against the teaching pages. Mark omissions, preferred variants and material taught later. Tables show one model per form. Some forms are supplied for comparison even where there is no corresponding review item.
+Confirm each lesson’s scope against the teaching pages. Mark omissions, preferred variants and material taught later. Tables include selected variants. Some forms are supplied for comparison even where there is no corresponding review item.
 
 Family nouns 12–17 cover only part of Lesson 6. Other bank groups include classroom nouns 50–57 and body nouns 36–49. Keep exercises in Review. Reading an explanation must leave drafts, scores, hints and badges unchanged. Confirm permission and audience under ERM-055 before publication.
