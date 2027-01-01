@@ -44,7 +44,7 @@ try:
         page.goto(base+"conversation/index.html")
         if not production:
             expect(page.locator("#setup")).to_contain_text("Ermis accepts natural alternatives")
-            expect(page.get_by_text("v1.26.6-rc.62 · Staging 62 · No saved history")).to_be_visible()
+            expect(page.get_by_text("v1.26.6-rc.63 · Staging 63 · No saved history")).to_be_visible()
         for mode in ("guided", "independent"):
             page.locator(f'input[value="{mode}"]').check()
             page.get_by_role("button", name="Start conversation").click()
@@ -443,7 +443,8 @@ try:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.get_by_role("button",name="Lessons",exact=True).click()
             expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
-            expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
+            if production: expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
+            else: expect(page.locator("#sharedLessons")).to_have_text("No class recaps have been published yet.")
             expect(page.locator("#journalDetails")).to_be_visible()
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
@@ -469,7 +470,8 @@ try:
             expect(page.locator("#hermesPrototype")).to_have_count(0)
             page.get_by_role("button",name="Lessons",exact=True).click()
             expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
-            expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
+            if production: expect(page.locator("#sharedLessons")).to_contain_text("add your own class notes")
+            else: expect(page.locator("#sharedLessons")).to_have_text("No class recaps have been published yet.")
             expect(page.locator("#journalDetails")).to_be_visible()
             if page.locator("#moreButton").count(): page.locator("#moreButton").click()
             page.get_by_role("button",name="Talk to Ermis",exact=True).click()
