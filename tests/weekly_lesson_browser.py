@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.63")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.64")
         # Separate ephemeral profile, no writes to the weekly fixture or live site.
         with browser.new_context() as fresh:
             fresh.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
@@ -71,7 +71,7 @@ try:
         note.locator("summary").press("Enter")
         expect(note.locator("p").first).to_be_visible()
         if not PRODUCTION:
-            expect(note.locator("summary")).to_have_text("What’s new in v1.26.6-rc.63 · Compact Lessons")
+            expect(note.locator("summary")).to_have_text("What’s new in v1.26.6-rc.64 · Stress and simpler topics")
             expect(note).to_contain_text("New learners start with five questions.")
         else:
             expect(note.locator("summary")).to_have_text("What’s new in v1.26.6 · Clearer phrase meanings")
@@ -432,6 +432,20 @@ try:
         expect(metric_card('Answers left out')).to_contain_text('1 with missing, invalid or future dates')
         expect(page.locator('#progressSummary')).to_contain_text('2 of 2 right without help after a week away')
         assert not errors,errors
+        if not PRODUCTION:
+            heights=[]
+            for label,rev in [("rc.62","01dc4bbc9cac25d981ae2dc611460a1d3a2ba559"),("rc.63","085b454eb34b02a19ced1cb5b6bbf45e8b6b3b08")]:
+                source=subprocess.check_output(["git","show",rev+":staging/independent/index.html"],cwd=ROOT)
+                with browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce") as sample:
+                    sample.route("**/*",lambda r:r.fulfill(body=source,content_type="text/html") if r.request.url==base else r.continue_() if r.request.url.startswith(origin+"/") else r.abort())
+                    screen=sample.new_page()
+                    screen.goto(base)
+                    expect(screen.locator(".release-version")).to_contain_text(label)
+                    screen.evaluate("show('lessons')")
+                    screen.evaluate("document.fonts.ready")
+                    heights.append(screen.evaluate("document.documentElement.scrollHeight"))
+            print("Lessons 390x844 rc.62 vs rc.63",heights,flush=True)
+            assert heights[1]<heights[0]
         if PRODUCTION:
             for prior_version,prior_sha in (("v1.26.5","1b504914a1a36a766b89fecd6e985fe24c7af61b"),("v1.18.1","2a75b05489f743518ebbfb8f2037e27466e9002a"),("v1.22.0","a599beb89bbbd13c0d481663de4ba5a04266c3ed"),("v1.23.0","c13b8b8c5b5decb7fd4261f79505b1219aa8b4f3"),("v1.23.1","6d82c81a24e75990c129cf6568db94bc9caaf468"),("v1.24.0","f0bb097b8061b32d7c3aee81fc445dcc8f22faf6"),("v1.25.0","41e2ea7f6cfa6dd2bb3137baf264c2fdb8ee6d8e"),("v1.25.1","16ac5401e0bea3467bd0f216321de1c32676047f"),("v1.26.0","eaddbbcd5e23e799de863bfdb356004ec660b01d"),("v1.26.1","fe74b0ea0f630666e5c7811196b05f6e35f71fcc"),("v1.26.2","adf1893583603696773dc606dda9c0df25f21579"),("v1.26.3","2f0c08845b0a3039b02d76bf011ab56f005dc39f"),("v1.26.4","d881b3300a656990fa4d0c7786aecffeefacc976")):
                 # Upgrade and rollback an actual preceding root on the same isolated local origin.
