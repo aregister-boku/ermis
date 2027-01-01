@@ -5,7 +5,7 @@ This is the authoritative release snapshot. Dated acceptance records retain hist
 | Environment | Current version and scope |
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.6 · Clearer phrase meanings · 517 core exercises and 10 supplemental replies. |
-| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 62 / v1.26.6-rc.62 · Revised examples and reference tables for Lessons 6–8 for owner testing · production baseline v1.26.6. |
+| [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 63 / v1.26.6-rc.63 · Compact Lessons · phone review pending · production baseline v1.26.6. |
 
 ## December 31 · Production v1.26.6 · Clearer phrase meanings
 
