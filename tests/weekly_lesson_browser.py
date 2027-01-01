@@ -32,21 +32,22 @@ try:
             expect(first.locator("#selectionReason")).to_have_count(0)
             assert first.evaluate("help==='' && S.events.length===0 && !checked")
             first.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='synthetic draft'")
-            first.evaluate("show('lessons')")
-            guides=first.locator("#studyGuides")
-            expect(guides).to_be_visible()
-            expect(guides.locator("button,input,textarea,select,form")).to_have_count(0)
-            expect(guides.locator(":scope > details")).to_have_count(3)
-            saved=first.evaluate("localStorage.getItem(KEY)")
-            for heading in guides.locator("summary").all():
-                heading.click()
-            expect(guides.locator("details[open]")).to_have_count(17)
-            for phrase in ["αδελφού", "χαιρετάμε", "μαθήματος", "πολλή"]:
-                expect(guides).to_contain_text(phrase)
-            assert saved==first.evaluate("localStorage.getItem(KEY)")
-            first.evaluate("show('home')")
-            first.locator("#homeContinue").click()
-            expect(first.locator("#answer")).to_have_value("synthetic draft")
+            if not PRODUCTION:
+                first.evaluate("show('lessons')")
+                guides=first.locator("#studyGuides")
+                expect(guides).to_be_visible()
+                expect(guides.locator("button,input,textarea,select,form")).to_have_count(0)
+                expect(guides.locator(":scope > details")).to_have_count(3)
+                saved=first.evaluate("localStorage.getItem(KEY)")
+                for heading in guides.locator("summary").all():
+                    heading.click()
+                expect(guides.locator("details[open]")).to_have_count(17)
+                for phrase in ["αδελφού", "χαιρετάμε", "μαθήματος", "πολλή"]:
+                    expect(guides).to_contain_text(phrase)
+                assert saved==first.evaluate("localStorage.getItem(KEY)")
+                first.evaluate("show('home')")
+                first.locator("#homeContinue").click()
+                expect(first.locator("#answer")).to_have_value("synthetic draft")
             # Simulate an rc.58 review with legacy reason metadata.
             first.evaluate("""() => {const s=JSON.parse(localStorage.getItem(KEY));s.activePractice.session.selectionReasons={legacy:'mix'};localStorage.setItem(KEY,JSON.stringify(s))}""")
             first.reload()
