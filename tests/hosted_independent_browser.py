@@ -50,29 +50,57 @@ try:
         # Topic actions should follow content rather than float at the bottom of an empty card.
         page.evaluate("show('home')")
         expect(page.locator("#home .independent-topic")).to_be_visible()
-        expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("The body")
-        expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("Το σώμα")
-        def check_home_alignment():
-            page.evaluate("show('home')")
-            layout=page.evaluate("""() => {
-                const rect=s=>document.querySelector(s).getBoundingClientRect();
-                const a=rect(document.querySelector('.practice-primary-actions #homeContinue:not([hidden])')?'#homeContinue':'#dashboardStart'),b=rect('#home .independent-topic .chapter-primary');
-                const h=rect('#homePracticeTitle'),k=rect('#home .independent-topic h3');
-                const l=rect('#home .review-links'),m=rect('#home .independent-topic>.text-action');
-                const list=rect('#home .topic-overview');
-                return {buttonDelta:Math.abs(a.top-b.top),heightDelta:Math.abs(a.height-b.height),headingDelta:Math.abs(h.top-k.top),linkDelta:Math.abs(l.top-m.top),gap:b.top-list.bottom,width:document.documentElement.scrollWidth,viewport:innerWidth};
-            }""")
-            assert layout["width"]<=layout["viewport"]+1,layout
-            assert layout["gap"]>=0,layout
-            if layout["viewport"]>700:
-                assert max(layout["buttonDelta"],layout["heightDelta"],layout["headingDelta"],layout["linkDelta"])<=2,layout
-            else:
-                assert layout["gap"]<=32,layout
+        if PRODUCTION:
+            expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("The body")
+            expect(page.locator("#home .independent-topic .chapter-english")).to_contain_text("Το σώμα")
+            def check_home_alignment():
+                page.evaluate("show('home')")
+                layout=page.evaluate("""() => {
+                    const rect=s=>document.querySelector(s).getBoundingClientRect();
+                    const a=rect(document.querySelector('.practice-primary-actions #homeContinue:not([hidden])')?'#homeContinue':'#dashboardStart'),b=rect('#home .independent-topic .chapter-primary');
+                    const h=rect('#homePracticeTitle'),k=rect('#home .independent-topic h3');
+                    const l=rect('#home .review-links'),m=rect('#home .independent-topic>.text-action');
+                    const list=rect('#home .topic-overview');
+                    return {buttonDelta:Math.abs(a.top-b.top),heightDelta:Math.abs(a.height-b.height),headingDelta:Math.abs(h.top-k.top),linkDelta:Math.abs(l.top-m.top),gap:b.top-list.bottom,width:document.documentElement.scrollWidth,viewport:innerWidth};
+                }""")
+                assert layout["width"]<=layout["viewport"]+1,layout
+                assert layout["gap"]>=0,layout
+                if layout["viewport"]>700:
+                    assert max(layout["buttonDelta"],layout["heightDelta"],layout["headingDelta"],layout["linkDelta"])<=2,layout
+                else:
+                    assert layout["gap"]<=32,layout
+        else:
+            def check_home_alignment():
+                page.evaluate("show('home')")
+                expect(page.locator("#home .independent-topic h3")).to_have_text("Body and movement")
+                expect(page.locator("#home .independent-topic button")).to_have_count(1)
+                expect(page.locator("#home .independent-topic :is(p,ul)")).to_have_count(0)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         check_home_alignment()
         page.evaluate("show('lessons')")
         expect(page.locator("#learningTopics")).to_be_visible()
         assert page.locator("#learningTopics article").count()==8
-        expect(page.get_by_text("Everyday requests and reactions",exact=True)).to_be_visible()
+        if PRODUCTION:
+            expect(page.get_by_text("Everyday requests and reactions",exact=True)).to_be_visible()
+        else:
+            html=(ROOT/"staging/independent/index.html").read_bytes()
+            start=html.index(b'<article id="studyGuides"')
+            assert hashlib.sha256(html[start:html.index(b'</article>',start)+10]).hexdigest()=="6230c7c5124fb03935c97f927918cb3b14486c525100c3d5c67c5c085b149cd1"
+            expect(page.locator("#studyGuides details[open],#learningTopics details[open],#learningTopics table")).to_have_count(0)
+            expect(page.locator("#learningTopics article > button")).to_have_count(8)
+            assert sum(int(v.split()[0]) for v in page.locator("#learningTopics small").all_text_contents())==517
+            size=page.viewport_size
+            page.set_viewport_size({"width":390,"height":844})
+            page.evaluate("document.fonts.ready")
+            height=page.evaluate("document.documentElement.scrollHeight")
+            print("Lessons height at 390px",height)
+            assert height<=1772,height
+            page.set_viewport_size(size)
+            page.get_by_role("button",name="Search Reference").click()
+            for query in ["του χεριού","Περίμενε λίγο"]:
+                page.locator("#referenceQuery").fill(query)
+                expect(page.locator("#referenceResults")).to_contain_text(query)
+            page.locator("#referenceQuery").fill("")
         page.evaluate("show('practice')")
         page.locator("#mode").select_option("topic-body")
         page.locator("#limit").select_option("5")
