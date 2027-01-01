@@ -4,7 +4,15 @@
 
 ## First review · Lesson 6
 
-Start with the [family recap](CLASS_RECAPS.md). Did this class cover both nouns, their articles and the plural forms? Which example should change or wait? Does the mapped practice match the class? Record the decision, date, allowed audience and permission separately. Keep the recap unpublished until alignment, rights and access are cleared.
+Start with the [family recap](CLASS_RECAPS.md). Did the class cover all five masculine noun patterns, singular possession, question words and counting through 30? Check the family terms, the double use of ποια and the number variants against class usage. Which example should change or wait? Does the mapped practice match the class? Record the decision, date, allowed audience and permission separately. Keep the recap unpublished until alignment, rights and access are cleared.
+
+## Lesson 7 · The classroom
+
+Check the desk vocabulary, feminine forms including τάξεις and της οδού, and both present-tense verb models. Confirm polite and familiar greetings and when to use αντίο versus στο καλό. Record corrections and distribution permission separately.
+
+## Lesson 8 · The body
+
+Check finger versus toe, tongue versus language, hair agreement, and the everyday and longer forms of τρώω, ακούω and μιλώ. Confirm the four neuter plural patterns, special forms and adjective agreement. Check the four neuter genitive endings, stress changes and the six forms of πολύς. Confirm the distinction between quantity and adverbial πολύ is clear. Record any differences between forms taught and forms accepted in Review.
 
 ## Full review
 

@@ -16,6 +16,12 @@ A learner saw competing translations for Άσ’ το! Lead with “Leave it.”
 
 Queue separately after physical iPhone installation and backup recovery. Verify the full “Excuse me” prompt, answer field and Check answer together above the keyboard. Keep Options under learner control.
 
+### ERM-110 · Lessons 6–8 · Explanation-only guides · Draft
+
+Students returning from a missed review answer should be able to identify the relevant rule and understand the difference between their form and the expected one. Open each [guide](CLASS_RECAPS.md) with a common confusion, a complete translated example and the reason the form changes. Include reference tables. Keep exercises, prompts requiring answers and scoring in Review. Preserve the current draft and all progress when consulting a lesson.
+
+Lesson 6 draft checked against supplied teaching pages on January 1, 2027. Cover family vocabulary, five masculine nominative singular/plural patterns, masculine singular possession, all six nominative question forms and counting 0–30 with gender agreement. Keep feminine possession as recognition only. Lesson 7 covers classroom vocabulary, feminine nominative and singular genitive patterns, present indicative forms of διδάσκω and χαιρετώ, and greetings. Lesson 7 greetings and farewells checked against page 70. Lesson 8 covers body vocabulary, τρώω / ακούω / μιλώ, neuter subject forms, adjective plurals, singular neuter possession and πολύς / πολλή / πολύ. Sections 4 and 5 checked against the supplied pages for all four neuter genitive patterns and six nominative quantity forms. Confirm classroom alignment and sharing scope before publication. No expansion of pilot access.
+
 ### Evidence before expansion
 
 1. Complete the [physical iPhone checks](IPHONE_STORAGE.md), including the elapsed retention interval and verified restore. Keep invitations closed.
