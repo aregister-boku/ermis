@@ -12,7 +12,7 @@ Check the desk vocabulary, feminine forms including τάξεις and της οδ
 
 ## Lesson 8 · The body
 
-Check finger versus toe, tongue versus language, hair agreement, and the everyday and longer forms of τρώω, ακούω and μιλώ. Confirm the four neuter plural patterns, special forms and adjective agreement. Compare the provisional genitive and πολύς sections with the remaining teaching pages. Record any differences between forms taught and forms accepted in Review.
+Check finger versus toe, tongue versus language, hair agreement, and the everyday and longer forms of τρώω, ακούω and μιλώ. Confirm the four neuter plural patterns, special forms and adjective agreement. Check the four neuter genitive endings, stress changes and the six forms of πολύς. Confirm the distinction between quantity and adverbial πολύ is clear. Record any differences between forms taught and forms accepted in Review.
 
 ## Full review
 
