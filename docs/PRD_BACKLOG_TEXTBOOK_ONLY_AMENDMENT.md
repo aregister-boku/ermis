@@ -1,4 +1,17 @@
-# PRD and backlog amendment — textbook-only educational content
+# Course companion content policy
+
+## January 1, 2027 · Owner’s working rule
+
+A companion for students who have the course textbook. Not affiliated with or endorsed by its author or publisher.
+
+The owner treats basic Greek grammar facts and vocabulary as available for use. Write fresh explanations and examples. Do not copy or closely paraphrase textbook exercises or examples. Do not recreate distinctive word selections, tables or lesson sequences item for item. Use independent contexts, groupings and presentation. Ermis supplements the learner’s own book.
+
+The owner reports removing verbatim textbook examples and exercises on January 1, 2027. This is an owner check only. It does not establish independent verification, legal clearance or publisher permission. Public access is not restricted to book owners. Rights, permission, access and consent remain unresolved before invitations.
+
+## Superseded · December 12 textbook-only amendment
+
+The entire record below, including references to future releases, is historical. Its sole-source rule no longer applies.
+
 
 Historical decision record, superseded by the independent curriculum: dated statuses below apply to the checkpoint described. See [current release status](RELEASE_STATUS.md) for operative deployment and audience restrictions.
 

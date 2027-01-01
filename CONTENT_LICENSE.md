@@ -1,5 +1,13 @@
 # Ermis — Educational content and provenance
-Effective December 16, 2026
+## January 1, 2027 · Owner’s working rule
+
+A companion for students who have the course textbook. Not affiliated with or endorsed by its author or publisher.
+
+The owner treats basic Greek grammar facts and vocabulary as available for use. Write fresh explanations and examples. Do not copy or closely paraphrase textbook exercises or examples. Do not recreate distinctive word selections, tables or lesson sequences item for item. Use independent contexts, groupings and presentation. Ermis supplements the learner’s own book.
+
+The owner reports removing verbatim textbook examples and exercises on January 1, 2027. This is an owner check only. It does not establish independent verification, legal clearance or publisher permission. Public access is not restricted to book owners. Rights, permission, access and consent remain unresolved before invitations.
+
+## Licensing terms · December 16, 2026
 
 Ermis is an independently developed, AI-assisted Modern Greek learning application for classroom reinforcement and independent study. Its original copyrightable content is available for personal, noncommercial educational use through the application under [LICENSE](LICENSE). Learners retain their rights in their own contributions and may retain their own backups. No additional redistribution or commercial reuse permission is granted in protected original content. This does not restrict general Greek language facts, public-domain materials, statutory exceptions or third-party license permissions.
 

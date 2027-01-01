@@ -32,9 +32,20 @@ def check_greek_translation(page):
     if compact:
         page.locator("#learningTopics article summary").first.click()
         word=page.locator("#learningTopics .lesson-guide .tr-word").first
+        # Scrolling dismisses tooltips. Finish positioning before keyboard activation.
+        word.evaluate("""el=>new Promise(done=>{
+          el.scrollIntoView({block:"center",behavior:"instant"});
+          requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)));
+        })""")
+        expect(word).to_be_in_viewport()
+        word.focus()
+        page.keyboard.press("Escape")
+        expect(tip).to_be_hidden()
         word.press("Enter")
         expect(tip).to_be_visible()
+        expect(tip).to_contain_text("Pronunciation")
         page.keyboard.press("Escape")
+        expect(tip).to_be_hidden()
         page.get_by_role("button",name="Search Reference").click()
         for phrase in ["Περίμενε λίγο","Ένα λεπτό.","Συγγνώμη.","Πες μου!","Για δες!","Πάμε!","Μην ανησυχείς.","Σιγά σιγά.","Άσ’ το!","Κάνε γρήγορα!"]:
             page.locator("#referenceQuery").fill(phrase)

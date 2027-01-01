@@ -23,7 +23,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.63")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.64")
         expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
         manifest = context.request.get(base + "manifest.webmanifest").json()
         assert manifest["scope"] == manifest["start_url"] == manifest["id"] == "./"
@@ -278,8 +278,15 @@ try:
             page.locator("#referenceQuery").fill("")
             page.evaluate("show('lessons')")
             page.locator('#learningTopics article summary').first.click()
-        page.locator('.lesson-guide summary').first.click()
-        expect(page.locator('.lesson-guide details p').first).to_be_visible()
+        if PRODUCTION:
+            page.locator('.lesson-guide summary').first.click()
+            expect(page.locator('.lesson-guide details p').first).to_be_visible()
+        else:
+            assert all(x not in page.locator("#lessons").text_content() for x in ["Try it","Show answer"])
+            expect(page.locator(".lesson-guide details")).to_have_count(0)
+            expect(page.locator(".lesson-guide > strong")).to_have_count(8)
+            expect(page.locator(".lesson-guide > p")).to_have_count(16)
+            expect(page.locator(".lesson-guide > p").first).to_be_visible()
         if PRODUCTION:
             page.get_by_text('Greetings and everyday expressions',exact=True).click()
             expect(page.locator('.greeting-table .tr-phrase')).to_have_count(6)
