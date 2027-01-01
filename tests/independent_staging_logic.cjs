@@ -347,6 +347,16 @@ if(h.accentAssessment){
  check('ind-noun-1-gr','η κουζινα','correct','η κουζίνα');
  check('ind-noun-1-gr','ή κουζινα','partial','η κουζίνα');
  check('ind-noun-47-gr','ο ωμος','partial','ο ώμος');
+ if(!process.env.ERMIS_PRODUCTION_CANDIDATE){
+  check('ind-social-ask-informal','τι κανείς','partial','τι κάνεις;');
+  check('ind-noun-36-pl','τα κεφαλιά','partial','τα κεφάλια');
+  check('verb-milao-2','μίλα','partial','μιλά');
+  check('verb-milao-2','μιλά','correct');
+  check('verb-milao-2','μιλα','correct','μιλά');
+  check('ind-noun-9-gr','το σπιτι','correct','το σπίτι');
+  const explicit={...byId('verb-milao-2'),answers:['μιλά','μίλα']};
+  assert(h.classify(explicit,'μίλα')[0]==='correct');
+ }
  check('ind-noun-47-gr','ο ωμός','partial','ο ώμος');
  check('ind-noun-47-pl','οι ωμοί','partial','οι ώμοι');
  check('ind-noun-47-gen','του ωμού','partial','του ώμου');
