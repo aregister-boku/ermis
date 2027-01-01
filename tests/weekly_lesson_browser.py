@@ -18,7 +18,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("dialog",lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.5-rc.59")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.60")
         # Separate ephemeral profile, no writes to the weekly fixture or live site.
         with browser.new_context() as fresh:
             fresh.route("**/*",lambda r:r.continue_() if r.request.url.startswith(origin+"/") and r.request.method in ("GET","HEAD") else r.abort())
@@ -32,6 +32,21 @@ try:
             expect(first.locator("#selectionReason")).to_have_count(0)
             assert first.evaluate("help==='' && S.events.length===0 && !checked")
             first.wait_for_function("JSON.parse(localStorage.getItem(KEY)).activePractice.draft==='synthetic draft'")
+            first.evaluate("show('lessons')")
+            guides=first.locator("#studyGuides")
+            expect(guides).to_be_visible()
+            expect(guides.locator("button,input,textarea,select,form")).to_have_count(0)
+            expect(guides.locator(":scope > details")).to_have_count(3)
+            saved=first.evaluate("localStorage.getItem(KEY)")
+            for heading in guides.locator("summary").all():
+                heading.click()
+            expect(guides.locator("details[open]")).to_have_count(17)
+            for phrase in ["αδελφού", "χαιρετάμε", "μαθήματος", "πολλή"]:
+                expect(guides).to_contain_text(phrase)
+            assert saved==first.evaluate("localStorage.getItem(KEY)")
+            first.evaluate("show('home')")
+            first.locator("#homeContinue").click()
+            expect(first.locator("#answer")).to_have_value("synthetic draft")
             # Simulate an rc.58 review with legacy reason metadata.
             first.evaluate("""() => {const s=JSON.parse(localStorage.getItem(KEY));s.activePractice.session.selectionReasons={legacy:'mix'};localStorage.setItem(KEY,JSON.stringify(s))}""")
             first.reload()
@@ -52,7 +67,7 @@ try:
         note.locator("summary").press("Enter")
         expect(note.locator("p").first).to_be_visible()
         if not PRODUCTION:
-            expect(note.locator("summary")).to_have_text("What’s new in v1.26.5-rc.59 · Clearer phrase meanings")
+            expect(note.locator("summary")).to_have_text("What’s new in v1.26.6-rc.60 · Lesson guides")
             expect(note).to_contain_text("New learners start with five questions.")
         else:
             expect(note.locator("summary")).to_have_text("What’s new in v1.26.6 · Clearer phrase meanings")
