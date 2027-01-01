@@ -23,7 +23,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.62")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.63")
         expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
         manifest = context.request.get(base + "manifest.webmanifest").json()
         assert manifest["scope"] == manifest["start_url"] == manifest["id"] == "./"
@@ -256,10 +256,33 @@ try:
         }""")
         page.get_by_role('button',name='Lessons',exact=True).click()
         expect(page.locator('.lesson-guide')).to_have_count(8)
+        if not PRODUCTION:
+            import hashlib
+            html=(ROOT/"staging/independent/index.html").read_bytes()
+            start=html.index(b'<article id="studyGuides"')
+            assert hashlib.sha256(html[start:html.index(b'</article>',start)+10]).hexdigest()=="6230c7c5124fb03935c97f927918cb3b14486c525100c3d5c67c5c085b149cd1"
+            expect(page.locator("#studyGuides details[open],#learningTopics details[open],#learningTopics table")).to_have_count(0)
+            expect(page.locator("#learningTopics article > button")).to_have_count(8)
+            assert sum(int(v.split()[0]) for v in page.locator("#learningTopics small").all_text_contents())==517
+            size=page.viewport_size
+            page.set_viewport_size({"width":390,"height":844})
+            page.evaluate("document.fonts.ready")
+            height=page.evaluate("document.documentElement.scrollHeight")
+            print("Lessons height at 390px",height)
+            assert height<=1772,height
+            page.set_viewport_size(size)
+            page.get_by_role("button",name="Search Reference").click()
+            for query in ["του χεριού","Περίμενε λίγο"]:
+                page.locator("#referenceQuery").fill(query)
+                expect(page.locator("#referenceResults")).to_contain_text(query)
+            page.locator("#referenceQuery").fill("")
+            page.evaluate("show('lessons')")
+            page.locator('#learningTopics article summary').first.click()
         page.locator('.lesson-guide summary').first.click()
         expect(page.locator('.lesson-guide details p').first).to_be_visible()
-        page.get_by_text('Greetings and everyday expressions',exact=True).click()
-        expect(page.locator('.greeting-table .tr-phrase')).to_have_count(6)
+        if PRODUCTION:
+            page.get_by_text('Greetings and everyday expressions',exact=True).click()
+            expect(page.locator('.greeting-table .tr-phrase')).to_have_count(6)
         if page.locator("#moreButton").count(): page.locator("#moreButton").click()
         page.get_by_role('button',name='Stories',exact=True).click()
         expect(page.locator('#storyChoice')).to_have_value("1")
