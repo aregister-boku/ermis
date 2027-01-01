@@ -20,7 +20,7 @@ Queue separately after physical iPhone installation and backup recovery. Verify 
 
 Students returning from a missed review answer should be able to identify the relevant rule and understand the difference between their form and the expected one. Open each [guide](CLASS_RECAPS.md) with a common confusion, a complete translated example and the reason the form changes. Include reference tables. Keep exercises, prompts requiring answers and scoring in Review. Preserve the current draft and all progress when consulting a lesson.
 
-Lesson 6 draft checked against supplied teaching pages on January 1, 2027. Cover family vocabulary, five masculine nominative singular/plural patterns, masculine singular possession, all six nominative question forms and counting 0–30 with gender agreement. Keep feminine possession as recognition only. Verify Lessons 7 and 8 against their teaching pages and confirm classroom alignment and sharing scope before publication. No expansion of pilot access.
+Lesson 6 draft checked against supplied teaching pages on January 1, 2027. Cover family vocabulary, five masculine nominative singular/plural patterns, masculine singular possession, all six nominative question forms and counting 0–30 with gender agreement. Keep feminine possession as recognition only. Lesson 7 covers classroom vocabulary, feminine nominative and singular genitive patterns, present indicative forms of διδάσκω and χαιρετώ, and greetings. Verify supplemental greeting examples and Lesson 8 against the remaining pages. Confirm classroom alignment and sharing scope before publication. No expansion of pilot access.
 
 ### Evidence before expansion
 
