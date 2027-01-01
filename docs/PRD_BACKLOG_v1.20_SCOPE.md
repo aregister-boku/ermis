@@ -6,6 +6,17 @@
 
 This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Excel backlog](Ermis_Product_Backlog.xlsx) are dated revision 1.32 snapshots. Earlier sections below the historical boundary preserve decisions as they were made. A shipped feature can still need content review.
 
+### January 1, 2027 · Lessons and delivery evidence
+
+Production stays at v1.26.6. [Compact Lessons #163](https://github.com/aregister-boku/ermis/pull/163) targets staging rc.63 only. Owner phone review and a separate decision precede promotion. No changes to invitation gates, ERM-109, feedback deduplication or ERM-106.
+
+| Work | Acceptance and remaining decision |
+|---|---|
+| C4 · Lesson guides · owner review pending | Preserve the rc.62 guide article byte for byte. Keep the three guides collapsed above Real Life. Instructor and sharing review remain separate. |
+| C5 · Lessons navigation · owner review pending | Eight closed topics with one Practice action each and 517 questions in total. Remove duplicate tables, subset accounting and footer. Search forms through Reference. Keep the weekly empty state to one line and Home Body to a heading and action. Verify about two screens at 390 × 844, draft resume, scoring and Talk. |
+| [Case study #164](https://github.com/aregister-boku/ermis/pull/164) | Date the scope and decisions, link release evidence and identify outstanding owners. No claim of learner benefit. |
+| Delivery dashboard | Separate 125 merged PRs, 23 selected promotions, 26 reviewed corrections and five cases. Date production separately. Show decision and effort coverage out of five, thresholds and gaps. |
+
 ### v1.26.6 · C3 accepted December 31, 2026
 
 ### ERM-108 · C3 · One meaning per phrase · Production v1.26.6
@@ -55,12 +66,12 @@ Measure whether AI-assisted delivery produces reliable changes at sustainable hu
 | 105-E · Discovery and ERM-091–095 | P1 · Blocked by pilot gates | Record onboarding observations, interviews and four-week counts for five consenting classmates. Compare matched pre/post forms and novel applications. Log decisions on session length, class alignment, selection explanations, guidance and recovery |
 | 105-F · Maintainability and ERM-068 | P1 · Planned | Verify the existing #96 guard catches a seeded version mismatch. Document architecture choices. Extract metrics first with fixture parity, then assess grading, scheduling, storage and curriculum separately. Preserve grades, awards and backups |
 | 105-G · Handoff and case study | P2 · After evidence | Independent staging exercise with intervention log. Owner approves a redacted case study covering outcomes, costs, limitations and a keep, revise or stop decision before publication |
-| 105-H · [AI Delivery Excellence dashboard](https://aregister-boku.github.io/ermis/delivery/) | P1 · Historical snapshot implemented | Reconcile the Dec 9–29 UTC ledgers. Filter three weeks, switch daily activity, inspect PR purpose and exposure, search, paginate and reset. Keep the three promotion intervals separate from recovery and avoid estimates of AI savings. |
+| 105-H · [Delivery evidence and limits](https://aregister-boku.github.io/ermis/delivery/) | P1 · Historical snapshot implemented | Reconcile the Dec 9–29 UTC ledgers. Filter three weeks, switch daily activity, inspect PR purpose and exposure, search, paginate and reset. Keep the three promotion intervals separate from recovery and avoid estimates of AI savings. |
 | 105-I · Dashboard maintenance | P2 · Recent feed added, reviewed refresh open | Within an approved new reporting window, update inputs and dated bounds, reconcile expected counts, rebuild and verify the hosted view at desktop and phone widths. Keep the original cohort reproducible in Git. |
 | 105-J · Recent GitHub activity | Implemented | On HTTPS load or manual refresh show five newest main merges since Dec 30 from up to 100 recently updated closed PRs. Label fallback through #144 on failure. Never infer classifications or rewrite the approved baseline. |
 | 105-K · Economics and benefits | Implemented · evidence pending | Offline editor aggregate inputs calculate first-pass share, rework share, AI dollars per reviewed change, activation and seven-day recall. Distinguish missing counts and zero denominators. Validate ratios. No participant data, storage or upload. Targets remain hypotheses. |
 | 105-L · [Read-only evidence and legacy export](https://aregister-boku.github.io/ermis/delivery/register.html) | P0 · Implemented | The private offline register displays “Not recorded” for an empty log. Record severity, source, environment, affected version, reproduction, status, fix, verification UTC and preventive test. Exclude duplicates and unconfirmed reports. Mark incomplete 14-day windows pending. |
-| 105-M · Five consecutive changes | P0 · C1 approved after revision for v1.26.5, C2 rejected and removed, C3 accepted from rc.59, C4–C5 unused | Capture the next five learner-product requirements after tracker publication. Keep attempts together and abandoned work visible. Log human minutes and attributable spend privately. Report coverage and review after five decisions and again after 14-day windows close. |
+| 105-M · Five consecutive changes | P0 · C1 approved after revision for v1.26.5, C2 rejected and removed, C3 accepted from rc.59, C4 guides and C5 compact Lessons awaiting decisions | Capture the next five learner-product requirements after tracker publication. Keep attempts together and abandoned work visible. Log human minutes and attributable spend privately. Report coverage and review after five decisions and again after 14-day windows close. |
 
 **105-H operating notes.** The separate static page embeds historical repository evidence. No learner data or new telemetry. Lead with the three fixes and 12 unknowns among 26 corrective or mixed PRs. Show the interval from fix PR opening to release PR merge. Keep the C1–C3 summary independent of local storage. Period filters affect historical charts, activity and the PR list only. Chart selections narrow the list only. From the repo root run `node scripts/build-delivery.cjs` then `node tests/delivery.cjs`. Commit the regenerated page with source changes. The tests cover calculation and interaction logic using a simulated DOM. Physical device verification remains separate.
 
