@@ -61,7 +61,12 @@ try:
    assert not receipts
    page.get_by_role("button",name="Home",exact=True).click()
    expect(page.locator("#homeContinue")).to_be_visible()
-   if viewport["width"]>700:
+   if viewport["width"]>700 and os.getenv("ERMIS_PRODUCTION_CANDIDATE")!="1":
+    expect(page.locator(".independent-topic>.text-action")).to_have_count(0)
+    assert page.evaluate("""()=>{const box=s=>document.querySelector(s).getBoundingClientRect();
+     const a=box('#homeContinue'),b=box('.chapter-primary'),c=box('#dashboardStart'),h=box('.independent-topic h3');
+     return b.top>=h.bottom && b.height>=44 && c.top>=a.bottom && (a.right<=b.left || b.right<=a.left)}""")
+   elif viewport["width"]>700:
     alignment=page.evaluate("""()=>{const a=document.querySelector('#homeContinue').getBoundingClientRect(),b=document.querySelector('.chapter-primary').getBoundingClientRect(),c=document.querySelector('#dashboardStart').getBoundingClientRect(),l=document.querySelector('.review-links').getBoundingClientRect(),r=document.querySelector('.independent-topic>.text-action').getBoundingClientRect();return [Math.abs(a.top-b.top),Math.abs(a.height-b.height),c.top-a.bottom,Math.abs(l.top-r.top)]}""")
     assert alignment[0]<=2 and alignment[1]<=2 and alignment[2]>=0 and alignment[3]<=2,alignment
    no.click()
