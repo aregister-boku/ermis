@@ -1,6 +1,6 @@
 # Class recaps • Lessons 1–8
 
-**Instructor review draft.** Lesson 6 follows the five objectives in the supplied pages using original examples. Lesson 7 includes the supplied greetings page. Lesson 8 covers all six listed objectives. Its final two sections are provisional pending the remaining grammar pages. Class alignment and distribution permission remain open. Keep these drafts out of the learner app pending review.
+**Instructor review draft.** Lesson 6 follows the five objectives in the supplied pages using original examples. Lesson 7 includes the supplied greetings page. Lesson 8 covers all six listed objectives. The neuter genitive and quantity forms have been checked against sections 4 and 5. Class alignment and distribution permission remain open. Keep these drafts out of the learner app pending review.
 
 ## Lessons 1–5
 
@@ -296,7 +296,18 @@ The subject form is called the nominative. Every row changes **το** to **τα*
 
 ### Showing possession • One neuter owner
 
-**Το χέρι του παιδιού** means “the child’s hand.” **Τα χέρια του παιδιού** means “the child’s hands.” The number of hands changes. The child is still one person, so **του παιδιού** stays singular.
+**Το χέρι του παιδιού** means “the child’s hand.” **Τα χέρια του παιδιού** means “the child’s hands.” The genitive answers “whose?” or “of what?” The number of hands changes. The child is still one person, so **του παιδιού** stays singular.
+
+Change **το** to **του**, then use the ending of the original noun to choose the pattern.
+
+| Ending | Singular | Singular genitive |
+|---|---|---|
+| -ι → -ιού | το παιδί | του παιδιού |
+| -ο → -ου | το βουνό | του βουνού |
+| -μα → -ματος | το μάθημα | του μαθήματος |
+| -ος → -ους | το δάσος | του δάσους |
+
+**Why does -ος give two different answers?** Look back at the article. The masculine **ο ώμος** (shoulder) becomes **του ώμου**. The neuter **το δάσος** (forest) becomes **του δάσους**. Both use **του**, so the starting article is the clue.
 
 | Singular | Singular genitive | Meaning |
 |---|---|---|
@@ -310,11 +321,17 @@ The subject form is called the nominative. Every row changes **το** to **τα*
 
 ### Much, many or very?
 
+When “a lot of” describes a noun, check its Greek number first, then its gender. An amount usually takes the singular. Countable items take the plural. English can mislead you here. **Ο κόσμος** is grammatically singular even when it means “people,” so **πολύς κόσμος** takes the singular. **Οι φίλοι** is plural, so “many friends” takes **πολλοί**.
+
+These are the subject forms (nominative).
+
 | Gender | Singular | Plural |
 |---|---|---|
 | Masculine | πολύς κόσμος — a lot of people | πολλοί φίλοι — many friends |
 | Feminine | πολλή ζέστη — a lot of heat | πολλές γλώσσες — many languages |
 | Neuter | πολύ νερό — a lot of water | πολλά δόντια — many teeth |
+
+**Spelling clue.** Only **πολύς** and **πολύ** have one λ in this table. **Πολλή** and all three plurals have two. You hear the same final sound in **πολλή**, **πολύ** and **πολλοί**, so use the noun to choose the spelling.
 
 **Why πολλά but πολύ?** In **Έχει πολλά βιβλία** (She has many books), **πολλά** describes the neuter plural noun **βιβλία**. In **Μιλάει πολύ** (She talks a lot), **πολύ** describes how much she talks. As an adverb it stays unchanged, even in **πολύ ωραία μάτια** (very beautiful eyes). Only **ωραία** agrees with **μάτια** there.
 
@@ -322,7 +339,7 @@ The subject form is called the nominative. Every row changes **το** to **τα*
 
 ## Instructor review notes
 
-Lesson 7 includes the eight greetings and farewells from the supplied page. Lesson 8 sections on neuter possession and πολύς are original provisional explanations based on the overview. Check them against sections 4 and 5. Confirm which longer verb variants are taught and accepted in Review.
+Lesson 7 includes the eight greetings and farewells from the supplied page. Lesson 8 now includes the four neuter genitive patterns and all six nominative forms of πολύς from sections 4 and 5. Confirm which longer verb variants are taught and accepted in Review.
 
 Confirm each lesson’s scope against the teaching pages. Mark omissions, preferred variants and material taught later. Tables include selected variants. Some forms are supplied for comparison even where there is no corresponding review item.
 
