@@ -6,6 +6,10 @@
 
 Start with the [family recap](CLASS_RECAPS.md). Did the class cover all five masculine noun patterns, singular possession, question words and counting through 30? Check the family terms, the double use of ποια and the number variants against class usage. Which example should change or wait? Does the mapped practice match the class? Record the decision, date, allowed audience and permission separately. Keep the recap unpublished until alignment, rights and access are cleared.
 
+## Lesson 7 · The classroom
+
+Check the desk vocabulary, feminine forms including τάξεις and της οδού, and both present-tense verb models. Which greetings and polite forms did the class cover beyond Καλημέρα? Confirm whether to keep the supplemental examples. Record corrections and distribution permission separately.
+
 ## Full review
 
 **Goal for one hour** — identify what learners can use independently between classes. For each example, mark **keep**, **revise** or **teach later**. For a revision, write the wording you would use with a beginner. For an unexpected response, keep the prompt and the reply together.
