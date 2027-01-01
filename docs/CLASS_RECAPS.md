@@ -1,6 +1,6 @@
 # Class recaps • Lessons 1–8
 
-**Instructor review draft.** Lesson 6 follows the five objectives in the supplied pages using original examples. Lessons 7 and 8 still use provisional Ermis topic mappings. Class alignment and distribution permission remain open. Keep these drafts out of the learner app pending review.
+**Instructor review draft.** Lesson 6 follows the five objectives in the supplied pages using original examples. Lesson 7 follows the supplied classroom and grammar pages. Its additional greeting examples await confirmation. Lesson 8 still uses provisional Ermis topic mappings. Class alignment and distribution permission remain open. Keep these drafts out of the learner app pending review.
 
 ## Lessons 1–5
 
@@ -120,32 +120,105 @@ Other forms you may see include **μια** for **μία**, **δυο** for **δύ
 
 ## Lesson 7 • The classroom
 
-### I used the right verb. Why was the ending wrong?
+**Η δασκάλα γράφει. Οι δασκάλες γράφουν. Το βιβλίο της δασκάλας είναι εδώ.**  
+The teacher is writing. The teachers are writing. The teacher’s book is here.
 
-**Εγώ διαβάζω** means “I read.” **Εσύ διαβάζεις** means “you read.” In English the word “read” stays the same. In Greek the ending identifies the reader. In *εσύ διαβάζω*, the pronoun says “you” but the verb says “I.”
+The same word appears in three forms. In the first two sentences the teacher or teachers do the writing. In the third, the book is here and **της δασκάλας** tells us whose book it is.
 
-**Διαβάζεις ένα βιβλίο;** means “Are you reading a book?” The ending **-εις** already identifies the reader, so **εσύ** can drop out. The Greek question mark looks like an English semicolon. **Ένα βιβλίο** means “a book,” while **το βιβλίο** identifies “the book.”
+| If a review answer surprised you… | Compare |
+|---|---|
+| I knew the word for “desk.” | **το θρανίο** for a pupil and **το γραφείο** for a teacher |
+| I changed the noun to plural. | **η πόρτα → οι πόρτες**. The article changes too. |
+| I used **του** because the word ends in **-ος**. | **η οδός → της οδού**. The noun is feminine. |
+| I meant “you” both times. | **διδάσκεις** and **χαιρετάς** follow different verb patterns. |
+| I knew how to say hello. | **Γεια σου** addresses one familiar person. **Γεια σας** also works for a group or a polite greeting. |
 
-| Meaning | I | You (one) | He / she / it | We | You (plural or polite) | They |
-|---|---|---|---|---|---|---|
-| read | διαβάζω | διαβάζεις | διαβάζει | διαβάζουμε | διαβάζετε | διαβάζουν |
-| write | γράφω | γράφεις | γράφει | γράφουμε | γράφετε | γράφουν |
-| learn | μαθαίνω | μαθαίνεις | μαθαίνει | μαθαίνουμε | μαθαίνετε | μαθαίνουν |
+### A walk around the classroom
 
-### Classroom words
+**Στην τάξη υπάρχει ένας πίνακας. Στον τοίχο υπάρχουν δύο χάρτες.**  
+There is one board in the classroom. There are two maps on the wall.
 
-**Το μάθημα → τα μαθήματα** means “the lesson → the lessons.” A **τ** appears in the plural and in **του μαθήματος**. That extra consonant explains why the simpler pattern in **το βιβλίο → τα βιβλία** does not work here.
+**Υπάρχω** means “I exist.” Here **υπάρχει** means “there is” and **υπάρχουν** means “there are.” The number of things in the room determines the verb, even when the things come after it.
 
-| Meaning | Singular | Plural | Singular genitive |
+| Where to look | Words with their articles |
+|---|---|
+| People and places | η τάξη — class or classroom · ο δάσκαλος / η δασκάλα — teacher · ο μαθητής / η μαθήτρια — pupil · το όνομα — name |
+| Around the room | η πόρτα — door · το παράθυρο — window · ο τοίχος — wall · το πάτωμα — floor |
+| Furniture | το θρανίο — pupil’s desk · το γραφείο — desk or office · η βιβλιοθήκη — bookcase or library |
+| At the board | ο πίνακας — board · η κιμωλία — chalk · ο σπόγγος — sponge for wiping the board |
+| On a desk | το βιβλίο — book · το τετράδιο — notebook · το μολύβι — pencil · η γόμα — eraser |
+| On a map | ο χάρτης — map · η Ελλάδα — Greece · η Αμερική — America, here the United States · ο κόσμος — world |
+
+**Context helps with double meanings.** In **Η τάξη διαβάζει** (the class is reading), the word τάξη means the students. In **Η τάξη έχει δύο παράθυρα** (the classroom has two windows), it means the room. A **βιβλιοθήκη** beside a desk is likely a bookcase. A **βιβλιοθήκη** where students borrow books is a library.
+
+**Colors match the noun.** Το χρώμα means “color.” The same color takes different endings in **ο πράσινος πίνακας** (the green board), **η πράσινη πόρτα** (the green door) and **το πράσινο μολύβι** (the green pencil).
+
+| Color | Masculine | Feminine | Neuter |
 |---|---|---|---|
-| book | το βιβλίο | τα βιβλία | του βιβλίου |
-| pencil | το μολύβι | τα μολύβια | του μολυβιού |
-| notebook | το τετράδιο | τα τετράδια | του τετραδίου |
-| question | η ερώτηση | οι ερωτήσεις | της ερώτησης |
-| answer | η απάντηση | οι απαντήσεις | της απάντησης |
-| lesson | το μάθημα | τα μαθήματα | του μαθήματος |
-| word | η λέξη | οι λέξεις | της λέξης |
-| male pupil | ο μαθητής | οι μαθητές | του μαθητή |
+| White | άσπρος | άσπρη | άσπρο |
+| Black | μαύρος | μαύρη | μαύρο |
+| Green | πράσινος | πράσινη | πράσινο |
+
+**Languages and books.** In **αγγλικά βιβλία** (English books), αγγλικά describes the books. In **τα αγγλικά** (the English language), the neuter plural adjective stands on its own with the article. The same pattern gives **τα ελληνικά** (Greek). **Μαθαίνω ελληνικά** means “I’m learning Greek.” In **ελληνικά κι αγγλικά** (Greek and English), **κι** is a shorter form of **και** before a vowel. It takes no apostrophe.
+
+### Feminine nouns • One, several and “of”
+
+The **nominative** is the subject form. In the plural, **η** becomes **οι**, just as masculine **ο** became **οι** in Lesson 6. The **singular genitive** uses **της** for one feminine owner or a connection such as a map of a country.
+
+| Ending | One subject | Several subjects | Singular genitive |
+|---|---|---|---|
+| -α | η μητέρα · mother | οι μητέρες | της μητέρας |
+| -η | η αδελφή · sister | οι αδελφές | της αδελφής |
+| -ος | η οδός · street | οι οδοί | της οδού |
+| -ού | η αλεπού · fox | οι αλεπούδες | της αλεπούς |
+| -ω | η Φρόσω · a name | Singular name here | της Φρόσως |
+
+**Why does the ending change differently?** In the first two rows, replace **-α** or **-η** with **-ες** for the plural. With **-ού**, add **-δες**. For the singular genitive, all three of these patterns and the name Φρόσω add a final **ς**. For example, **η μαϊμού → της μαϊμούς** means “the monkey → the monkey’s.”
+
+**The -ος trap.** The article in **η μέθοδος** (the method) tells us it is feminine. The plural is **οι μέθοδοι** and the genitive is **της μεθόδου**. The ending follows the familiar **-ος → -οι / -ου** pattern, but using **του** would give the wrong gender.
+
+**A classroom exception worth remembering.** The common pattern **η αδελφή → οι αδελφές** does not cover every noun ending in **-η**. The word for the classroom itself is **η τάξη → οι τάξεις**. Its singular genitive is **της τάξης**.
+
+**What controls της?** Compare **ο χάρτης της Ελλάδας** (the map of Greece) and **οι χάρτες της Ελλάδας** (the maps of Greece). The number of maps changes. Greece is still one country, **η Ελλάδα**, so **της Ελλάδας** stays the same. Compare **της Αμερικής** (of America) with masculine **του κόσμου** (of the world).
+
+### Present tense • Teaching and greeting
+
+**Διδάσκω** can mean “I teach,” “I’m teaching” or an emphatic “I do teach.” Greek uses the same present form for all three. The part that changes with the speaker is the ending.
+
+| Person | Group 1 · teach | Group 2 · greet |
+|---|---|---|
+| εγώ · I | διδάσκω | χαιρετώ / χαιρετάω |
+| εσύ · you, one familiar person | διδάσκεις | χαιρετάς |
+| αυτός / αυτή / αυτό · he / she / it | διδάσκει | χαιρετά / χαιρετάει |
+| εμείς · we | διδάσκουμε | χαιρετούμε / χαιρετάμε |
+| εσείς · you, plural or polite | διδάσκετε | χαιρετάτε |
+| αυτοί / αυτές / αυτά · they | διδάσκουν | χαιρετούν / χαιρετάνε |
+
+**The accent is a clue.** In **διδάσκω**, the last **ω** is unstressed. The stem **διδάσκ-** takes **-ω, -εις, -ει, -ουμε, -ετε, -ουν**. The same endings appear in **γράφω** (I write) and **διαβάζω** (I read). In **χαιρετώ**, the final **ώ** is stressed. The longer form **χαιρετάω** belongs to the same Group 2 pattern. Both **χαιρετούμε** and **χαιρετάμε** mean “we greet.”
+
+**I used the right verb but got the person wrong.** In *εσύ διαβάζω*, the pronoun says “you” and the ending says “I.” **Εσύ διαβάζεις** or simply **διαβάζεις** means “you read.” With the other pattern, “you greet” is **χαιρετάς**.
+
+| Meaning | Greek | English |
+|---|---|---|
+| Statement | Διδάσκεις αγγλικά. | You teach English. |
+| Question | Διδάσκεις αγγλικά; | Do you teach English? |
+| Negative | Δε διδάσκεις αγγλικά. | You don’t teach English. |
+| Negative question | Δε διδάσκεις αγγλικά; | Don’t you teach English? |
+
+The Greek question mark looks like an English semicolon. There is no extra verb for English “do.” **Δε** is a form of **δεν** and goes before the verb. Compare **Δε χαιρετάω** (I don’t greet) and **Δεν είμαι δάσκαλος** (I’m not a teacher).
+
+### Greeting someone in class
+
+**Χαιρετάω** describes the action of greeting. **Καλημέρα!** is what someone might actually say when arriving in the morning.
+
+| Situation | Example | Meaning |
+|---|---|---|
+| Meeting a friend | Γεια σου, Άννα! Τι κάνεις; | Hi, Anna! How are you? |
+| Greeting the teacher politely | Καλημέρα σας! Τι κάνετε; | Good morning! How are you? |
+| Arriving for evening class | Καλησπέρα σας! | Good evening, everyone! |
+| Leaving at night | Καληνύχτα! | Good night! |
+
+**Why σας for one teacher?** Greek can use the plural form to show respect to one person. That is why **σας** and **κάνετε** can go together even when only one person is listening.
 
 ## Lesson 8 • Body and movement
 
@@ -191,6 +264,8 @@ The forms **τρέχεις** and **ακούς** both refer to one person address
 ---
 
 ## Instructor review notes
+
+Lesson 7 introduces Καλημέρα in the supplied reading. Confirm the scope of the additional greeting examples against the remaining teaching pages. The plural τάξεις is a supplemental clarification.
 
 Confirm each lesson’s scope against the teaching pages. Mark omissions, preferred variants and material taught later. Tables show one model per form. Some forms are supplied for comparison even where there is no corresponding review item.
 
