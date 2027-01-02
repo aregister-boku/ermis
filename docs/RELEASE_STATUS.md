@@ -2,7 +2,7 @@
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
 
-Dashboard fallback through PR #166 · [saved merge evidence](https://github.com/aregister-boku/ermis/pull/166). The live list can advance independently.
+Dashboard fallback through PR #167 · [saved merge evidence](https://github.com/aregister-boku/ermis/pull/167). The live list can advance independently.
 
 **Acceptance for every staging and production release**
 
@@ -14,6 +14,10 @@ Dashboard fallback through PR #166 · [saved merge evidence](https://github.com/
 |---|---|
 | [Production](https://aregister-boku.github.io/ermis/) | v1.26.6 · Clearer phrase meanings · 517 core exercises and 10 supplemental replies. |
 | [Independent staging](https://aregister-boku.github.io/ermis/staging/independent/) | Staging 65 / v1.26.6-rc.65 · Study and Home refinements · phone review pending · production baseline v1.26.6. |
+
+## January 2, 2027 UTC · Staging rc.65
+
+Codex checked [df37eb6](https://github.com/aregister-boku/ermis/commit/df37eb64b76ba52c1571741851851c908182d6e6) after [#168](https://github.com/aregister-boku/ermis/pull/168) and [#167](https://github.com/aregister-boku/ermis/pull/167). Both PR checks passed. Hosted Home initially displayed rc.64, then rc.65 after reload. Talk and What’s new showed rc.65. Study and work displayed “Τι διαβάζεις τώρα;” and Help retained the support link. Production Home stayed at v1.26.6. The case study dates its rc.64 review. The hosted dashboard listed #167 first. Local freshness and saved-list tests passed. Owner phone review and pilot gates remain open.
 
 ## December 31 · Production v1.26.6 · Clearer phrase meanings
 
