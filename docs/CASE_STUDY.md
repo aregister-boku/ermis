@@ -1,7 +1,7 @@
 # When a correct answer tells you too little
 
 **January 1, 2027 · Andrea Register · Product owner and delivery lead**  
-Adult beginners in a weekly Greek class · Production **v1.26.6** · [Live staging rc.64](https://github.com/aregister-boku/ermis/pull/166) · **Invitations on hold**  
+Adult beginners in a weekly Greek class · Production **v1.26.6** · [Staging at the January 1 review · rc.64](https://github.com/aregister-boku/ermis/pull/166) · **Invitations on hold**  
 
 [Try the app](https://aregister-boku.github.io/ermis/) · [Review delivery evidence](https://aregister-boku.github.io/ermis/delivery/) · [Inspect the release decisions](RELEASE_STATUS.md)
 
