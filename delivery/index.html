@@ -94,7 +94,7 @@ const lessons={
 };
 $('paths').innerHTML=data.paths.map(([x,y,m])=>'<section><h3>'+lessons[x][0]+'</h3><b>'+duration(m*60)+'</b><p>'+lessons[x][1]+'</p><small>Fix '+link(x)+' · Release '+link(y)+'</small></section>').join('');
 draw();
-const saved=[[166,"Staging rc.64 · Stress contrasts, simpler topics and evidence review","2027-01-01T23:54:12Z"],[163,"Stage compact Lessons · rc.63","2027-01-01T20:21:54Z"],[165,"Date the delivery evidence and reconcile the PRD and backlog","2027-01-01T20:14:06Z"],[164,"Clarify the release timeline, owner decisions and open pilot gates","2027-01-01T20:14:04Z"],[162,"Use independent examples and lookup tables for Lessons 6–8 · staging rc.62","2027-01-01T19:51:20Z"]];
+const saved=[[167,"Staging rc.65 · Match the Study question and compact the Home card","2027-01-02T00:42:19Z"],[168,"Require documentation freshness for staging and production releases","2027-01-02T00:41:53Z"],[166,"Staging rc.64 · Stress contrasts, simpler topics and evidence review","2027-01-01T23:54:12Z"],[163,"Stage compact Lessons · rc.63","2027-01-01T20:21:54Z"],[165,"Date the delivery evidence and reconcile the PRD and backlog","2027-01-01T20:14:06Z"]];
 const snapshotLabel='Saved '+saved[0][2].slice(0,10)+' UTC snapshot through PR #'+saved[0][0];
 function displayRecent(items,label){
  $('fresh').textContent=label;
