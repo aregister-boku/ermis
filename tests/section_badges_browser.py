@@ -23,7 +23,7 @@ try:
         page.on("pageerror", lambda e:errors.append(str(e)))
         page.on("dialog", lambda d:d.accept())
         page.goto(base)
-        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.64")
+        expect(page.locator(".release-version")).to_contain_text("v1.26.6" if PRODUCTION else "v1.26.6-rc.65")
         expect(page.locator('link[rel="manifest"]')).to_have_attribute("href", "manifest.webmanifest")
         manifest = context.request.get(base + "manifest.webmanifest").json()
         assert manifest["scope"] == manifest["start_url"] == manifest["id"] == "./"
@@ -254,6 +254,14 @@ try:
             courseAchievement(bank,events).earned&&!grown.earned&&grown.count===1&&grown.remaining.join()==='b'&&
             !courseAchievement(bank,[{...c,phase:'reinforcement'}]).earned;
         }""")
+        if not PRODUCTION:
+            page.evaluate("show('home')")
+            card=page.locator("#home .independent-topic")
+            expect(card).to_be_visible()
+            assert card.evaluate("""el=>{const style=getComputedStyle(el);
+                return style.alignSelf==='start' && el.offsetHeight <=
+                    el.querySelector('h3').offsetHeight + el.querySelector('button').offsetHeight +
+                    parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+parseFloat(style.rowGap)+6}""")
         page.get_by_role('button',name='Lessons',exact=True).click()
         expect(page.locator('.lesson-guide')).to_have_count(8)
         if not PRODUCTION:
@@ -263,6 +271,10 @@ try:
             assert hashlib.sha256(html[start:html.index(b'</article>',start)+10]).hexdigest()=="6230c7c5124fb03935c97f927918cb3b14486c525100c3d5c67c5c085b149cd1"
             expect(page.locator("#studyGuides details[open],#learningTopics details[open],#learningTopics table")).to_have_count(0)
             expect(page.locator("#learningTopics article > button")).to_have_count(8)
+            study=page.locator("#learningTopics article").filter(has_text="Study and work")
+            study.locator("summary").click()
+            expect(study.locator(".lesson-guide b")).to_have_text("Τι διαβάζεις τώρα;")
+            study.locator("summary").click()
             assert sum(int(v.split()[0]) for v in page.locator("#learningTopics small").all_text_contents())==517
             size=page.viewport_size
             page.set_viewport_size({"width":390,"height":844})
