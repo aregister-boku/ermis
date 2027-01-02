@@ -1,6 +1,14 @@
-# Ermis release status — 2026-12-31
+# Ermis release status
 
 This is the authoritative release snapshot. Dated acceptance records retain historical evidence and describe their status at the time recorded; neither a proposal nor a merged staging change establishes production readiness. The current environment table and latest production acceptance below supersede prior checkpoints.
+
+Dashboard fallback through PR #166 · [saved merge evidence](https://github.com/aregister-boku/ermis/pull/166). The live list can advance independently.
+
+**Acceptance for every staging and production release**
+
+1. Before merge, run `node tests/release-docs.cjs` and the regression suite on the proposed revision. Compare Home, Talk, What’s new and both rows below. Keep current version claims aligned across the README, PRD, case study and dashboard. Date historical examples explicitly.
+2. Compare the five saved merges with [merged PRs](https://github.com/aregister-boku/ermis/pulls?q=is%3Apr+is%3Amerged+base%3Amain), sorted by merge time in UTC. Refresh the template, fallback evidence above when the cutoff moves. Run `node scripts/build-delivery.cjs` and `node tests/delivery.cjs`. Check the historical totals separately.
+3. After merge, the release owner checks the merged SHA’s CI and hosted Home, Talk, What’s new, case study and dashboard including offline fallback. Refresh the saved list through the release PR once merged. Record the SHA, UTC date, hosted versions, evidence links, open gates and reviewer in the release entry. Hold acceptance on a mismatch. Check support links and verify who found and confirmed each new claim. Record anything untested explicitly.
 
 | Environment | Current version and scope |
 |---|---|

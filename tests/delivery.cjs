@@ -22,17 +22,19 @@ nodes.period.value='9,29';nodes.measure.value='Commits';nodes.measure.onchange()
 assert.match(nodes.chart.innerHTML,/Dec 17, 105 Commits/);
 console.log('PASS totals, periods, daily counts, evidence, search and paging');
 
-assert.match(nodes.fresh.textContent,/2027-01-01 UTC snapshot through PR #166/);
+const cutoff=fs.readFileSync('docs/RELEASE_STATUS.md','utf8').match(/Dashboard fallback through PR #(\d+)/)[1];
+const latest=JSON.parse(source.match(/^const saved=(\[.*\]);$/m)[1])[0];
+assert.equal(nodes.fresh.textContent,'Saved '+latest[2].slice(0,10)+' UTC snapshot through PR #'+cutoff);
 for(const interval of ['3h 40m','1h 31m','4h 33m'])assert(nodes.paths.innerHTML.includes(interval));
 const log=fs.readFileSync('delivery/register.html','utf8');
 assert.match(log,/Not recorded/);assert.doesNotMatch(log,/<input|<textarea|localStorage.setItem/);
 (async()=>{
- const row={number:150,title:'<test>',merged_at:'2027-01-02T01:00:00Z',base:{ref:'main'}};
+ const row={number:150,title:'<test>',merged_at:new Date(Date.parse(latest[2])+1000).toISOString(),base:{ref:'main'}};
  ctx.fetch=async()=>({ok:true,json:async()=>[row,{...row,number:151,merged_at:null},{...row,number:152,base:{ref:'other'}}]});
  await nodes.refresh.onclick();
  assert.match(nodes.recent.innerHTML,/&lt;test&gt;/);assert.doesNotMatch(nodes.recent.innerHTML,/#151|#152/);
  ctx.fetch=async()=>({ok:true,json:async()=>[{...row,merged_at:'2026-12-31T01:00:00Z'}]});
- await nodes.refresh.onclick();assert.match(nodes.recent.innerHTML,/#166/);assert.equal(nodes.refresh.disabled,false);
+ await nodes.refresh.onclick();assert(nodes.recent.innerHTML.includes('#'+cutoff+'<'));assert.equal(nodes.refresh.disabled,false);
  ctx.fetch=async()=>({ok:false});await nodes.refresh.onclick();assert.match(nodes.fresh.textContent,/unavailable/);
  console.log('PASS API filters, escaping, fallback, release times and public log');
 })().catch(e=>{console.error(e);process.exitCode=1});

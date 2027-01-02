@@ -1,3 +1,4 @@
+require('./release-docs.cjs');
 // Candidate-only checks. No network or learner data. Run: node tests/independent-curriculum.cjs
 const fs=require('node:fs');const assertNode=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,process.env.ERMIS_PRODUCTION_CANDIDATE?'../index.html':'../staging/independent/index.html'),'utf8');

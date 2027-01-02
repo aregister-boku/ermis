@@ -8,10 +8,11 @@ This register controls product decisions. The [Word PRD](Ermis_PRD.docx) and [Ex
 
 ### January 1, 2027 · Lessons and delivery evidence
 
-Production stays at v1.26.6. [Compact Lessons #163](https://github.com/aregister-boku/ermis/pull/163) targets staging rc.63 only. Owner phone review and a separate decision precede promotion. No changes to invitation gates, ERM-109, feedback deduplication or ERM-106.
+[Current environments](RELEASE_STATUS.md) shows the active builds. [Compact Lessons #163](https://github.com/aregister-boku/ermis/pull/163) introduced the collapsed topics in rc.63. Owner phone review and a separate decision precede promotion. No changes to invitation gates, ERM-109, feedback deduplication or ERM-106.
 
 | Work | Acceptance and remaining decision |
 |---|---|
+| Documentation freshness · recurring release acceptance | Require a passing documentation check and dated hosted evidence for each staging and production release. Reconcile current versions, claims, saved dashboard merges and outstanding gates using the [release checklist](RELEASE_STATUS.md). |
 | C4 · Lesson guides · owner review pending | Preserve the rc.62 guide article byte for byte. Keep the three guides collapsed above Real Life. Instructor and sharing review remain separate. |
 | C5 · Lessons navigation · owner review pending | Eight closed topics with one Practice action each and 517 questions in total. Remove duplicate tables, subset accounting and footer. Search forms through Reference. Keep the weekly empty state to one line and Home Body to a heading and action. Verify about two screens at 390 × 844, draft resume, scoring and Talk. |
 | [Case study #164](https://github.com/aregister-boku/ermis/pull/164) | Date the scope and decisions, link release evidence and identify outstanding owners. No claim of learner benefit. |
