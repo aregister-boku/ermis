@@ -27,7 +27,11 @@ def check_greek_translation(page):
     expect(tip).to_be_visible()
     page.get_by_role("button",name="Lessons",exact=True).click()
     expect(tip).to_be_hidden()
-    expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
+    if "/staging/independent/" in page.url:
+        expect(page.locator("#sharedLessons")).to_be_hidden()
+        expect(page.locator("#sharedLessons")).to_be_empty()
+    else:
+        expect(page.locator("#sharedLessons")).to_contain_text("No class recaps have been published yet.")
     expect(page.locator("#sharedLessons .tr-word")).to_have_count(0)
     if compact:
         page.locator("#learningTopics article summary").first.click()
