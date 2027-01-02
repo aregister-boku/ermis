@@ -55,7 +55,7 @@ The static GitHub Pages site serves the repository root. Keep the HTML, `real-li
 
 Promote only from [independent staging](https://aregister-boku.github.io/ermis/staging/independent/). The separate `/staging/` analytics preview has a different purpose. Use synthetic profiles on staging. Never import a production backup into it.
 
-Before merging, run the application, conversation, migration and rollback checks. After publication, verify Home and Talk on the live site and record evidence in the [release register](docs/RELEASE_STATUS.md). See the [documentation index](docs/README.md) for the PRD, backlog, instructor review and pilot prerequisites.
+For every staging and production release, follow the [documentation acceptance checks](docs/RELEASE_STATUS.md) and run `node tests/release-docs.cjs`. Before merging, run the application, conversation, migration and rollback checks. After publication, verify Home and Talk on the live site and record evidence in the [release register](docs/RELEASE_STATUS.md). See the [documentation index](docs/README.md) for the PRD, backlog, instructor review and pilot prerequisites.
 
 ## License and content provenance
 Ermis is proprietary software, available free for personal noncommercial educational use during the pilot. See [LICENSE](LICENSE), [Content and licensing](CONTENT_LICENSE.md), [Third-party notices](THIRD_PARTY_NOTICES.md), [Privacy](PRIVACY.md), and [Pilot terms](TERMS_OF_USE.md). Rights and provenance review remains open; legacy material and public repository history have not been cleared. The independent curriculum is deployed, but public Pages is not authenticated classroom access; qualified review and broader distribution decisions remain open.
