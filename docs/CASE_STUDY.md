@@ -21,7 +21,7 @@ Defect authorship and AI causation remain unknown.
 
 **Fix and evidence.** Coach spelling when recall is clear. Show “Almost correct” and the intended form for recognized contrasts such as ο ωμός versus ο ώμος. [PR #108](https://github.com/aregister-boku/ermis/pull/108) recorded 468 stress variants accepted and 11 withheld in that release’s tests. Credit can include coaching.
 
-**Gap.** [Owner testing on rc.63](https://github.com/aregister-boku/ermis/pull/166) identified three false positives. The rc.64 candidate distinguishes τι κανείς from τι κάνεις, τα κεφαλιά from τα κεφάλια, and the command μίλα from μιλά. Production still accepts these errors. [Further candidates](STRESS_REVIEW_RC64.md) await instructor review.
+**Gap.** [AI-assisted review on rc.63](https://github.com/aregister-boku/ermis/pull/166) flagged three false positives. I confirmed all three in testing. The rc.64 candidate distinguishes τι κανείς from τι κάνεις, τα κεφαλιά from τα κεφάλια, and the command μίλα from μιλά. Production still accepts these errors. [Further candidates](STRESS_REVIEW_RC64.md) await instructor review.
 
 ## 2 · Three places to look up a word
 
