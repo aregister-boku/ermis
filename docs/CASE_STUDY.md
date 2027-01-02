@@ -1,13 +1,13 @@
 # When a correct answer tells you too little
 
 **January 1, 2027 · Andrea Register · Product owner and delivery lead**  
-Adult beginners in a weekly Greek class · Production **v1.26.6** · [rc.63 staging](https://github.com/aregister-boku/ermis/pull/163) · [rc.64 candidate](https://github.com/aregister-boku/ermis/pull/166) · **Invitations on hold**  
+Adult beginners in a weekly Greek class · Production **v1.26.6** · [Live staging rc.64](https://github.com/aregister-boku/ermis/pull/166) · **Invitations on hold**  
 
 [Try the app](https://aregister-boku.github.io/ermis/) · [Review delivery evidence](https://aregister-boku.github.io/ermis/delivery/) · [Inspect the release decisions](RELEASE_STATUS.md)
 
 I wanted a way to practice Modern Greek between weekly classes. As a beginner, I needed to know what I could recall without a cue. As the product owner, I had to decide when a correct score was trustworthy enough to guide the next review.
 
-The scope of [Lessons 6–8](https://github.com/aregister-boku/ermis/pull/162) comes from textbook pages supplied by the owner, with independently written examples and exercises kept in Review.
+The scope of [Lessons 6–8](https://github.com/aregister-boku/ermis/pull/162) comes from textbook pages supplied by the owner, with independently written examples in the guides. Practice exercises belong in Review.
 
 ## How I checked AI-assisted work
 
@@ -21,7 +21,7 @@ Defect authorship and AI causation remain unknown.
 
 **Fix and evidence.** Coach spelling when recall is clear. Show “Almost correct” and the intended form for recognized contrasts such as ο ωμός versus ο ώμος. [PR #108](https://github.com/aregister-boku/ermis/pull/108) recorded 468 stress variants accepted and 11 withheld in that release’s tests. Credit can include coaching.
 
-**Gap.** [AI-assisted review on rc.63](https://github.com/aregister-boku/ermis/pull/166) flagged three false positives. I confirmed all three in testing. The rc.64 candidate distinguishes τι κανείς from τι κάνεις, τα κεφαλιά from τα κεφάλια, and the command μίλα from μιλά. Production still accepts these errors. [Further candidates](STRESS_REVIEW_RC64.md) await instructor review.
+**Gap.** [AI-assisted review on rc.63](https://github.com/aregister-boku/ermis/pull/166) flagged three false positives. I confirmed all three in testing. On staging, rc.64 distinguishes τι κανείς from τι κάνεις, τα κεφαλιά from τα κεφάλια, and the command μίλα from μιλά. Production still accepts these errors. [Further candidates](STRESS_REVIEW_RC64.md) await instructor review.
 
 ## 2 · Three places to look up a word
 
@@ -29,7 +29,7 @@ Defect authorship and AI causation remain unknown.
 
 **Fix and evidence.** [rc.63](https://github.com/aregister-boku/ermis/pull/163) collapsed the topics and removed their tables. The [browser check](../tests/section_badges_browser.py) verifies the guide bytes and 517 questions. With fresh profiles at 390 × 844, [Chromium measured](https://github.com/aregister-boku/ermis/actions/runs/53217783628/job/164801077603) 6,042 CSS pixels in rc.62 and 1,675 in rc.63. [Measurement script](../tests/weekly_lesson_browser.py)
 
-**Open.** Phone review pending. The [rc.64 candidate](https://github.com/aregister-boku/ermis/pull/166) removes inline exercises.
+**[rc.64 on staging](https://github.com/aregister-boku/ermis/pull/166)** removed “Try it” and “Show answer” from all eight topics. Each keeps an explanation, an example and a Practice button that opens Review. Phone review remains open.
 
 ## 3 · Where AI-assisted delivery missed the requirement
 
