@@ -84,7 +84,11 @@ def check_greek_translation(page):
         const fixture=document.createElement('p');fixture.id='erm086-fixture';
         fixture.append('No class or Γεια, Γειa, ξξξ. ');
         const action=document.createElement('button');action.textContent='Γεια';fixture.append(action);
-        document.querySelector('#sharedLessons').append(fixture);
+        // Model a published recap. Hidden empty panels skip translation decoration.
+        const panel=document.querySelector('#sharedLessons');
+        panel.dataset.wasHidden=String(panel.hidden);
+        panel.hidden=false;
+        panel.append(fixture);
     }""")
     fixture=page.locator("#erm086-fixture")
     expect(fixture.locator(".tr-word")).to_have_count(1)
@@ -93,7 +97,12 @@ def check_greek_translation(page):
     expect(fixture).to_have_text("No class or Γεια, Γειa, ξξξ. Γεια")
     assert page.evaluate(r"""[...document.querySelectorAll('.tr-word')].every(el=>/^[\p{Script=Greek}\p{M}]+$/u.test(el.textContent))""")
     assert page.evaluate("document.documentElement.dataset.translationEnglish")=="0"
-    page.evaluate("document.querySelector('#erm086-fixture').remove()")
+    page.evaluate("""() => {
+        document.querySelector('#erm086-fixture').remove();
+        const panel=document.querySelector('#sharedLessons');
+        panel.hidden=panel.dataset.wasHidden==='true';
+        delete panel.dataset.wasHidden;
+    }""")
     if page.locator("#moreButton").count(): page.locator("#moreButton").click()
     page.get_by_role("button",name="Stories",exact=True).click()
     story=page.locator('button[aria-describedby="story-tip-heading-title"]')
